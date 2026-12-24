@@ -215,7 +215,7 @@ const recortes={
  cuadrado:[30,0,615,353],
  collares:[14,26,625,320],
  equivariante:[0,29,635,331],
- topologia:[24,25,665,346],
+ topologia:[24,25,666,346],
  restringe:[16,19,697,341],
  pegado:[24,0,565,366],
  propiedades:[20,0,635,348],
@@ -229,9 +229,10 @@ const recortes={
  regla:[4,12,631,350],
  cubriente:[33,17,600,378],
  caras:[27,0,620,379],
- hilos:[3,92,633,267],
+ hilos:[4,92,631,265],
  armar:[3,35,707,333],
  kan:[32,17,601,344],
+ transversal:[29,12,542,446],
  criba:[31,6,578,334],
  jalar:[12,8,624,310],
  axiomas:[31,6,578,355],
@@ -239,15 +240,15 @@ const recortes={
  indivisibles:[36,20,599,321],
  jalarCubierta:[7,0,612,355],
  raices:[37,37,589,308],
- saltos:[7,0,607,335],
- tangente:[5,0,646,363],
+ saltos:[7,0,607,334],
+ tangente:[5,0,645,363],
  parejas:[23,1,638,360],
  cerradura:[30,6,580,344],
  banda:[50,6,519,369],
  vueltas:[55,0,528,349],
  pintar4:[22,41,596,242],
  identifica:[5,21,660,284],
- graficas:[5,0,682,354],
+ graficas:[5,0,683,354],
  productoGraf:[67,14,563,358],
  subgrafica:[36,29,611,274],
  omegaGraf:[36,15,651,340],
@@ -259,7 +260,7 @@ const recortes={
  tabla:[6,0,650,335],
  donde:[47,16,639,366],
  examen:[5,17,652,320],
- dividir:[37,24,621,311],
+ dividir:[38,24,620,311],
  funtores:[21,6,622,351],
  orbitaPar:[4,24,665,314],
  vaiven:[14,74,663,313],
@@ -267,7 +268,7 @@ const recortes={
  sobrio:[29,0,601,342],
  localNoGlobal:[1,24,674,306],
  filtro:[27,2,586,344],
- asigna:[9,6,610,334],
+ asigna:[9,6,609,334],
  bajar:[25,24,589,343],
  jalaAbierto:[37,7,535,368],
  sombra:[29,38,629,311],
@@ -279,7 +280,7 @@ const recortes={
  idioma:[0,5,717,307],
  escoge:[6,0,691,307],
  cuantos:[9,30,688,328],
- viaja:[5,7,776,322],
+ viaja:[5,7,776,321],
  deduce:[26,12,651,308],
  formulasPQ:[14,6,662,331],
  cortadura:[30,18,668,320],
@@ -949,7 +950,7 @@ return {chicas,VER,LAD,TRI,meter,regla,cubriente};
 })();
 const m_escenas_limites_js=(()=>{
 // Capítulo 5. Adjuntos, límites, la pregavilla armada con sus elementos y las extensiones de Kan.
-const {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,ovalo,op,fase,mezcla,cual,elige,barra,veces,junta,n2,uno,si,no,v,entre,cifra,lista,sale}=m_dibujo_js;
+const {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,ovalo,op,fase,mezcla,cual,elige,barra,veces,junta,n2,uno,si,no,v,entre,cifra,lista,sale,juicio}=m_dibujo_js;
 const {va,vuelve,obj,elem,hilo,bolsa,enGrados}=m_flechas_js;
 const {escena}=m_guion_js;
 const {mod,plural}=m_escenas_comun_js;
@@ -1061,7 +1062,40 @@ const kan=escena({
  meta:({f})=>f[1]===f[2]&&f[0]<f[1]&&f[2]<f[3]
 });
 
-return {caras,hilos,armar,kan};
+// ---------- 5.5 Una cúbica y sus niveles ----------
+const CUB=x=>x**3-3*x,XM=2.5;
+const ceros=c=>{
+ if(Math.abs(c)<=2){const a=Math.acos(c/2)/3;return veces(3,k=>2*Math.cos(a-2*Math.PI*k/3)).sort((p,q)=>p-q)}
+ let a=-3,b=3;for(let i=0;i<40;i++){const m=(a+b)/2;if(CUB(m)<c)a=m;else b=m}return [(a+b)/2];
+};
+const transversal=escena({
+ tam:[600,462],
+ controles:[barra('c','Nivel c',-3,3,.25,'Y')],
+ inicio:{c:.5,t:0,l:0,k:0,s:0},libre:{t:1,l:1,k:1,s:1},ajuste:{c:.5,t:1,l:1,k:1,s:1},
+ pasos:[{ms:1700,a:{t:1}},{ms:2600,a:{l:1,k:1},ventana:{l:[0,.35],k:[.35,1]}},{ms:2600,a:{c:-2}},{ms:1600,a:{s:1}}],
+ dibuja({c,t,l,k,s}){
+  const X=z=>52+(z+2.35)*100,U=y=>100-y*19,W=y=>312-y*43,r=ceros(c),d=Math.abs(Math.abs(c)-2)<1e-6,p=c>0?-1:1;
+  const graf=veces(161,i=>mezcla(-2.35,XM,i/160)).filter(z=>Math.abs(CUB(z))<=4.05).map(z=>[X(z),U(CUB(z))]);
+  // Donde f queda arriba del nivel hay dos valores de y. Las orillas son las raíces.
+  const pedazos=r.length===3?[[r[0],r[1],0],[r[2],XM,1]]:[[r[0],XM,1]];
+  const orilla=([a,b,libre])=>veces(91,i=>{const q=i/90;return libre?a+(b-a)*q*q:a+(b-a)*Math.sin(q*Math.PI/2)**2});
+  const alto=z=>Math.sqrt(Math.max(0,CUB(z)-c));
+  let a=linea([[X(-2.35),W(0)],[X(XM),W(0)]],C.linea,1.7);
+  a+=op(k,pedazos.map(q=>{const v=orilla(q).filter(z=>CUB(z)<=4.05);return v.length>1?linea([...v.map(z=>[X(z),U(CUB(z))]),[X(v.at(-1)),U(c)],[X(v[0]),U(c)]],'none',0,C.Xs):''}).join('')+r.map(z=>linea([[X(z),U(c)],[X(z),W(0)]],C.suave,1.5,'none','stroke-dasharray="4 6"')).join(''));
+  a+=linea(graf.slice(0,Math.max(2,Math.round(graf.length*t))),C.X,4)+op(fase(t,.8,1),mat(X(-2.19)-10,U(CUB(-2.19))+3,'[X:f]',{t:25,ancla:'end'}));
+  a+=op(l,linea([[X(-2.35),U(c)],[X(-2.35)+(X(XM)-X(-2.35))*l,U(c)]],C.Y,3)+mat(X(XM)+16,U(c)+7,'[Y:c]',{t:25}));
+  const rama=q=>{const v=orilla(q).filter(z=>alto(z)<=2.24),n=Math.max(2,Math.round(v.length*(q[2]?k:1)));return linea(v.slice(0,n).map(z=>[X(z),W(alto(z))]),C.S,4.6)+linea(v.slice(0,n).map(z=>[X(z),W(-alto(z))]),C.S,4.6)};
+  a+=op(fase(k,0,.4),pedazos.map(rama).join('')+(r.length===3&&r[1]-r[0]<1e-6?punto(X(r[0]),W(0),5.5,C.S):''))+op(fase(k,.7,1),mat(X(XM)+18,W(0)+7,'[S:x]',{t:23})+mat(X(-2.35)-8,W(1.65),'[S:y]',{t:23}));
+  // Donde el nivel roza a la gráfica, las dos derivadas son cero.
+  if(d)a+=op(s,linea([[X(p)-46,U(c)],[X(p)+46,U(c)]],C.Q,5)+punto(X(p),U(c),7.5,C.Q,C.lamina,2.2)+punto(X(p),W(0),15,'none',C.Q,3.2));
+  a+=op(fase(k,.7,1),juicio(X(.08)-(d?100:70),438,d?0:1,d?'aquí no es una variedad':'es una variedad',{t:17}));
+  return [lamina('',a,{w:600,h:462,desc:'Arriba, la gráfica de una cúbica cortada a cierta altura. Abajo, la curva de las parejas que coinciden'})];
+ },
+ lee({c}){const u=`Con ${v('c')} = ${cifra(c)}`;return c===-2?`${u}, la curva se cruza a sí misma en (1, 0). Ahí las dos derivadas son 0 y <b>el diagrama no es transversal</b>.`:c===2?`${u} queda un punto suelto, (−1, 0), aparte de la rama. Ahí tampoco <b>es transversal</b>.`:Math.abs(c)<2?`${u} salen un óvalo y una rama. Cerca de cada punto parece una recta, así que es una variedad de dimensión 1.`:`${u} sale una sola curva, sin cruces. Es una variedad de dimensión 1.`},
+ meta:({c})=>c===2
+});
+
+return {caras,hilos,armar,kan,transversal};
 })();
 const m_escenas_cribas_js=(()=>{
 // Capítulo 6. Cribas, imagen inversa, los tres axiomas, qué cubre en cada topología y las topologías de una categoría finita.
@@ -2640,7 +2674,7 @@ const {cuadrado,collares,equivariante}=m_escenas_acciones_js;
 const {topologia,restringe,pegado,propiedades,germen}=m_escenas_espacios_js;
 const {espectroZ,cubrir,fraccion,dosRectas}=m_escenas_espectro_js;
 const {chicas,meter,regla,cubriente}=m_escenas_yoneda_js;
-const {caras,hilos,armar,kan}=m_escenas_limites_js;
+const {caras,hilos,armar,kan,transversal}=m_escenas_limites_js;
 const {criba,jalar,axiomas,juzga,indivisibles}=m_escenas_cribas_js;
 const {jalarCubierta,raices,saltos,tangente}=m_escenas_geometria_js;
 const {parejas,cerradura,banda,vueltas,pintar4,identifica}=m_escenas_gavillas_js;
@@ -2659,7 +2693,7 @@ const completas={
  topologia,restringe,pegado,propiedades,germen,
  espectroZ,cubrir,fraccion,dosRectas,
  chicas,meter,regla,cubriente,
- caras,hilos,armar,kan,
+ caras,hilos,armar,kan,transversal,
  criba,jalar,axiomas,juzga,indivisibles,
  jalarCubierta,raices,saltos,tangente,
  parejas,cerradura,banda,vueltas,pintar4,identifica,
@@ -3256,7 +3290,7 @@ function mapa(resuelta){
   if(ya){nota.textContent=base;return}
   const primera=paradas.find(p=>p.classList.contains('en-ruta')&&!p.classList.contains('hecha'))||paradas.find(p=>p.classList.contains('en-ruta'));
   nota.textContent=r.texto+' ';
-  const a=document.createElement('a');a.href=primera.hash;a.textContent=`Ir a ${primera.getAttribute('aria-label')}`;nota.append(a);
+  const a=document.createElement('a');a.href=primera.getAttribute('href');a.textContent=`Ir a ${primera.getAttribute('aria-label')}`;nota.append(a);
  });
  // Una parcela gana su gavilla cuando todas sus lecciones están resueltas.
  return ()=>{
@@ -3285,27 +3319,30 @@ const lee=k=>{try{return localStorage.getItem(CLAVE+k)}catch{return null}};
 const lista=k=>{try{const v=JSON.parse(lee(k));return Array.isArray(v)?v:[]}catch{return []}};
 
 const indice=id('indice'),buscar=id('buscar'),campo=id('q'),hallazgos=id('hallazgos');
-const formas=todos('form.ejercicio'),temario=todos('.temario a'),arriba=todos('.capitulos a'),metas=temario.map(a=>id(a.hash.slice(1)));
+// El temario trae todas las lecciones. Las de esta página son las que se enlazan solo con #.
+const deAqui=a=>a.getAttribute('href')[0]==='#';
+const formas=todos('form.ejercicio'),temario=todos('.temario a'),cerca=temario.filter(deAqui),metas=cerca.map(a=>id(a.hash.slice(1))).filter(Boolean);
+const lecciones=new Map(temario.filter(a=>a.dataset.leccion).map(a=>[a.dataset.leccion,a]));
 const resueltas=new Set(),retos=new Set(lista('retos'));
 let marca=lee('leccion')||'',ultimo='',pedido=0;
 
 // ---------- Avance ----------
-const deLeccion=new Map();for(const f of formas){const l=f.closest('.leccion').id;deLeccion.set(l,[...(deLeccion.get(l)||[]),f.id])}
+const deLeccion=new Map([...lecciones].map(([l,a])=>[l,(a.dataset.ej||'').split(' ')]));
 const resuelta=l=>(deLeccion.get(l)||['']).every(e=>resueltas.has(e));
 let pintaMapa=null;
 function avance(){
- id('cuenta').textContent=`${resueltas.size} de ${formas.length} ejercicios y ${retos.size} de ${todos('.reto').length} retos`;
+ const c=id('cuenta');c.textContent=`${resueltas.size} de ${c.dataset.ejercicios} ejercicios y ${retos.size} de ${c.dataset.retos} retos`;
  pintaMapa?.();
 }
 const almacen={retos,reto(n){retos.add(n);guarda('retos',JSON.stringify([...retos]));avance()},voz:lee('voz')!=='no',guardaVoz(v){guarda('voz',v?null:'no')}};
+const palomea=()=>{for(const [l,a] of lecciones)if(a.dataset.ej&&resuelta(l))a.classList.add('resuelto')};
 function anota(f,graba){
  resueltas.add(f.id);f.classList.add('resuelto');
- const l=f.closest('.leccion').id;if(resuelta(l))indice.querySelector(`[data-leccion="${l}"]`)?.classList.add('resuelto');
- if(graba)guarda('ejercicios',JSON.stringify([...resueltas]));
- avance();
+ if(graba){guarda('ejercicios',JSON.stringify([...resueltas]));palomea();avance()}
 }
 function ejercicios(){
- const antes=lista('ejercicios');
+ // Lo resuelto en otras páginas también cuenta. Se olvida lo que ya no está en el curso.
+ const antes=lista('ejercicios'),hay=new Set([...deLeccion.values()].flat());for(const e of antes)if(e&&hay.has(e))resueltas.add(e);
  for(const f of formas){
   const dice=f.querySelector('small'),bp=f.querySelector('.pide-pista'),bs=f.querySelector('.pide-solucion'),pista=f.querySelector('.pista'),por=f.querySelector('.porque');
   const verPista=v=>{pista.hidden=!v;bp.setAttribute('aria-expanded',String(v));bp.textContent=v?'Ocultar pista':'Pista'};
@@ -3324,6 +3361,7 @@ function ejercicios(){
   });
   if(antes.includes(f.id))anota(f,false);
  }
+ palomea();
 }
 // ---------- Lugar en la página ----------
 function lugar(){
@@ -3333,12 +3371,9 @@ function lugar(){
  const corte=Math.min(innerHeight*.3,220);let k=0;
  for(let j=1;j<metas.length;j++){if(metas[j].getBoundingClientRect().top>corte)break;k=j}
  if(max>0&&scrollY>=max-4)k=metas.length-1;
- const a=metas[k];if(ultimo===a.id)return;ultimo=a.id;
+ const a=metas[k];if(!a||ultimo===a.id)return;ultimo=a.id;
  if(a.matches('.leccion')&&marca!==ultimo){marca=ultimo;guarda('leccion',marca)}
- const cap=a.closest('.capitulo')?.id;
- for(const e of [...temario,...arriba]){
-  if(e.hash.slice(1)===(e.closest('.temario')?ultimo:cap))e.setAttribute('aria-current','location');else e.removeAttribute('aria-current');
- }
+ for(const e of cerca)if(e.hash.slice(1)===ultimo)e.setAttribute('aria-current','location');else e.removeAttribute('aria-current');
 }
 const pide=()=>{if(!pedido)pedido=requestAnimationFrame(lugar)};
 function lleva(hash=location.hash,foco=false){
@@ -3356,27 +3391,21 @@ lleva.fija=(n,k)=>{
  if(k)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(Math.abs(n.getBoundingClientRect().top-y)>1||k>6)lleva.fija(n,k-1)}));
 };
 // ---------- Búsqueda ----------
-let fichas=null,filtro='todo';
-const llano=n=>{const c=n.cloneNode(true);todos('.katex-mathml,svg,.enlace-seccion,.laminas,.arte,.mandos,.guion,.reto,noscript,.ejercicio,.sigue,.herramientas,.citas,.verso',c).forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+// Los datos de todo el curso llegan la primera vez que se busca. Son un guion, y no un archivo de datos, para que también se pueda buscar con la página abierta desde el disco.
+let fichas=null,filtro='todo',pedidas=null;
+const texto=n=>{const c=n.cloneNode(true);todos('.katex-mathml,svg,.enlace-seccion',c).forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
 const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
-function junta(){
- const r=[];
- for(const n of todos('.leccion,.capitulo>header,[data-lab]')){
-  const lec=n.closest('.leccion'),en=lec?llano(lec.querySelector('h3')):'';
-  if(n.matches('[data-lab]')){const t='Figura '+n.dataset.numero+'. '+n.getAttribute('aria-label');r.push({a:'fig-'+n.dataset.lab,t,d:en,tipo:'figuras',x:normal(t+' '+en+' '+todos('.relato li',n).map(q=>q.textContent).join(' '))});continue}
-  if(n.matches('header')){const t=llano(n.querySelector('h2'));r.push({a:n.parentElement.id,t,d:'Capítulo',tipo:'lecciones',x:normal(n.textContent)});continue}
-  r.push({a:n.id,t:en,d:'Lección',tipo:'lecciones',x:normal(llano(n)+' '+n.dataset.corto)});
- }
- for(const f of todos('.glosario tbody tr')){const c=[...f.cells].map(x=>x.textContent.trim()),a=f.querySelector('td a');r.push({a:a.hash.slice(1),t:`${a.textContent} (${c[0]})`,d:'Palabra',tipo:'palabras',x:normal(c.slice(0,3).join(' '))})}
- return r;
-}
+const ARCHIVO=document.currentScript?.dataset.busqueda;
+const trae=()=>pedidas??=new Promise((si,no)=>{const g=document.createElement('script');g.src=ARCHIVO;g.onload=()=>si(fichas=window.BUSQUEDA);g.onerror=()=>{pedidas=null;no()};document.head.append(g)});
 function halla(){
- fichas??=junta();
+ if(!fichas){id('cuantos').textContent='Preparando la búsqueda…';trae().then(halla,()=>{id('cuantos').textContent='No se pudo traer la búsqueda. Revisa tu conexión y vuelve a escribir.'});return}
  const t=normal(campo.value),ps=t.split(' '),v=fichas.filter(x=>(filtro==='todo'||filtro===x.tipo)&&ps.every(p=>x.x.includes(p)));
- if(t)v.sort((a,b)=>normal(b.t).includes(t)-normal(a.t).includes(t));
+ // Primero lo que se llama así, luego lo que solo lo menciona.
+ const peso=x=>{const n=normal(x.t);return (n===t||normal(x.d).endsWith(' '+t)?4:0)+(n.includes(t)?2:0)+(ps.every(p=>n.includes(p))?1:0)};
+ if(t)v.sort((a,b)=>peso(b)-peso(a));
  id('cuantos').textContent=v.length===1?'1 resultado':v.length+' resultados';
  const f=document.createDocumentFragment();
- for(const x of v){const a=document.createElement('a'),s=document.createElement('small'),b=document.createElement('span');a.href='#'+x.a;s.textContent=x.d;b.textContent=x.t;a.append(s,b);f.append(a)}
+ for(const x of v.slice(0,120)){const a=document.createElement('a'),s=document.createElement('small'),b=document.createElement('span'),k=x.a.slice(x.a.indexOf('#')+1);a.href=id(k)&&!id(k).closest('dialog')?'#'+k:'./'+x.a;s.textContent=x.d;b.textContent=x.t;a.append(s,b);f.append(a)}
  if(!v.length){const p=document.createElement('p');p.textContent='Nada con esas palabras. Prueba con «criba», «tallo» o «Yoneda».';f.append(p)}
  hallazgos.replaceChildren(f);hallazgos.scrollTop=0;
 }
@@ -3384,8 +3413,8 @@ const filtra=t=>{filtro=t;for(const b of todos('[data-filtro]'))b.setAttribute('
 function abreBuscar(){figuras.pausarTodo();if(indice.open)indice.close();if(!buscar.open)buscar.showModal();campo.focus();campo.select();filtra(filtro)}
 function abreIndice(){
  figuras.pausarTodo();
- const r=id('continuar'),n=metas.find(x=>x.id===marca&&x.matches('.leccion'));r.hidden=!n;
- if(n){r.href='#'+n.id;r.textContent='Seguir en la lección '+llano(n.querySelector('h3'))}
+ const r=id('continuar'),n=lecciones.get(marca);r.hidden=!n;
+ if(n){r.href=n.getAttribute('href');r.textContent='Seguir en la lección '+n.querySelector('span').textContent+' '+texto(n).slice(n.querySelector('span').textContent.length)}
  indice.showModal();
  const c=indice.querySelector('[aria-current]');
  if(c){const l=indice.querySelector('.temario'),a=c.getBoundingClientRect(),b=l.getBoundingClientRect();l.scrollTop+=a.top-b.top-(b.height-a.height)/2}
@@ -3449,7 +3478,10 @@ const figuras=montar(catalogo,almacen);
 pintaMapa=mapa(resuelta);
 soplar();
 tema();navegacion();ejercicios();avance();
-const llegada=location.hash;lleva();pide();
+// Los enlaces de cuando todo el curso era una sola página siguen sirviendo.
+const llegada=location.hash,clave=decodeURIComponent(llegada.slice(1));
+if(clave&&!id(clave)){const a=temario.find(x=>x.hash===llegada)||lecciones.get(clave.replace(/^ej-/,''));if(a&&!deAqui(a))location.replace(a.href)}
+lleva();pide();
 document.fonts.ready.then(()=>{pide();if(llegada&&location.hash===llegada&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')lleva()});
 // Con la página ya abierta llegan las letras de los símbolos que salen más abajo. Así ninguna fórmula aparece a medias al bajar.
 addEventListener('load',()=>setTimeout(()=>{for(const f of ['1em KaTeX_Size1','1em KaTeX_Size2','1em KaTeX_Size3','1em KaTeX_Caligraphic','italic 1em KaTeX_Main'])document.fonts.load(f).catch(()=>{})},1200));
