@@ -1,0 +1,180 @@
+# herramientas | 5 | Adjuntos, límites y Kan | Kan | S | Cuatro herramientas para pasar de una categoría a otra: funtores adjuntos, límites, la categoría de los elementos y las extensiones de Kan. Con ellas se construirá todo lo demás.
+~ Conoces una función en cuatro puntos y quieres extenderla. Hay muchas maneras de hacerlo, pero dos no requieren inventar nada: la que promete lo menos posible y la que promete lo más posible. Este capítulo trata de esas dos respuestas.
+
+## adjuntos | Funtores adjuntos | Adjuntos | I.8
+Sea $X$ un conjunto con acción de un grupo $G$. Hay dos maneras de quitarle el movimiento. Se puede juntar todo lo que se mueve entre sí, o quedarse solo con lo que no se mueve.
+% caras | Órbitas a un lado, puntos fijos al otro | $X$ está hecho de anillos que giran y de puntos quietos. | ¿Qué ve de $X$ un conjunto que no se mueve?
+- Un conjunto con acción | Un anillo de 4, uno de 2 y dos puntos quietos. | Aquí hay un anillo de cuatro, uno de dos y dos puntos que nadie mueve.
+- Las órbitas | Una función equivariante de $X$ a un conjunto quieto no distingue a los de un mismo anillo. Es una función que sale de $G\backslash X$. | Una función que va hacia un conjunto quieto tiene que mandar a todo un anillo al mismo lugar. Entonces solo importan las órbitas.
+- Los puntos fijos | Una función equivariante de un conjunto quieto a $X$ solo puede caer en puntos quietos. Es una función que llega a $X^G$. | Al revés, si la función viene de un conjunto quieto, solo puede caer en los puntos que no se mueven.
+- Dos respuestas distintas | Con otros anillos cambian las dos cuentas, cada una por su lado. | Las dos cuentas son distintas. Una responde por lo que sale de este conjunto y la otra por lo que llega.
++ Arma un $X$ de 7 elementos con 3 órbitas y un solo punto fijo. | Un anillo de 4, uno de 2 y un punto quieto.
+@ Adjunción. | Dos funtores $\Z L\colon\C\to\D$ y $\Z R\colon\D\to\C$ son **adjuntos**, y se escribe $\Z L\dashv\Z R$, si hay una biyección
+= \Hom_{\D}(\Z L(X),Y)\cong\Hom_{\C}(X,\Z R(Y))
+natural en $X$ y en $Y$. $\Z L$ es el **adjunto izquierdo** y $\Z R$, el **derecho**.
+- La unidad | $\eta_X\colon X\to\Z R\Z L(X)$ es la flecha que corresponde a la identidad de $\Z L(X)$.
+- La counidad | $\varepsilon_Y\colon\Z L\Z R(Y)\to Y$ es la que corresponde a la identidad de $\Z R(Y)$.
+@/
+@ Proposición. | Sea $\mathrm{triv}\colon\Conj\to BG$ el funtor que a un conjunto le pone la acción que no mueve a nadie. Entonces
+= G\backslash(\,\cdot\,)\ \dashv\ \mathrm{triv}\ \dashv\ (\,\cdot\,)^G
+@/
+> Demostración
++ Órbitas a la izquierda.
+Una función $f\colon X\to E$ hacia un conjunto con acción trivial es equivariante si y solo si $f(g\cdot x)=f(x)$ para todo $g$. Es decir, si es constante en cada órbita, y eso es lo mismo que una función $G\backslash X\to E$.
++ Puntos fijos a la derecha.
+Una función $f\colon E\to X$ es equivariante si y solo si $f(e)=g\cdot f(e)$ para todo $g$ y todo $e\in E$. Es decir, si todos sus valores están en $X^G$, y eso es lo mismo que una función $E\to X^G$.
++ Naturalidad.
+En los dos casos la biyección no cambia los valores de la función, solo su dominio o su contradominio, así que es compatible con componer de cualquiera de los dos lados.
+>/
+Un funtor puede tener adjunto de un lado, de los dos o de ninguno. Lo que no puede es tener dos distintos del mismo lado.
+@ Proposición. | Si $\Z L\dashv\Z R$ y $\Z L\dashv\Z{R'}$, entonces $\Z R\cong\Z{R'}$. Lo mismo del otro lado.
+@/
+> Demostración
++ Es Yoneda.
+Para cada $Y$ hay isomorfismos naturales en $X$,
+= \Hom(X,\Z R(Y))\cong\Hom(\Z L(X),Y)\cong\Hom(X,\Z{R'}(Y))
+Entonces $y(\Z R(Y))\cong y(\Z{R'}(Y))$, y por el corolario de la lección [4.2](#lema-yoneda), $\Z R(Y)\cong\Z{R'}(Y)$. Como todo es natural en $Y$, es un isomorfismo de funtores.
+>/
+| Izquierdo | Derecho | Qué dice |
+| el monoide libre en un conjunto $S$ | olvidar la operación | un homomorfismo desde las palabras es una función desde las letras |
+| la gavilla asociada | ver a una gavilla como pregavilla | una flecha hacia una gavilla no distingue a $F$ de $\widetilde F$ |
+| $\Oc_X(X)$, con las flechas volteadas | $\Spec$ | $\Hom(X,\Spec A)\cong\Hom(A,\Oc_X(X))$ |
+?? Una función $f\colon X\to Y$ entre conjuntos da $f^{-1}$, de las partes de $Y$ a las de $X$. Vistas como órdenes, ¿tiene adjuntos? | Los dos. A la izquierda está la imagen, $\exists_f(A)=\{y\mid\text{algún }x\in A\text{ cumple }f(x)=y\}$, porque $\exists_f(A)\subseteq B$ equivale a $A\subseteq f^{-1}(B)$. // A la derecha está $\forall_f(A)=\{y\mid\text{todo }x\text{ con }f(x)=y\text{ está en }A\}$, porque $f^{-1}(B)\subseteq A$ equivale a $B\subseteq\forall_f(A)$. Los cuantificadores son adjuntos. Es la puerta de entrada a la última parte del curso.
+? $X$ tiene 10 elementos y 4 órbitas. ¿Cuántas funciones equivariantes hay de $X$ a un conjunto quieto de 3 elementos? | $3^{10}$ | $3^4=81$ | $4^3=64$ | 1 | Son las funciones de $G\backslash X$, que tiene 4 elementos, a uno de 3. | Usa la adjunción de la izquierda.
+
+## limites | Límites y colímites | Límites | I.9
+Un **límite** es una familia de datos que se ponen de acuerdo. Un **colímite** es lo que resulta de pegar.
+% hilos | Un número escrito en residuos | Cada piso tiene los residuos entre 2, 4, 8 y 16. Las flechas dicen cuál es residuo de cuál. | ¿Qué es un hilo que atraviesa todos los pisos?
+- Un árbol de residuos | Quien sabe su residuo entre 16 sabe el de 8, el de 4 y el de 2. | En el piso de abajo están los residuos entre dieciséis. Quien conoce ese ya conoce los de arriba, y eso dicen las flechas.
+- Un hilo | Escoge un residuo por piso de modo que las flechas lleven de uno a otro. Eso es un elemento del límite. | Escojamos un número en cada piso, de modo que cada uno sea el residuo del que está abajo. Esa selección es un hilo, y los hilos forman el límite.
+- Lo que hay más abajo | Con más pisos, $\ZZ/32$, $\ZZ/64$ y así, los hilos son los **enteros 2-ádicos**, $\ZZ_2$. | El árbol puede seguir hacia abajo sin terminar. Los hilos que nunca se acaban son un anillo nuevo, el de los enteros dos ádicos.
+- El hilo del menos uno | Pasa por 1, 3, 7 y 15. En cada piso le falta uno para dar la vuelta. | Este hilo pasa por el uno, el tres, el siete y el quince. En cada piso falta uno para completar. Es el menos uno.
++ Encuentra el hilo del $-1$. | $15$, $7$, $3$ y $1$ son $-1$ entre 16, 8, 4 y 2.
+@ Límite. | Sea $\Z D\colon I\to\C$ un funtor desde una categoría pequeña, un **diagrama**. Un **cono** sobre $\Z D$ es un objeto $X$ con flechas $p_i\colon X\to\Z D(i)$ tales que $\Z D(u)\circ p_i=p_j$ para cada $u\colon i\to j$. El **límite** es un cono por el que todos los demás pasan de manera única.
+= \Hom(T,\Lim_{i\in I}\Z D(i))\cong\{\text{conos sobre }\Z D\text{ que salen de }T\}
+El **colímite** es lo mismo en $\C\op$. Las flechas salen de los $\Z D(i)$.
+= \Hom(\Colim_{i\in I}\Z D(i),T)\cong\{\text{conos bajo }\Z D\text{ que llegan a }T\}
+@/
+En los conjuntos se pueden escribir. El límite es una parte de un producto y el colímite, un cociente de una unión ajena.
+= \Lim\Z D=\Big\{(x_i)\in\prod_i\Z D(i)\ \Big|\ \Z D(u)(x_i)=x_j\text{ para todo }u\colon i\to j\Big\}
+= \Colim\Z D=\Big(\bigsqcup_i\Z D(i)\Big)\Big/\big(x_i\sim\Z D(u)(x_i)\big)
+Según la forma de $I$ aparecen el **producto**, el **igualador**, el **producto fibrado** y el objeto **terminal**, y del otro lado el coproducto, el coigualador, la suma amalgamada y el objeto inicial. El tallo de una gavilla es un colímite, y la condición de gavilla dice que $F(U)$ es un límite.
+@ Teorema. | Si $\C$ tiene productos e igualadores, tiene todos los límites. Si tiene coproductos y coigualadores, tiene todos los colímites.
+@/
+> Demostración
++ Dos flechas entre dos productos.
+Sea $P=\prod_i\Z D(i)$ y sea $Q=\prod_{u\colon i\to j}\Z D(j)$, con un factor por cada flecha $u$ de $I$. Hay dos flechas $a,b\colon P\rightrightarrows Q$. En el factor de $u\colon i\to j$, la primera es $\Z D(u)\circ\pi_i$ y la segunda es $\pi_j$.
++ Su igualador es el límite.
+Una flecha $T\to P$ es una familia $t_i\colon T\to\Z D(i)$. Que $a$ y $b$ den lo mismo al componer con ella quiere decir que $\Z D(u)\circ t_i=t_j$ para toda $u$. Eso es un cono. Entonces las flechas de $T$ al igualador son los conos que salen de $T$.
++ El otro caso.
+Es el mismo argumento en $\C\op$.
+>/
+En una categoría de pregavillas todo se calcula **objeto por objeto**, $(\Lim F_i)(X)=\Lim F_i(X)$, y lo mismo los colímites. La razón es que las restricciones de cada $F_i$ inducen las del límite, y la propiedad universal se revisa en cada $X$.
+@ Teorema. | Un funtor que tiene adjunto izquierdo conserva los límites. Uno que tiene adjunto derecho conserva los colímites.
+@/
+> Demostración
++ Sea $\Z L\dashv\Z R$ y $\Z D\colon I\to\D$ con límite.
+Para todo $T$ en $\C$, con isomorfismos naturales,
+= \Hom(T,\Z R(\Lim\Z D))\cong\Hom(\Z L(T),\Lim\Z D)\cong\Lim\Hom(\Z L(T),\Z D(i))\cong\Lim\Hom(T,\Z{RD}(i))
++ Lo último son los conos sobre $\Z{RD}$ que salen de $T$.
+Así que $\Z R(\Lim\Z D)$ tiene la propiedad universal del límite de $\Z{RD}$. El otro enunciado es el dual.
+>/
+Es una regla para usarse muchas veces: **los derechos conservan límites, los izquierdos conservan colímites**. Los puntos fijos de un producto son el producto de los puntos fijos. Las órbitas de una unión ajena son la unión de las órbitas. Al revés no funciona.
+!! Las órbitas de un producto no son el producto de las órbitas | $G$ actuando en $G\times G$ tiene $|G|$ órbitas, y $G\backslash G$ tiene una sola. El adjunto izquierdo no tiene por qué conservar productos. Cuando sí lo hace, es noticia. Los morfismos de topos serán justamente eso.
+@ Colímite filtrante. | Una categoría $I$ es **filtrante** si no es vacía, si dos objetos $i,j$ siempre tienen flechas hacia un mismo $k$, y si dos flechas $u,v\colon i\rightrightarrows j$ siempre se igualan después de alguna $w\colon j\to k$. Los colímites en $\Conj$ con forma filtrante **conmutan con los límites finitos**.
+@/
+> Demostración
++ Cómo son los elementos.
+Si $I$ es filtrante, todo elemento de $\Colim\Z D$ viene de algún $x\in\Z D(i)$. Y $x\in\Z D(i)$, $y\in\Z D(j)$ dan el mismo elemento si y solo si se vuelven iguales en algún $\Z D(k)$. Esa relación es transitiva gracias a las dos últimas condiciones.
++ Basta con el terminal, los productos de dos y los igualadores.
+Con ellos se arma todo límite finito, por el teorema de arriba.
++ El terminal.
+El colímite del diagrama constante en un punto es un punto, porque $I$ no es vacía y dos objetos se conectan.
++ Los productos.
+$\Colim(\Z D\times\Z{D'})\to\Colim\Z D\times\Colim\Z{D'}$ es suprayectiva: una pareja viene de $x\in\Z D(i)$ y $y\in\Z{D'}(j)$, y las dos se pueden llevar a un mismo $k$. Es inyectiva: si dos parejas coinciden en cada coordenada, coinciden en algún $k$ y en algún $k'$, y se pasa a un objeto que venga después de ambos.
++ Los igualadores.
+Si $x\in\Z D(i)$ cumple $\alpha(x)=\beta(x)$ en el colímite, ya lo cumple en algún $\Z D(k)$. Ahí $x$ está en el igualador. La inyectividad es igual que antes.
+>/
+Por eso los tallos se portan bien: son colímites filtrantes, y entonces el tallo de un producto es el producto de los tallos.
+?? ¿Los hilos infinitos del árbol son todos números enteros? | No. Hay un hilo por cada sucesión infinita de decisiones, y eso es más que los enteros. Por ejemplo, el hilo que en cada piso es el inverso de 3 existe, porque 3 tiene inverso módulo cualquier potencia de 2. Es el entero 2-ádico $\tfrac13$. // Los enteros quedan **densos**: cada piso por separado siempre se alcanza con un entero.
+? ¿Cuál de estos funtores conserva colímites? | los puntos fijos, $X\mapsto X^G$ | las órbitas, $X\mapsto G\backslash X$ | los dos | 1 | Las órbitas son adjunto izquierdo. Los puntos fijos son adjunto derecho y conservan límites. Con el coigualador que junta los dos puntos de $\ZZ/2$, por ejemplo, aparece un punto fijo que antes no había. | ¿Cuál es el adjunto izquierdo?
+
+## elementos | Toda pregavilla está hecha de piezas | Elementos | I.10
+En la lección [4.2](#lema-yoneda) metimos piezas en una figura. Ahora al revés: tomamos la figura, la separamos en todas sus piezas y la volvemos a armar.
+% armar | Separar y volver a pegar | Una pieza por cada elemento de $F$. Las líneas punteadas dicen quién es orilla de quién. | ¿Qué instrucciones hacen falta para reconstruir la figura?
+- Todas las piezas | 2 triángulos, 7 lados y 6 vértices, cada uno por separado. | Aquí están todas las piezas de la figura, separadas. Dos triángulos, siete lados y seis vértices.
+- Las instrucciones | Cada línea punteada es una restricción. Este vértice es el inicio de este lado, este lado es orilla de este triángulo. | Las líneas punteadas son las instrucciones. Dicen que este vértice es la punta de este lado, y que este lado es orilla de aquel triángulo.
+- Pegar | Se identifica cada pieza con su lugar en la otra. Sale exactamente $F$. | Al pegar cada pieza donde dicen las instrucciones, aparece la figura completa. Ni sobra ni falta nada.
+- Si se olvida una pieza | Sin el lado compartido, los triángulos solo se tocan en dos vértices y queda un hueco. | Si olvidamos el lado que comparten los triángulos, nadie dice que deban juntarse ahí. Queda un hueco.
++ Olvida una pieza de modo que, al pegar todo, quede un hueco entre los triángulos. | Cada elemento cuenta. Un lado compartido es una instrucción de pegado.
+@ Categoría de los elementos. | Sea $F$ una pregavilla en $\C$. Su **categoría de elementos** $\el F$ tiene
+- como objetos | las parejas $(X,s)$ con $X$ en $\C$ y $s\in F(X)$.
+- como flechas | de $(Y,t)$ a $(X,s)$, las $\X f\colon Y\to X$ de $\C$ con $\X f^*(s)=t$.
+Por Yoneda, $(X,s)$ es lo mismo que una flecha $s\colon y(X)\to F$. En el libro se escribe $\C/F$.
+@/
+@ Teorema. | Toda pregavilla es el colímite de las piezas que tiene,
+= F\cong\Colim_{(X,s)\in\el F}y(X)
+@/
+> Demostración
++ Hay un cono.
+Cada objeto $(X,s)$ trae su flecha $s\colon y(X)\to F$. Si $f\colon(Y,t)\to(X,s)$, entonces $s\circ y(f)=t$, porque las dos corresponden a $f^*(s)=t$. Es un cono bajo el diagrama.
++ Es el universal.
+Sea $G$ otra pregavilla con un cono: una flecha $\gamma_{(X,s)}\colon y(X)\to G$ por cada elemento. Por Yoneda es un elemento $\beta_X(s)\in G(X)$. Entonces el cono es, por cada $X$, una función $\beta_X\colon F(X)\to G(X)$.
++ La condición de cono es la naturalidad.
+Para $f\colon Y\to X$ y $s\in F(X)$, el cono pide que $\gamma_{(X,s)}\circ y(f)=\gamma_{(Y,f^*(s))}$. En elementos, $f^*(\beta_X(s))=\beta_Y(f^*(s))$. Eso es que $\beta\colon F\to G$ sea natural.
++ Conclusión.
+Los conos hacia $G$ corresponden uno a uno con las flechas $F\to G$. Esa es la propiedad universal del colímite.
+>/
+El teorema se puede leer como una descripción de $\pre{\C}$: es lo que se obtiene de $\C$ al agregar **todos los colímites, sin forzar ninguna relación nueva**. La siguiente lección lo hace preciso.
+| Pregavilla | Sus piezas | El teorema dice |
+| una gráfica | aristas y vértices | una gráfica se arma pegando flechas sueltas |
+| un conjunto con acción de $G$ | copias de $G$, una por elemento | todo $X$ es un cociente de una unión ajena de copias de $G$ |
+| una pregavilla en un espacio | abiertos, uno por cada sección | $F$ se arma pegando los dominios de sus secciones |
+La última fila es el espacio étalé de la lección [2.5](#tallos), visto de otro modo.
+?? ¿Qué es $\el F$ cuando $F=y(X)$? | Sus objetos son las flechas $a\colon U\to X$, y una flecha de $(V,b)$ a $(U,a)$ es una $f\colon V\to U$ con $a\circ f=b$. Se escribe $\C/X$ y se llama **categoría rebanada**[@2]. // Tiene un objeto terminal, $\id_X$. El colímite de un diagrama cuya forma tiene objeto terminal es el valor en ese objeto, así que el teorema dice $y(X)\cong y(X)$. Todo en orden.
+? Una gráfica tiene 5 vértices y 8 aristas. ¿Cuántos objetos tiene su categoría de elementos? | 8 | 13 | 40 | 1 | Un objeto es un vértice o una arista, es decir, una pareja $(X,s)$ con $X$ cualquiera de los dos objetos de la categoría. $5+8=13$. | Suma los elementos de $F$ en cada objeto de $\C$.
+
+## kan | Las dos extensiones de Kan | Kan | I.10
+Cuatro personas de una fila dijeron su estatura, y la fila va de menor a mayor. ¿Qué se puede decir de los demás?
+% kan | Lo mínimo y lo máximo | Los puntos dorados son los datos y se pueden arrastrar. La única regla es no bajar nunca. | ¿Entre qué valores tiene que estar cualquier extensión?
+- Los datos | Se conoce $f$ en el 1, el 3, el 6 y el 8. | Conocemos la función en cuatro lugares. En los demás solo sabemos que nunca baja.
+- Por abajo | En cada lugar, el valor más grande de los que ya pasaron. Es la extensión **izquierda**, $\X{\rho_!f}$. | Por abajo, en cada lugar tiene que valer al menos lo que el último dato que ya pasó. Eso da una escalera, la extensión izquierda.
+- Por arriba | En cada lugar, el valor más chico de los que faltan. Es la extensión **derecha**, $\Y{\rho_*f}$. | Por arriba, a lo más puede valer lo que diga el siguiente dato. Eso da la otra escalera, la extensión derecha.
+- Todas quedan en medio | Cualquier extensión que respete el orden pasa por la zona verde. | Cualquier otra extensión que no baje nunca queda entre las dos.
++ Arrastra los datos para que las dos extensiones coincidan entre el 3 y el 6, y ahí nada más. | Si $f(3)=f(6)$, entre ellos no hay nada que decidir.
+En la figura, los datos son un funtor entre órdenes. Con categorías cualesquiera, «el valor más grande de los que ya pasaron» se cambia por un colímite, y «el más chico de los que faltan», por un límite.
+Sea $\Z\rho\colon\C\to\D$ un funtor entre categorías pequeñas. Una pregavilla $G$ en $\D$ se puede **leer** en $\C$, con $\Z\rho^*G=G\circ\Z\rho$. La pregunta es cómo llevar las pregavillas de $\C$ a $\D$.
+@ Teorema (extensiones de Kan). | El funtor $\Z\rho^*\colon\pre{\D}\to\pre{\C}$ tiene adjuntos de los dos lados.
+= \Z\rho_!\ \dashv\ \Z\rho^*\ \dashv\ \Z\rho_*
+- La izquierda | $\displaystyle\Z\rho_!F\cong\Colim_{(X,s)\in\el F}y(\Z\rho(X))$. En particular $\Z\rho_!(y(X))\cong y(\Z\rho(X))$.
+- La derecha | $\Z\rho_*F(Y)=\Hom_{\pre{\C}}(\Z\rho^*y(Y),F)$.
+Si $\Z\rho$ es pleno y fiel, $\Z\rho^*\Z\rho_!F\cong F\cong\Z\rho^*\Z\rho_*F$. Entonces sí son extensiones.
+@/
+> Demostración
++ La derecha está forzada.
+Si existe un adjunto derecho, por Yoneda y la adjunción tiene que ser $\rho_*F(Y)\cong\Hom(y(Y),\rho_*F)\cong\Hom(\rho^*y(Y),F)$. Tomemos eso como definición. Es una pregavilla en $\D$.
++ Y cumple.
+Hay que ver que $\Hom(\rho^*G,F)\cong\Hom(G,\rho_*F)$ para toda $G$. Para $G=y(Y)$ es Yoneda. Una $G$ cualquiera es un colímite de representables. $\rho^*$ conserva colímites, porque se calculan objeto por objeto. Entonces los dos lados convierten ese colímite en un límite de los mismos conjuntos, y son isomorfos.
++ La izquierda.
+Se define $\rho_!F$ con la fórmula del colímite. Para toda $G$ en $\pre{\D}$,
+= \Hom(\rho_!F,G)\cong\Lim_{(X,s)}\Hom(y(\rho X),G)\cong\Lim_{(X,s)}G(\rho X)\cong\Lim_{(X,s)}\Hom(y(X),\rho^*G)\cong\Hom(F,\rho^*G)
+La última igualdad es el teorema de la lección anterior. Si $F=y(X)$, entonces $\Hom(\rho_!y(X),G)\cong G(\rho X)\cong\Hom(y(\rho X),G)$, y por Yoneda $\rho_!y(X)\cong y(\rho X)$.
++ Si $\rho$ es pleno y fiel.
+$\rho^*y(\rho X)=\Hom(\rho(\cdot),\rho X)\cong y(X)$, así que $\rho^*\rho_!y(X)\cong y(X)$. Los dos funtores conservan colímites, y entonces $\rho^*\rho_!F\cong F$ para toda $F$. Del otro lado, $\rho^*\rho_*F(X)=\Hom(\rho^*y(\rho X),F)\cong\Hom(y(X),F)\cong F(X)$.
+>/
+El mismo argumento, sin $\D$, da la propiedad universal de las pregavillas.
+@ Teorema. | Sea $\E$ una categoría con todos los colímites y $\Z A\colon\C\to\E$ un funtor. Existe, salvo isomorfismo, un único funtor $\Z A_!\colon\pre{\C}\to\E$ que conserva colímites y cumple $\Z A_!\circ y\cong\Z A$. Tiene adjunto derecho, $E\mapsto\Hom(\Z A(\,\cdot\,),E)$.
+@/
+> Demostración
++ Unicidad.
+Si conserva colímites, tiene que mandar $F\cong\Colim y(X)$ a $\Colim_{\el F}\Z A(X)$.
++ Existencia.
+Se define así, y la cuenta de antes da $\Hom(\Z A_!F,E)\cong\Lim_{\el F}\Hom(\Z A(X),E)\cong\Hom(F,\Hom(\Z A(\cdot),E))$. Es un adjunto izquierdo, y por eso conserva colímites.
+>/
+Cuando $\Z\rho$ es la inclusión de un subgrupo $H$ en $G$, los tres funtores son conocidos. $\Z\rho^*$ olvida la acción de lo que no está en $H$.
+| | fórmula | cómo se piensa |
+| $\Z\rho_!X$ | $G\times_HX$, las parejas $(g,x)$ con $(gh,x)$ pegado a $(g,h\cdot x)$ | copias de $X$, una por cada clase de $G/H$, sin más relaciones |
+| $\Z\rho_*X$ | las funciones $u\colon G\to X$ con $u(hg)=h\cdot u(g)$ | elecciones de un elemento de $X$ por cada clase, compatibles con $H$ |
+: Cuidado con los nombres. | Al segundo unos autores le dicen *inducida* y otros, *coinducida*. El libro que sigue este curso escribe $\Ind$ para el adjunto derecho.
+?? Si $H=\{e\}$, ¿qué tamaño tienen $\Z\rho_!X$ y $\Z\rho_*X$? | $\Z\rho_!X=G\times X$, con $|G|\cdot|X|$ elementos. $\Z\rho_*X$ son todas las funciones de $G$ a $X$, y tiene $|X|^{|G|}$. // El primero suma y el segundo multiplica. Con espacios vectoriales y un grupo finito, la suma y el producto finitos son lo mismo, y las dos coinciden. Con conjuntos, no.
+? Los datos son $f(1)=2$, $f(3)=4$, $f(6)=5$ y $f(8)=8$. ¿Cuánto vale la extensión izquierda en 7? | 5 | 6.5 | 8 | 0 | Es el mayor de los valores en los lugares que no pasan del 7. | Mira los datos que están antes del 7.

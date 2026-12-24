@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: Si este curso te sirvió, cítalo así.
+type: software
+title: "Topos desde cero: curso animado de sitios y topos de Grothendieck"
+abstract: >-
+  Curso interactivo en español sobre sitios y topos de Grothendieck, con figuras animadas, retos que
+  se comprueban solos, demostraciones, ejercicios con solución y un glosario inglés-español cotejado
+  con tesis de la UNAM. Va de los grupos y los espacios a los topos clasificantes.
+authors:
+  - name: NeoCats
+version: 0.1.0
+date-released: "2026-12-24"
+url: https://navanibautista.github.io/topos-desde-cero/
+repository-code: https://github.com/NavaniBautista/topos-desde-cero
+keywords:
+  - topos de Grothendieck
+  - gavillas
+  - topologías de Grothendieck
+  - topos clasificantes
+  - matemáticas en español
+references:
+  - type: article
+    title: "Sites et topos de Grothendieck: une introduction"
+    authors:
+      - family-names: Caramello
+        given-names: Olivia
+      - family-names: Lafforgue
+        given-names: Laurent
+    year: 2025
+    url: https://arxiv.org/abs/2508.21609

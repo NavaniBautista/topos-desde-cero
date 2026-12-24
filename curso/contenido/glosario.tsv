@@ -1,0 +1,83 @@
+// lección	inglés	español	también se dice	fuentes
+acciones	group action	acción de un grupo	-	8
+acciones	monoid	monoide	-	-
+acciones	equivariant map	función equivariante	morfismo de G-conjuntos	8
+orbitas	orbit	órbita	-	8
+orbitas	stabilizer, isotropy group	estabilizador	fijador	8
+orbitas	transitive action	acción transitiva	-	8
+equivariantes	fixed points	puntos fijos	invariantes	-
+equivariantes	quotient by a group	cociente por un grupo	-	-
+abiertos	open set	abierto	-	-
+abiertos	basis of a topology	base de una topología	-	-
+pregavillas	presheaf	pregavilla	-	2,3
+pregavillas	section	sección	-	6
+pregavillas	restriction	restricción	-	6
+pegar	sheaf	gavilla	haz	2,3,5
+pegar	cover, covering	cubierta	cubrimiento	2,5
+pegar	matching family	familia compatible	-	2
+pegar	amalgamation	amalgama	-	2
+no-gavillas	separated presheaf	pregavilla separada	-	2
+tallos	germ	germen	-	6,9
+tallos	stalk	tallo	-	6,9
+tallos	local homeomorphism	homeomorfismo local	-	9
+tallos	étalé space	espacio étalé	-	5
+tallos	associated sheaf	gavilla asociada	-	6
+primos	ring	anillo	-	6
+primos	prime ideal	ideal primo	-	6,7
+primos	spectrum of a ring	espectro de un anillo	-	7
+primos	residue field	campo residual	-	-
+zariski	Zariski topology	topología de Zariski	-	6
+zariski	distinguished open set	abierto básico	abierto estándar	6
+zariski	generic point	punto genérico	-	-
+estructural	localization	localización	-	6
+estructural	local ring	anillo local	-	6
+estructural	structure sheaf	gavilla estructural	-	6,7
+esquemas	locally ringed space	espacio localmente anillado	-	7
+esquemas	affine scheme	esquema afín	-	7
+esquemas	scheme	esquema	-	7
+esquemas	projective line	recta proyectiva	-	-
+categorias	category	categoría	-	2
+categorias	functor	funtor	-	2,8
+categorias	natural transformation	transformación natural	-	8
+categorias	monomorphism, epimorphism	monomorfismo, epimorfismo	mono, epi	11
+categorias	subobject	subobjeto	-	3,11
+categorias	directed graph, quiver	gráfica dirigida	carcaj	-
+lema-yoneda	Yoneda lemma	lema de Yoneda	-	10
+lema-yoneda	representable	representable	-	2,10
+lema-yoneda	fully faithful	pleno y fiel	-	8
+recupera	forgetful functor	funtor que olvida	-	-
+cubrientes	equivalence of categories	equivalencia de categorías	-	8
+cubrientes	covering space	espacio cubriente	cubriente	8
+cubrientes	fiber	fibra	-	8
+cubrientes	fundamental group	grupo fundamental	-	8
+cubrientes	monodromy	monodromía	-	8
+adjuntos	adjoint functors	funtores adjuntos	adjunción	9
+adjuntos	unit, counit	unidad, counidad	-	9
+limites	limit, colimit	límite, colímite	-	2
+limites	equalizer, coequalizer	igualador, coigualador	-	2,11
+limites	pullback	producto fibrado	pullback	11
+limites	filtered colimit	colímite filtrante	-	2
+elementos	category of elements	categoría de los elementos	-	-
+elementos	slice category	categoría rebanada	-	2
+kan	Kan extension	extensión de Kan	-	9,10
+cribas	sieve	criba	-	2,3,4,5
+cribas	generated sieve	criba generada	-	-
+imagen-inversa	pullback of a sieve	imagen inversa de una criba	-	-
+topologias	Grothendieck topology	topología de Grothendieck	-	2,3,4,5
+topologias	covering sieve	criba cubriente	-	5
+topologias	covering family	familia cubriente	-	5
+topologias	site	sitio	-	2,3,4,5
+topologias	frame	marco	-	-
+catalogo-topologias	dense topology	topología densa	-	-
+catalogo-topologias	atomic topology	topología atómica	-	-
+generar	finer topology	topología más fina	-	-
+sitio-geometrico	pretopology	pretopología	-	2
+sitio-geometrico	base change	cambio de base	-	-
+sitio-geometrico	big site, small site	sitio grande, sitio chico	-	-
+etale	étale morphism	morfismo étale	-	9
+etale	separable extension	extensión separable	-	8
+planos	flat, faithfully flat	plano, fielmente plano	-	-
+planos	descent	descenso	-	-
+diferenciales	derivation	derivación	-	-
+diferenciales	differentials	diferenciales	-	-
+diferenciales	smooth morphism	morfismo liso	-	-

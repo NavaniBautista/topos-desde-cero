@@ -1,0 +1,172 @@
+# yoneda | 4 | Categorías y Yoneda | Yoneda | S | Las acciones y las pregavillas son el mismo tipo de cosa. Este capítulo pone el idioma que las junta y demuestra el lema que hace funcionar todo lo que sigue.
+~ En los tres capítulos anteriores pasó tres veces lo mismo. Un grupo se conoció por sus acciones, un espacio por sus funciones y un esquema por las flechas que recibe. Ahora vamos a decirlo una sola vez.
+
+## categorias | El idioma de las flechas | Categorías | I.5 y I.6
+Esta lección va rápido, porque recoge en una página lo que el curso [Categorías desde cero](https://navanibautista.github.io/categorias-desde-cero/) explica con calma.
+@ Categoría. | Una **categoría** $\C$ tiene objetos, un conjunto $\Hom(X,Y)$ de **flechas** por cada pareja de objetos, una composición y una identidad en cada objeto, tales que
+= h\circ(g\circ f)=(h\circ g)\circ f\qquad\text{y}\qquad f\circ\id_X=f=\id_Y\circ f
+Es **pequeña** si sus objetos forman un conjunto. La categoría **opuesta** $\C\op$ tiene los mismos objetos y las flechas volteadas.
+@/
+@ Funtor y transformación natural. | Un **funtor** $\Z F\colon\C\to\D$ manda objetos a objetos y flechas a flechas, y respeta identidades y composición. Una **transformación natural** $\T\alpha\colon\Z F\Rightarrow\Z G$ es una flecha $\T{\alpha_X}\colon\Z F(X)\to\Z G(X)$ por cada objeto, tal que para cada $\X f\colon X\to Y$ conmuta el cuadrado
+^ Un cuadrado con F(X) y F(Y) arriba, G(X) y G(Y) abajo, y las componentes de alfa hacia abajo | FX:F(X) 0 0, FY:F(Y) 1.4 0, GX:G(X) 0 1, GY:G(Y) 1.4 1 | FX>FY F(f) X, GX>GY G(f) X o, FX>GX α_X T o, FY>GY α_Y T
+Los funtores de $\C$ a $\D$ con esas transformaciones forman la categoría $[\C,\D]$.
+@/
+Dos ejemplos ya los conoces con otro nombre. Un monoide $M$ es una categoría con un solo objeto, y las flechas son sus elementos. Un funtor de ahí a $\Conj$ es un conjunto con una función por cada elemento de $M$, o sea **una acción**. Y un funtor $\Oc(X)\op\to\Conj$ es **una pregavilla**. De aquí en adelante serán lo mismo.
+@ Pregavilla en una categoría. | Una **pregavilla** en $\C$ es un funtor $F\colon\C\op\to\Conj$. Todas juntas forman la categoría
+= \pre{\C}=[\C\op,\Conj]
+A cada flecha $\X f\colon X\to Y$ le toca una función $F(Y)\to F(X)$, que se escribe $s\mapsto s|_f$ o $\X f^*(s)$.
+@/
+Con categorías muy chicas salen cosas conocidas.
+% chicas | Cuatro categorías chicas | A la izquierda la categoría. En medio, los conjuntos y funciones de una pregavilla en ella. A la derecha, los mismos datos dibujados como se acostumbra. | ¿Qué es una pregavilla en cada una de estas categorías?
+- Una flecha | Dos conjuntos y una función entre ellos, que va al revés que la flecha. | Esta categoría tiene dos objetos y una flecha. Una pregavilla son dos conjuntos con una función entre ellos, que va en sentido contrario.
+- Un lazo | Un conjunto con una función en sí mismo, y todas sus repeticiones. | Aquí hay un solo objeto y una flecha que se puede repetir cuantas veces se quiera. Una pregavilla es un conjunto donde cada quien sabe a dónde ir después.
+- Un lazo que se deshace | Ahora la flecha hecha dos veces es la identidad. Los elementos se acomodan en parejas, como en un espejo. | Si la flecha hecha dos veces es la identidad, los elementos quedan en parejas, y algunos se quedan solos. Es una acción del grupo de dos elementos.
+- Dos flechas paralelas | $E$ da las aristas y $V$ los vértices. Las dos funciones dicen dónde empieza y dónde acaba cada arista. | Con dos objetos y dos flechas paralelas aparece algo muy distinto. Un conjunto son las aristas, el otro los vértices, y las dos funciones dicen dónde empieza y dónde termina cada arista. Es una gráfica.
++ Encuentra la categoría cuyas pregavillas son gráficas. | Gráficas, acciones y funciones son pregavillas. Lo que se demuestre para todas vale en cada caso.
+En una categoría no hay elementos, así que «inyectiva» y «suprayectiva» se dicen con flechas.
+@ Mono, epi, iso. | Una flecha $\X f\colon X\to Y$ es
+- mono | si $f\circ g=f\circ h$ implica $g=h$.
+- epi | si $g\circ f=h\circ f$ implica $g=h$.
+- iso | si existe $f^{-1}$ con $f^{-1}\circ f=\id_X$ y $f\circ f^{-1}=\id_Y$.
+Un **subobjeto** de $Y$ es un mono $X\to Y$, y dos cuentan como el mismo si hay un iso entre sus dominios que los conecte.
+@/
+En $\Conj$, mono quiere decir inyectiva y epi, suprayectiva. Pero no hay que confiarse.
+> En los monoides, $\NN\to\ZZ$ es epi. En los anillos, $\ZZ\to\QQ$ también
++ $\NN\to\ZZ$ es epi en monoides.
+Sean $g,h\colon\ZZ\to M$ dos homomorfismos que coinciden en $\NN$. En $M$, el elemento $g(-n)$ es un inverso de $g(n)$, y $h(-n)$ es un inverso de $h(n)=g(n)$. Un elemento de un monoide tiene a lo más un inverso, porque si $b$ y $b'$ lo son de $a$, entonces $b=b(ab')=(ba)b'=b'$. Por lo tanto $g(-n)=h(-n)$, y $g=h$.
++ $\ZZ\to\QQ$ es epi en anillos.
+Con el mismo argumento, si $g$ y $h$ coinciden en los enteros, $g(\tfrac1n)$ y $h(\tfrac1n)$ son el inverso de $g(n)$. Entonces coinciden en todas las fracciones.
++ Ninguna es suprayectiva, y ninguna es iso.
+Las dos son también mono, porque son inyectivas. Son flechas **mono y epi que no son iso**.
+>/
+Una categoría donde eso no pasa, donde mono y epi juntos dan iso, se llama **balanceada**. Los conjuntos, los grupos y las pregavillas lo son. Los topos también lo serán (lección [11.1](#relaciones)).
+?? ¿Qué son los monos y los epis en una categoría de pregavillas $\pre{\C}$? | Los que son inyectivos, o suprayectivos, en cada objeto. Una transformación con todas sus componentes inyectivas claramente es mono. // Al revés, si $\alpha\colon F\to G$ es mono y $s,t\in F(X)$ tienen la misma imagen, por el lema de la próxima lección $s$ y $t$ son dos flechas $y(X)\to F$ que dan lo mismo al componer con $\alpha$. Entonces son iguales. Para los epis el argumento es parecido y usa un cociente.
+? ¿Cuál de estas flechas es mono y epi, pero no iso? | $\ZZ\to\QQ$ en anillos | $\ZZ\to\ZZ/2$ en grupos | $\{0\}\to\{0,1\}$ en conjuntos | 0 | Es inyectiva, y dos homomorfismos que salen de $\QQ$ y coinciden en los enteros son iguales. La segunda no es mono y la tercera no es epi. | Una de ellas aparece en la demostración.
+
+## lema-yoneda | El lema de Yoneda | El lema | I.7
+Toma un objeto $X$ y anota todas las flechas que le llegan. Esa lista completa es una pregavilla.
+@ Pregavilla representable. | A cada objeto $X$ de $\C$ le toca la pregavilla
+= y(X)=\Hom(\,\cdot\,,X)\colon\C\op\to\Conj
+En $U$ vale el conjunto de las flechas de $U$ a $X$, y una flecha $\X f\colon V\to U$ actúa componiendo al principio, $a\mapsto a\circ\X f$. Una pregavilla isomorfa a una de estas se llama **representable**[@2,10].
+@/
+Para verlo usaremos una categoría con tres objetos, *punto*, *segmento* y *triángulo*, y las maneras de poner uno como orilla de otro. Una pregavilla ahí es una **figura armada con piezas**: un conjunto de puntos, uno de segmentos y uno de triángulos, y quién es orilla de quién. Las representables son las piezas sueltas.
+% meter | Meter una pieza en una figura | A la izquierda, una pieza suelta. Pulsa en la figura $F$ el lugar a donde va. | ¿De cuántas maneras se puede meter una pieza en una figura?
+- La pieza y la figura | $F$ tiene 6 vértices, 7 lados y 2 triángulos. La pieza suelta es un segmento. | A la derecha hay una figura con seis vértices, siete lados y dos triángulos. A la izquierda, una pieza suelta, que aquí es un segmento.
+- Meter el segmento | Escoger a qué lado va es decidirlo todo. Los extremos se acomodan solos. | Para meter el segmento basta con escoger un lado. Sus extremos caen donde tienen que caer, porque la transformación respeta las orillas.
+- Meter el triángulo | Hay 2 triángulos en $F$ y 2 maneras de meterlo. | Con el triángulo pasa igual. Escoges uno de los dos triángulos, y con eso ya quedaron decididos sus tres lados y sus tres esquinas.
+- Una manera por cada elemento | Las flechas $y(X)\to F$ son los elementos de $F(X)$. | En general, hay tantas maneras de meter la pieza como elementos de ese tipo tiene la figura. Eso es el lema de Yoneda.
++ Mete el triángulo de modo que su lado morado caiga en el lado que comparten los dos triángulos. | Con escoger el triángulo quedó decidido todo lo demás.
+@ Lema de Yoneda. | Sea $F$ una pregavilla en $\C$ y $X$ un objeto. Evaluar en la identidad da una biyección
+= \Hom_{\pre{\C}}(y(X),F)\cong F(X),\qquad \T\alpha\mapsto\T{\alpha_X}(\P{\id_X})
+Es natural en $X$ y en $F$.
+@/
+> Demostración
++ La identidad decide todo.
+Sea $\alpha\colon y(X)\to F$ y sea $s=\alpha_X(\id_X)\in F(X)$. Toma cualquier flecha $a\colon U\to X$. La naturalidad de $\alpha$ con respecto a $a$ dice que da lo mismo restringir y luego aplicar $\alpha$ que al revés.
+^ Un cuadrado: y(X)(X) va a y(X)(U) componiendo con a, y los dos bajan por alfa a F(X) y F(U) | A:y(X)(X) 0 0, B:y(X)(U) 1.9 0, D:F(X) 0 1, E:F(U) 1.9 1 | A>B ⋅∘a X, D>E a^* X o, A>D α_X T o, B>E α_U T
+Si se sigue a $\id_X$ por los dos caminos, se obtiene $\alpha_U(a)=\alpha_U(\id_X\circ a)=a^*(\alpha_X(\id_X))=a^*(s)$. Así que $\alpha$ está determinada por $s$.
++ Todo elemento sirve.
+Dado $s\in F(X)$, se define $\alpha_U(a)=a^*(s)$ para $a\colon U\to X$. Es natural: si $b\colon V\to U$, entonces $\alpha_V(a\circ b)=(a\circ b)^*(s)=b^*(a^*(s))=b^*(\alpha_U(a))$. Y $\alpha_X(\id_X)=\id_X^*(s)=s$.
++ Las dos construcciones se deshacen.
+De $s$ a $\alpha$ y de regreso da $s$, por el último renglón. De $\alpha$ a $s$ y de regreso da $\alpha$, por el primer paso.
++ Es natural.
+En $F$: si $\beta\colon F\to G$, entonces $(\beta\circ\alpha)_X(\id_X)=\beta_X(\alpha_X(\id_X))$. En $X$: si $f\colon Y\to X$, a $\alpha\circ y(f)$ le toca $\alpha_Y(f\circ\id_Y)=\alpha_Y(f)=f^*(s)$.
+>/
+@ Corolario. | El funtor $y\colon\C\to\pre{\C}$ es **pleno y fiel**: las flechas de $y(X)$ a $y(Y)$ son exactamente las flechas de $X$ a $Y$. En particular, si $y(X)\cong y(Y)$ entonces $X\cong Y$.
+@/
+> Demostración
++ Es el lema, con $F=y(Y)$.
+$\Hom(y(X),y(Y))\cong y(Y)(X)=\Hom(X,Y)$. A la flecha $f\colon X\to Y$ le corresponde la transformación $a\mapsto f\circ a$, que es $y(f)$.
++ Los isomorfismos.
+Si $\alpha\colon y(X)\to y(Y)$ y $\beta\colon y(Y)\to y(X)$ son inversas, vienen de flechas $f$ y $g$. Como $y$ es fiel y $y(g\circ f)=\beta\circ\alpha=\id=y(\id_X)$, se tiene $g\circ f=\id_X$, y del otro lado igual.
+>/
+Por eso se puede pensar en $\C$ como una parte de $\pre{\C}$, la de las piezas sueltas. Ya la habíamos visto tres veces.
+| Categoría | $y(X)$ | El lema dice |
+| un monoide $M$, con su único objeto | $M$ actuando en sí mismo | $\Hom(M,X)\cong X$ (lección [1.3](#equivariantes)) |
+| los abiertos de un espacio | un punto en los $U\subseteq W$ | una flecha $y(W)\to F$ es una sección en $F(W)$ |
+| los esquemas afines | $\Spec B\mapsto\Hom(A,B)$ | las soluciones de un sistema de ecuaciones en $B$ |
+!! Se necesita la identidad | Todo el lema consiste en preguntar a dónde va $\id_X$. Sin identidades, la lista de flechas que llegan a $X$ no tendría ningún elemento privilegiado y el lema sería falso.
+?? ¿Puede una pregavilla ser representable por dos objetos? | Sí, pero son isomorfos, y de una sola manera que respete los datos. Si $F\cong y(X)$, el isomorfismo corresponde a un elemento $s\in F(X)$, el **elemento universal**. Dice que cada $t\in F(U)$ es $a^*(s)$ para una única flecha $a\colon U\to X$. // Todas las propiedades universales se dicen así: «este funtor es representable, y este es su elemento universal».
+? $\C$ es el grupo $\ZZ/5$ visto como categoría con un objeto. ¿Cuántas flechas hay de $y(\bullet)$ en sí misma? | 1 | 5 | 25 | 1 | Por el lema son los elementos de $y(\bullet)(\bullet)=\ZZ/5$. | Usa el lema con $F=y(\bullet)$.
+
+## recupera | El monoide se recupera de sus acciones | Recuperar | I.5
+Alguien tiene un monoide $M$ guardado bajo llave. Nos deja ver todos los conjuntos en los que actúa y todas las funciones equivariantes. ¿Podemos saber cuál es $M$?
+Hay que buscar **reglas** que muevan los elementos de todos los conjuntos al mismo tiempo sin contradecirse. Cada $m\in M$ da una: «en cada $X$, manda $x$ a $m\cdot x$». El teorema dice que no hay otras.
+% regla | Una regla para todos los conjuntos | Aquí $M=\ZZ/4$. A la derecha hay un conjunto con cinco órbitas. | ¿Qué reglas se pueden aplicar a todos los conjuntos a la vez?
+- Empezar en el propio $M$ | $M$ actúa en sí mismo. La regla manda $e$, que aquí es el 0, a algún lado. | Empecemos con el monoide actuando en sí mismo, y veamos a dónde manda la regla a la identidad.
+- Lo demás queda forzado | Girar $M$ es equivariante, y la regla tiene que respetarlo. | Girar este anillo es una función equivariante. Si la regla la respeta, ya no hay nada que escoger. Todos se mueven igual.
+- También en los demás | Cada $x\in X$ da una función equivariante $M\to X$ que manda $e$ a $x$. La regla pasa por ella. | Y en cualquier otro conjunto pasa lo mismo, porque cada uno de sus elementos es la imagen de la identidad por una función equivariante.
+- Una regla que no sirve | Voltear los anillos depende de dónde se empieza a contar. No respeta los giros. | Voltear cada anillo parece otra buena regla. Pero depende de dónde se empieza a contar, y al girar el anillo se contradice.
++ Encuentra la regla que deja quietos a los anillos de 2 y mueve a todos en los de 4. | Es la del 2. Media vuelta en un anillo de 4 es una vuelta completa en uno de 2.
+Una regla de esas es una transformación natural del funtor que olvida la acción, $U\colon BM\to\Conj$, en sí mismo.
+@ Teorema. | Para todo monoide $M$, mandar $m$ a la transformación $x\mapsto m\cdot x$ es un isomorfismo de monoides
+= M\cong\End(U)
+Si $M$ es un grupo, $\End(U)=\Aut(U)$.
+@/
+> Demostración
++ Cada $m$ da una transformación natural.
+Sea $\lambda^m_X(x)=m\cdot x$. Si $f\colon X\to Y$ es equivariante, $f(m\cdot x)=m\cdot f(x)$. Eso es la naturalidad.
++ Es un homomorfismo.
+$\lambda^m\circ\lambda^{m'}$ manda $x$ a $m\cdot(m'\cdot x)=(mm')\cdot x$, y $\lambda^e$ es la identidad.
++ Es inyectivo.
+En $X=M$, $\lambda^m_M(e)=m$. Si $\lambda^m=\lambda^{m'}$, entonces $m=m'$.
++ Es suprayectivo.
+Sea $\varphi\colon U\Rightarrow U$ natural y sea $m=\varphi_M(e)$. Dado $x$ en un conjunto $X$ con acción, la función $f_x\colon M\to X$, $f_x(n)=n\cdot x$, es equivariante y manda $e$ a $x$. Por naturalidad,
+= \varphi_X(x)=\varphi_X(f_x(e))=f_x(\varphi_M(e))=f_x(m)=m\cdot x
+Entonces $\varphi=\lambda^m$.
++ Si $M$ es un grupo.
+Cada $\lambda^g$ tiene inversa, $\lambda^{g^{-1}}$. Todos los endomorfismos son automorfismos.
+>/
+Esta demostración es la del lema de Yoneda con otra ropa. El funtor $U$ es representable, porque $U(X)=X\cong\Hom_{BM}(M,X)$. Y las transformaciones de un representable en sí mismo son sus endomorfismos.
+!! Hace falta el funtor, no solo la categoría | $BM$ sola no siempre basta. Hay monoides distintos con categorías de acciones equivalentes. Lo que se recupera es $M$ a partir de $BM$ **junto con** el funtor $U$ que olvida. Más adelante $U$ tendrá nombre propio: es un **punto** del topos $BM$ (lección [15.2](#puntos)).
+?? ¿Qué pasa si $M$ es un grupo y solo nos enseñan los conjuntos **finitos** en los que actúa? | Se recupera otro grupo, el de las reglas compatibles en los conjuntos finitos. A cada $G/N$ con $N$ normal de índice finito le toca un elemento, y todos tienen que ser compatibles. El resultado es la **completación profinita** de $G$. // Con $G=\ZZ$ salen más reglas que enteros. En la lección [5.2](#limites) se verá una de ellas como un hilo en un árbol.
+? $G$ es un grupo de 6 elementos y $U\colon BG\to\Conj$ olvida la acción. ¿Cuántas transformaciones naturales hay de $U$ en $U$? | 1 | 6 | tantas como $6^6$ | 1 | $\End(U)\cong G$, así que hay seis. Todas son isomorfismos. | ¿Con qué monoide es isomorfo $\End(U)$?
+
+## cubrientes | Cuando dos categorías son la misma | Cubrientes | I.7
+Pedirle a dos categorías que sean isomorfas es pedir demasiado. Basta con que una sea la otra **salvo objetos repetidos**.
+@ Equivalencia. | Un funtor $\Z F\colon\C\to\D$ es una **equivalencia** si existe $\Z G\colon\D\to\C$ con isomorfismos naturales $\Z G\circ\Z F\cong\id_{\C}$ y $\Z F\circ\Z G\cong\id_{\D}$. Se escribe $\C\simeq\D$.
+@/
+@ Teorema. | $\Z F\colon\C\to\D$ es una equivalencia si y solo si es
+- pleno y fiel | $\Hom(X,Y)\to\Hom(\Z FX,\Z FY)$ es una biyección para todos los $X,Y$, y
+- denso | todo objeto de $\D$ es isomorfo a algún $\Z F(X)$. También se dice *esencialmente suprayectivo*.
+@/
+> Demostración
++ Si es equivalencia, es denso y es fiel.
+Todo $D$ es isomorfo a $F(G(D))$. Y si $F(f)=F(f')$, entonces $GF(f)=GF(f')$. Por la naturalidad de $\eta\colon\id\cong GF$, se tiene $f=\eta_Y^{-1}\circ GF(f)\circ\eta_X$, así que $f=f'$. Con el mismo argumento $G$ es fiel.
++ Si es equivalencia, es pleno.
+Sea $g\colon FX\to FY$. Define $f=\eta_Y^{-1}\circ G(g)\circ\eta_X$. También $f=\eta_Y^{-1}\circ GF(f)\circ\eta_X$, así que $G(g)=GF(f)$. Como $G$ es fiel, $g=F(f)$.
++ Al revés, se construye $G$ en los objetos.
+Por cada $D$ se escoge un objeto $GD$ y un isomorfismo $\varepsilon_D\colon F(GD)\to D$. Existen porque $F$ es denso.
++ Y en las flechas.
+Dada $g\colon D\to D'$, hay una única $Gg\colon GD\to GD'$ con $F(Gg)=\varepsilon_{D'}^{-1}\circ g\circ\varepsilon_D$, porque $F$ es pleno y fiel. La unicidad da $G(g'\circ g)=Gg'\circ Gg$, y la definición dice que $\varepsilon$ es natural.
++ Falta $\id\cong GF$.
+Se toma $\eta_X\colon X\to GFX$ como la única flecha con $F(\eta_X)=\varepsilon_{FX}^{-1}$. Es un isomorfismo, porque $F$ es pleno y fiel, y es natural porque lo es después de aplicar $F$.
+>/
+El ejemplo clásico viene de la topología. Un **cubriente**[@8] de un espacio es otro espacio que se ve, sobre cada pedacito, como varias copias apiladas. Encima del círculo las copias se pueden conectar de maneras muy distintas.
+% cubriente | Cinco hojas sobre un círculo | Pulsa las señales del frente para cruzar dos hojas vecinas. El punto dorado camina sin despegarse de su hoja. | ¿Qué le pasa al punto cuando el de abajo completa una vuelta?
+- Hojas separadas | Cinco copias del círculo, una encima de otra. | Encima del círculo hay cinco hojas separadas. Cada una es una copia del círculo.
+- Un cruce | Las hojas 1 y 2 se intercambian al frente. Ahora son una sola pieza que da dos vueltas. | Crucemos las dos de abajo. Ahora son una sola hoja, que da dos vueltas antes de cerrarse.
+- Una vuelta | El punto de abajo regresa a su lugar. El de arriba, no: pasó de la hoja 1 a la 2. | Caminemos una vuelta completa. El punto de abajo regresa a donde empezó, pero el de arriba termina en otra hoja.
+- Dos vueltas | A la segunda vuelta regresa. Dar una vuelta es una **permutación** de las hojas. | Con otra vuelta sí regresa. Dar una vuelta cambia de lugar a las hojas, y eso es una acción de los enteros.
++ Cruza las hojas para que queden exactamente dos piezas, una de 2 hojas y otra de 3. | Cada pieza es una órbita. Basta con dejar un solo lugar sin cruzar.
+Un cubriente del círculo es, entonces, un conjunto (las hojas sobre un punto) y una biyección (lo que hace una vuelta). Con todo rigor, esto es una equivalencia de categorías.
+@ Teorema. | Mandar un cubriente $p\colon E\to S^1$ a su fibra $E_0=p^{-1}(0)$, con la acción de dar vueltas, es una equivalencia entre los cubrientes del círculo y los conjuntos con acción de $\ZZ$.
+= \mathbf{Cub}(S^1)\simeq B\ZZ
+@/
+> Demostración
++ La acción.
+Usaremos un hecho: en un cubriente, cada camino de la base se levanta de una sola manera cuando se escoge dónde empieza. Sea $S^1=\RR/\ZZ$. Para $x\in E_0$, se levanta una vuelta empezando en $x$, y $1\cdot x$ es el lugar donde acaba. La vuelta al revés da el inverso. Un morfismo de cubrientes manda levantamientos a levantamientos, así que en las fibras es equivariante.
++ De una acción a un cubriente.
+Sea $X$ un conjunto con acción de $\ZZ$. Define $E_X$ como $X\times\RR$ con $(x,t+1)$ pegado a $(1\cdot x,t)$, y $p[x,t]=t$. Sobre un arco que no es todo el círculo se ve como $X$ copias del arco, así que es un cubriente. Su fibra en 0 son las clases $[x,0]$. Una vuelta lleva $[x,0]$ hasta $[x,1]=[1\cdot x,0]$, que es la acción original.
++ De un cubriente a otro.
+Dado $E$, sea $E_{E_0}\to E$ la función que manda $[x,t]$ al final del levantamiento, desde $x$, del camino que avanza $t$. Respeta el pegado, porque avanzar $t+1$ desde $x$ es lo mismo que avanzar $t$ desde $1\cdot x$. Sobre cada arco es una biyección continua y abierta entre copias del arco. Es un isomorfismo, y es natural.
+>/
+Con otra base cambia el grupo. En lugar de $\ZZ$ aparece el **grupo fundamental** de la base. Y hay una sorpresa mayor, la que llevó a Grothendieck por este camino: en álgebra pasa exactamente igual.
+| Topología | Álgebra |
+| un espacio conexo $B$ | un campo $k$ |
+| los cubrientes de $B$ con un número finito de hojas | las $k$-álgebras separables finitas |
+| las hojas sobre un punto | los homomorfismos a una cerradura separable $k_s$ |
+| el grupo fundamental de $B$ | el grupo de Galois de $k_s$ sobre $k$ |
+| cubrientes $\simeq$ conjuntos con acción de $\pi_1$ | álgebras (opuestas) $\simeq$ conjuntos finitos con acción continua de Galois |
+?? ¿Por qué en la columna del álgebra dice «opuestas»? | Porque un homomorfismo de álgebras $A\to B$ da una función de $\Hom(B,k_s)$ a $\Hom(A,k_s)$, al revés. Es el mismo volteo que hay entre los anillos y sus espectros. Con $\Spec$ de cada lado, las flechas ya van en el mismo sentido. // El campo $k$ se comporta como un espacio $\Spec k$ de un solo punto que, sin embargo, tiene cubrientes. En la topología de Zariski eso no se ve. Con la topología étale sí (lección [7.2](#etale)).
+? Salvo isomorfismo, ¿cuántos cubrientes **conexos** de 6 hojas tiene el círculo? | 1 | 3 | 6 | 0 | Corresponden a los conjuntos con acción transitiva de $\ZZ$ y 6 elementos. Por el teorema de la órbita son $\ZZ/H$ con $H$ de índice 6, y solo hay uno, $6\ZZ$. | Un cubriente conexo es una acción transitiva.
