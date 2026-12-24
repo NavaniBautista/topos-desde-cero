@@ -23,7 +23,7 @@ Las palabras de este tema vienen del campo: germen, tallo, gavilla y criba. Por 
 
 ## Qué hay en el curso
 
-Son 77 lecciones en 22 capítulos. Cada lección trae
+Son 78 lecciones en 22 capítulos. Cada lección trae
 
 * una figura que se explica por pasos, con voz, y que se puede tocar,
 * un reto que se comprueba solo,
@@ -47,15 +47,15 @@ La página se adapta al teléfono, tiene modo noche, se maneja con el teclado y 
 
 ## Qué es propio y qué no
 
-El orden de los temas y casi toda la notación siguen [*Sites et topos de Grothendieck: une introduction*](https://arxiv.org/abs/2508.21609), de Olivia Caramello y Laurent Lafforgue. Cada lección dice qué sección conviene leer, y entre todas pasan por las 42 secciones del libro.
+El curso sigue [*Sites et topos de Grothendieck: une introduction*](https://arxiv.org/abs/2508.21609), de Olivia Caramello y Laurent Lafforgue: el orden de los temas, la notación, las definiciones y los enunciados. Lo que viene del libro lleva su número, que abre esa página del PDF en arXiv, y un [índice](https://navanibautista.github.io/topos-desde-cero/enunciados.html) dice en qué lección está cada uno de sus 415 enunciados numerados.
 
-Las explicaciones, los ejemplos, las figuras, los refranes y los ejercicios se hicieron para este curso. No es una traducción del libro ni lo sustituye.
+Todo se redactó otra vez en español para este curso. Los derechos del libro son de sus autores y el libro sigue siendo la referencia. Las figuras, los refranes, la mayoría de los ejemplos y los ejercicios son propios.
 
 Las traducciones del [glosario](https://navanibautista.github.io/topos-desde-cero/#glosario) se buscaron en tesis de la UNAM. El número que lleva una palabra es el de la tesis donde se encontró, y las que no tienen número son de uso común o se escogieron para este curso. Por eso aquí se dice *criba*, *tallo*, *gavillificación* o *secuente*.
 
 ## La narración
 
-Una voz explica los 308 pasos de las figuras y el dibujo se mueve a su ritmo. Son 36 minutos a velocidad normal. Empieza a 1.5× y se elige de 0.6× a 3×. Es una voz sintética. De cada paso se hicieron varias tomas, se transcribieron para comprobar que dicen lo que deben y se conservó la mejor. También se puede callar, porque todo lo necesario está escrito.
+Una voz explica los 312 pasos de las figuras y el dibujo se mueve a su ritmo. Son 37 minutos a velocidad normal. Empieza a 1.5× y se elige de 0.6× a 3×. Es una voz sintética. De cada paso se hicieron varias tomas, se transcribieron para comprobar que dicen lo que deben y se conservó la mejor. También se puede callar, porque todo lo necesario está escrito.
 
 ## Correrlo en tu computadora
 

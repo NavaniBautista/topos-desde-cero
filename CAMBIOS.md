@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.2.0
+
+Empieza la edición formal. El propósito es que estén los 415 enunciados numerados del libro, con todas sus hipótesis, su demostración, su número y un enlace a su página. En esta versión están los del capítulo I.
+
+* Los capítulos 1 a 5, sobre los objetos que aparecen antes de los topos, se escribieron de nuevo.
+* Una lección nueva, la 5.5, sobre los límites en la geometría: cuándo el cruce de dos variedades es una variedad, cuándo lo es un cociente, y por qué los esquemas tienen límites finitos.
+* Cada capítulo tiene su propia página. Los enlaces viejos siguen funcionando.
+* Cada definición, lema, proposición, teorema y corolario tiene un número, y los demás lo citan con un enlace.
+* Un índice de enunciados dice en qué lección está cada uno de los del libro.
+
 ## 1.1.1
 
 * Las figuras se mueven más parejo, sobre todo en teléfonos. Chrome ya no revisa la página entera en cada cuadro de la animación.
