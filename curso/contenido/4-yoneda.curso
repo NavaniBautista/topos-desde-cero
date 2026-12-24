@@ -3,18 +3,36 @@
 
 ## categorias | Categorías, funtores y tipos de flechas | Categorías | I.5 y I.6 | El idioma de las flechas.
 Esta lección va rápido, porque recoge en una página lo que el curso [Categorías desde cero](https://navanibautista.github.io/categorias-desde-cero/) explica con calma.
-@ Categoría. | Una **categoría** $\C$ tiene objetos, un conjunto $\Hom(X,Y)$ de **flechas** por cada pareja de objetos, una composición y una identidad en cada objeto, tales que
+@def I.5.1 | Categoría | Una **categoría** $\C$ tiene una colección de **objetos**, una colección $\Hom(X,Y)$ de **flechas** $X\to Y$ por cada pareja de objetos, una composición $\Hom(Y,Z)\times\Hom(X,Y)\to\Hom(X,Z)$ por cada terna y una **identidad** $\id_X\in\Hom(X,X)$ en cada objeto, tales que
 = h\circ(g\circ f)=(h\circ g)\circ f\qquad\text{y}\qquad f\circ\id_X=f=\id_Y\circ f
-Es **pequeña** si sus objetos forman un conjunto. La categoría **opuesta** $\C\op$ tiene los mismos objetos y las flechas volteadas.
+Es **localmente pequeña** si cada $\Hom(X,Y)$ es un conjunto, y es **pequeña** si además sus objetos forman un conjunto. En una categoría localmente pequeña, las flechas de $X$ en $X$ forman un monoide, $\End(X)$.
 @/
-@ Funtor y transformación natural. | Un **funtor** $\Z F\colon\C\to\D$ manda objetos a objetos y flechas a flechas, y respeta identidades y composición. Una **transformación natural** $\T\alpha\colon\Z F\Rightarrow\Z G$ es una flecha $\T{\alpha_X}\colon\Z F(X)\to\Z G(X)$ por cada objeto, tal que para cada $\X f\colon X\to Y$ conmuta el cuadrado
+@def I.5.2 | Subcategoría | Una **subcategoría** $\C'$ de $\C$ consiste en una parte de los objetos y una parte de las flechas entre ellos, que incluye a las identidades y es cerrada bajo la composición. Es **plena** si tiene todas las flechas de $\C$ que van de un objeto suyo a otro. Para dar una subcategoría plena basta decir cuáles son sus objetos.
+@/
+@def I.5.3 | Funtor y transformación natural | Un **funtor** $\Z F\colon\C\to\D$ manda objetos a objetos y flechas $X\to Y$ a flechas $\Z F(X)\to\Z F(Y)$, y cumple $\Z F(\id_X)=\id_{\Z F(X)}$ y $\Z F(g\circ f)=\Z F(g)\circ\Z F(f)$. Una **transformación natural** $\T\alpha\colon\Z F\Rightarrow\Z G$ es una flecha $\T{\alpha_X}\colon\Z F(X)\to\Z G(X)$ por cada objeto, tal que para cada $\X f\colon X\to Y$ conmuta el cuadrado
 ^ Un cuadrado con F(X) y F(Y) arriba, G(X) y G(Y) abajo, y las componentes de alfa hacia abajo | FX:F(X) 0 0, FY:F(Y) 1.4 0, GX:G(X) 0 1, GY:G(Y) 1.4 1 | FX>FY F(f) X, GX>GY G(f) X o, FX>GX α_X T o, FY>GY α_Y T
-Los funtores de $\C$ a $\D$ con esas transformaciones forman la categoría $[\C,\D]$.
+Los funtores de $\C$ a $\D$ con esas transformaciones forman la categoría $[\C,\D]$. Es localmente pequeña si $\C$ es pequeña y $\D$ es localmente pequeña.
 @/
-Dos ejemplos ya los conoces con otro nombre. Un monoide $M$ es una categoría con un solo objeto, y las flechas son sus elementos. Un funtor de ahí a $\Conj$ es un conjunto con una función por cada elemento de $M$, o sea **una acción**. Y un funtor $\Oc(X)\op\to\Conj$ es **una pregavilla**. De aquí en adelante serán lo mismo.
-@ Pregavilla en una categoría. | Una **pregavilla** en $\C$ es un funtor $F\colon\C\op\to\Conj$. Todas juntas forman la categoría
+@def I.5.4 | Categoría opuesta | La categoría **opuesta** $\C\op$ tiene los mismos objetos que $\C$ y las flechas volteadas: $\Hom_{\C\op}(X,Y)=\Hom_{\C}(Y,X)$. Un **funtor contravariante** de $\C$ a $\D$ es un funtor $\C\op\to\D$. Manda cada flecha $f\colon X\to Y$ a una flecha $\Z F(Y)\to\Z F(X)$, y $\Z F(g\circ f)=\Z F(f)\circ\Z F(g)$.
+@/
+@obs p38 | Componer funtores | Los funtores se componen, y esa composición es asociativa. Las categorías pequeñas con los funtores forman una categoría, $\Cat$. Componer con un funtor fijo también es un funtor.
+- (i) | Un funtor $\Z G\colon\D_1\to\D_2$ da $[\C,\D_1]\to[\C,\D_2]$, $\Z F\mapsto\Z G\circ\Z F$.
+- (ii) | Un funtor $\Z F\colon\C_1\to\C_2$ da $[\C_2,\D]\to[\C_1,\D]$, $\Z G\mapsto\Z G\circ\Z F$.
+Un funtor $\C\to\D$ es lo mismo que un funtor $\C\op\to\D\op$.
+@/
+@ej p36 | Las categorías de este curso | En todas, componer es componer funciones, salvo que se diga otra cosa.
+- Conjuntos | $\Conj$, con las funciones.
+- Con estructura | $\Mon$, $\Grp$ y $\Ani$, con los homomorfismos, y $\Mod_A$, los módulos sobre un anillo $A$ con las funciones $A$-lineales. $\Grp$ es una subcategoría plena de $\Mon$.
+- Espacios | $\Top$, con las funciones continuas. Para un espacio $X$, las pregavillas en $X$ forman $\pre{\Oc(X)}$, y las gavillas, su subcategoría plena $\E_X$.
+- Un monoide | es una categoría con un solo objeto. Las flechas son sus elementos y componer es multiplicar. Es pequeña.
+- Un preorden | es una categoría en la que hay a lo más una flecha de un objeto a otro. Hay una de $x$ a $y$ cuando $x\le y$. Así se ve como categoría a los abiertos de un espacio.
+- Los caminos | de un espacio $X$ forman su **grupoide fundamental**. Los objetos son los puntos de $X$, y las flechas de $x$ a $y$, las clases de homotopía de los caminos que van de $x$ a $y$.
+@/
+Un funtor de un monoide $M$ a $\Conj$ es un conjunto con una función por cada elemento de $M$, o sea **una acción**. Por eso $BM=[M,\Conj]$. Y un funtor $\Oc(X)\op\to\Conj$ es **una pregavilla**. De aquí en adelante serán lo mismo.
+@def I.5.5 | Pregavilla en una categoría | Sea $\C$ una categoría localmente pequeña. Una **pregavilla** en $\C$ es un funtor $F\colon\C\op\to\Conj$. Todas juntas forman la categoría
 = \pre{\C}=[\C\op,\Conj]
 A cada flecha $\X f\colon X\to Y$ le toca una función $F(Y)\to F(X)$, que se escribe $s\mapsto s|_f$ o $\X f^*(s)$.
+El **funtor de Yoneda** $y\colon\C\to\pre{\C}$ manda un objeto $X$ a la pregavilla $\Hom(\,\cdot\,,X)$ de las flechas que llegan a $X$, y una flecha $u\colon X_1\to X_2$ a la transformación $f\mapsto u\circ f$, que es natural porque la composición es asociativa.
 @/
 Con categorías muy chicas salen cosas conocidas.
 % chicas | Cuatro categorías chicas | A la izquierda la categoría. En medio, los conjuntos y funciones de una pregavilla en ella. A la derecha, los mismos datos dibujados como se acostumbra. | ¿Qué es una pregavilla en cada una de estas categorías?
@@ -24,14 +42,43 @@ Con categorías muy chicas salen cosas conocidas.
 - Dos flechas paralelas | $E$ da las aristas y $V$ los vértices. Las dos funciones dicen dónde empieza y dónde acaba cada arista. | Con dos objetos y dos flechas paralelas aparece algo muy distinto. Un conjunto son las aristas, el otro los vértices, y las dos funciones dicen dónde empieza y dónde termina cada arista. Es una gráfica.
 + Encuentra la categoría cuyas pregavillas son gráficas. | Gráficas, acciones y funciones son pregavillas. Lo que se demuestre para todas vale en cada caso.
 En una categoría no hay elementos, así que «inyectiva» y «suprayectiva» se dicen con flechas.
-@ Mono, epi, iso. | Una flecha $\X f\colon X\to Y$ es
-- mono | si $f\circ g=f\circ h$ implica $g=h$.
-- epi | si $g\circ f=h\circ f$ implica $g=h$.
-- iso | si existe $f^{-1}$ con $f^{-1}\circ f=\id_X$ y $f\circ f^{-1}=\id_Y$.
-Un **subobjeto** de $Y$ es un mono $X\to Y$, y dos cuentan como el mismo si hay un iso entre sus dominios que los conecte.
+@def I.6.1 | Isomorfismo, monomorfismo y epimorfismo | Una flecha $\X f\colon X\to Y$ de una categoría es
+- un mono | si $f\circ g=f\circ h$ implica $g=h$, para todas las $g,h\colon X'\to X$.
+- un epi | si $g\circ f=h\circ f$ implica $g=h$, para todas las $g,h\colon Y\to Y'$.
+- un iso | si hay una flecha $f^{-1}\colon Y\to X$ con $f^{-1}\circ f=\id_X$ y $f\circ f^{-1}=\id_Y$. Esa flecha es única.
 @/
-En $\Conj$, mono quiere decir inyectiva y epi, suprayectiva. Pero no hay que confiarse.
-> En los monoides, $\NN\to\ZZ$ es epi. En los anillos, $\ZZ\to\QQ$ también
+@obs p51 | Lo que se sigue de las definiciones | Sea $f\colon X\to Y$ una flecha de $\C$.
+- (i) | $f$ es un mono en $\C$ si y solo si es un epi en $\C\op$. Ser un iso es lo mismo en $\C$ y en $\C\op$.
+- (ii) | La composición de dos monos es un mono, la de dos epis es un epi y la de dos isos es un iso, con $(g\circ f)^{-1}=f^{-1}\circ g^{-1}$.
+- (iii) | Todo iso es mono y epi. Una categoría en la que también vale al revés se llama **balanceada**.
+- (iv) | Los isos de $X$ en $X$ forman el grupo $\Aut(X)=\End(X)^\times$.
+- (v) | Todo funtor manda isos en isos. Es **conservativo** si, cuando $\Z F(f)$ es un iso, $f$ también lo es. En cambio, un funtor puede no conservar los monos o los epis.
+@/
+@def I.6.2 | Subobjetos y cocientes | Sea $X$ un objeto de una categoría. Dos monos $i_1\colon X_1\to X$ e $i_2\colon X_2\to X$ son **equivalentes** si hay un iso $u\colon X_1\to X_2$ con $i_1=i_2\circ u$. Un **subobjeto** de $X$ es una clase de monos equivalentes. Un **cociente** de $X$ es, igual, una clase de epis que salen de $X$. Los subobjetos están ordenados: $X_1\le X_2$ si $i_1$ se factoriza por $i_2$, y en ese caso se factoriza de una sola manera.
+@/
+Falta ver qué dicen esas palabras en las categorías que ya conocemos. Casi siempre lo esperado.
+@prop p52 | Monos y epis en categorías conocidas | Los monos y los epis son los siguientes.
+- (i) | En $\Conj$, las funciones inyectivas y las suprayectivas. En una categoría de pregavillas $\pre{\C}$, y por lo tanto en $BM$, las transformaciones que son inyectivas, o suprayectivas, en cada objeto. Estas categorías son balanceadas.
+- (ii) | En $\Grp$ y en $\Mod_A$, los homomorfismos inyectivos y los suprayectivos. También son balanceadas.
+- (iii) | En $\Top$, las funciones continuas inyectivas y las suprayectivas. $\Top$ no es balanceada, porque una biyección continua puede no tener inversa continua.
+- (iv) | En los espacios separados, un mono es una función continua inyectiva, y un epi es una función continua con imagen densa.
+@/
+> Demostración
++ Los monos.
+En los cuatro casos hay un objeto $P$ cuyas flechas hacia $X$ son los elementos de $X$: un punto en $\Conj$, en $\Top$ y en los espacios separados, $\ZZ$ en los grupos y $A$ en los módulos. Si $f$ es mono, aplicar la definición a las flechas $P\to X$ da que $f$ es inyectiva. En las pregavillas se hace lo mismo con cada $y(X)$, por el [lema de Yoneda](#lema-yoneda). El otro sentido es inmediato.
++ Los epis en conjuntos, pregavillas, espacios y módulos.
+Una función suprayectiva es epi en todos los casos. Al revés, si la imagen $I$ de $f\colon X\to Y$ no es todo $Y$, hay dos flechas distintas que salen de $Y$ y coinciden en $I$. En los conjuntos y en las pregavillas son las dos inclusiones de $Y$ en la unión de dos copias de $Y$ pegadas por $I$. En los espacios, lo mismo, con la topología más fina. En los módulos, la proyección $Y\to Y/I$ y el cero.
++ Los epis en los grupos.
+Sea $K$ la imagen de $f\colon G\to H$ y supón que $K\neq H$. Sea $S$ el conjunto $H/K$ con un punto más, $\infty$. Sea $g\colon H\to\Biy(S)$ la acción de $H$ en $H/K$, que deja quieto a $\infty$, y sea $\sigma$ la biyección que intercambia la clase $K$ con $\infty$. Define $h(x)=\sigma\,g(x)\,\sigma^{-1}$. Si $x\in K$, $g(x)$ deja quietos a la clase $K$ y a $\infty$, conmuta con $\sigma$, y $h(x)=g(x)$. Si $x\notin K$, entonces $h(x)$ mueve a $\infty$ y $g(x)$ no. Así que $g\neq h$ coinciden en $K$, y $f$ no es epi.
++ Los epis en los espacios separados.
+Donde coinciden dos funciones continuas a un espacio separado es un cerrado. Si $f(X)$ es denso y $g\circ f=h\circ f$, entonces $g=h$. Al revés, si $Z=\overline{f(X)}\neq Y$, la unión de dos copias de $Y$ pegadas por $Z$ es separada, y las dos inclusiones coinciden en $f(X)$.
++ Que sean balanceadas.
+Una biyección que es homomorfismo tiene inversa que es homomorfismo, y una transformación natural biyectiva en cada objeto tiene inversa natural.
+>/
+No siempre es así.
+@prop - | Dos epimorfismos que no son suprayectivos | En los monoides, la inclusión $\NN\to\ZZ$ es mono y epi. En los anillos, también lo es $\ZZ\to\QQ$. Ninguna de las dos es un iso, así que ni $\Mon$ ni $\Ani$ son balanceadas.
+@/
+> Demostración
 + $\NN\to\ZZ$ es epi en monoides.
 Sean $g,h\colon\ZZ\to M$ dos homomorfismos que coinciden en $\NN$. En $M$, el elemento $g(-n)$ es un inverso de $g(n)$, y $h(-n)$ es un inverso de $h(n)=g(n)$. Un elemento de un monoide tiene a lo más un inverso, porque si $b$ y $b'$ lo son de $a$, entonces $b=b(ab')=(ba)b'=b'$. Por lo tanto $g(-n)=h(-n)$, y $g=h$.
 + $\ZZ\to\QQ$ es epi en anillos.
@@ -39,15 +86,17 @@ Con el mismo argumento, si $g$ y $h$ coinciden en los enteros, $g(\tfrac1n)$ y $
 + Ninguna es suprayectiva, y ninguna es iso.
 Las dos son también mono, porque son inyectivas. Son flechas **mono y epi que no son iso**.
 >/
-Una categoría donde eso no pasa, donde mono y epi juntos dan iso, se llama **balanceada**. Los conjuntos, los grupos y las pregavillas lo son. Los topos también lo serán (lección [11.1](#relaciones)).
+Los topos sí serán balanceados (lección [11.1](#relaciones)).
+@def I.6.3 | Categoría cociente | Sea $\C$ una categoría localmente pequeña. Una **categoría cociente** de $\C$ tiene los mismos objetos, y sus flechas son las clases de una relación de equivalencia en cada $\Hom(X,Y)$ compatible con la composición: si $f\sim f'$ y $g\sim g'$, entonces $g\circ f\sim g'\circ f'$. Así, pasar al cociente es un funtor que no cambia los objetos.
+@/
 ?? ¿Qué son los monos y los epis en una categoría de pregavillas $\pre{\C}$? | Los que son inyectivos, o suprayectivos, en cada objeto. Una transformación con todas sus componentes inyectivas claramente es mono. // Al revés, si $\alpha\colon F\to G$ es mono y $s,t\in F(X)$ tienen la misma imagen, por el lema de la próxima lección $s$ y $t$ son dos flechas $y(X)\to F$ que dan lo mismo al componer con $\alpha$. Entonces son iguales. Para los epis el argumento es parecido y usa un cociente.
 ? ¿Cuál de estas flechas es mono y epi, pero no iso? | $\ZZ\to\QQ$ en anillos | $\ZZ\to\ZZ/2$ en grupos | $\{0\}\to\{0,1\}$ en conjuntos | 0 | Es inyectiva, y dos homomorfismos que salen de $\QQ$ y coinciden en los enteros son iguales. La segunda no es mono y la tercera no es epi. | Una de ellas aparece en la demostración.
 
 ## lema-yoneda | El lema de Yoneda | El lema | I.7
 Toma un objeto $X$ y anota todas las flechas que le llegan. Esa lista completa es una pregavilla.
-@ Pregavilla representable. | A cada objeto $X$ de $\C$ le toca la pregavilla
+@def I.7.3 | Pregavilla representable | Sea $\C$ una categoría localmente pequeña. A cada objeto $X$ le toca la pregavilla
 = y(X)=\Hom(\,\cdot\,,X)\colon\C\op\to\Conj
-En $U$ vale el conjunto de las flechas de $U$ a $X$, y una flecha $\X f\colon V\to U$ actúa componiendo al principio, $a\mapsto a\circ\X f$. Una pregavilla isomorfa a una de estas se llama **representable**[@2,10].
+En $U$ vale el conjunto de las flechas de $U$ a $X$, y una flecha $\X f\colon V\to U$ actúa componiendo al principio, $a\mapsto a\circ\X f$. Una pregavilla $F$ es **representable**[@2,10] si es isomorfa a una de estas. Se dice que $X$ **representa** a $F$. Un funtor $\C\to\Conj$ es representable si es isomorfo a $\Hom(X,\,\cdot\,)$ para algún $X$, es decir, si lo es como pregavilla en $\C\op$.
 @/
 Para verlo usaremos una categoría con tres objetos, *punto*, *segmento* y *triángulo*, y las maneras de poner uno como orilla de otro. Una pregavilla ahí es una **figura armada con piezas**: un conjunto de puntos, uno de segmentos y uno de triángulos, y quién es orilla de quién. Las representables son las piezas sueltas.
 % meter | Meter una pieza en una figura | A la izquierda, una pieza suelta. Pulsa en la figura $F$ el lugar a donde va. | ¿De cuántas maneras se puede meter una pieza en una figura?
@@ -56,7 +105,7 @@ Para verlo usaremos una categoría con tres objetos, *punto*, *segmento* y *tri�
 - Meter el triángulo | Hay 2 triángulos en $F$ y 2 maneras de meterlo. | Con el triángulo pasa igual. Escoges uno de los dos triángulos, y con eso ya quedaron decididos sus tres lados y sus tres esquinas.
 - Una manera por cada elemento | Las flechas $y(X)\to F$ son los elementos de $F(X)$. | En general, hay tantas maneras de meter la pieza como elementos de ese tipo tiene la figura. Eso es el lema de Yoneda.
 + Mete el triángulo de modo que su lado morado caiga en el lado que comparten los dos triángulos. | Con escoger el triángulo quedó decidido todo lo demás.
-@ Lema de Yoneda. | Sea $F$ una pregavilla en $\C$ y $X$ un objeto. Evaluar en la identidad da una biyección
+@lema I.7.2 | Yoneda | Sea $\C$ una categoría localmente pequeña, $F$ una pregavilla en $\C$ y $X$ un objeto. Evaluar en la identidad da una biyección
 = \Hom_{\pre{\C}}(y(X),F)\cong F(X),\qquad \T\alpha\mapsto\T{\alpha_X}(\P{\id_X})
 Es natural en $X$ y en $F$.
 @/
@@ -72,7 +121,9 @@ De $s$ a $\alpha$ y de regreso da $s$, por el último renglón. De $\alpha$ a $s
 + Es natural.
 En $F$: si $\beta\colon F\to G$, entonces $(\beta\circ\alpha)_X(\id_X)=\beta_X(\alpha_X(\id_X))$. En $X$: si $f\colon Y\to X$, a $\alpha\circ y(f)$ le toca $\alpha_Y(f\circ\id_Y)=\alpha_Y(f)=f^*(s)$.
 >/
-@ Corolario. | El funtor $y\colon\C\to\pre{\C}$ es **pleno y fiel**: las flechas de $y(X)$ a $y(Y)$ son exactamente las flechas de $X$ a $Y$. En particular, si $y(X)\cong y(Y)$ entonces $X\cong Y$.
+@def I.7.1 | Funtores fieles y plenos | Un funtor $\Z F\colon\C\to\D$ es **fiel** si cada función $\Hom(X,Y)\to\Hom(\Z F(X),\Z F(Y))$ es inyectiva. Es **pleno** si todas son suprayectivas. Es **pleno y fiel** si todas son biyectivas. La inclusión de una subcategoría siempre es fiel, y es plena si la subcategoría lo es.
+@/
+@cor +I.7.2 | La categoría cabe en sus pregavillas | El funtor $y\colon\C\to\pre{\C}$ es **pleno y fiel**: las flechas de $y(X)$ a $y(Y)$ son exactamente las flechas de $X$ a $Y$. En particular, si $y(X)\cong y(Y)$ entonces $X\cong Y$. Al aplicarlo a $\C\op$, también es pleno y fiel el funtor $\C\op\to[\C,\Conj]$ que manda $X$ a $\Hom(X,\,\cdot\,)$.
 @/
 > Demostración
 + Es el lema, con $F=y(Y)$.
@@ -80,13 +131,54 @@ $\Hom(y(X),y(Y))\cong y(Y)(X)=\Hom(X,Y)$. A la flecha $f\colon X\to Y$ le corres
 + Los isomorfismos.
 Si $\alpha\colon y(X)\to y(Y)$ y $\beta\colon y(Y)\to y(X)$ son inversas, vienen de flechas $f$ y $g$. Como $y$ es fiel y $y(g\circ f)=\beta\circ\alpha=\id=y(\id_X)$, se tiene $g\circ f=\id_X$, y del otro lado igual.
 >/
+@prop p60 | El elemento universal | Sea $F$ una pregavilla representada por $X$, por medio de un isomorfismo $\alpha\colon y(X)\to F$, y sea $s=\alpha_X(\id_X)\in F(X)$. Para cada objeto $U$ y cada $t\in F(U)$ hay una única flecha $a\colon U\to X$ con $t=a^*(s)$. A $s$ se le llama el **elemento universal** de $F$. Si otro objeto $X'$ con $s'\in F(X')$ tiene la misma propiedad, hay un único isomorfismo $u\colon X\to X'$ con $u^*(s')=s$.
+@/
+> Demostración
+Por el lema, $\alpha_U(a)=a^*(s)$. Que $\alpha_U$ sea una biyección es la primera afirmación. Si $s'$ también es universal, hay una única $u\colon X\to X'$ con $u^*(s')=s$ y una única $v\colon X'\to X$ con $v^*(s)=s'$. Entonces $(v\circ u)^*(s)=s=\id_X^*(s)$, y por la unicidad $v\circ u=\id_X$. Igual del otro lado.
+>/
 Por eso se puede pensar en $\C$ como una parte de $\pre{\C}$, la de las piezas sueltas. Ya la habíamos visto tres veces.
 | Categoría | $y(X)$ | El lema dice |
 | un monoide $M$, con su único objeto | $M$ actuando en sí mismo | $\Hom(M,X)\cong X$ (lección [1.3](#equivariantes)) |
 | los abiertos de un espacio | un punto en los $U\subseteq W$ | una flecha $y(W)\to F$ es una sección en $F(W)$ |
 | los esquemas afines | $\Spec B\mapsto\Hom(A,B)$ | las soluciones de un sistema de ecuaciones en $B$ |
 !! Se necesita la identidad | Todo el lema consiste en preguntar a dónde va $\id_X$. Sin identidades, la lista de flechas que llegan a $X$ no tendría ningún elemento privilegiado y el lema sería falso.
-?? ¿Puede una pregavilla ser representable por dos objetos? | Sí, pero son isomorfos, y de una sola manera que respete los datos. Si $F\cong y(X)$, el isomorfismo corresponde a un elemento $s\in F(X)$, el **elemento universal**. Dice que cada $t\in F(U)$ es $a^*(s)$ para una única flecha $a\colon U\to X$. // Todas las propiedades universales se dicen así: «este funtor es representable, y este es su elemento universal».
+### Objetos que se definen por sus flechas
+Muchos objetos de las matemáticas se construyen así: primero se dice qué funtor tienen que representar, y luego se demuestra que ese funtor es representable.
+@ej p61 | Dos clasificadores | En $\Conj$, el funtor contravariante que manda $I$ al conjunto $\Pow(I)$ de sus partes, con la imagen inversa, está representado por $\{0,1\}$. A una parte $J$ le toca su función característica, y el elemento universal es $\{1\}$. En $\Top$, el funtor que manda $X$ al conjunto $\Oc(X)$ de sus abiertos está representado por el **espacio de Sierpiński** $\{0,1\}$, cuyos abiertos son $\emptyset$, $\{1\}$ y el total. A un abierto $U$ le toca la única función continua con $f^{-1}(1)=U$. La lección [12.3](#clasificador) dice que en cualquier topos hay un objeto así.
+@/
+@prop I.7.4 | Producto tensorial, potencias simétricas y potencias alternantes | Sea $A$ un anillo conmutativo, $M_1,\ldots,M_n$ y $M$ módulos sobre $A$. Son representables los siguientes funtores $\Mod_A\to\Conj$.
+- (i) | El de las funciones $n$-lineales $M_1\times\cdots\times M_n\to N$. Lo representa el **producto tensorial** $M_1\otimes_A\cdots\otimes_AM_n$.
+- (ii) | El de las funciones $n$-lineales simétricas $M^n\to N$. Lo representa la **potencia simétrica** $\mathrm{Sym}^nM$.
+- (iii) | El de las funciones $n$-lineales $M^n\to N$ que valen 0 cuando dos entradas son iguales. Lo representa la **potencia alternante** $\Lambda^nM$.
+@/
+> Demostración
++ El producto tensorial.
+Sea $L$ el módulo libre con una base $[m_1,\ldots,m_n]$ indexada por $M_1\times\cdots\times M_n$. Una función $M_1\times\cdots\times M_n\to N$ es lo mismo que un homomorfismo $L\to N$. Es $n$-lineal justo cuando el homomorfismo se anula en los elementos $[\ldots,m_i+m_i',\ldots]-[\ldots,m_i,\ldots]-[\ldots,m_i',\ldots]$ y $[\ldots,am_i,\ldots]-a[\ldots,m_i,\ldots]$. El cociente de $L$ entre el submódulo que generan representa al funtor. El elemento universal es $(m_1,\ldots,m_n)\mapsto m_1\otimes\cdots\otimes m_n$.
++ Las potencias.
+Se hace un cociente más. Para la simétrica, entre las diferencias de dos tensores que solo cambian en el orden de sus factores. Para la alternante, entre los tensores con dos factores iguales.
+>/
+@def I.7.5 | Espacio afín | Sea $\G$ una subcategoría de la de los espacios anillados. Un **espacio afín** de dimensión $n$ en $\G$ es un objeto $\Af^n$ que representa al funtor $X\mapsto\Oc_X(X)^n$. Es decir, una flecha $X\to\Af^n$ es lo mismo que $n$ funciones en $X$.
+@/
+@def I.7.6 | Grupo multiplicativo y grupos lineales | En las mismas condiciones, el **grupo multiplicativo** $\GG_m$ es un objeto de $\G$ que representa a $X\mapsto\Oc_X(X)^\times$, y el **grupo lineal** $\mathrm{GL}_r$ es uno que representa a $X\mapsto\mathrm{GL}_r(\Oc_X(X))$. Si existen, $\GG_m=\mathrm{GL}_1$.
+@/
+@prop p63 | Los mismos objetos en tres geometrías | Los tres existen en las variedades diferenciables de clase $C^k$, en las variedades analíticas y en los esquemas.
+@/
+| | variedades $C^k$ | variedades analíticas | esquemas |
+| $\Af^n$ | $\RR^n$ | $\CC^n$ | $\Spec\ZZ[x_1,\ldots,x_n]$ |
+| $\GG_m$ | $\RR\setminus\{0\}$ | $\CC\setminus\{0\}$ | $\Spec\ZZ[x,y]/(xy-1)$ |
+| $\mathrm{GL}_r$ | $\mathrm{GL}_r(\RR)$ | $\mathrm{GL}_r(\CC)$ | $\Spec\ZZ[x_{ij},y]/(y\det(x_{ij})-1)$ |
+> Demostración
++ Las variedades.
+Una función continua $f\colon X\to\RR^n$ es un morfismo si y solo si sus coordenadas son de clase $C^k$. Hace falta porque las coordenadas de $\RR^n$ lo son, y basta por la regla de la cadena. Las otras dos variedades son abiertos de un espacio afín, el lugar donde no se anula el determinante. Con funciones holomorfas es igual.
++ Los esquemas.
+Por el teorema [[I.5.12]], una flecha $X\to\Spec\ZZ[x_1,\ldots,x_n]$ es un homomorfismo $\ZZ[x_1,\ldots,x_n]\to\Oc_X(X)$, o sea $n$ elementos de $\Oc_X(X)$. En los otros dos casos es una matriz con un elemento $y$ que es inverso de su determinante.
+>/
+@prop I.7.7 | Grupos ortogonales y simplécticos | Sea $A$ un anillo conmutativo y $P$ una matriz invertible de $n\times n$ con entradas en $A$, simétrica o alternante. Para cada $A$-álgebra conmutativa $B$, sea $G(B)$ el grupo de las matrices $g\in\mathrm{GL}_n(B)$ que conservan la forma que define $P$, es decir, con $g^{\mathsf t}Pg=P$. El funtor $B\mapsto G(B)$ está representado por el cociente de $A[x_{ij}]$ entre el ideal que generan las entradas de $X^{\mathsf t}PX-P$, donde $X=(x_{ij})$.
+@/
+> Demostración
+Un homomorfismo de $A$-álgebras de ese cociente a $B$ es una matriz $g$ con entradas en $B$ que cumple $g^{\mathsf t}Pg=P$. Falta ver que toda matriz así es invertible. Al sacar determinantes, $\det(g)^2\det(P)=\det(P)$, y como $\det(P)$ es invertible, $\det(g)^2=1$.
+>/
+?? ¿Qué se gana al definir un objeto por el funtor que representa? | Que ya no importa cómo se construya. El producto tensorial se puede hacer con un cociente enorme o con bases, y el espacio afín, con cartas o con anillos de polinomios. Dos objetos que representan al mismo funtor son isomorfos de una sola manera que respeta los elementos universales. // Todas las propiedades universales se dicen así: «este funtor es representable, y este es su elemento universal».
 ? $\C$ es el grupo $\ZZ/5$ visto como categoría con un objeto. ¿Cuántas flechas hay de $y(\bullet)$ en sí misma? | 1 | 5 | 25 | 1 | Por el lema son los elementos de $y(\bullet)(\bullet)=\ZZ/5$. | Usa el lema con $F=y(\bullet)$.
 
 ## recupera | Reconstrucción de un monoide | Recuperar | I.5 | El monoide se recupera de sus acciones.
@@ -99,7 +191,7 @@ Hay que buscar **reglas** que muevan los elementos de todos los conjuntos al mis
 - Una regla que no sirve | Voltear los anillos depende de dónde se empieza a contar. No respeta los giros. | Voltear cada anillo parece otra buena regla. Pero depende de dónde se empieza a contar, y al girar el anillo se contradice.
 + Encuentra la regla que deja quietos a los anillos de 2 y mueve a todos en los de 4. | Es la del 2. Media vuelta en un anillo de 4 es una vuelta completa en uno de 2.
 Una regla de esas es una transformación natural del funtor que olvida la acción, $U\colon BM\to\Conj$, en sí mismo.
-@ Teorema. | Para todo monoide $M$, mandar $m$ a la transformación $x\mapsto m\cdot x$ es un isomorfismo de monoides
+@teo I.5.6 | Reconstrucción de un monoide | Sea $M$ un monoide y $U\colon BM\to\Conj$ el funtor que olvida la acción. Mandar $m$ a la transformación $x\mapsto m\cdot x$ es un isomorfismo de monoides
 = M\cong\End(U)
 Si $M$ es un grupo, $\End(U)=\Aut(U)$.
 @/
@@ -124,9 +216,9 @@ Esta demostración es la del lema de Yoneda con otra ropa. El funtor $U$ es repr
 
 ## cubrientes | Equivalencias de categorías | Cubrientes | I.7 | Cuando dos categorías son la misma.
 Pedirle a dos categorías que sean isomorfas es pedir demasiado. Basta con que una sea la otra **salvo objetos repetidos**.
-@ Equivalencia. | Un funtor $\Z F\colon\C\to\D$ es una **equivalencia** si existe $\Z G\colon\D\to\C$ con isomorfismos naturales $\Z G\circ\Z F\cong\id_{\C}$ y $\Z F\circ\Z G\cong\id_{\D}$. Se escribe $\C\simeq\D$.
+@def I.7.8 | Equivalencia de categorías | Un funtor $\Z F\colon\C\to\D$ es una **equivalencia** si existe $\Z G\colon\D\to\C$ con isomorfismos naturales $\Z G\circ\Z F\cong\id_{\C}$ y $\Z F\circ\Z G\cong\id_{\D}$. Se escribe $\C\simeq\D$. Es una **equivalencia débil** si es pleno y fiel y todo objeto de $\D$ es isomorfo a algún $\Z F(X)$.
 @/
-@ Teorema. | $\Z F\colon\C\to\D$ es una equivalencia si y solo si es
+@teo p66 | Cómo se reconoce una equivalencia | Toda equivalencia es una equivalencia débil. Si se admite el axioma de elección, toda equivalencia débil entre categorías pequeñas es una equivalencia. O sea que $\Z F\colon\C\to\D$ es una equivalencia si y solo si es
 - pleno y fiel | $\Hom(X,Y)\to\Hom(\Z FX,\Z FY)$ es una biyección para todos los $X,Y$, y
 - denso | todo objeto de $\D$ es isomorfo a algún $\Z F(X)$. También se dice *esencialmente suprayectivo*.
 @/
@@ -142,6 +234,17 @@ Dada $g\colon D\to D'$, hay una única $Gg\colon GD\to GD'$ con $F(Gg)=\varepsil
 + Falta $\id\cong GF$.
 Se toma $\eta_X\colon X\to GFX$ como la única flecha con $F(\eta_X)=\varepsilon_{FX}^{-1}$. Es un isomorfismo, porque $F$ es pleno y fiel, y es natural porque lo es después de aplicar $F$.
 >/
+Aquí no haremos diferencia entre las dos. Lo que importa de una categoría es lo que no cambia con una equivalencia.
+@def I.7.9 | Propiedad invariante | Una propiedad de las categorías, o una construcción con ellas, es **invariante** si para toda equivalencia débil $\C\to\D$ la tiene $\C$ cuando la tiene $\D$, o da el mismo resultado en las dos.
+@/
+@def I.7.10 | Categoría esencialmente pequeña | Una categoría es **esencialmente pequeña** si hay una equivalencia débil de una categoría pequeña hacia ella. Es la propiedad invariante que corresponde a «pequeña». Toda categoría esencialmente pequeña es localmente pequeña.
+@/
+En este curso se puede leer «esencialmente pequeña» cada vez que dice «pequeña». Los resultados son los mismos.
+@prop I.7.11 | El álgebra lineal son matrices | Sea $K$ un campo y $\mathbf{Mat}_K$ la categoría cuyos objetos son los números naturales, con las matrices de $m\times n$ como flechas $n\to m$ y el producto de matrices como composición. El funtor que manda $n$ a $K^n$ es una equivalencia entre $\mathbf{Mat}_K$ y los espacios vectoriales de dimensión finita sobre $K$.
+@/
+> Demostración
+Es pleno y fiel, porque cada función lineal $K^n\to K^m$ es multiplicar por una única matriz. Es denso, porque todo espacio de dimensión $n$ tiene una base, y una base es un isomorfismo con $K^n$.
+>/
 El ejemplo clásico viene de la topología. Un **cubriente**[@8] de un espacio es otro espacio que se ve, sobre cada pedacito, como varias copias apiladas. Encima del círculo las copias se pueden conectar de maneras muy distintas.
 % cubriente | Cinco hojas sobre un círculo | Pulsa las señales del frente para cruzar dos hojas vecinas. El punto dorado camina sin despegarse de su hoja. | ¿Qué le pasa al punto cuando el de abajo completa una vuelta?
 - Hojas separadas | Cinco copias del círculo, una encima de otra. | Encima del círculo hay cinco hojas separadas. Cada una es una copia del círculo.
@@ -150,7 +253,7 @@ El ejemplo clásico viene de la topología. Un **cubriente**[@8] de un espacio e
 - Dos vueltas | A la segunda vuelta regresa. Dar una vuelta es una **permutación** de las hojas. | Con otra vuelta sí regresa. Dar una vuelta cambia de lugar a las hojas, y eso es una acción de los enteros.
 + Cruza las hojas para que queden exactamente dos piezas, una de 2 hojas y otra de 3. | Cada pieza es una órbita. Basta con dejar un solo lugar sin cruzar.
 Un cubriente del círculo es, entonces, un conjunto (las hojas sobre un punto) y una biyección (lo que hace una vuelta). Con todo rigor, esto es una equivalencia de categorías.
-@ Teorema. | Mandar un cubriente $p\colon E\to S^1$ a su fibra $E_0=p^{-1}(0)$, con la acción de dar vueltas, es una equivalencia entre los cubrientes del círculo y los conjuntos con acción de $\ZZ$.
+@teo - | Los cubrientes del círculo | Mandar un cubriente $p\colon E\to S^1$ a su fibra $E_0=p^{-1}(0)$, con la acción de dar vueltas, es una equivalencia entre los cubrientes del círculo y los conjuntos con acción de $\ZZ$.
 = \mathbf{Cub}(S^1)\simeq B\ZZ
 @/
 > Demostración
@@ -161,13 +264,44 @@ Sea $X$ un conjunto con acción de $\ZZ$. Define $E_X$ como $X\times\RR$ con $(x
 + De un cubriente a otro.
 Dado $E$, sea $E_{E_0}\to E$ la función que manda $[x,t]$ al final del levantamiento, desde $x$, del camino que avanza $t$. Respeta el pegado, porque avanzar $t+1$ desde $x$ es lo mismo que avanzar $t$ desde $1\cdot x$. Sobre cada arco es una biyección continua y abierta entre copias del arco. Es un isomorfismo, y es natural.
 >/
-Con otra base cambia el grupo. En lugar de $\ZZ$ aparece el **grupo fundamental** de la base. Y hay una sorpresa mayor, la que llevó a Grothendieck por este camino: en álgebra pasa exactamente igual.
+Con otra base cambia el grupo. En lugar de $\ZZ$ aparece el **grupo fundamental** de la base. Un espacio es **localmente contraíble** si toda vecindad de un punto contiene otra que se contrae a ese punto dentro de sí misma.
+@teo I.7.13 | Cubrientes y grupo fundamental | Sea $X$ un espacio conexo y localmente contraíble, $x\in X$ y $G=\pi_1(X,x)$. Mandar un cubriente $p\colon E\to X$ a su fibra $p^{-1}(x)$, con la acción de levantar lazos, es una equivalencia
+= \mathbf{Cub}(X)\simeq BG
+@/
+> Demostración
+Usaremos dos hechos: en un cubriente cada camino de la base se levanta de una sola manera cuando se escoge dónde empieza, y el final del levantamiento solo depende de la clase de homotopía del camino. Para que la acción quede por la izquierda, $g'g$ es el lazo que recorre primero $g$ y luego $g'$.
++ De una acción a un cubriente.
+Sea $S$ un conjunto con acción de $G$. Los puntos de $E_S$ son las clases $[\gamma,s]$, donde $\gamma$ es la clase de homotopía de un camino que empieza en $x$ y $s\in S$. Se identifica $[\gamma g,s]$ con $[\gamma,g\cdot s]$, donde $\gamma g$ recorre primero el lazo $g$. La función $p[\gamma,s]=\gamma(1)$ es suprayectiva, porque $X$ es conexo y localmente contraíble, y entonces conexo por caminos.
++ Es un cubriente con fibra $S$.
+Sea $U$ una vecindad que se contrae a uno de sus puntos, y $\gamma_0$ un camino de $x$ a ese punto. Todo punto de $E_S$ sobre $y\in U$ se escribe de una única manera como $[\eta\gamma_0,s]$, donde $\eta$ es la única clase de caminos dentro de $U$ que termina en $y$. Así $p^{-1}(U)$ es $S$ copias de $U$, y se le da esa topología. Al cambiar $\gamma_0$ las copias solo cambian de nombre. La fibra en $x$ es $S$, con su acción.
++ Todo cubriente es de esos.
+Sea $E$ un cubriente y $S$ su fibra en $x$. La función $E_S\to E$ que manda $[\gamma,s]$ al final del levantamiento de $\gamma$ que empieza en $s$ está bien definida. Es biyectiva en cada fibra, porque los caminos se pueden recorrer de regreso. Cerca de cada punto manda una copia en una hoja de $E$, así que es un isomorfismo de cubrientes.
++ Los morfismos.
+Un morfismo de cubrientes manda levantamientos en levantamientos, y en las fibras es equivariante. Al revés, una función equivariante $u\colon S\to S'$ da $[\gamma,s]\mapsto[\gamma,u(s)]$. Un morfismo $E\to E'$ queda determinado por lo que hace en la fibra de $x$, porque a cualquier otro punto se llega levantando un camino.
+>/
+Hay una sorpresa mayor, la que llevó a Grothendieck por este camino. En álgebra pasa exactamente igual.
+@teo I.7.12 | La correspondencia de Galois | Sea $K$ un campo, $P\in K[x]$ un polinomio separable y $L$ el campo que se obtiene al agregarle a $K$ todas las raíces de $P$. Sea $G=\mathrm{Gal}(L/K)$, que es finito. El funtor $L_1\mapsto\Hom_K(L_1,L)$ es una equivalencia entre la opuesta de la categoría de los campos $K\subseteq L_1\subseteq L$, con los homomorfismos que dejan fijo a $K$, y la categoría de los conjuntos finitos con acción transitiva de $G$.
+@/
+> Demostración
+Usaremos dos hechos de la teoría de Galois. El primero: todo homomorfismo $L_1\to L$ que deja fijo a $K$ se extiende a un automorfismo de $L$. El segundo: a cada subgrupo $H$ de $G$ le toca el campo $L^H$ de los elementos fijos, y $H=\mathrm{Gal}(L/L^H)$ y $L_1=L^{\mathrm{Gal}(L/L_1)}$.
++ La acción es transitiva.
+$G$ actúa en $\Hom_K(L_1,L)$ componiendo. Por el primer hecho, todo homomorfismo es $g\circ i$, donde $i$ es la inclusión. El estabilizador de $i$ es $H_1=\mathrm{Gal}(L/L_1)$. Entonces $\Hom_K(L_1,L)\cong G/H_1$.
++ Es pleno y fiel.
+Un homomorfismo $L_1\to L_2$ es un $g\circ i$ con $g(L_1)\subseteq L_2=L^{H_2}$. Eso es que $H_2$ deje fijo a $g(L_1)$ punto por punto, o sea que $H_2\subseteq gH_1g^{-1}$, y equivale a que la clase $gH_1$ sea un punto fijo de $H_2$. Por la lección [1.3](#equivariantes), los puntos fijos de $H_2$ en $G/H_1$ son las funciones equivariantes $G/H_2\to G/H_1$.
++ Es denso.
+Un conjunto con acción transitiva es isomorfo a $G/H$, y $H=\mathrm{Gal}(L/L^H)$. Le toca el campo $L^H$.
+>/
+Las dos equivalencias son la misma historia contada en dos idiomas.
 | Topología | Álgebra |
 | un espacio conexo $B$ | un campo $k$ |
 | los cubrientes de $B$ con un número finito de hojas | las $k$-álgebras separables finitas |
 | las hojas sobre un punto | los homomorfismos a una cerradura separable $k_s$ |
 | el grupo fundamental de $B$ | el grupo de Galois de $k_s$ sobre $k$ |
 | cubrientes $\simeq$ conjuntos con acción de $\pi_1$ | álgebras (opuestas) $\simeq$ conjuntos finitos con acción continua de Galois |
-Ninguna de las dos equivalencias se demuestra aquí. La de los cubrientes pide además que $B$ sea localmente contraíble. Las dos están enunciadas con sus hipótesis en la sección I.7 del libro.
+La última columna usa todas las extensiones separables al mismo tiempo, y por eso el grupo tiene una topología y las acciones son continuas. Grothendieck encontró un solo teorema que da las dos equivalencias. Caracteriza a las categorías que son de la forma $BG$.
+@def I.7.14 | Presentación finita | Sea $A$ un anillo conmutativo. Una $A$-álgebra conmutativa es **de tipo finito** si es un cociente de algún anillo de polinomios $A[x_1,\ldots,x_n]$, y es **de presentación finita** si además el ideal se puede generar con una cantidad finita de elementos. Un esquema $X$ sobre un esquema $S$ es de tipo finito, o de presentación finita, si sobre cada abierto afín $\Spec A$ de $S$ es una unión finita de abiertos afines $\Spec B$ donde $B$ es una $A$-álgebra de ese tipo.
+@/
+@ej p69 | Categorías esencialmente pequeñas | Lo son la de los conjuntos finitos, la de los grupos, anillos o módulos de presentación finita, la de las variedades que se cubren con una cantidad numerable de cartas y la de los esquemas de presentación finita sobre un esquema fijo. No lo son $\Conj$, $\Grp$ ni $\Top$.
+@/
 ?? ¿Por qué en la columna del álgebra dice «opuestas»? | Porque un homomorfismo de álgebras $A\to B$ da una función de $\Hom(B,k_s)$ a $\Hom(A,k_s)$, al revés. Es el mismo volteo que hay entre los anillos y sus espectros. Con $\Spec$ de cada lado, las flechas ya van en el mismo sentido. // El campo $k$ se comporta como un espacio $\Spec k$ de un solo punto que, sin embargo, tiene cubrientes. En la topología de Zariski eso no se ve. Con la topología étale sí (lección [7.2](#etale)).
 ? Salvo isomorfismo, ¿cuántos cubrientes **conexos** de 6 hojas tiene el círculo? | 1 | 3 | 6 | 0 | Corresponden a los conjuntos con acción transitiva de $\ZZ$ y 6 elementos. Por el teorema de la órbita son $\ZZ/H$ con $H$ de índice 6, y solo hay uno, $6\ZZ$. | Un cubriente conexo es una acción transitiva.
