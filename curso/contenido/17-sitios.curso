@@ -1,7 +1,7 @@
 # cap-sitios | 17 | De un sitio a otro | Entre sitios | R | Los morfismos de topos se fabrican con funtores entre sitios. Hay dos maneras: un funtor que manda cubiertas en cubiertas y uno que las levanta. Al final las dos resultan ser la misma.
 ~ Un topos es difícil de tocar. Un sitio, en cambio, puede ser una lista de abiertos. Este capítulo dice qué hay que revisar en un funtor entre dos sitios para que dé un morfismo entre sus topos.
 
-## morfismos-sitios | Mandar cubiertas en cubiertas | Morfismos de sitios | IV.4
+## morfismos-sitios | Morfismos de sitios | Morfismos de sitios | IV.4 | Mandar cubiertas en cubiertas.
 Una función continua $f\colon X\to Y$ da un funtor entre los abiertos, que va al revés: $V\mapsto f^{-1}(V)$. Veamos qué tiene de especial.
 % jalaAbierto | La imagen inversa de un abierto | $V$ es un pedazo del eje vertical. Muévelo y cambia su ancho. | ¿Qué respeta la imagen inversa?
 - Una función y un abierto | $V$ está en la recta de los valores. | Esta curva es la gráfica de una función. En el eje de los valores hay un abierto.
@@ -47,7 +47,7 @@ $f^*\colon\C\to\D$ conserva límites finitos y familias epimorfas. Es un morfism
 ?? ¿De dónde sale la condición (C1) con las funciones continuas? | De que $f^{-1}(Y)=X$. Sin ella, el funtor constante $V\mapsto\emptyset$ sería un morfismo de sitios. Manda cubiertas en cubiertas y conserva intersecciones de dos. // Pero nada con puntos llega a $\emptyset$, así que los abiertos de $X$ que no son vacíos no se pueden cubrir.
 ? $f\colon X\to Y$ es una función que quizá no es continua, y $\rho(V)$ es el interior de $f^{-1}(V)$. ¿Qué le puede faltar a $\rho$ para ser un morfismo de sitios? | mandar cubiertas en cubiertas | conservar intersecciones finitas | mandar el total en el total | 0 | El interior de una intersección finita es la intersección de los interiores. Pero si $f$ brinca en un punto, ese punto puede quedar fuera de todos los interiores. | ¿Qué le pasa a un punto donde $f$ brinca?
 
-## comorfismos | Levantar cubiertas | Comorfismos de sitios | IV.5
+## comorfismos | Comorfismos de sitios | Comorfismos de sitios | IV.5 | Levantar cubiertas.
 Hay funtores que no conservan intersecciones y aun así dan un morfismo de topos. Un ejemplo es la sombra que hacen dos hojas transparentes sobre la mesa.
 % sombra | Dos hojas y su sombra | $U$ y $W$ son pedazos de $X$, que tiene dos hojas. Abajo está $Y$. | ¿Qué respeta la sombra?
 - Dos pedazos de $X$ | $U$ y $W$ están en alguna de las dos hojas. | Aquí hay dos hojas, y en ellas dos pedazos.
@@ -106,7 +106,7 @@ Por eso la cohomología de $X$ se puede calcular en cualquiera de los dos sitios
 ?? ¿Cuándo un objeto $Y$ de $\D$ da un punto de $\gav{\D}{K}$? | Escoger un $Y$ es un funtor de $1$ a $\D$. Es un comorfismo si toda criba cubriente de $Y$ es la máxima. Entonces $G\mapsto G(Y)$ es un punto. // Con la topología trivial, eso pasa con todos los objetos. En un espacio pasa con un abierto que no se puede cubrir con otros más chicos.
 ? $\D$ tiene la topología trivial. ¿Cuándo es $\rho\colon(\C,J)\to\D$ un comorfismo de sitios? | siempre | solo si $\rho$ es plano | solo si $J$ también es trivial | 0 | La única criba cubriente de $\rho(X)$ es la máxima, y todas las flechas $u\colon U\to X$ cumplen que $\rho(u)$ esté en ella. | ¿Cuántas cribas cubrientes tiene $\rho(X)$?
 
-## dualidad-sitios | Dos caras de lo mismo | Dualidad | IV.6
+## dualidad-sitios | Dualidad entre morfismos y comorfismos | Dualidad | IV.6 | Dos caras de lo mismo.
 La sombra de un abierto y la imagen inversa de un abierto son funtores que van en sentidos contrarios, y los dos dan el mismo morfismo de topos. No es una casualidad.
 @ Proposición. | Sean $\rho\colon\C\to\D$ y $\eta\colon\D\to\C$ con $\rho\dashv\eta$. Entonces $\rho$ es un comorfismo $(\C,J)\to(\D,K)$ si y solo si $\eta$ es un morfismo $(\D,K)\to(\C,J)$. En ese caso los dos dan el mismo morfismo de topos.
 @/

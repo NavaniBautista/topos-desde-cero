@@ -1,7 +1,7 @@
 # cap-clasificantes | 21 | Topos clasificantes | Clasificantes | X | Para cada teoría geométrica hay un topos cuyos morfismos de llegada son los modelos. Adentro vive un modelo universal, y todos los demás son copias suyas.
 ~ De una fotografía se pueden sacar muchas copias, en cualquier papel y de cualquier tamaño. Basta con guardar bien el negativo. Una teoría geométrica también tiene su negativo: un solo modelo, en un solo topos, del que salen todos los demás.
 
-## clasificante | El topos de una teoría | Topos clasificante | V.7
+## clasificante | El topos clasificante | Topos clasificante | V.7 | El topos de una teoría.
 Un número real es un modelo de una teoría. Tiene una afirmación «$p<x$» y otra «$x<q$» por cada par de racionales. ¿Qué es un modelo de esa teoría en las gavillas de un espacio $X$?
 % cortadura | Un número que cambia con el lugar | Mueve $p$ y $q$. Las barras son los abiertos donde vale cada afirmación. | ¿Qué es un número real, visto desde un espacio?
 - Una función continua | En cada punto de $X$ hay un número. | Esta curva le asocia un número a cada punto. Pensemos que es un solo número, y que su valor depende de dónde lo mires.
@@ -55,7 +55,7 @@ Es decir, en $\E_{\TT}$ lo único que se puede definir es lo que se puede escrib
 ?? ¿Cuáles son los puntos de $\E_{\TT}$? | Los modelos de $\TT$ en los conjuntos, porque $\pt(\E_{\TT})=\Geom(\Conj,\E_{\TT})\simeq\mods{\TT}{\Conj}$. Las transformaciones entre puntos son los homomorfismos. // Por eso en la lección [16.3](#puntos-pregavillas) aparecieron los anillos y los anillos locales. Un topos clasificante es como un espacio cuyos puntos son todos los modelos de una teoría.
 ? $\TT$ no tiene ni símbolos ni axiomas. ¿Cuál es su topos clasificante? | el topos trivial | $\Conj$ | no tiene | 1 | En cada topos hay un solo modelo, porque no hay nada que decidir. Y de cada topos sale un solo morfismo hacia $\Conj$ (lección 15.1). | ¿Cuántos modelos tiene en cada topos?
 
-## ejemplos-clasificantes | Un catálogo de topos clasificantes | Ejemplos | V.7 y V.9
+## ejemplos-clasificantes | Ejemplos de topos clasificantes | Ejemplos | V.7 y V.9
 La teoría más sencilla con un tipo es la que no pide nada. Sus modelos en $\E$ son los objetos de $\E$. ¿Qué hay que saber de un objeto $X$ para tener su funtor plano? Sus potencias $X^n$, y las flechas entre ellas que existen siempre.
 % reindexa | Escoger coordenadas | Pulsa un lugar de abajo para cambiar qué coordenada recibe. | ¿Qué flechas hay siempre entre las potencias de un objeto?
 - Una terna | Un elemento de $X^3$. | Aquí hay tres elementos de un conjunto, en orden.
@@ -102,7 +102,7 @@ Para los ideales primos, la teoría tiene una afirmación $D(f)$ por cada $f\in 
 ?? ¿Qué topos clasifica los objetos con un elemento escogido? | La teoría tiene un tipo y una constante. Su topos es $[\mathbf{Fin}_*,\Conj]$, los funtores que salen de los conjuntos finitos con un punto marcado. // Es también el topos de los objetos, localizado en su objeto universal $U$. Por la lección [18.4](#localizacion), sus puntos son las parejas de un punto, es decir, un conjunto $X$, y un elemento de la fibra de $U$ en él, es decir, un elemento de $X$.
 ? ¿Qué es un morfismo del topos de las gavillas en $X$ al topos que clasifica los grupos? | un grupo | una gavilla de grupos en $X$ | un homomorfismo de grupos | 1 | Es un modelo de la teoría de los grupos en ese topos. | Un morfismo hacia $\E_{\TT}$ es un modelo.
 
-## morita | Dos teorías, un topos | Equivalencia de Morita | V.7
+## morita | Equivalencia de Morita | Equivalencia de Morita | V.7 | Dos teorías, un topos.
 Una teoría habla de conjuntos con tres elementos. Otra habla de torsores de un grupo de seis. No tienen ni un símbolo en común.
 % ordenes | Las tres cosas y sus seis órdenes | Pulsa un orden para empezar ahí y escoge una permutación. | ¿Qué relación hay entre tres cosas y sus órdenes?
 - Tres cosas | Un conjunto con exactamente tres elementos. | Un conjunto con tres cosas. Ninguna es la primera ni la última.

@@ -3,7 +3,7 @@
 # cap-teorias | 19 | Teorías y modelos | Teorías | X | Un lenguaje tiene símbolos, una estructura dice qué significan y una teoría dice qué deben cumplir. Todo eso se puede interpretar en cualquier topos.
 ~ «Un grupo» es una receta: una operación, un neutro, inversos y tres reglas. En los conjuntos salen los grupos de siempre. En las gavillas de un espacio, gavillas de grupos. Este capítulo trata de las recetas y de las cocinas.
 
-## teorias | Un lenguaje y sus reglas | Teorías | V.1 y V.2
+## teorias | Signaturas, fórmulas y teorías | Teorías | V.1 y V.2 | Un lenguaje y sus reglas.
 Para describir una estructura hacen falta dos cosas. Primero, decir de qué se va a hablar. Después, decir qué debe ser cierto.
 % idioma | Una relación y cuatro axiomas | Pulsa una casilla para decidir si $R(x,y)$ se cumple. | ¿Qué reglas cumple una relación?
 - Un lenguaje | Hay un tipo, con cuatro elementos, y un símbolo de relación $R$. | Este lenguaje tiene un solo símbolo, una relación entre dos cosas. Aquí hay cuatro cosas, y todavía nadie está relacionado con nadie.
@@ -36,7 +36,7 @@ El último axioma es una disyunción que puede ser infinita. Se permite, y va a 
 ?? ¿Para qué escribir $\varphi\vdash\psi$, si ya existe la fórmula $\varphi\Rightarrow\psi$? | Porque el símbolo $\vdash$ se usa una sola vez y no forma parte de ninguna fórmula. Así una regla puede decir «para todo» y «si…, entonces…» aunque sus dos fórmulas no usen ni $\forall$ ni $\Rightarrow$. // Casi todo el álgebra se escribe de esa manera. En la lección [19.4](#geometricas) se verá qué se gana.
 ? ¿Cuál secuente dice que $f$ es inyectiva? | $f(x)=f(y)\ent{x,y}x=y$ | $x=y\ent{x,y}f(x)=f(y)$ | $\top\ent{y}\exists x\,(f(x)=y)$ | 0 | El segundo lo cumple cualquier función. El tercero dice que $f$ es suprayectiva. | Si dos elementos van al mismo lugar, ¿qué debe pasar?
 
-## interpretar | Una fórmula escoge una parte | Interpretar | V.1 y V.2
+## interpretar | Estructuras, interpretación y modelos | Interpretar | V.1 y V.2 | Una fórmula escoge una parte.
 En los conjuntos, una fórmula $\varphi(x)$ escoge a los elementos que la cumplen. Es decir, a una parte. Eso sí tiene sentido en cualquier topos.
 % escoge | Dos fórmulas sobre una gráfica | En azul, quienes cumplen la primera. En rosa, la segunda. En verde, el resultado. | ¿Qué escoge una fórmula compuesta?
 - Una estructura | Seis vértices y sus flechas. | Esta estructura es una gráfica de seis vértices. Las fórmulas solo pueden hablar de sus flechas.
@@ -70,7 +70,7 @@ Los grupos internos de la lección [10.3](#limites-topos) son los modelos de la 
 ?? ¿Qué es un modelo en $\pre{\C}$ de una teoría que solo tiene ecuaciones? | Un funtor de $\C\op$ a la categoría de los modelos en los conjuntos. En $\pre{\C}$ los productos se calculan objeto por objeto, así que cada $MA(X)$ tiene las operaciones, y las restricciones las respetan. // Por eso en la lección 3.3 se podía hablar de pregavillas de anillos sin más. Con una disyunción infinita o un «existe» también se calcula objeto por objeto, pero en las gavillas ya no: ahí aparece la palabra «localmente».
 ? ¿Qué subobjeto de $MA\times MA$ es la interpretación de $x=x'$? | todo $MA\times MA$ | la diagonal | el vacío | 1 | Es el igualador de las dos proyecciones, y ese es la diagonal. | ¿Dónde coinciden las dos proyecciones?
 
-## cuantificadores | La sombra y la columna llena | Cuantificadores | V.3
+## cuantificadores | Cuantificadores | Cuantificadores | V.3 | La sombra y la columna llena.
 Una fórmula $\varphi(x,y)$ es una parte de $X\times Y$. Al cuantificar $y$ debe quedar una parte de $X$. Hay dos maneras de bajar.
 % cuantos | Dos maneras de bajar | Pulsa las casillas de $R$ y las de $S$. | ¿Qué queda abajo cuando se cuantifica?
 - Una relación | $R\subseteq X\times Y$. Cada columna es un $x$. | Esta es una relación entre dos conjuntos. Cada columna es un elemento del primero, y cada renglón, uno del segundo.
@@ -103,7 +103,7 @@ Esto permite escribir fórmulas sin preocuparse por el orden en que se sustituye
 ?? ¿Es lo mismo $\forall y\,\neg\varphi$ que $\neg\exists y\,\varphi$? | Sí, en todo topos. $S\subseteq\forall_p(\neg A)$ quiere decir que $p^{-1}S\cap A=\emptyset$. Por Frobenius, eso es $S\cap\exists_pA=\emptyset$, o sea $S\subseteq\neg\exists_pA$. // Pero $\exists y\,\neg\varphi$ puede ser más chico que $\neg\forall y\,\varphi$. Puede ser imposible que todos cumplan $\varphi$ sin que se pueda señalar, ni siquiera localmente, a uno que no la cumpla.
 ? $Y$ no tiene elementos y $R\subseteq X\times Y$. ¿Qué es $\forall y\,R$? | el vacío | todo $X$ | no está definido | 1 | Una columna sin renglones está llena. Y $S\subseteq\forall_pR$ equivale a $p^{-1}S\subseteq R$, que con $Y=\emptyset$ siempre es cierto. | ¿Está llena una columna que no tiene casillas?
 
-## geometricas | Qué fórmulas viajan | Geométricas | V.3 y V.4
+## geometricas | Fórmulas geométricas | Geométricas | V.3 y V.4 | Qué fórmulas viajan.
 Un homomorfismo lleva a cada elemento de $M$ a uno de $N$. Si $x$ cumple una fórmula en $M$, ¿la cumple su imagen en $N$?
 % viaja | Llevar una fórmula de una gráfica a otra | En verde, quienes cumplen la fórmula en cada gráfica. Pulsa un vértice de $M$ para cambiar a dónde va. | ¿Qué fórmulas sobreviven al viaje?
 - Un homomorfismo | Cada flecha de $M$ cae en una flecha de $N$. | Aquí hay dos gráficas y una función entre sus vértices. Cada flecha de la primera cae en una flecha de la segunda.

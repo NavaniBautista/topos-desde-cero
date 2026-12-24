@@ -1,7 +1,7 @@
 # espectro | 3 | El espectro de un anillo | Espectro | S | Un anillo puede verse como las funciones de un espacio. Los puntos de ese espacio son los ideales primos, y sus funciones forman una gavilla. Con espectros pegados se arman los esquemas.
 ~ Un polinomio es una función: se evalúa en puntos. ¿Y un número entero? También. Hay que evaluarlo en los primos.
 
-## primos | Un número es una función | Primos | I.3
+## primos | Ideales primos y espectro | Primos | I.3 | Un número es una función.
 Todos los anillos de este capítulo son conmutativos y tienen 1. El plan es tomar un anillo $A$ y construir un espacio donde sus elementos sean funciones. Empecemos con $\ZZ$.
 % espectroZ | Los enteros, vistos desde los primos | Sobre cada primo $p$ hay $p$ valores posibles, los residuos del 0 al $p-1$. | ¿En qué puntos se anula un número?
 - Cada primo es un punto | Los puntos son $(2)$, $(3)$, $(5)$ y así. También hay uno especial, $(0)$, que no está en ningún lugar fijo. | Pongamos a los números primos en una recta. Cada primo será un punto.
@@ -9,7 +9,7 @@ Todos los anillos de este capítulo son conmutativos y tienen 1. El plan es toma
 - El 12 es una función | En cada primo vale su residuo. Se anula en $(2)$ y en $(3)$, que son los primos que lo dividen. | El número doce toma un valor en cada punto, su residuo. Vale cero en el dos y en el tres, que son justo los primos que lo dividen.
 - Otro número, otra función | El 35 se anula en $(5)$ y en $(7)$. | Si cambiamos el número cambia la función. El treinta y cinco se anula en el cinco y en el siete. Factorizar es buscar ceros.
 + Encuentra un número que se anule en 2, en 5 y en ningún otro primo. | Sus únicos factores primos son 2 y 5.
-@ Ideal primo y espectro. | Un **ideal** $I$ de $A$ es un subgrupo aditivo tal que $af\in I$ para todo $a\in A$ y $f\in I$. Es **primo** si $1\notin I$ y, cada vez que $fg\in I$, se tiene $f\in I$ o $g\in I$. El **espectro**[@7] de $A$ es
+@def I.3.4 | Ideal primo y espectro | Sea $A$ un anillo conmutativo. Un **ideal** $I$ de $A$ es un subgrupo aditivo tal que $af\in I$ para todos los $a\in A$ y $f\in I$. Es **primo** si $1\notin I$ y, cada vez que $fg\in I$, se tiene $f\in I$ o $g\in I$. En otras palabras, si $A/I$ es un dominio. El **espectro**[@7] de $A$ es
 = \Spec A=\{\,p\mid p\text{ es un ideal primo de }A\,\}
 - El valor de $f$ en $p$ | es la clase $f(p)$ de $f$ en el dominio $A/p$, o en su campo de fracciones $\kappa(p)$, el **campo residual**.
 - $f$ se anula en $p$ | cuando $f\in p$.
@@ -21,9 +21,9 @@ La condición de ser primo dice algo muy natural en este idioma: si un producto 
 | $\CC[x]$ | $(0)$ y uno por cada $a\in\CC$, el ideal $(x-a)$. El valor de $f$ ahí es $f(a)$ |
 | $\RR[x]$ | además de $(0)$ y los $(x-a)$, uno por cada pareja de complejos conjugados que no son reales |
 | $A\times B$ | los de $A$ y los de $B$, sin mezclarse |
-@ Proposición. | Sea $A$ un anillo y $f\in A$.
-- $f$ es invertible | si y solo si no se anula en ningún punto.
-- $f$ es nilpotente | es decir, $f^n=0$ para algún $n$, si y solo si se anula en todos los puntos.
+@prop - | Invertibles y nilpotentes | Sea $A$ un anillo conmutativo y $f\in A$.
+- (i) | $f$ es invertible si y solo si no se anula en ningún punto de $\Spec A$.
+- (ii) | $f$ es nilpotente, es decir, $f^n=0$ para algún $n$, si y solo si se anula en todos los puntos.
 @/
 > Demostración
 + Un ideal $I\neq A$ siempre está contenido en un primo.
@@ -40,12 +40,23 @@ Considera los ideales que no tienen ninguna potencia de $f$. El ideal $(0)$ es u
 
 ## zariski | La topología de Zariski | Zariski | I.3
 Los puntos ya están. Faltan los abiertos. Se piden los menos posibles para que tenga sentido la frase «donde $f$ no se anula».
-@ Topología de Zariski. | Los abiertos de $\Spec A$ son las uniones de los **abiertos básicos**
+@def +I.3.4 | Topología de Zariski | Los abiertos de $\Spec A$ son las uniones de los **abiertos básicos**
 = D(f)=\{\,p\mid f\notin p\,\},\qquad f\in A
 Los cerrados son los conjuntos $V(I)=\{\,p\mid I\subseteq p\,\}$, los puntos donde se anulan todos los elementos de $I$.
 @/
-Que esto es una topología se ve en una línea. Como los puntos son primos, $fg$ no se anula justo donde ninguno se anula, y entonces los básicos son cerrados bajo intersección.
-= D(f)\cap D(g)=D(fg),\qquad D(1)=\Spec A,\qquad D(0)=\emptyset
+@prop p25,abiertos-basicos | Abiertos básicos y cerrados | Sean $f,g\in A$.
+- (i) | $D(f)\cap D(g)=D(fg)$, $D(1)=\Spec A$ y $D(0)=\emptyset$. Por eso las uniones de abiertos básicos sí forman una topología.
+- (ii) | Si $Z$ es un cerrado, el ideal más grande que lo define es $I_Z=\bigcap_{p\in Z}p$, y $Z=V(I_Z)$.
+- (iii) | Para cada ideal $I$, la proyección $A\to A/I$ identifica a $\Spec(A/I)$ con el cerrado $V(I)$.
+@/
+> Demostración
++ La primera.
+Como $p$ es primo, $fg\notin p$ si y solo si $f\notin p$ y $g\notin p$. Ningún primo tiene al 1 y todos tienen al 0.
++ La segunda.
+Si $Z=V(I)$, cada $p\in Z$ contiene a $I$, así que $I\subseteq I_Z$. De ahí $V(I_Z)\subseteq V(I)=Z$, y la contención $Z\subseteq V(I_Z)$ es la definición de $I_Z$.
++ La tercera.
+Los ideales de $A/I$ corresponden uno a uno con los de $A$ que contienen a $I$, y los primos a los primos, porque $(A/I)/(p/I)=A/p$. Los abiertos básicos también se corresponden, el de la clase de $f$ con $D(f)\cap V(I)$.
+>/
 Los abiertos ahora son enormes. En $\Spec\ZZ$, un abierto que no es vacío tiene a todos los primos salvo una cantidad finita. ¿Cuántos se necesitan para cubrir?
 % cubrir | Tres abiertos de $\Spec\ZZ$ | $D(n)$ tiene a los primos que **no** dividen a $n$. Los huecos son los que faltan. | ¿Cuándo cubren todo entre los tres?
 - Un abierto | A $D(6)$ le faltan $(2)$ y $(3)$. | Al primer abierto le faltan dos puntos, el dos y el tres, que son los primos que dividen a seis.
@@ -53,34 +64,46 @@ Los abiertos ahora son enormes. En $\Spec\ZZ$, un abierto que no es vacío tiene
 - Tres abiertos | $D(15)$ sí tiene al 2. Ya no falta nadie. | Con el tercero ya no falta nadie. Ningún primo divide a los tres números al mismo tiempo.
 - La prueba | $6+10-15=1$. Si los tres se anularan en un punto, ahí también se anularía el 1. | Y aquí está la prueba, en un renglón. Con esos tres números se puede escribir el uno. Si los tres se anularan en algún punto, el uno también se anularía, y eso no puede ser.
 + Escoge tres abiertos que cubran juntos, pero que ninguna pareja alcance a cubrir. | Cada pareja tiene un factor común y los tres juntos no.
-@ Teorema. | Los abiertos $D(f_i)$ cubren a $\Spec A$ si y solo si el 1 es una combinación de los $f_i$,
+@teo I.3.5 | Cubiertas de un espectro | Sean $f_i\in A$, con $i\in I$. Los abiertos $D(f_i)$ cubren a $\Spec A$ si y solo si el 1 es una combinación de los $f_i$,
 = 1=a_1f_{i_1}+a_2f_{i_2}+\dots+a_nf_{i_n}
-En particular, de toda cubierta de $\Spec A$ se puede sacar una finita.
+En particular, $\Spec A$ es **cuasicompacto**: de toda cubierta por abiertos se puede sacar una finita.
 @/
 > Demostración
-+ Sea $I$ el ideal que generan los $f_i$.
-Un primo $p$ queda fuera de todos los $D(f_i)$ si y solo si contiene a todos los $f_i$, es decir, a $I$. Entonces los $D(f_i)$ cubren si y solo si ningún primo contiene a $I$.
-+ Eso pasa si y solo si $I=A$.
-Si $I\ne A$, está contenido en un primo, por la lección anterior. Si $I=A$, ningún primo lo contiene, porque un primo no tiene al 1.
-+ Y $I=A$ quiere decir que $1\in I$.
-Los elementos de $I$ son las combinaciones finitas de los $f_i$. En la que da el 1 aparecen solo $n$ de ellos, y con esos ya se cubre.
++ Sea $J$ el ideal que generan los $f_i$.
+Un primo $p$ queda fuera de todos los $D(f_i)$ si y solo si contiene a todos los $f_i$, es decir, a $J$. Entonces los $D(f_i)$ cubren si y solo si ningún primo contiene a $J$.
++ Eso pasa si y solo si $J=A$.
+Si $J\ne A$, está contenido en un primo, por la lección anterior. Si $J=A$, ningún primo lo contiene, porque un primo no tiene al 1.
++ Y $J=A$ quiere decir que $1\in J$.
+Los elementos de $J$ son las combinaciones finitas de los $f_i$. En la que da el 1 aparecen solo $n$ de ellos, y con esos ya se cubre.
 + Para una cubierta cualquiera.
 Cada abierto es unión de básicos. De los básicos se escogen finitos que cubran, y por cada uno se escoge un abierto de la cubierta que lo contenga.
 >/
-Fíjate en qué cambió. «Cubrir» era una palabra de geometría, y ahora es una ecuación. Esa ecuación será la que pegue las funciones en la próxima lección.
-@ Proposición. | Un homomorfismo de anillos $\varphi\colon A\to B$ da una función continua $f\colon\Spec B\to\Spec A$, **en sentido contrario**, con $f(q)=\varphi^{-1}(q)$.
+«Cubrir» era una palabra de geometría, y ahora es una ecuación. Esa ecuación será la que pegue las funciones en la próxima lección.
+@prop +I.3.5 | Cerrados irreducibles | Un cerrado $Z$ es **irreducible** si no es vacío y dos abiertos no vacíos de $Z$ siempre se intersectan. Un cerrado $Z$ de $\Spec A$ es irreducible si y solo si el ideal $I_Z$ es primo. En consecuencia, $\Spec A$ es **sobrio**: todo cerrado irreducible es la adherencia de exactamente un punto.
+@/
+> Demostración
++ Si $I_Z$ es primo, $Z$ es irreducible.
+Por la proposición [[abiertos-basicos]], $Z=V(I_Z)$, así que $I_Z$ es un punto de $Z$. Si $D(f)\cap Z$ no es vacío, algún $p\in Z$ no tiene a $f$, y como $I_Z\subseteq p$, tampoco lo tiene $I_Z$. O sea que el punto $I_Z$ está en todos los abiertos no vacíos de $Z$.
++ Si $Z$ es irreducible, $I_Z$ es primo.
+No tiene al 1, porque $Z\neq\emptyset$. Si $f,g\notin I_Z$, los abiertos $D(f)\cap Z$ y $D(g)\cap Z$ no son vacíos. Entonces se intersectan, hay un punto de $Z$ en $D(fg)$, y $fg\notin I_Z$.
++ El punto.
+La adherencia de $\{p\}$ es $V(p)$, el cerrado más chico que lo tiene. Si $Z$ es irreducible, $Z=V(I_Z)$ es la adherencia del punto $I_Z$. Y $V(p)=V(q)$ da $p\subseteq q\subseteq p$, así que no hay otro.
+>/
+@prop +I.3.4 | La función que da un homomorfismo | Un homomorfismo de anillos conmutativos $\varphi\colon A\to B$ da una función continua $f\colon\Spec B\to\Spec A$, **en sentido contrario**, con $f(q)=\varphi^{-1}(q)$. Se cumple $f^{-1}(D(a))=D(\varphi(a))$ para todo $a\in A$, y $f^{-1}(V(I))=V(\varphi(I)B)$ para todo ideal $I$.
 @/
 > Demostración
 + $\varphi^{-1}(q)$ es primo.
 No tiene al 1, porque $\varphi(1)=1\notin q$. Si $gh\in\varphi^{-1}(q)$, entonces $\varphi(g)\varphi(h)\in q$, y alguno de los dos está en $q$.
 + $f$ es continua.
 $q\in f^{-1}(D(a))$ si y solo si $a\notin\varphi^{-1}(q)$, si y solo si $\varphi(a)\notin q$. Entonces $f^{-1}(D(a))=D(\varphi(a))$.
++ Los cerrados.
+$q\in f^{-1}(V(I))$ si y solo si $I\subseteq\varphi^{-1}(q)$, si y solo si $\varphi(I)\subseteq q$, y eso es que $q$ contenga al ideal que genera $\varphi(I)$.
 >/
 !! No es un espacio como los de siempre | El punto $(0)$ de $\Spec\ZZ$ está en todos los abiertos que no son vacíos, porque un entero distinto de cero no pertenece a $(0)$. Se le llama **punto genérico**. Dos abiertos no vacíos siempre se encuentran, y no hay manera de separar puntos.
 ?? ¿Cuál es el orden de Alexandrov (lección [2.1](#abiertos)) en $\Spec A$? | $p\le q$ si todo abierto que tiene a $p$ tiene a $q$, es decir, si $f\notin p$ implica $f\notin q$. Eso es $q\subseteq p$. // Los ideales máximos quedan hasta abajo y son los puntos cerrados. Los primos más chicos quedan arriba y están en más abiertos. En $\Spec\ZZ$, el $(0)$ está arriba de todos.
 ? ¿Cuál de estas parejas cubre a $\Spec\ZZ$? | $D(6)$ y $D(15)$ | $D(4)$ y $D(9)$ | $D(2)$ y $D(14)$ | 1 | $\mcd(4,9)=1$, y en efecto $1=9-2\cdot4$. En las otras hay un primo que divide a los dos, el 3 y el 2. | Busca la pareja sin divisores primos en común.
 
-## estructural | La gavilla de las funciones | La gavilla estructural | I.4
+## estructural | Localización y gavilla estructural | La gavilla estructural | I.4 | La gavilla de las funciones.
 Donde $f$ no se anula debería poderse dividir entre $f$. Entonces las funciones en $D(f)$ tendrían que ser las fracciones con potencias de $f$ abajo.
 % fraccion | Una fracción es una función con polos | La fracción $\tfrac{n}{d}$ vale $n\cdot d^{-1}$ en $\ZZ/p$, cuando $d$ tiene inverso ahí. | ¿En qué abierto está definida una fracción?
 - Los polos | $\tfrac76$ no tiene valor en $(2)$ ni en $(3)$, porque ahí el 6 es cero. | Tomemos siete sextos. En el dos y en el tres habría que dividir entre cero, así que ahí la función tiene polos.
@@ -88,40 +111,65 @@ Donde $f$ no se anula debería poderse dividir entre $f$. Entonces las funciones
 - Escrita de otro modo | $\tfrac{10}{4}$ tiene un 4 abajo, pero es $\tfrac52$. Solo tiene polo en $(2)$. | Lo que importa es la función, no cómo se escribe. Esta fracción se puede simplificar, y solo tiene un polo.
 - Sin polos es un entero | $\tfrac{12}{4}$ está definida en todas partes. Es el 3. | Y esta no tiene ningún polo. Está definida en todas partes, y resulta ser un entero. Eso no es casualidad, es el teorema de esta lección.
 + Encuentra una fracción que no sea entera, que esté definida en 2 y en 3, y que se anule en 5. | Arriba lleva un 5 y abajo solo primos que no son 2, 3 ni 5.
-@ Localización. | Sea $f\in A$. El anillo $A[\tfrac1f]$ está formado por las fracciones $\tfrac{a}{f^n}$, con
+@def - | Localización | Sea $A$ un anillo conmutativo y $f\in A$. El anillo $A[\tfrac1f]$ está formado por las fracciones $\tfrac{a}{f^n}$, con
 = \frac{a}{f^n}=\frac{b}{f^m}\iff f^k(f^ma-f^nb)=0\text{ para algún }k
 Para un primo $p$, el anillo $A_p$ se hace igual, y abajo se permite cualquier elemento que no esté en $p$. $A_p$ es un **anillo local**[@6], es decir, tiene un solo ideal máximo, el de las fracciones que se anulan en $p$.
+Si $M$ es un $A$-módulo, el módulo $M[\tfrac1f]$ sobre $A[\tfrac1f]$ se hace igual, con fracciones $\tfrac{m}{f^n}$ donde $m\in M$.
 @/
-Los primos de $A[\tfrac1f]$ son los primos $p$ de $A$ que no tienen a $f$. A cada $p$ le toca el ideal de las fracciones con numerador en $p$. O sea que $\Spec A[\tfrac1f]=D(f)$. De ahí sale algo útil. Si $D(g)\subseteq D(f)$, entonces $f$ no se anula en ningún punto de $\Spec A[\tfrac1g]$ y es invertible en ese anillo. Hay entonces una función de restricción $A[\tfrac1f]\to A[\tfrac1g]$, y $A[\tfrac1f]$ depende solo del abierto $D(f)$ y no de $f$.
-@ Teorema. | Si $\Spec A=\bigcup_iD(f_i)$, este diagrama es un igualador.
-= A\longrightarrow\prod_iA[\tfrac1{f_i}]\rightrightarrows\prod_{i,j}A[\tfrac1{f_if_j}]
+@prop +I.3.5 | El espectro de una localización | El homomorfismo $A\to A[\tfrac1f]$ identifica a $\Spec A[\tfrac1f]$ con el abierto $D(f)$ de $\Spec A$.
+@/
+> Demostración
++ A cada primo de $A[\tfrac1f]$ le toca un punto de $D(f)$.
+Si $q$ es un primo de $A[\tfrac1f]$, su imagen inversa $p$ en $A$ es prima y no tiene a $f$, porque $f$ es invertible en $A[\tfrac1f]$.
++ Y a cada punto de $D(f)$, un primo.
+Sea $p\in D(f)$ y sea $q$ el conjunto de las fracciones $\tfrac{a}{f^n}$ con $a\in p$. No importa cómo se escriba la fracción: si $f^k(f^ma-f^nb)=0$ y $a\in p$, entonces $f^{k+n}b\in p$, y como $f\notin p$, $b\in p$. Es un ideal, no tiene al 1 y es primo, porque $p$ lo es.
++ Son inversas y respetan los abiertos.
+$\tfrac a1\in q$ si y solo si $a\in p$, y $\tfrac{a}{f^n}\in q$ si y solo si $\tfrac a1\in q$. El abierto donde no se anula $\tfrac{a}{f^n}$ corresponde a $D(a)\cap D(f)$.
+>/
+@lema I.4.6 | Propiedades de la localización | Sea $f\in A$.
+- (i) | Un homomorfismo de anillos conmutativos $u\colon A\to B$ se factoriza por $A\to A[\tfrac1f]$ si y solo si $u(f)$ es invertible en $B$. En ese caso se factoriza de una sola manera.
+- (ii) | Para todo $A$-módulo $M$, multiplicar da un isomorfismo $A[\tfrac1f]\otimes_AM\cong M[\tfrac1f]$.
+@/
+> Demostración
++ La factorización.
+Si $u(f)$ es invertible, $\tfrac{a}{f^n}\mapsto u(a)u(f)^{-n}$ está bien definida, porque de $f^k(f^ma-f^nb)=0$ se puede cancelar $u(f)^k$ en $B$. Es un homomorfismo, y es el único, porque $\tfrac1f$ tiene que ir al inverso de $u(f)$. Al revés, $f$ es invertible en $A[\tfrac1f]$, y entonces lo es su imagen en $B$.
++ El producto tensorial.
+La inversa de $\tfrac a{f^n}\otimes m\mapsto\tfrac{am}{f^n}$ manda $\tfrac m{f^n}$ a $\tfrac1{f^n}\otimes m$. Está bien definida. Si $f^k(f^{l}m-f^nm')=0$, entonces
+= \tfrac1{f^n}\otimes m=\tfrac1{f^{n+l+k}}\otimes f^{k+l}m=\tfrac1{f^{n+l+k}}\otimes f^{k+n}m'=\tfrac1{f^l}\otimes m'
+>/
+De la primera parte sale algo útil. Si $D(g)\subseteq D(f)$, entonces $f$ no se anula en ningún punto de $\Spec A[\tfrac1g]$ y es invertible en ese anillo. Hay entonces una única función de restricción $A[\tfrac1f]\to A[\tfrac1g]$ que respeta a $A$, y $A[\tfrac1f]$ depende solo del abierto $D(f)$ y no de $f$.
+@teo +I.4.6 | Los elementos de un módulo se pegan | Sea $M$ un $A$-módulo. Si $\Spec A=\bigcup_iD(f_i)$, este diagrama es un igualador.
+= M\longrightarrow\prod_iM[\tfrac1{f_i}]\rightrightarrows\prod_{i,j}M[\tfrac1{f_if_j}]
+En particular, con $M=A$, los elementos de $A$ son las familias de fracciones $s_i\in A[\tfrac1{f_i}]$ que coinciden de dos en dos.
 @/
 > Demostración
 + Primero con una cubierta finita, $f_1,\dots,f_r$.
-Para cualquier $n$ se tiene $D(f_i^n)=D(f_i)$, así que las potencias $f_1^n,\dots,f_r^n$ también cubren y con ellas se puede escribir el 1.
+Para cualquier $n$ se tiene $D(f_i^n)=D(f_i)$, así que las potencias $f_1^n,\dots,f_r^n$ también cubren. Por el teorema [[I.3.5]], con ellas se puede escribir el 1.
 + Unicidad.
-Sea $a\in A$ que vale 0 en cada $A[\tfrac1{f_i}]$. Hay un $n$, el mismo para todos, con $f_i^na=0$. Escribe $1=\sum_ib_if_i^n$. Entonces $a=\sum_ib_if_i^na=0$.
+Sea $m\in M$ que vale 0 en cada $M[\tfrac1{f_i}]$. Hay un $n$, el mismo para todos, con $f_i^nm=0$. Escribe $1=\sum_ib_if_i^n$. Entonces $m=\sum_ib_if_i^nm=0$.
 + Existencia: poner las fracciones en forma cómoda.
-Sean $s_i=\tfrac{a_i}{f_i^n}$, con el mismo $n$, que coinciden de dos en dos. Hay un $m$ común con
-= (f_if_j)^m(f_j^na_i-f_i^na_j)=0
-Sean $g_i=f_i^{n+m}$ y $c_i=f_i^ma_i$. Entonces $s_i=\tfrac{c_i}{g_i}$, y la igualdad anterior dice, sin más,
+Sean $s_i=\tfrac{m_i}{f_i^n}$, con el mismo $n$, que coinciden de dos en dos. Hay un $k$ común con
+= (f_if_j)^k(f_j^nm_i-f_i^nm_j)=0
+Sean $g_i=f_i^{n+k}\in A$ y $c_i=f_i^km_i\in M$. Entonces $s_i=\tfrac{c_i}{g_i}$, y la igualdad anterior dice
 = g_jc_i=g_ic_j
 + Existencia: pegar con la ecuación de la cubierta.
-Los $g_i$ también cubren. Escribe $1=\sum_jb_jg_j$ y define $a=\sum_jb_jc_j$. Entonces
-= g_ia=\sum_jb_jg_ic_j=\sum_jb_jg_jc_i=c_i
-Por lo tanto $a=\tfrac{c_i}{g_i}=s_i$ en cada $A[\tfrac1{f_i}]$.
+Los $g_i$ también cubren. Escribe $1=\sum_jb_jg_j$ y define $m=\sum_jb_jc_j$. Entonces
+= g_im=\sum_jb_jg_ic_j=\sum_jb_jg_jc_i=c_i
+Por lo tanto $m=\tfrac{c_i}{g_i}=s_i$ en cada $M[\tfrac1{f_i}]$.
 + Con una cubierta infinita.
-Se escoge una parte finita que cubra, y sale $a$. Para cualquier otro índice $i$, los elementos $a$ y $s_i$ coinciden en cada $D(f_i)\cap D(f_j)$ con $j$ en la parte finita. Esos abiertos cubren a $D(f_i)=\Spec A[\tfrac1{f_i}]$, y por la unicidad aplicada a ese anillo, $a=s_i$.
+Se escoge una parte finita que cubra, y sale $m$. Para cualquier otro índice $i$, los elementos $m$ y $s_i$ coinciden en cada $D(f_i)\cap D(f_j)$ con $j$ en la parte finita. Esos abiertos cubren a $D(f_i)=\Spec A[\tfrac1{f_i}]$, y por la unicidad aplicada a ese anillo, $m=s_i$.
 >/
-El teorema se puede aplicar a $A[\tfrac1f]$ en lugar de $A$, así que $D(f)\mapsto A[\tfrac1f]$ cumple la condición de gavilla con cubiertas de abiertos básicos. Eso alcanza.
-@ La gavilla estructural. | Existe una única gavilla de anillos $\Oc$ en $\Spec A$ con $\Oc(D(f))=A[\tfrac1f]$ y las restricciones de antes. En particular $\Oc(\Spec A)=A$, y el tallo en $p$ es $\Oc_p=A_p$. Se le llama **gavilla estructural**[@6,7].
+El teorema se puede aplicar a $A[\tfrac1f]$ en lugar de $A$. Entonces $D(f)\mapsto M[\tfrac1f]$ cumple la condición de gavilla con cubiertas de abiertos básicos, y eso alcanza.
+@def I.4.7 | Gavilla estructural y esquema afín | Sea $A$ un anillo conmutativo. Hay una única gavilla de anillos $\Oc$ en $\Spec A$ con $\Oc(D(f))=A[\tfrac1f]$ para todo $f\in A$ y las restricciones de antes. Es la **gavilla estructural**[@6,7]. En particular $\Oc(\Spec A)=A$, y el tallo en $p$ es $\Oc_p=A_p$. El espacio $\Spec A$ con esa gavilla es el **esquema afín** de $A$.
 @/
 En un abierto $U$ cualquiera, una sección de $\Oc$ es una familia compatible, un elemento de $A[\tfrac1f]$ por cada $D(f)\subseteq U$. Que una gavilla quede decidida por sus valores en una base es un hecho general. Lo demostraremos en la lección [10.2](#comparacion).
 El tallo se calcula con fracciones. Un germen en $p$ es una fracción $\tfrac{a}{f^n}$ con $f\notin p$, y dos dan el mismo germen si son iguales al dividir entre algún otro elemento que no está en $p$. Eso es $A_p$.
-?? En la demostración, la ecuación $1=\sum b_jg_j$ sirvió para fabricar $a$. ¿A qué se parece en geometría? | A una partición de la unidad. En una variedad se escogen funciones $\rho_j$ que suman 1, cada una apagada fuera de su abierto, y se pega $\sum\rho_js_j$. Aquí $b_jg_j$ hace de $\rho_j$ y es cero en los puntos donde se anula $f_j$. // La diferencia es que en la topología de Zariski no existen funciones que se apaguen en un abierto. La cuenta funciona porque las piezas ya coincidían.
+@def I.4.8 | La gavilla de un módulo | Sea $M$ un $A$-módulo. Hay una única gavilla $\widetilde M$ de módulos sobre $\Oc$ con $\widetilde M(D(f))=M[\tfrac1f]$ para todo $f\in A$. Las gavillas de módulos que se obtienen así son las **cuasicoherentes**. Si $M$ es de presentación finita, $\widetilde M$ es **coherente**. Un homomorfismo $M\to N$ da un morfismo $\widetilde M\to\widetilde N$, y en las secciones sobre $\Spec A$ se recupera $M\to N$.
+@/
+?? En la demostración, la ecuación $1=\sum b_jg_j$ sirvió para fabricar $m$. ¿A qué se parece en geometría? | A una partición de la unidad. En una variedad se escogen funciones $\rho_j$ que suman 1, cada una apagada fuera de su abierto, y se pega $\sum\rho_js_j$. Aquí $b_jg_j$ hace de $\rho_j$ y es cero en los puntos donde se anula $f_j$. // La diferencia es que en la topología de Zariski no existen funciones que se apaguen en un abierto. La cuenta funciona porque las piezas ya coincidían.
 ? ¿Cuál de estas fracciones **no** es una sección de $\Oc$ en el abierto $D(6)$ de $\Spec\ZZ$? | $\tfrac5{12}$ | $\tfrac19$ | $\tfrac1{10}$ | 2 | Las secciones en $D(6)$ son las de $\ZZ[\tfrac16]$, con abajo solo factores 2 y 3. $\tfrac1{10}$ tiene polo en $(5)$, que sí está en $D(6)$. | ¿Qué polos se permiten en $D(6)$?
 
-## esquemas | Pegar espectros | Esquemas | I.4
+## esquemas | Esquemas | Esquemas | I.4 y I.5 | Pegar espectros.
 Una esfera se cubre con pedazos de plano. Un esquema se cubre con espectros. La receta es la misma: pedazos conocidos y una regla que dice qué puntos de uno son los de otro.
 % dosRectas | Dos rectas y dos maneras de pegarlas | Se pegan todos los puntos menos los dos ceros. Lo que cambia es la regla. | ¿Qué sale de pegar dos rectas?
 - Dos rectas | Cada una tiene su coordenada, $\X x$ y $\Y y$. | Tenemos dos rectas, cada una con su propia coordenada.
@@ -129,24 +177,58 @@ Una esfera se cubre con pedazos de plano. Un esquema se cubre con espectros. La 
 - Pegar al revés | Con $y=\tfrac1x$, lo que está lejos en una está cerca del cero en la otra. La recta se cierra. | Ahora peguemos cada número con su inverso. Lo que se va al infinito en una recta llega al cero de la otra, y todo se cierra en un círculo.
 - El punto que faltaba | El cero de una es el infinito de la otra. Es la **recta proyectiva**. | El cero de la primera recta es el infinito de la segunda. Cada una ve un punto que la otra no alcanza. Así es la recta proyectiva.
 + Con $y=1/x$, encuentra el punto $x$ que es el $\tfrac14$ de la otra recta. | $1/4=1/x$ da $x=4$.
-@ Esquema. | Un **espacio localmente anillado**[@7] es un espacio $X$ con una gavilla de anillos $\Oc_X$ cuyos tallos son anillos locales. Es un **esquema afín** si es isomorfo a algún $\Spec A$ con su gavilla estructural. Es un **esquema** si está cubierto por abiertos que son esquemas afines.
-- Un morfismo | $f\colon X\to Y$ es una función continua con un homomorfismo $\Oc_Y(V)\to\Oc_X(f^{-1}(V))$ por cada abierto $V$, compatible con las restricciones, y tal que una función que se anula en $f(x)$, al componerla, **se anula en $x$**.
+@def I.5.7 | Espacio anillado | Un **espacio anillado** es una pareja $(X,\Oc_X)$ formada por un espacio y una gavilla de anillos en él, su **gavilla estructural**.
+- (i) | Un **morfismo** $(X,\Oc_X)\to(Y,\Oc_Y)$ es una función continua $f\colon X\to Y$ junto con un morfismo de gavillas de anillos $\Oc_Y\to f_*\Oc_X$. O sea, un homomorfismo $\Oc_Y(V)\to\Oc_X(f^{-1}(V))$ por cada abierto $V$ de $Y$, compatibles con las restricciones.
+- (ii) | La composición de $f$ con otro morfismo $g\colon Y\to Z$ es $g\circ f$ con $\Oc_Z\to g_*\Oc_Y\to g_*f_*\Oc_X$. Los espacios anillados forman una categoría.
 @/
-Con el mismo molde salen otras geometrías. Una variedad diferenciable es un espacio con gavilla de anillos cubierto por copias de abiertos de $\RR^n$ con sus funciones suaves. Lo que cambia es la lista de los modelos permitidos.
-@ Teorema. | Los morfismos de esquemas $\Spec B\to\Spec A$ corresponden uno a uno con los homomorfismos de anillos $A\to B$.
+@def I.4.9 | Esquema | Un **esquema** es un espacio anillado cubierto por abiertos $U_i$ que, con la restricción de la gavilla estructural, son isomorfos a esquemas afines $\Spec A_i$.
+@/
+@def I.5.11 | Morfismo de esquemas | Un homomorfismo de anillos conmutativos $u\colon A\to B$ da un morfismo de espacios anillados $\Spec B\to\Spec A$. En los puntos manda $q$ a $u^{-1}(q)$, y en cada $D(a)$ es el homomorfismo $A[\tfrac1a]\to B[\tfrac1{u(a)}]$ que extiende a $u$. Un **morfismo de esquemas** $f\colon X\to Y$ es un morfismo de espacios anillados que cerca de cada punto es de esa forma. Es decir, cada $x\in X$ tiene un abierto afín $U$, y su imagen un abierto afín $V\supseteq f(U)$, tales que $U\to V$ viene de un homomorfismo de anillos.
+@/
+Hay otra manera de decirlo que no menciona abiertos afines. Los tallos de un esquema son anillos locales. Un espacio anillado así se llama **localmente anillado**[@7], y en él tiene sentido decir que una función definida cerca de $x$ **se anula en $x$**: cuando su germen está en el ideal máximo del tallo.
+@prop p49 | Los morfismos de esquemas son los locales | Sea $f\colon X\to Y$ un morfismo de espacios anillados entre dos esquemas. Es un morfismo de esquemas si y solo si es **local**: cada vez que una función de $Y$ se anula en $f(x)$, su imagen se anula en $x$.
 @/
 > Demostración
-+ De un homomorfismo a un morfismo.
-Dado $\varphi\colon A\to B$, la función $f(q)=\varphi^{-1}(q)$ es continua y $f^{-1}(D(a))=D(\varphi(a))$. En ese abierto se usa $A[\tfrac1a]\to B[\tfrac1{\varphi(a)}]$, que manda $\tfrac{c}{a^n}$ a $\tfrac{\varphi(c)}{\varphi(a)^n}$. Son compatibles, y dan el morfismo de gavillas. Si $c$ se anula en $f(q)$, es decir $\varphi(c)\in q$, entonces $\varphi(c)$ se anula en $q$.
-+ De un morfismo a un homomorfismo.
-Las secciones globales dan $\varphi\colon A=\Oc(\Spec A)\to\Oc(\Spec B)=B$. Hay que ver que $\varphi$ recupera todo el morfismo.
-+ Recupera la función entre puntos.
-Sea $q\in\Spec B$. Si $a\in A$ se anula en $f(q)$, entonces $\varphi(a)$ se anula en $q$, por la definición de morfismo. Si $a$ no se anula en $f(q)$, es invertible en el tallo $A_{f(q)}$, y su imagen $\varphi(a)$ es invertible en $B_q$, así que no se anula en $q$. Juntas, dicen que $f(q)=\varphi^{-1}(q)$.
-+ Recupera la gavilla.
-En $D(a)$, el homomorfismo $A[\tfrac1a]\to B[\tfrac1{\varphi(a)}]$ tiene que extender a $\varphi$, y solo hay una manera, porque $\tfrac1a$ tiene que ir al inverso de $\varphi(a)$. Los $D(a)$ son una base, así que no queda nada por decidir.
++ Los que vienen de un homomorfismo son locales.
+Sea $u\colon A\to B$ y $q\in\Spec B$. La función $\tfrac{c}{a^n}$ se anula en $f(q)=u^{-1}(q)$ cuando $u(c)\in q$, y eso es que $\tfrac{u(c)}{u(a)^n}$ se anule en $q$. Como ser local se revisa en cada punto, todo morfismo de esquemas es local.
++ Si es local, viene de homomorfismos cerca de cada punto.
+Sea $V\cong\Spec A$ un abierto afín que tiene a $f(x)$. Los abiertos afines de $X$ forman una base, porque los $D(b)$ de cada pedazo son afines. Se puede escoger uno, $U\cong\Spec B$, con $x\in U\subseteq f^{-1}(V)$. La restricción $U\to V$ es local, y falta ver que viene de $u\colon A=\Oc(V)\to\Oc(U)=B$.
++ En los puntos.
+Sea $q\in\Spec B$. Si $a\in A$ se anula en $f(q)$, entonces $u(a)$ se anula en $q$, por ser local. Si $a$ no se anula en $f(q)$, es invertible en el tallo $A_{f(q)}$, y su imagen $u(a)$ es invertible en $B_q$, así que no se anula en $q$. Juntas dicen que $f(q)=u^{-1}(q)$.
++ En la gavilla.
+En $D(a)$, el homomorfismo $A[\tfrac1a]\to B[\tfrac1{u(a)}]$ tiene que extender a $u$, y por el lema [[I.4.6]] solo hay una manera. Los $D(a)$ son una base, así que no queda nada por decidir.
 >/
-Lo mismo funciona si en lugar de $\Spec B$ se pone cualquier esquema $X$. Se define en cada pedazo afín y se pega.
+@teo I.5.12 | Morfismos hacia un esquema afín | Sea $X$ un esquema y $A$ un anillo conmutativo.
+- (i) | Dar un morfismo de esquemas $X\to\Spec A$ es lo mismo que dar un homomorfismo de anillos $A\to\Oc_X(X)$.
 = \Hom(X,\Spec A)\cong\Hom(A,\Oc_X(X))
-Por ejemplo, $\Spec\ZZ[x]$ es la recta $\Af^1$, y un homomorfismo $\ZZ[x]\to B$ es lo mismo que un elemento de $B$. Las flechas hacia $\Af^1$ son las funciones. Un esquema queda descrito por las flechas que recibe, y eso es lo que estudia el siguiente capítulo.
+- (ii) | En particular, dar un morfismo $\Spec B\to\Spec A$ es lo mismo que dar un homomorfismo $A\to B$. Los esquemas afines son una subcategoría plena de los esquemas, y esa subcategoría es la opuesta a la de los anillos conmutativos.
+@/
+> Demostración
++ El caso afín.
+Un homomorfismo $u\colon A\to B$ da un morfismo por la definición [[I.5.11]], y en las secciones sobre $\Spec A$ se recupera $u$. Al revés, un morfismo $\Spec B\to\Spec A$ es local, y en la demostración anterior se vio que un morfismo local entre esquemas afines es el que viene de su homomorfismo $A\to B$ en las secciones globales.
++ De un homomorfismo a un morfismo, en general.
+Sea $\varphi\colon A\to\Oc_X(X)$. Para cada abierto afín $U$ de $X$, la composición $A\to\Oc_X(X)\to\Oc_X(U)$ da un morfismo $U\to\Spec A$. Si $W$ es un abierto afín contenido en $U\cap U'$, los dos morfismos coinciden en $W$, porque los dos vienen de $A\to\Oc_X(W)$. Entonces se pegan en un morfismo $X\to\Spec A$.
++ Es biyección.
+Las secciones globales del morfismo pegado se restringen en cada $U$ a las de $A\to\Oc_X(U)$, así que dan $\varphi$. Y dos morfismos con el mismo $\varphi$ coinciden en cada abierto afín, por el primer paso.
+>/
+### Categorías geométricas
+Las variedades y los esquemas se definen con el mismo molde: espacios anillados que cerca de cada punto se parecen a un modelo. Lo que cambia es la lista de los modelos permitidos.
+@def I.5.8 | Subcategoría geométrica | Sea $\G$ una subcategoría, no necesariamente plena, de la de los espacios anillados. Es **geométrica** si
+- (i) | para cada $(X,\Oc_X)$ en $\G$ y cada abierto $U$ de $X$, el espacio anillado $(U,\Oc_X|_U)$ y la inclusión $U\hookrightarrow X$ están en $\G$. A esas inclusiones se les llama **inmersiones abiertas**.
+- (ii) | un espacio anillado cubierto por abiertos que están en $\G$ está en $\G$.
+- (iii) | un morfismo $X\to Y$ entre objetos de $\G$ está en $\G$ si lo están sus restricciones a los abiertos de una cubierta de $X$.
+- (iv) | si $V$ es un abierto de $Y$, un morfismo $X\to V$ está en $\G$ siempre que la composición $X\to V\hookrightarrow Y$ esté en $\G$.
+@/
+@def I.5.9,I.5.10 | Morfismos de variedades | Un **morfismo** entre dos variedades diferenciables de clase $C^k$, o entre dos variedades analíticas, es un morfismo de espacios anillados $f\colon X\to Y$ en el que cada $\Oc_Y(V)\to\Oc_X(f^{-1}(V))$ es $g\mapsto g\circ f$. Es lo mismo que una función continua $f$ tal que $g\circ f$ es de clase $C^k$, u holomorfa, cada vez que $g$ lo es.
+@/
+@prop p47 | Las tres geometrías | Las variedades diferenciables de clase $C^k$, las variedades analíticas y los esquemas forman subcategorías geométricas. Los esquemas afines no.
+@/
+> Demostración
++ Las tres cumplen las cuatro condiciones.
+Ser una variedad, ser un esquema y ser morfismo de cualquiera de los tres tipos se definieron pidiendo algo alrededor de cada punto. Eso da (ii), (iii) y (iv). Para (i), un abierto de una variedad está cubierto por pedazos de sus cartas, y un abierto de un esquema por los $D(a)$ que contiene.
++ El plano sin el origen no es afín.
+Sea $k$ un campo y $U=D(x)\cup D(y)$ en $\Spec k[x,y]$. Una función en $U$ es una fracción de $k[x,y]$ con potencias de $x$ abajo que también se escribe con potencias de $y$ abajo. Como $x$ y $y$ no tienen factores en común, es un polinomio, así que $\Oc(U)=k[x,y]$. Si $U$ fuera afín, por el teorema [[I.5.12]] la inclusión $U\to\Spec k[x,y]$ sería un isomorfismo, porque corresponde a la identidad de $k[x,y]$. Pero le falta un punto, el ideal $(x,y)$.
+>/
+Un esquema queda descrito por las flechas que recibe. Por ejemplo, $\Spec\ZZ[x]$ es la recta $\Af^1$, y un homomorfismo $\ZZ[x]\to B$ es lo mismo que un elemento de $B$. Las flechas hacia $\Af^1$ son las funciones. Eso es lo que estudia el siguiente capítulo.
 ?? ¿La recta con dos orígenes es un esquema? ¿Es afín? | Es un esquema, porque está cubierta por dos rectas, que son afines. No es afín. Una función en ella es una pareja de polinomios que coinciden fuera del origen, y entonces son el mismo polinomio. Sus funciones globales son $k[x]$. // Si fuera afín sería $\Spec k[x]$, que tiene un solo origen. Los dos orígenes son puntos distintos que ninguna función distingue.
 ? En la recta proyectiva sobre un campo $k$, ¿cuáles son las funciones definidas en todos lados? | los polinomios | las fracciones de polinomios | solo las constantes | 2 | Una función así es un polinomio $p(x)$ en una recta y un polinomio $q(y)$ en la otra, con $p(x)=q(\tfrac1x)$. Del lado izquierdo solo hay potencias positivas de $x$ y del derecho, negativas. Lo único en común son las constantes. | Escribe la función como polinomio en $x$ y también como polinomio en $\tfrac1x$.

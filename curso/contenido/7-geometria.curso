@@ -1,7 +1,7 @@
 # cap-geometria | 7 | Los sitios de la geometría | Sitios | P | En geometría algebraica los abiertos de Zariski son demasiado grandes. La salida no es buscar abiertos más chicos, sino permitir que cubran otras flechas. De ahí salen la topología étale y las demás.
 ~ La raíz cuadrada de $z$ no se puede escoger de manera continua en todo el plano sin el cero. Con pedazos chicos sí se puede. Pero en la topología de Zariski no hay pedazos chicos. ¿Entonces?
 
-## sitio-geometrico | Cubrir con flechas | Clases de flechas | II.3
+## sitio-geometrico | Clases geométricas de flechas | Clases de flechas | II.3 | Cubrir con flechas.
 En los espacios se cubre con inclusiones de abiertos. También se podría cubrir con otras flechas, siempre que se porten bien en un punto: una cubierta se tiene que poder **jalar**.
 % jalarCubierta | Jalar una cubierta | $Y$ está en vertical, cubierto por $U_1$ y $U_2$. La curva es una función $\R h\colon Y'\to Y$. | Si $U_1$ y $U_2$ cubren a $Y$, ¿qué cubren sus imágenes inversas?
 - Una cubierta | $U_1$ y $U_2$ cubren a $Y$ y se enciman en una franja. | Aquí está el espacio, parado. Lo cubren dos abiertos que se enciman un poco.
@@ -66,7 +66,7 @@ No lo demostraremos, pero ya conoces los dos ingredientes. La correspondencia de
 ?? ¿Qué es un punto en la topología étale de $\Spec k$? | Uno esperaría que fuera $\Spec k$, pero todavía se puede cubrir con extensiones. Se vuelve indivisible hasta que no hay más extensiones separables, en $\Spec k_s$. // Un punto es entonces $\Spec k_s\to\Spec k$, y mover ese punto sobre sí mismo es un elemento del grupo de Galois. El tallo de una gavilla ahí es un conjunto donde el grupo actúa.
 ? ¿Cuál de estas extensiones de $\ZZ[\tfrac12]$ es étale? | $\ZZ[\tfrac12][x]/(x^2-3)$ | $\ZZ[\tfrac12][x]/(x^2+1)$ | $\ZZ[\tfrac12][x]/(x^2)$ | 1 | La derivada es $2x$. El 2 es invertible, y en la segunda $x\cdot(-x)=1$, así que $x$ también. En la primera $x^2=3$, y $x$ se anula en el punto $(3)$. | ¿En cuál es invertible $2x$?
 
-## planos | Planos, y descender | Planos | II.3
+## planos | Planitud y descenso | Planos | II.3
 ¿Qué tan grande puede ser una cubierta y seguir sirviendo? La condición que hace falta se llama ser *plano*, y se entiende mejor viendo qué pasa cuando falla.
 % saltos | La altura de un módulo | En cada primo $p$, la dimensión de $M/pM$. En $(0)$, la de $M\otimes\QQ$. | ¿Cuándo tiene un módulo la misma altura en todos lados?
 - Un módulo libre | $\ZZ^2$ tiene dimensión 2 en todos los puntos. | Un módulo tiene una altura en cada primo, que es su dimensión cuando se hace cero ese primo. Con dos copias de los enteros la altura es dos en todas partes.
@@ -109,7 +109,7 @@ Los nombres vienen del francés, *fidèlement plat* con *présentation finie* o 
 ?? ¿Por qué la figura mide la dimensión en cada punto? ¿Ser plano es no tener saltos? | Para módulos finitamente generados sobre $\ZZ$, sí. Un módulo así es $\ZZ^r$ más una parte de torsión. Sin torsión es libre, y es plano y parejo. Con torsión $\ZZ/m$, multiplicar por $m$ es inyectiva en $\ZZ$ y deja de serlo al tensorizar, así que no es plano. // Sin la hipótesis de generación finita falla. $\QQ$ es plano, su dimensión es 1 en $(0)$ y 0 en todos los primos.
 ? $\ZZ\to\QQ$ es plano. ¿Es fielmente plano? | sí | no, porque $\ZZ/2\otimes\QQ=0$ | no, porque no es inyectivo | 1 | $\QQ$ no ve la torsión. En geometría, $\Spec\QQ\to\Spec\ZZ$ solo llega al punto $(0)$ y no cubre. | Busca un módulo distinto de cero que desaparezca al tensorizar.
 
-## diferenciales | Direcciones sin límites | Diferenciales | II.3
+## diferenciales | Diferenciales | Diferenciales | II.3 | Direcciones sin límites.
 Una derivada se define con un límite, y en un anillo cualquiera no hay límites. Hay un truco viejo que sí funciona: tomar un $\varepsilon$ tan chico que $\varepsilon^2=0$.
 % tangente | Moverse un poquito | $f$ se anula en la curva. Se evalúa en $p+\varepsilon v$, con $\varepsilon^2=0$. | ¿En qué direcciones se puede mover uno sin salirse de la curva?
 - Un punto de la curva | En $\P p$ la ecuación vale 0. | Tenemos una curva y un punto en ella. Ahí la ecuación vale cero.

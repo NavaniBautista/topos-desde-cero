@@ -1,7 +1,7 @@
 # yoneda | 4 | Categorías y Yoneda | Yoneda | S | Las acciones y las pregavillas son el mismo tipo de cosa. Este capítulo pone el idioma que las junta y demuestra el lema que hace funcionar todo lo que sigue.
 ~ En los tres capítulos anteriores pasó tres veces lo mismo. Un grupo se conoció por sus acciones, un espacio por sus funciones y un esquema por las flechas que recibe. Ahora vamos a decirlo una sola vez.
 
-## categorias | El idioma de las flechas | Categorías | I.5 y I.6
+## categorias | Categorías, funtores y tipos de flechas | Categorías | I.5 y I.6 | El idioma de las flechas.
 Esta lección va rápido, porque recoge en una página lo que el curso [Categorías desde cero](https://navanibautista.github.io/categorias-desde-cero/) explica con calma.
 @ Categoría. | Una **categoría** $\C$ tiene objetos, un conjunto $\Hom(X,Y)$ de **flechas** por cada pareja de objetos, una composición y una identidad en cada objeto, tales que
 = h\circ(g\circ f)=(h\circ g)\circ f\qquad\text{y}\qquad f\circ\id_X=f=\id_Y\circ f
@@ -89,7 +89,7 @@ Por eso se puede pensar en $\C$ como una parte de $\pre{\C}$, la de las piezas s
 ?? ¿Puede una pregavilla ser representable por dos objetos? | Sí, pero son isomorfos, y de una sola manera que respete los datos. Si $F\cong y(X)$, el isomorfismo corresponde a un elemento $s\in F(X)$, el **elemento universal**. Dice que cada $t\in F(U)$ es $a^*(s)$ para una única flecha $a\colon U\to X$. // Todas las propiedades universales se dicen así: «este funtor es representable, y este es su elemento universal».
 ? $\C$ es el grupo $\ZZ/5$ visto como categoría con un objeto. ¿Cuántas flechas hay de $y(\bullet)$ en sí misma? | 1 | 5 | 25 | 1 | Por el lema son los elementos de $y(\bullet)(\bullet)=\ZZ/5$. | Usa el lema con $F=y(\bullet)$.
 
-## recupera | El monoide se recupera de sus acciones | Recuperar | I.5
+## recupera | Reconstrucción de un monoide | Recuperar | I.5 | El monoide se recupera de sus acciones.
 Alguien tiene un monoide $M$ guardado bajo llave. Nos deja ver todos los conjuntos en los que actúa y todas las funciones equivariantes. ¿Podemos saber cuál es $M$?
 Hay que buscar **reglas** que muevan los elementos de todos los conjuntos al mismo tiempo sin contradecirse. Cada $m\in M$ da una: «en cada $X$, manda $x$ a $m\cdot x$». El teorema dice que no hay otras.
 % regla | Una regla para todos los conjuntos | Aquí $M=\ZZ/4$. A la derecha hay un conjunto con cinco órbitas. | ¿Qué reglas se pueden aplicar a todos los conjuntos a la vez?
@@ -122,7 +122,7 @@ Esta demostración es la del lema de Yoneda con otra ropa. El funtor $U$ es repr
 ?? ¿Qué pasa si $M$ es un grupo y solo nos enseñan los conjuntos **finitos** en los que actúa? | Se recupera otro grupo, el de las reglas compatibles en los conjuntos finitos. A cada $G/N$ con $N$ normal de índice finito le toca un elemento, y todos tienen que ser compatibles. El resultado es la **completación profinita** de $G$. // Con $G=\ZZ$ salen más reglas que enteros. En la lección [5.2](#limites) se verá una de ellas como un hilo en un árbol.
 ? $G$ es un grupo de 6 elementos y $U\colon BG\to\Conj$ olvida la acción. ¿Cuántas transformaciones naturales hay de $U$ en $U$? | 1 | 6 | tantas como $6^6$ | 1 | $\End(U)\cong G$, así que hay seis. Todas son isomorfismos. | ¿Con qué monoide es isomorfo $\End(U)$?
 
-## cubrientes | Cuando dos categorías son la misma | Cubrientes | I.7
+## cubrientes | Equivalencias de categorías | Cubrientes | I.7 | Cuando dos categorías son la misma.
 Pedirle a dos categorías que sean isomorfas es pedir demasiado. Basta con que una sea la otra **salvo objetos repetidos**.
 @ Equivalencia. | Un funtor $\Z F\colon\C\to\D$ es una **equivalencia** si existe $\Z G\colon\D\to\C$ con isomorfismos naturales $\Z G\circ\Z F\cong\id_{\C}$ y $\Z F\circ\Z G\cong\id_{\D}$. Se escribe $\C\simeq\D$.
 @/

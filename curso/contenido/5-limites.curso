@@ -99,7 +99,7 @@ Por eso los tallos se portan bien: son colímites filtrantes, y entonces el tall
 ?? ¿Los hilos infinitos del árbol son todos números enteros? | No. Hay un hilo por cada sucesión infinita de decisiones, y eso es más que los enteros. Por ejemplo, el hilo que en cada piso es el inverso de 3 existe, porque 3 tiene inverso módulo cualquier potencia de 2. Es el entero 2-ádico $\tfrac13$. // Los enteros quedan **densos**: cada piso por separado siempre se alcanza con un entero.
 ? ¿Cuál de estos funtores conserva colímites? | los puntos fijos, $X\mapsto X^G$ | las órbitas, $X\mapsto G\backslash X$ | los dos | 1 | Las órbitas son adjunto izquierdo. Los puntos fijos son adjunto derecho y conservan límites. Con el coigualador que junta los dos puntos de $\ZZ/2$, por ejemplo, aparece un punto fijo que antes no había. | ¿Cuál es el adjunto izquierdo?
 
-## elementos | Toda pregavilla está hecha de piezas | Elementos | I.10
+## elementos | La categoría de los elementos | Elementos | I.10 | Toda pregavilla está hecha de piezas.
 En la lección [4.2](#lema-yoneda) metimos piezas en una figura. Ahora al revés: tomamos la figura, la separamos en todas sus piezas y la volvemos a armar.
 % armar | Separar y volver a pegar | Una pieza por cada elemento de $F$. Las líneas punteadas dicen quién es orilla de quién. | ¿Qué instrucciones hacen falta para reconstruir la figura?
 - Todas las piezas | 2 triángulos, 7 lados y 6 vértices, cada uno por separado. | Aquí están todas las piezas de la figura, separadas. Dos triángulos, siete lados y seis vértices.
@@ -134,7 +134,7 @@ La última fila es el espacio étalé de la lección [2.5](#tallos), visto de ot
 ?? ¿Qué es $\el F$ cuando $F=y(X)$? | Sus objetos son las flechas $a\colon U\to X$, y una flecha de $(V,b)$ a $(U,a)$ es una $f\colon V\to U$ con $a\circ f=b$. Se escribe $\C/X$ y se llama **categoría rebanada**[@2]. // Tiene un objeto terminal, $\id_X$. El colímite de un diagrama cuya forma tiene objeto terminal es el valor en ese objeto, así que el teorema dice $y(X)\cong y(X)$. Todo en orden.
 ? Una gráfica tiene 5 vértices y 8 aristas. ¿Cuántos objetos tiene su categoría de elementos? | 8 | 13 | 40 | 1 | Un objeto es un vértice o una arista, es decir, una pareja $(X,s)$ con $X$ cualquiera de los dos objetos de la categoría. $5+8=13$. | Suma los elementos de $F$ en cada objeto de $\C$.
 
-## kan | Las dos extensiones de Kan | Kan | I.10
+## kan | Extensiones de Kan | Kan | I.10
 Cuatro personas de una fila dijeron su estatura, y la fila va de menor a mayor. ¿Qué se puede decir de los demás?
 % kan | Lo mínimo y lo máximo | Los puntos dorados son los datos y se pueden arrastrar. La única regla es no bajar nunca. | ¿Entre qué valores tiene que estar cualquier extensión?
 - Los datos | Se conoce $f$ en el 1, el 3, el 6 y el 8. | Conocemos la función en cuatro lugares. En los demás solo sabemos que nunca baja.

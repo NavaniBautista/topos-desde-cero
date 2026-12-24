@@ -1,7 +1,7 @@
 # cap-dualidad | 22 | Subtopos y teorías | Dualidad | X | Agregarle axiomas a una teoría es quedarse con una parte de su topos clasificante. Por eso demostrar un teorema es lo mismo que comprobar que algo cubre.
 ~ En un terreno se puede cercar un pedazo. Con los axiomas pasa algo parecido: cada uno que se agrega deja afuera a los modelos que no lo cumplen. Este capítulo dice que todas las partes del terreno se obtienen así, y saca la cuenta de lo que eso significa para la palabra «demostrar».
 
-## dualidad | Cada axioma quita modelos | Dualidad | V.8
+## dualidad | Subtopos y teorías cociente | Dualidad | V.8 | Cada axioma quita modelos.
 Regresemos a las teorías que solo tienen afirmaciones. Con tres, y sin axiomas, un modelo es una parte de $\{p,q,r\}$.
 % cubo | Ocho modelos y cinco axiomas | Pulsa un axioma para ponerlo o quitarlo. | ¿Qué le hace un axioma al conjunto de los modelos?
 - Sin axiomas | Ocho modelos, y veinte fórmulas distintas. | Con tres afirmaciones y ningún axioma, cada una puede ser cierta o falsa. Son ocho modelos.
@@ -37,7 +37,7 @@ El topos de Zariski es una parte del topos de los anillos porque ser local es un
 ?? ¿Qué dice de $\TT$ que $\E_{\TT}$ solo tenga dos partes, él mismo y el trivial? | Que es **completa**: al agregarle cualquier axioma geométrico, o ya se demostraba o la teoría se contradice. // Eso le pasa a $BG$. La categoría con un solo objeto y flechas $G$ solo tiene dos cribas, la vacía y la máxima, y por lo tanto dos topologías. Entonces la teoría de los torsores de $G$ es completa. También la de los conjuntos con exactamente $n$ elementos, porque su topos es $BS_n$. Es un ejemplo de puente.
 ? ¿Cuántos cocientes distintos tiene la teoría con dos afirmaciones, $p$ y $q$, y sin axiomas? | 4 | 8 | 16 | 2 | Su topos son las pregavillas en un orden de 4 elementos, los 4 modelos. Los subtopos son las partes de ese conjunto, $2^4$. | ¿Cuántos subtopos hay si el sitio es un orden finito?
 
-## demostrar-topologias | Demostrar es cubrir | Demostrar | V.8
+## demostrar-topologias | Demostrabilidad y topologías | Demostrar | V.8 | Demostrar es cubrir.
 Queremos llegar de $p$ a $s$. Un axioma parte a $p$ en casos. Otros axiomas parten esos casos. Si todas las ramas llegan a $s$, ya está.
 % arbolPrueba | El árbol de una demostración | Pulsa un axioma para ponerlo o quitarlo. Los círculos punteados son casos sin resolver. | ¿Cuándo queda demostrado que $p\vdash s$?
 - La meta | Todavía no hay axiomas. | Queremos demostrar que de pe se sigue ese. Todavía no hay ningún axioma, así que no se puede.
@@ -75,7 +75,7 @@ Por ejemplo, en un anillo local, si $x+y$ es invertible, $x$ o $y$ lo es. Sea $z
 ?? ¿Qué cambia si se agrega el axioma $t\vdash\bot$? | $t$ queda cubierto por la familia vacía. En el árbol, el nodo $t$ se abre con cero ramas, y no hay nada más que revisar ahí. // Es la prueba por contradicción que sí vale en todos los topos: si un caso es imposible, no hay que resolverlo.
 ? $\TT'$ demuestra $\top\vdash\bot$. ¿Cómo es su topología? | todas las cribas cubren | solo cubren las máximas | es igual a $J_{\TT}$ | 0 | De $\bot$ se sigue todo, así que la criba vacía cubre a todos los objetos, y cualquier otra que la contenga también. | ¿Qué cubre la criba vacía?
 
-## tipo-pregavilla | Cuando los modelos chicos bastan | Tipo pregavilla | V.9
+## tipo-pregavilla | Teorías de tipo pregavilla | Tipo pregavilla | V.9 | Cuando los modelos chicos bastan.
 Toma la teoría de una relación $x\to y$, sin axiomas. Una fórmula que solo usa $\wedge$ se puede dibujar: sus variables son puntos, y lo que pide de ellas son flechas.
 % patron | Una fórmula es una gráfica chica | Pulsa una condición para pedirla o quitarla, y el botón verde para ver otra solución. | ¿Qué es una solución de una fórmula?
 - Una fórmula, un dibujo | $x\to y\wedge y\to z$ es un camino de dos flechas, $M_\varphi$. | Esta fórmula pide dos flechas seguidas. Se puede dibujar como una gráfica de tres vértices.
@@ -134,7 +134,7 @@ Aun así, toda teoría geométrica es un cociente de una de tipo pregavilla, por
 ?? ¿Qué anillo presenta la fórmula $\exists y\,(xy=1)$? | $\ZZ[x,\frac1x]$. Un homomorfismo de ahí a $N$ es un elemento invertible de $N$. Como el inverso es único, el «existe» no agrega nada. // En la categoría sintáctica, $\{x\mid\exists y\,(xy=1)\}$ y $\{x,y\mid xy=1\}$ son isomorfos.
 ? En la teoría de una relación $x\to y$, ¿cuál fórmula presenta a un ciclo de dos flechas? | $x\to y$ | $x\to y\wedge y\to x$ | $x\to x$ | 1 | Un homomorfismo de ese ciclo a $N$ escoge dos vértices con una flecha de ida y otra de regreso. | Las variables son los vértices.
 
-## cierre | El topos en medio | El puente | V.7, V.8 y V.9
+## cierre | Topos como puentes | El puente | V.7, V.8 y V.9 | El topos en medio.
 Un mismo topos se puede presentar de muchas maneras. Cada una lo ve desde un lado.
 % puente | Una pregunta desde las dos orillas | Escoge un topos y una pregunta. | ¿Cómo se pasa información de un lado al otro?
 - Un sitio | De un lado, una categoría con cubiertas. | De este lado hay un sitio. Es el grupo de las permutaciones de tres cosas.

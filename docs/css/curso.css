@@ -240,6 +240,10 @@ p strong,li strong{font-weight:700}
 .ficha>div{display:grid;grid-template-columns:7.6rem minmax(0,1fr);gap:.2rem 1.1rem;border-top:1px solid var(--raya);padding:.55rem 0 .25rem}
 .ficha dt{font:700 1.02rem/1.5 var(--rm);color:var(--capt)}
 .ficha dd{margin:0}
+.ficha.corta{gap:.3rem;margin-top:.55rem}
+.ficha.corta>div{grid-template-columns:minmax(2.1rem,max-content) minmax(0,1fr);gap:0 .55rem;border:0;padding:0}
+.ficha.corta dt{font-size:1em;line-height:inherit}
+.ficha.corta dd p{margin:0 0 .15rem}
 .ficha dd p{margin:0 0 .4rem}
 /* Para pensar */
 .pensar{margin:1.1rem 0;border-radius:10px;background:var(--Ps);padding:.15rem 1.15rem}
@@ -533,7 +537,7 @@ dialog::backdrop{background:#10131f73}
  :is(.explora,.reto) h4{margin:0}
  .capitulo{margin-top:5rem}.leccion{margin-top:4rem}
  .enunciado{padding-inline:1.05rem;font-size:1.12rem}.enunciado:is(.obs,.ej){font-size:1.09rem}.prueba{padding-left:.95rem;font-size:1.09rem}.prueba li{padding-left:1.5rem}
- .ficha>div{grid-template-columns:minmax(0,1fr);gap:.1rem}
+ .ficha:not(.corta)>div{grid-template-columns:minmax(0,1fr);gap:.1rem}
  .capitulo>header{grid-template-columns:minmax(0,1fr);gap:.8rem}
  .capitulo>header>.parcelita{width:5.6rem}
  .pensar>summary{flex-wrap:wrap}

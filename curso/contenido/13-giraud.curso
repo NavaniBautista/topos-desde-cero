@@ -1,7 +1,7 @@
 # cap-giraud | 13 | El teorema de Giraud | Giraud | Y | Un topos se definió diciendo cómo se fabrica. El teorema de Giraud dice cómo se reconoce: una lista corta de propiedades basta para saber que una categoría es un topos, y de paso da un sitio.
 ~ Si alguien te da una categoría, ¿cómo sabes si es un topos? Con la definición habría que adivinar un sitio. Giraud encontró una lista de propiedades que se pueden comprobar desde adentro. Varias ya las conocemos, porque son las de los dos capítulos anteriores.
 
-## separantes | Con qué se prueba una igualdad | Separantes | III.7
+## separantes | Familias separantes y representabilidad | Separantes | III.7 | Con qué se prueba una igualdad.
 Para ver que dos funciones entre conjuntos son iguales se prueban punto por punto. En un topos los puntos no siempre alcanzan. Hay que probar con más formas. La pregunta es con cuáles basta.
 % pruebas | Dos flechas casi iguales | $f$ y $g$ van de $A$ a $B$ y difieren en un solo lugar, marcado en amarillo. Escoge con qué gráficas chicas se prueba. | ¿Con qué formas hay que probar para notar la diferencia?
 - Dos morfismos distintos | $f$ y $g$ mandan la flecha amarilla a dos flechas distintas. | Estos dos morfismos de gráficas casi coinciden. Solo se distinguen en la flecha amarilla.
@@ -48,7 +48,7 @@ Las exponenciales de la lección [12.1](#exponenciales) son un caso, porque $X\t
 ?? ¿Hay también una familia que separe por el otro lado, con flechas que salen de $Y$? | Sí, los objetos $\Omega^{\ell(X)}$. Si $f,g\colon F\to G$ son distintas en $x\in F(X)$, la gráfica de $f(x)\colon\ell(X)\to G$ es un subobjeto de $G\times\ell(X)$, o sea una flecha $G\to\Omega^{\ell(X)}$. Esa flecha distingue a $f$ de $g$. // Con ella se prueba el teorema al revés: un funtor de un topos a $\Conj$ es representable si y solo si conserva límites, y un funtor que sale de un topos tiene adjunto izquierdo si y solo si conserva límites.
 ? En $BG$, ¿cuál objeto basta, él solo, para distinguir flechas? | el punto | $G$, con la acción de multiplicar | el vacío | 1 | $\Hom(G,X)=X$, así que probar con $G$ es ver todos los elementos. El punto solo ve los que están fijos. | ¿Qué son las flechas equivariantes que salen de cada uno?
 
-## giraud | Cómo se reconoce un topos | Giraud | III.8
+## giraud | El teorema de Giraud | Giraud | III.8 | Cómo se reconoce un topos.
 Aquí está la lista. Cada condición es algo que los conjuntos cumplen y que ya demostramos para los topos. Lo que sorprende es que no haga falta nada más.
 % examen | El examen de Giraud | Escoge una categoría y mira qué condiciones cumple. | ¿Qué le falta a una categoría para ser un topos?
 - Los conjuntos | Cumplen las seis. | Estas son las seis condiciones. Los conjuntos las cumplen todas, y no es casualidad, porque de ahí se sacaron.
@@ -105,7 +105,7 @@ A una familia separante pequeña se le agregan los límites finitos de sus diagr
 ?? ¿Qué sitio sale para $BG$ si se toma como familia separante solo a $G$? | $\C$ tiene un objeto, y sus flechas son los endomorfismos equivariantes de $G$, que son las multiplicaciones por la derecha. Es otra vez el grupo. Cubren las cribas que no son vacías, y como en un grupo solo está la máxima, la topología es la trivial. // Si se toman todos los $G/H$, sale el sitio de las órbitas con la topología atómica. Son dos sitios muy distintos y el mismo topos.
 ? ¿Por qué los conjuntos **finitos** no forman un topos de Grothendieck? | porque no tienen productos | porque no tienen la suma de una infinidad de conjuntos | porque no tienen clasificador de subobjetos | 1 | Tienen productos, exponenciales y $\Omega$. Solo les faltan los colímites infinitos. A las categorías así se les llama **topos elementales**[@11]. | ¿Cuál de las seis condiciones falla en la figura?
 
-## inyectivos | Extender siempre | Inyectivos | III.7
+## inyectivos | Objetos inyectivos y cohomología | Inyectivos | III.7 | Extender siempre.
 Un homomorfismo definido en los múltiplos de 3, ¿se puede extender a todos los enteros? Depende de a dónde llega. Hay grupos que siempre lo permiten, y en cualquier topos anillado hay suficientes de esos. Con ellos se construye la cohomología.
 % dividir | Repartir en partes iguales | $f$ está definida en los múltiplos de $n$. Extenderla a $\ZZ$ es encontrar $g(1)$ con $n\cdot g(1)=f(n)$. | ¿Cuándo se puede extender un homomorfismo?
 - La pregunta | $f$ manda 3 a 12. ¿A dónde se manda el 1? | Tenemos una función definida solo en los múltiplos de tres. Manda el tres al doce. Queremos extenderla a todos los enteros.

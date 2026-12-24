@@ -3,7 +3,7 @@
 # cap-cribas | 6 | Cribas y topologías | Cribas | P | Una criba dice qué flechas pasan. Una topología de Grothendieck dice qué cribas cubren. Con solo tres reglas, la palabra «cubrir» tiene sentido en cualquier categoría.
 ~ La definición de gavilla de la lección [2.3](#pegar) usa abiertos, uniones e intersecciones. ¿Y si no hay nada de eso? Grothendieck se fijó en que casi todo sobra. Lo que de verdad se usa es una lista de familias de flechas, las que cubren.
 
-## cribas | Una criba | Cribas | II.1
+## cribas | Cribas | Cribas | II.1
 Una criba de cocina deja pasar lo que es suficientemente fino. Y lo que pasó completo pasa también si lo partes. Esa es toda la definición.
 % criba | Un muro de piezas | Cada pieza es un objeto y las flechas dicen qué pieza está dentro de cuál. Un punto marca las que bastan para generar las demás. | Si se escoge una pieza, ¿cuáles entran con ella?
 - Todas las flechas hacia $X$ | $X$ es la pieza de arriba. Cada pieza de abajo tiene una flecha hacia $X$. | La pieza de arriba es nuestro objeto. Está partida en mitades, y las mitades en mitades. Cada pieza tiene una flecha hacia la de arriba.
@@ -40,7 +40,7 @@ Para cada $s\in M$, la criba $sM=\{sm\mid m\in M\}$ no es vacía y entonces tien
 ?? ¿Por qué usar cribas y no familias de flechas, como en los espacios? | Porque muchas familias distintas cubren «igual». Si se agrega a una cubierta un abierto que ya estaba dentro de otro, no cambia nada importante. Todas esas familias generan la misma criba. // Además, la condición de gavilla con familias usa las intersecciones $U_i\cap U_j$, y en una categoría cualquiera quizá no existan. Con cribas no hacen falta.
 ? En los naturales con el producto, ¿cuál de estos conjuntos es una criba? | los pares | los impares | los primos | 0 | Un múltiplo de un par es par. En cambio $3\cdot2$ ya no es impar, y $2\cdot3$ ya no es primo. | Multiplica un elemento por cualquier otro. ¿Sigues dentro?
 
-## imagen-inversa | Mirar una criba desde más cerca | Imagen inversa | II.1
+## imagen-inversa | Imagen inversa de una criba | Imagen inversa | II.1 | Mirar una criba desde más cerca.
 Una criba en $X$ dice algo de cada objeto que llega a $X$. Si $\X h\colon U\to X$, se puede preguntar: de las flechas que llegan a $U$, ¿cuáles caen en $S$ cuando siguen hasta $X$?
 % jalar | Lo que le toca a $U$ | A la izquierda, una criba $S$ en $X$. Pulsa una pieza para llamarla $U$ y ver a la derecha la criba que le toca. | ¿Qué parte de la criba se ve desde $U$?
 - Una criba en $X$ | $S$ está generada por dos cuartos y un octavo. | Esta es una criba en la pieza grande. Está hecha de tres pedazos y de todo lo que tienen adentro.
@@ -101,7 +101,7 @@ Lo único que se usó de los abiertos es que las intersecciones finitas **se dis
 ?? ¿Puede cubrir la criba vacía? | Sí, y en la topología de siempre lo hace: cubre al abierto $\emptyset$, que es la unión de ninguna familia. En una gavilla eso obliga a $F(\emptyset)$ a ser un punto. // Si en alguna topología la criba vacía cubre a **todos** los objetos, solo hay una gavilla, la que vale un punto en cada uno.
 ? Sea $S$ una criba cubriente en $X$ y $h\colon U\to X$ una flecha de $S$. ¿Qué se sabe de $h^*S$? | es cubriente, pero quizá no máxima | es la máxima | puede ser vacía | 1 | Si $h\in S$, todas las composiciones $h\circ p$ están en $S$, así que $h^*S$ tiene a todas las flechas hacia $U$. | ¿Está la identidad de $U$ en $h^*S$?
 
-## catalogo-topologias | Un catálogo de topologías | Catálogo | II.2
+## catalogo-topologias | Ejemplos de topologías | Catálogo | II.2
 En una misma categoría puede haber muchas topologías, y cada una tiene su propia idea de qué es cubrir.
 % juzga | Cuatro cribas y tres opiniones | Las piezas son intervalos $[a,b)$ dentro de $[0,1)$. Escoge una criba y una topología. | ¿Se puede cubrir algo sin llegar a todos sus puntos?
 - Todo | La criba máxima cubre en cualquier topología. | Empecemos con el intervalo completo. En cualquier topología se cubre a sí mismo.
@@ -132,7 +132,7 @@ Con la condición de Ore, la densa y la atómica son la misma. La categoría de 
 ?? ¿Qué topologías tiene un grupo $G$, visto como categoría con un solo objeto? | Por la lección [6.1](#cribas) solo hay dos cribas, la vacía y la máxima. La máxima siempre cubre. Entonces hay dos topologías: la trivial, en la que la vacía no cubre, y la otra, en la que sí. // Las gavillas de la primera son todos los conjuntos con acción de $G$. La segunda tiene una sola gavilla. Un grupo no admite más que esas dos opciones.
 ? En la recta con la topología **densa**, ¿cubren a $\RR$ los abiertos $(-\infty,0)$ y $(0,\infty)$? | sí | no, falta el 0 | no, porque son dos | 0 | Cualquier abierto que no sea vacío se encuentra con alguno de los dos. Para la densa eso basta. En la de siempre no cubren. | ¿Hay algún abierto no vacío que no toque a ninguno de los dos?
 
-## generar | Todas las topologías de una categoría | Todas | II.2
+## generar | El conjunto de las topologías | Todas | II.2 | Todas las topologías de una categoría.
 La intersección de cualquier familia de topologías es otra topología. Basta leer las tres reglas para verlo. Entonces, si se tiene una lista de cribas que uno quiere que cubran, hay una topología más chica que las incluye. Es la que **genera** la lista.
 Si $J\subseteq J'$, se dice que $J'$ es **más fina**. Las topologías de $\C$, ordenadas así, tienen ínfimos y supremos. Cuando la categoría es un orden finito se pueden ver todas.
 % indivisibles | Escoger lo que no se puede partir | El orden tiene cuatro objetos. Pulsa uno para decidir si es indivisible, es decir, si solo lo cubre la criba máxima. | ¿Cuántas topologías hay en este orden?

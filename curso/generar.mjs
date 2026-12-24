@@ -143,10 +143,11 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
    const a=n+' '+titulo,ficha={n,tipo,titulo,texto,lec,id:unico((propios[0]||'').replaceAll('.','-')||nombre||'e-'+n.replaceAll('.','-')),libro:delLibro.map(r=>r.replace('+',''))};
    enunciados.push(ficha);for(const k of [n,nombre,...propios])if(k){if(citables.has(k))throw Error('Dos enunciados se llaman '+k);citables.set(k,ficha)}
    const chips=refs.map(r=>/^p\d+$/.test(r)?alLibro(r.slice(1),'p. '+r.slice(1),'Página '+r.slice(1)+' del libro'):libro.has(r.replace('+',''))?(x=>alLibro(x.pag,r.replace('+',''),`En el libro, ${x.tipo} ${r.replace('+','')}, página ${x.pag}`))(libro.get(r.replace('+',''))):'').join('');
-   html+=`<div class="enunciado ${tipo}" id="${ficha.id}">${propios.slice(1).map(r=>`<span id="${unico(r.replaceAll('.','-'))}"></span>`).join('')}${chips?`<span class="del-libro">${chips}</span>`:''}<b class="tipo"><a href="#${ficha.id}">${TIPOS[tipo]} ${n}${titulo?'':'.'}</a></b>${titulo?` <b class="nombre">${F(titulo)}.</b>`:''} ${texto?`<p>${F(texto)}</p>`:''}`;let tabla=false;
-   const cierra=()=>{if(tabla){html+='</dl>';tabla=false}};
+   html+=`<div class="enunciado ${tipo}" id="${ficha.id}">${propios.slice(1).map(r=>`<span id="${unico(r.replaceAll('.','-'))}"></span>`).join('')}${chips?`<span class="del-libro">${chips}</span>`:''}<b class="tipo"><a href="#${ficha.id}">${TIPOS[tipo]} ${n}${titulo?'':'.'}</a></b>${titulo?` <b class="nombre">${F(titulo)}.</b>`:''} ${texto?`<p>${F(texto)}</p>`:''}`;let renglones=null;
+   // Una lista (i), (ii)… va junta y sin rayas. Si los renglones tienen nombre, cada uno lleva la suya.
+   const cierra=()=>{if(renglones){html+=`<dl class="ficha${renglones.every(([d])=>/^\([^\s()]{1,6}\)$/.test(d))?' corta':''}">${renglones.map(([d,t])=>`<div><dt>${fmt(d)}</dt><dd>${t.split(' // ').map(x=>x.startsWith('= ')?ecuacion(x.slice(2)):`<p>${F(x)}</p>`).join('')}</dd></div>`).join('')}</dl>`;renglones=null}};
    while(filas[++i]!=='@/'){const g=filas[i];if(g===undefined)throw Error('Falta @/ en '+a);if(!g.trim())continue;
-    if(g.startsWith('- ')){const [d,t]=campos(g.slice(2));html+=(tabla?'':'<dl class="ficha">')+`<div><dt>${fmt(d)}</dt><dd>${t.split(' // ').map(x=>x.startsWith('= ')?ecuacion(x.slice(2)):`<p>${F(x)}</p>`).join('')}</dd></div>`;tabla=true;continue}
+    if(g.startsWith('- ')){const [d,t]=campos(g.slice(2));if(!t)throw Error('Renglón sin texto en '+f+': '+g);(renglones??=[]).push([d,t]);continue}
     cierra();html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(...campos(g.slice(2))):g.startsWith('* ')?`<ul class="puntos"><li>${F(g.slice(2))}</li></ul>`:P(g)}
    cierra();html=html.replaceAll('</li></ul><ul class="puntos"><li>','</li><li>');html+='</div>';
   }else if(f.startsWith('> ')){

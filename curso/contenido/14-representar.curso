@@ -1,7 +1,7 @@
 # representable | 14 | Cuándo un funtor es un objeto | Representar | Y | Muchos objetos se definen por lo que se puede hacer con ellos, o sea por un funtor. Las gavillas dicen cuándo ese funtor viene de un objeto de verdad, y qué hacer cuando no.
 ~ En geometría casi nunca se construye un espacio punto por punto. Se dice qué debe ser una flecha hacia él y se pregunta si existe. El sitio da una primera respuesta muy rápida: si el funtor no es una gavilla, no existe.
 
-## representar | Funtores que vienen de un objeto | Representar | III.9 y III.10
+## representar | Funtores representables | Representar | III.9 y III.10 | Funtores que vienen de un objeto.
 Un funtor $P\colon\C\op\to\Conj$ es una lista de deseos. $P(U)$ son las flechas que nos gustaría tener de $U$ a un objeto que quizá no exista. Si existe, $P$ se tiene que portar como sus flechas, y las flechas se pegan.
 El sitio de la figura es otra vez el de los conjuntos finitos. Ahí ser gavilla es muy concreto: $F(2)$ debe tener exactamente un elemento por cada pareja de elementos de $F(1)$.
 % funtores | ¿Quién lo representa? | Cada casilla es una pareja de elementos de $F(1)$. Adentro van los elementos de $F(2)$ que se ven así en cada punto. | ¿Cómo se nota que un funtor no viene de un objeto?
@@ -53,7 +53,7 @@ Sea $t\colon T\to P$. Los abiertos $T_i=T\times_PU_i$ cubren a $T$, y cada uno t
 ?? ¿Y si se gavillifica ese funtor? | A veces funciona. Para las familias de haces de rectas en una curva fija $P$, $T\mapsto\{\text{haces de rectas en }P\times T\}$ no es una gavilla. Pero, si $P$ es una curva proyectiva y lisa, su gavilla asociada para la topología étale sí es representable. Es el **esquema de Picard**. // La otra salida es no tomar clases, y guardar en cada $T$ la categoría completa de haces con sus isomorfismos. Eso lleva a los campos, o *stacks*, que ya no son gavillas de conjuntos.
 ? $F$ es una gavilla en los conjuntos finitos y $F(1)$ tiene 3 elementos. ¿Cuántos tiene $F(4)$? | 12 | 64 | 81 | 2 | $F(4)=F(1)^4$, y $3^4=81$. | ¿Qué cubre al conjunto de 4 puntos?
 
-## colimites-geometricos | Cocientes que sí se portan bien | Cocientes geométricos | III.9 y III.10
+## colimites-geometricos | Colímites geométricos | Cocientes geométricos | III.9 y III.10 | Cocientes que sí se portan bien.
 Con los límites no hay sorpresas. Con los colímites sí. Un objeto de $\C$ puede ser el cociente dentro de $\C$ y no serlo entre las gavillas. Cuando las dos cosas coinciden, el cociente es **geométrico**, y se puede saber qué flechas llegan a él.
 % orbitaPar | Parejas de la misma órbita | A la derecha, cada pareja $(x,y)$ con $y$ en la órbita de $x$. En azul la pareja $(x,x)$ y en rosa $(x,g\cdot x)$. | ¿Qué estropea un punto que el grupo no mueve?
 - Media vuelta | Un grupo de dos elementos. $g$ manda cada punto al opuesto. | Un círculo, y la media vuelta. Cada punto tiene un compañero, el que está enfrente.

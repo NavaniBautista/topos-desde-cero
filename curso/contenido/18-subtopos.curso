@@ -1,7 +1,7 @@
 # cap-subtopos | 18 | Subtopos y localización | Subtopos | R | Un topos tiene partes, y se pueden unir, intersectar y quitar. También se le puede mirar por encima de uno de sus objetos. Las dos operaciones se leen en el sitio.
 ~ Si a una red le cierras más los hilos, pasan menos peces. Con las gavillas ocurre algo así: mientras más cosas se consideren cubiertas, menos gavillas quedan. Cada manera de apretar la red es una parte del topos.
 
-## subtopos | Las partes de un topos | Subtopos | IV.7
+## subtopos | Subtopos | Subtopos | IV.7 | Las partes de un topos.
 Una parte de un conjunto se describe diciendo qué elementos se quedan. Una parte de un topos, diciendo qué gavillas se quedan.
 % subGraf | Las cuatro partes del topos de las gráficas | Pulsa la tabla para cambiar las flechas de $F$. A la derecha está su gavilla asociada. | ¿Qué gráficas siguen siendo gavillas cuando se cubre más?
 - La topología trivial | No se pide nada. Todas las gráficas se quedan. | Esta gráfica tiene dos vértices y dos flechas. Con la topología trivial no se le pide nada, y se queda como está.
@@ -48,7 +48,7 @@ Otro ejemplo sale de un funtor $\rho\colon\C\to\D$ y una topología $J$ en $\C$.
 ?? ¿Por qué el topos de las gráficas solo tiene cuatro partes? | $V$ tiene dos cribas, la vacía y la máxima. $E$ tiene cinco: la vacía, la de una punta, la de la otra, la de las dos y la máxima. Si una sola punta cubriera a $E$, al jalar por la otra quedaría la vacía, y el vacío cubriría a $V$ y también a $E$. // Si el vacío no cubre a $V$, quedan dos opciones: que las dos puntas cubran a $E$ o que no. Si el vacío cubre a $V$, otra vez dos: que solo lo máximo cubra a $E$, o que todo lo cubra.
 ? $\C$ es el orden $0\to1\to2$, con la topología trivial. ¿Cuántos subtopos tiene $\pre{\C}$? | 3 | 4 | 8 | 2 | Son tantos como topologías, y en un orden finito hay una por cada parte del conjunto de objetos, $2^3$. | La cuenta está en la lección 6.5.
 
-## cerraduras | Completar una parte | Cerraduras | IV.7
+## cerraduras | Operadores de cerradura | Cerraduras | IV.7 | Completar una parte.
 Hay otra manera de dar un subtopos, sin hablar de sitios. Se dice, para cada parte $A$ de un objeto, qué es lo que se le debe agregar.
 % cierra | La cerradura de una parte | Pulsa vértices y flechas para escoger a $A$. | ¿Qué le agrega cada operador a una parte?
 - Una parte | $A$ tiene tres vértices y una flecha. | En verde está una parte de esta gráfica. Tiene tres vértices y una flecha.
@@ -100,7 +100,7 @@ En los abiertos de un espacio, $\neg\neg$ da la topología densa. En las gráfic
 ?? ¿Qué tiene de especial $\neg\neg$ entre los operadores que dejan cerrado al vacío? | Es el más grande. Si $\overline\emptyset=\emptyset$, entonces $\overline A\cap\overline{\neg A}=\overline{A\cap\neg A}=\emptyset$. Así $\overline A$ no toca a $\neg A$, y $\overline A\subseteq\neg\neg A$. // Un subtopos es **denso** si su operador deja cerrado al vacío. Entonces el de $\neg\neg$ es el subtopos denso más chico. En los espacios no existe algo así: los racionales y los irracionales son densos en $\RR$ y no se tocan.
 ? ¿Cuál de estas reglas **no** es un operador de cerradura en las gráficas? | agregar las flechas con las dos puntas en $A$ | agregar todos los vértices | agregar los vértices a los que llega una flecha que sale de $A$ | 2 | No es natural. Sea $F'\subseteq F$ un vértice que no está en $A$ y al que llega una flecha desde $A$. En $F$ se agrega. Pero dentro de $F'$ la parte es vacía y no se le agrega nada. | ¿Cuál cambia si solo se mira un pedazo de la gráfica?
 
-## algebra-subtopos | Unir, intersectar y quitar | Álgebra | IV.7 y IV.8
+## algebra-subtopos | El álgebra de los subtopos | Álgebra | IV.7 y IV.8 | Unir, intersectar y quitar.
 Los subtopos de un topos están ordenados, y se puede calcular con ellos casi como con las partes de un conjunto. Cuando $\C$ es un orden finito, la lección [6.5](#generar) dice que los subtopos de $\pre{\C}$ son exactamente las partes del conjunto de objetos.
 % abreCierra | Abiertos y cerrados en un orden | Pulsa los objetos para escoger un subtopos. | ¿Qué partes son abiertas y cuáles cerradas?
 - Siete objetos en orden | Todavía no hay ninguno escogido. Es el subtopos trivial. | Este orden tiene siete objetos. Cada manera de escoger algunos es un subtopos. Son ciento veintiocho.
@@ -176,7 +176,7 @@ De la condición salen dos reglas sin hacer cuentas: $f^{-1}(\E_1\wedge\E_2)=f^{
 ?? ¿Por qué $\E\setminus\E_1=\E$ en el recuadro anterior? | Sea $K$ una topología cuya intersección con la densa es la de siempre. Si $S\in K(U)$ y su unión $W$ no fuera $U$, sea $x\in U\setminus W$. El abierto $U\setminus\{x\}$ contiene a $W$, así que también cubre para $K$, y es denso en $U$. Pero no cubre en la topología de siempre, porque falta $x$. // Entonces $K$ es la de siempre, y el único $\E'$ con $\E\le\E'\vee\E_1$ es $\E$.
 ? $X$ es un espacio, $U$ un abierto y $Z=X\setminus U$. ¿Qué gavillas de $X$ están en el subtopos cerrado de $Z$? | las que tienen un solo elemento en cada abierto contenido en $U$ | las que son vacías en $U$ | todas | 0 | Son las $F$ con $F\times U\cong U$. Fuera de $Z$ no guardan ningún dato, y un conjunto de un elemento es lo que se tiene cuando no hay nada que decir. | ¿Qué quiere decir $F\times U\cong U$?
 
-## localizacion | Mirar sobre un objeto | Localización | IV.8
+## localizacion | Localización | Localización | IV.8 | Mirar sobre un objeto.
 En lugar de quedarse con unas gavillas, se pueden mirar todas por encima de una. Sus objetos son las flechas que llegan a ella.
 % sobreG | Una gráfica pintada con otra | Pulsa un vértice de $H$ para cambiar a cuál de $G$ va. | ¿Qué es un objeto del topos sobre $G$?
 - Una gráfica | $H$ es un ciclo de seis flechas. | Esta gráfica es un ciclo de seis flechas.

@@ -1,7 +1,7 @@
 # cap-demostrar | 20 | Demostrar | Demostrar | X | Unas cuantas reglas bastan para deducir. Con ellas se arma una categoría cuyos objetos son las fórmulas, y en ella vive un modelo que cumple exactamente lo que se puede demostrar.
 ~ Una demostración es un camino con pasos muy cortos. Cada paso es tan sencillo que nadie lo discute, y lo difícil es escogerlos. Este capítulo dice cuáles pasos están permitidos, y por qué lo que se demuestra una vez sirve en todos los topos.
 
-## reglas | Las reglas para deducir | Reglas | V.5
+## reglas | Reglas de deducción | Reglas | V.5
 En un monoide, si $y\cdot x=1$ y $x\cdot z=1$, entonces $y=z$. Aquí está la prueba, renglón por renglón.
 % deduce | Llegar de $y$ a $z$ | Pulsa a la derecha la regla que sirve para el siguiente renglón. | ¿Qué regla se usa en cada paso?
 - Lo que se puede usar | Dos axiomas de los monoides y las dos hipótesis. | Queremos convertir el primer renglón en una zeta. A la derecha está todo lo que se puede usar, dos axiomas y dos hipótesis.
@@ -42,7 +42,7 @@ De aquí sale una economía enorme. El argumento de la figura es de unos cuantos
 ?? ¿Se puede demostrar $\top\vdash\exists x\,\top$ en la teoría que no tiene axiomas? | No. Si se pudiera, por el teorema de corrección lo cumplirían todos los conjuntos, y el vacío no lo cumple. // En cambio $\top\ent{x}\exists y\,\top$ sí se demuestra: se toma $y=x$. El contexto dice que ya hay un $x$. Por eso se escribe junto al símbolo $\vdash$.
 ? ¿Cuál de estos secuentes **no** se demuestra con las reglas de esta lección? | $\varphi\wedge(\psi\vee\chi)\vdash(\varphi\wedge\psi)\vee(\varphi\wedge\chi)$ | $\neg\neg\varphi\vdash\varphi$ | $\exists y\,(\varphi\wedge\psi)\vdash\exists y\,\varphi$ | 1 | Si se demostrara, valdría en todos los topos. En las gráficas, $\neg\neg A$ puede ser más grande que $A$ (lección 12.2). | ¿Cuál falla en alguno de los topos que ya conoces?
 
-## sintactica | La categoría de las fórmulas | Categoría sintáctica | V.6
+## sintactica | La categoría sintáctica | Categoría sintáctica | V.6 | La categoría de las fórmulas.
 Si una teoría solo tiene afirmaciones, sus fórmulas forman un orden: $\varphi\le\psi$ cuando se demuestra $\varphi\vdash\psi$. Dos fórmulas que se demuestran una a la otra cuentan como la misma.
 % formulasPQ | Las fórmulas de dos afirmaciones | Pulsa un axioma para ponerlo o quitarlo. | ¿Cuántas fórmulas distintas quedan?
 - Sin axiomas | Con $p$ y $q$ se escriben seis fórmulas distintas. | Con dos afirmaciones y ningún axioma se pueden escribir seis fórmulas distintas. Las líneas dicen cuál implica a cuál.

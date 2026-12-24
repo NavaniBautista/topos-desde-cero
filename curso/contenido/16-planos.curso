@@ -1,7 +1,7 @@
 # cap-planos | 16 | Funtores planos | Planos | R | Un morfismo hacia un topos de gavillas se conoce por lo que hace con los objetos del sitio. Un teorema de Diaconescu dice cuáles funtores aparecen así, y con él se pueden encontrar todos los puntos.
 ~ ¿Cómo se describe una función continua con valores en un espacio? Basta decir, para cada pedazo del espacio, quiénes caen en él. Con un topos se hace lo mismo, y el trabajo está en decir qué respuestas son coherentes.
 
-## planos-funtores | Cuándo un funtor da un morfismo | Funtores planos | IV.3
+## planos-funtores | Funtores planos | Funtores planos | IV.3 | Cuándo un funtor da un morfismo.
 Sea $f\colon\E\to\pre{\C}$ un morfismo de topos. Como toda pregavilla es un colímite de objetos de $\C$, a $f^*$ lo decide el funtor $\rho(X)=f^*y(X)$, de $\C$ a $\E$. ¿Qué funtores $\rho$ aparecen así? Empecemos con un caso que se puede dibujar. $\C$ son los pedazos de un intervalo, partido en mitades una y otra vez, y $\E$ es $\Conj$.
 % filtro | Quedarse con unos pedazos | Pulsa los pedazos para escogerlos. Cada uno cabe en el que tiene arriba. | ¿Cuándo unos pedazos señalan un lugar?
 - Solo el completo | Dice que el lugar está en el intervalo, y nada más. | Escoger un pedazo es decir que ahí está lo que buscamos. Con el intervalo completo casi no hemos dicho nada.
@@ -47,7 +47,7 @@ Si $\E=\Conj$, la palabra «localmente» sobra. Y si además $\C$ es un orden, p
 ?? Si $\C$ es un orden finito, ¿cuántos filtros hay? | Uno por cada elemento. Los pedazos de un filtro finito se pueden comparar de dos en dos hasta encontrar uno que cabe en todos, y el filtro son los que lo contienen. Entonces los puntos de $\pre{\C}$ son los elementos de $\C$. // Para que haya más puntos hace falta una cadena que no termine. La lección [16.3](#puntos-pregavillas) va a buscarlos.
 ? $\rho\colon\C\to\Conj$ es plano y $\C$ es un orden. ¿Por qué $\rho(X)$ no puede tener dos elementos? | por (B1) | por (B2) | por (B3) | 1 | Si $s,t\in\rho(X)$, hay un $w\in\rho(W)$ y dos flechas $a,b\colon W\to X$ con $\rho(a)w=s$ y $\rho(b)w=t$. En un orden $a=b$, y entonces $s=t$. | En un orden hay a lo más una flecha de $W$ a $X$.
 
-## diaconescu | Decir dónde cae cada quien | Diaconescu | IV.3
+## diaconescu | El teorema de Diaconescu | Diaconescu | IV.3 | Decir dónde cae cada quien.
 Ahora el sitio tiene topología. Un morfismo hacia $\gav{\C}{J}$ también debe respetar las cubiertas: lo que cae en un pedazo tiene que caer en alguno de los que lo cubren.
 % asigna | Seis puntos y cuatro cuartos | Pulsa la tabla para decir en qué cuarto del intervalo cae cada punto. | ¿Cuándo una tabla es una función?
 - Una tabla vacía | A la izquierda, seis puntos. A la derecha, un intervalo partido en cuatro. | Aquí hay seis puntos de este lado y un intervalo partido en cuarto pedazos del otro. Queremos mandar los puntos al intervalo.
@@ -81,7 +81,7 @@ Por ejemplo, un torsor del círculo con el grupo de dos elementos es una cubiert
 ?? ¿Qué funtores salen si el sitio son los abiertos de un espacio $X$? | Un funtor plano y que respeta cubiertas, de $\Oc(X)$ a $\E$, manda abiertos en subobjetos de $1$, y conserva intersecciones finitas y uniones. Si $\E$ son las gavillas en $Y$, a cada abierto de $X$ le toca uno de $Y$. // Eso es la imagen inversa de una función continua, cuando $X$ es sobrio. El teorema de la lección [15.3](#sobrios) es un caso de este.
 ? $\E$ son las gavillas en el círculo y $G$ tiene dos elementos. ¿Cuántos morfismos $\E\to BG$ hay, salvo isomorfismo? | 1 | 2 | una infinidad | 1 | Son los $G$-torsores del círculo. Al dar la vuelta, las dos hojas regresan a su lugar o se intercambian, y no hay más opciones. | Cuenta las cubiertas de dos hojas.
 
-## puntos-pregavillas | Bajar para siempre | Los puntos de $\pre{\C}$ | IV.3
+## puntos-pregavillas | Puntos de un topos de pregavillas | Los puntos de $\pre{\C}$ | IV.3 | Bajar para siempre.
 Con $\E=\Conj$, el teorema de Diaconescu da todos los puntos de un topos de gavillas. Regresemos al intervalo que se parte en mitades.
 % bajar | Un camino que baja | Pulsa un pedazo para mandar el camino hacia él. | ¿A dónde llega un camino que siempre baja a una mitad?
 - Un camino que se detiene | Es un filtro con un último pedazo. | Este camino baja de mitad en mitad y se detiene. Los pedazos por los que pasó señalan al último, y eso es un punto.

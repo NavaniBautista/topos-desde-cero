@@ -3,7 +3,7 @@
 # grupos | 1 | Grupos que actúan | Acciones | S | Un grupo se conoce por cómo mueve a los demás. Aquí están las acciones, sus órbitas y las funciones que las respetan. Con ellas se arma el primer topos del curso.
 ~ Pon un cuadrado de cartón en la mesa y marca su hueco. ¿De cuántas maneras puedes levantarlo y dejarlo otra vez en el mismo hueco? De ocho. Son cuatro giros, contando el de no hacer nada, y cuatro volteretas.
 
-## acciones | Un grupo es lo que hace | Acciones | I.1 y I.2
+## acciones | Grupos, monoides y acciones | Acciones | I.1 y I.2 | Un grupo es lo que hace.
 Dos movimientos seguidos forman otro movimiento, y cada uno se puede deshacer. Eso es un grupo. Pero al grupo solo nunca se le ve. Lo que se ve es **cómo mueve al cuadrado**.
 % cuadrado | Los ocho movimientos | La letra F y las esquinas de color dejan ver qué pasó. Arriba se hacen en un orden y abajo en el otro. | ¿Da lo mismo girar y voltear que voltear y girar?
 - Un movimiento | $\X r$ gira el cuadrado un cuarto de vuelta. Las esquinas cambian de lugar. | Empezamos con un giro de un cuarto de vuelta. El cartón cae en el mismo hueco, pero las esquinas cambiaron de lugar.
@@ -11,14 +11,41 @@ Dos movimientos seguidos forman otro movimiento, y cada uno se puede deshacer. E
 - Los dos juntos son otro | El resultado es uno de los ocho movimientos, $\R{r^3s}$. Se escribe $\R{s\cdot r}$, porque primero se hizo $r$. | Lo que hicieron los dos juntos también es uno de los ocho movimientos. En un grupo, componer nunca nos saca de la lista.
 - El orden importa | Abajo se hace primero $s$ y luego $r$. Las esquinas terminan en otro lugar. | Ahora al revés, primero voltear y luego girar. Las esquinas terminan en otro lugar. Este grupo no es conmutativo.
 + Encuentra dos movimientos distintos, ninguno $e$, que den lo mismo en los dos órdenes. | Hay varios. Dos giros siempre conmutan, y $r^2$ conmuta con todos.
-@ Monoide y grupo. | Un **monoide** es un conjunto $M$ con una operación asociativa $(m,m')\mapsto mm'$ y un elemento $e$ tal que $em=m=me$. Es un **grupo** si además cada $g$ tiene un inverso, un $g^{-1}$ con $gg^{-1}=e=g^{-1}g$.
+@def I.1.1 | Grupo | Un **grupo** es un conjunto $G$ con una operación $G\times G\to G$, $(g,g')\mapsto gg'$, un elemento $e\in G$, llamado **neutro**, y una función $G\to G$, $g\mapsto g^{-1}$, tales que para todos los $g,g',g''\in G$
+- (A) Asociativa | $(gg')g''=g(g'g'')$.
+- (N) Neutro | $eg=g=ge$.
+- (I) Inversos | $gg^{-1}=e=g^{-1}g$.
+Un **homomorfismo** de $G$ en otro grupo $G'$ es una función $\rho\colon G\to G'$ tal que $\rho(gh)=\rho(g)\rho(h)$ y $\rho(e)=e$.
 @/
-@ Acción. | Una **acción** de un monoide $M$ en un conjunto $X$ es una función $M\times X\to X$, que se escribe $(m,x)\mapsto m\cdot x$, con estas dos condiciones para todos los $m,m'\in M$ y $x\in X$.
+@def I.1.2 | Monoide | Un **monoide** es un conjunto $M$ con una operación y un neutro que cumplen (A) y (N). Un **homomorfismo** de monoides es una función que respeta la operación y el neutro.
+@/
+@obs p16 | Los inversos en un monoide | Sea $M$ un monoide.
+- (i) | Cada $m\in M$ tiene a lo más un inverso. Los elementos que lo tienen forman un grupo, que se escribe $M^\times$.
+- (ii) | Un homomorfismo de monoides $\rho\colon M\to M'$ manda el inverso de $m$ en el inverso de $\rho(m)$, y por eso da un homomorfismo de grupos $M^\times\to M'^\times$.
+- (iii) | Un homomorfismo entre dos grupos es lo mismo que un homomorfismo entre ellos vistos como monoides. La composición de dos homomorfismos es un homomorfismo.
+@/
+> Demostración
++ El inverso es único.
+Si $m'$ y $m''$ son inversos de $m$, entonces $m'=m'(mm'')=(m'm)m''=m''$. Si $m$ y $n$ tienen inverso, $n^{-1}m^{-1}$ es el inverso de $mn$, así que $M^\times$ es cerrado por la operación.
++ Los homomorfismos lo respetan.
+Al aplicar $\rho$ a $mm'=e=m'm$ queda $\rho(m)\rho(m')=e=\rho(m')\rho(m)$. O sea que $\rho(m')$ es el inverso de $\rho(m)$. De ahí salen (ii) y la primera parte de (iii). La segunda es inmediata.
+>/
+@ej p17 | Monoides y grupos | Casi todos los grupos aparecen como grupos de simetrías, es decir, de las transformaciones de un objeto que conservan su estructura.
+- Funciones | Las funciones de un conjunto $I$ en sí mismo forman el monoide $\End(I)$. Las biyecciones son sus elementos invertibles y forman el grupo $\Biy(I)$. Si $I=\{1,\ldots,n\}$ es el **grupo simétrico** $S_n$.
+- Anillos | Un anillo $A$ es un grupo con la suma y un monoide con el producto. Sus invertibles forman $A^\times$. En $\ZZ$, los naturales son un monoide con la suma, y los enteros positivos que solo tienen factores primos de una lista fija son un monoide con el producto.
+- Matrices | Las matrices de $n\times n$ con entradas en $A$ forman el monoide $M_n(A)$. Las invertibles forman el **grupo lineal** $\mathrm{GL}_n(A)=M_n(A)^\times$.
+- Formas bilineales | Sea $A$ un anillo conmutativo. Las matrices que conservan una forma bilineal simétrica no degenerada en $A^n$ forman un **grupo ortogonal** $\mathrm O_n(A)$. Las que conservan una alternante no degenerada en $A^{2n}$ forman el **grupo simpléctico** $\mathrm{Sp}_{2n}(A)$.
+- Campos | Si $L$ es una extensión algebraica de un campo $K$, los automorfismos de $L$ que dejan fijo a cada elemento de $K$ forman el **grupo de Galois** $\mathrm{Gal}(L/K)$.
+- Lazos | Las clases de homotopía de los lazos de un espacio $X$ que empiezan y terminan en $x$ forman el **grupo fundamental** $\pi_1(X,x)$. Se opera recorriendo un lazo después del otro, y el inverso es recorrerlo al revés.
+@/
+@def I.2.1 | Acción | Sea $M$ un monoide, por ejemplo un grupo. Una **acción** de $M$ en un conjunto $X$ es una función $M\times X\to X$, $(m,x)\mapsto m\cdot x$, tal que para todos los $m,m'\in M$ y $x\in X$
 = e\cdot x=x\qquad\text{y}\qquad(mm')\cdot x=m\cdot(m'\cdot x)
-Si $X$ y $Y$ tienen acción de $M$, una función $f\colon X\to Y$ es **equivariante** cuando $f(m\cdot x)=m\cdot f(x)$. Los conjuntos con acción de $M$ y las funciones equivariantes forman una categoría, $BM$.
+Si $X$ y $Y$ tienen acción de $M$, una función $f\colon X\to Y$ es **equivariante** cuando $f(m\cdot x)=m\cdot f(x)$ para todos los $m$ y $x$. La composición de dos funciones equivariantes es equivariante, de modo que los conjuntos con acción de $M$ y las funciones equivariantes forman una categoría, $BM$.
 @/
-La segunda condición dice que hacer $m'$ y luego $m$ es lo mismo que hacer $mm'$ de un jalón. Por eso se compone de derecha a izquierda, igual que las funciones.
-> Una acción es lo mismo que un homomorfismo hacia las funciones de $X$ en $X$
+La segunda condición dice que hacer $m'$ y luego $m$ es lo mismo que hacer $mm'$ de una sola vez. Por eso se compone de derecha a izquierda, igual que las funciones.
+@prop - | Acciones y homomorfismos | Dar una acción de $M$ en $X$ es lo mismo que dar un homomorfismo de monoides $\rho\colon M\to\End(X)$, con $\rho(m)(x)=m\cdot x$. Si $M$ es un grupo, es lo mismo que dar un homomorfismo de grupos $M\to\Biy(X)$.
+@/
+> Demostración
 + De la acción al homomorfismo.
 Cada $m$ da una función $\rho(m)\colon X\to X$, la que manda $x$ a $m\cdot x$. Las dos condiciones de la acción dicen exactamente que $\rho(e)=\id_X$ y que $\rho(mm')=\rho(m)\circ\rho(m')$. O sea que $\rho$ es un homomorfismo de $M$ al monoide $\End(X)$ de las funciones de $X$ en $X$.
 + Del homomorfismo a la acción.
@@ -46,13 +73,21 @@ Un collar de cuatro cuentas se puede girar. Si solo hay dos colores, existen 16 
 - Juntar los que se alcanzan | Los 16 se reparten en 6 franjas que no se enciman. Cada una es una **órbita**. | Si juntamos los que se alcanzan girando, los dieciséis se reparten en seis franjas. Cada franja es una órbita, y ningún collar está en dos.
 - Los que se resisten | Este no cambia con media vuelta. Solo tiene dos posiciones. | Este collar no cambia cuando le das media vuelta, y por eso su franja es más corta. Mientras más giros lo dejan igual, menos lugares recorre.
 + Encuentra un collar cuya órbita tenga exactamente dos elementos. | Tiene los colores alternados. Lo dejan igual $e$ y $r^2$, y $2\times 2=4$.
-@ Órbita y estabilizador. | Sea $X$ un conjunto con acción de un grupo $G$ y sea $x\in X$.
-- La órbita de $x$ | es $G\cdot x=\{g\cdot x\mid g\in G\}$, los lugares a los que llega.
-- El estabilizador de $x$ | es $G_x=\{g\in G\mid g\cdot x=x\}$, lo que lo deja quieto. Es un subgrupo de $G$.
-- La acción es transitiva | si hay una sola órbita, y entonces de cualquier lugar se llega a cualquier otro.
+@lema I.2.2 | Estabilizador y órbitas | Sea $X$ un conjunto con acción de un grupo $G$.
+- (i) | Para cada $x\in X$, el conjunto $G_x=\{g\in G\mid g\cdot x=x\}$ es un subgrupo de $G$. Es el **estabilizador** de $x$.
+- (ii) | La relación «existe $g\in G$ con $g\cdot x_1=x_2$» es de equivalencia en $X$. La clase de $x$ es su **órbita**, $G\cdot x=\{g\cdot x\mid g\in G\}$, y el conjunto de las órbitas es el **cociente** $G\backslash X$.
+La acción es **transitiva** si hay exactamente una órbita, es decir, si $X\neq\emptyset$ y de cualquier punto se llega a cualquier otro.
 @/
-Para un subgrupo $H$ se escribe $G/H$ al conjunto de las clases $gH=\{gh\mid h\in H\}$. El grupo actúa ahí con $g'\cdot gH=g'gH$, y esa acción es transitiva. El teorema dice que no hay otras.
-@ Teorema de la órbita y el estabilizador. | La función $G/G_x\to G\cdot x$ que manda $gG_x$ a $g\cdot x$ está bien definida, es equivariante y es una biyección. En particular, si $G$ es finito,
+> Demostración
++ El estabilizador es un subgrupo.
+Se tiene $e\cdot x=x$. Si $g$ y $h$ dejan quieto a $x$, entonces $(gh)\cdot x=g\cdot(h\cdot x)=g\cdot x=x$. Y si $g\cdot x=x$, al actuar con $g^{-1}$ en los dos lados queda $x=g^{-1}\cdot x$.
++ La relación es de equivalencia.
+Es reflexiva por $e$, simétrica porque de $x_2=g\cdot x_1$ sale $x_1=g^{-1}\cdot x_2$, y transitiva porque $g'\cdot(g\cdot x)=(g'g)\cdot x$.
+>/
+@obs p20 | Las funciones equivariantes respetan las órbitas | Sea $f\colon X\to Y$ equivariante. Si $x_2=g\cdot x_1$, entonces $f(x_2)=g\cdot f(x_1)$, y por eso $f$ da una función $G\backslash X\to G\backslash Y$. Además $G_x\subseteq G_{f(x)}$ para todo $x\in X$, porque de $g\cdot x=x$ sale $g\cdot f(x)=f(x)$.
+@/
+Para un subgrupo $H$ se escribe $G/H$ al conjunto de las clases $gH=\{gh\mid h\in H\}$. El grupo actúa ahí con $g'\cdot gH=g'gH$, y esa acción es transitiva. El teorema que sigue dice que no hay otras.
+@teo - | Órbita y estabilizador | Sea $x\in X$. La función $G/G_x\to G\cdot x$ que manda $gG_x$ a $g\cdot x$ está bien definida, es equivariante y es una biyección. En particular, si $G$ es finito,
 = |G|=|G\cdot x|\,|G_x|
 @/
 > Demostración
@@ -67,19 +102,28 @@ $g'\cdot gG_x=g'gG_x$ va a $(g'g)\cdot x=g'\cdot(g\cdot x)$.
 + La cuenta.
 Cada clase $gG_x$ tiene tantos elementos como $G_x$, porque multiplicar por $g$ es una biyección. El grupo se parte en $|G/G_x|=|G\cdot x|$ clases de ese tamaño.
 >/
-> Todo conjunto con acción de un grupo es una unión ajena de conjuntos $G/H$
-+ Las órbitas parten a $X$.
-«Estar en la misma órbita» es una relación de equivalencia. Es reflexiva por $e$, simétrica porque de $y=g\cdot x$ sale $x=g^{-1}\cdot y$, y transitiva porque se pueden componer. Entonces cada elemento está en una sola órbita.
+@prop - | Descomposición en órbitas | Todo conjunto con acción de un grupo $G$ es la unión ajena de sus órbitas, y cada órbita es isomorfa a un $G/H$. El subgrupo $H$ está determinado salvo conjugación.
+@/
+> Demostración
 + Cada órbita es un $G/H$.
+Las órbitas parten a $X$ por el lema [[I.2.2]], y cada una es cerrada bajo la acción.
 Es el teorema, con $H=G_x$ para cualquier $x$ de la órbita.
 + El subgrupo depende de quién se escoja, pero poco.
 $G_{g\cdot x}=g\,G_x\,g^{-1}$, porque $h\cdot(g\cdot x)=g\cdot x$ equivale a $g^{-1}hg\in G_x$. A cada órbita le toca un subgrupo **salvo conjugación**.
 >/
 Así que conocer $BG$ por completo se reduce a conocer los subgrupos de $G$. Los $G/H$ son las piezas y la unión ajena las junta.
+@ej p20 | Órbitas y estabilizadores conocidos | Un grupo definido como el de las simetrías de un objeto trae consigo su acción en ese objeto y en todo lo que se construye con él.
+- Conjugación | $G$ actúa en sí mismo con $g\cdot h=ghg^{-1}$. Las órbitas son las **clases de conjugación**, y el estabilizador de $h$ es su **centralizador**, $\{g\in G\mid gh=hg\}$.
+- Partes | $\End(I)$ actúa en $I$ y también en el conjunto $\Pow(I)$ de las partes de $I$, con $f\cdot J=f(J)$.
+- Geometría | Una transformación afín del plano es una biyección de los puntos junto con una de las rectas que respetan «estar en» y «ser paralelas». Las semejanzas son las que además dejan quieta a la relación de ser perpendiculares, y las isometrías, las que dejan quieto a un producto interno. Cada geometría es el estabilizador de algo.
+- Matrices | $\mathrm{GL}_n(A)$ actúa en $A^n$ y, si $A$ es conmutativo, en el conjunto de las formas bilineales. Los grupos $\mathrm O_n(A)$ y $\mathrm{Sp}_{2n}(A)$ son estabilizadores de esa segunda acción.
+- Raíces | Sea $P\in K[x]$ y $L$ una extensión algebraica de $K$. El grupo $\mathrm{Gal}(L/K)$ actúa en el conjunto de las raíces de $P$ que están en $L$.
+- Fibras | Sea $p\colon E\to X$ un espacio cubriente. Un lazo en $x$ se levanta, de una sola manera, a un camino en $E$ que empieza en el punto que se quiera de la fibra $p^{-1}(x)$, y su final solo depende de la clase de homotopía. Así actúa $\pi_1(X,x)$ en la fibra. En la lección [4.4](#cubrientes) esa acción lo dice todo del cubriente.
+@/
 ?? Con un monoide que no es grupo, ¿también se reparte el conjunto en órbitas? | No. Pon a $\NN$ a actuar en sí mismo con $n\cdot x=x+n$. Desde el 0 se llega al 5, pero del 5 ya no se regresa. «Llegar a» deja de ser simétrica. // Se puede partir a $X$ con la relación de equivalencia más chica que junta a cada $x$ con cada $m\cdot x$. El resultado es bueno para otras cosas, y es lo que se llama el cociente $M\backslash X$.
 ? Un grupo de 12 elementos actúa en un conjunto, y la órbita de $x$ tiene 4. ¿Cuántos elementos dejan quieto a $x$? | 3 | 4 | 8 | 0 | $12=4\times|G_x|$, así que $|G_x|=3$. | El tamaño de la órbita por el del estabilizador da el del grupo.
 
-## equivariantes | Las funciones que respetan el movimiento | Equivariantes | I.2 y I.5
+## equivariantes | Funciones equivariantes y puntos fijos | Equivariantes | I.2 y I.5 | Las funciones que respetan el movimiento.
 Dos anillos giran juntos, un lugar por cada tic. Queremos conectar cada cuenta de arriba con una de abajo de modo que **al girar, las conexiones sigan siendo las mismas**. ¿Cuánta libertad hay?
 % equivariante | Una cuenta decide por todas | El grupo es $\ZZ/6$, y cada tic gira los dos anillos. Se escoge a dónde va la cuenta 0. | ¿Cuántas funciones respetan el giro?
 - Una sola decisión | Se manda la cuenta 0 a donde uno quiera. | Tomemos la cuenta cero del anillo de arriba y conectémosla con una de abajo, la que tú quieras.
@@ -88,10 +132,10 @@ Dos anillos giran juntos, un lugar por cada tic. Queremos conectar cada cuenta d
 - A veces no se puede | Con 2 cuentas arriba, dos tics regresan la 0 a su lugar. Su pareja, en cambio, se movió. | Ahora arriba solo hay dos cuentas. Después de dos tics la cero regresa a su lugar, pero su pareja no. Habría que mandarla a dos lados a la vez, y eso no se puede.
 + Haz que haya exactamente 3 funciones, saliendo de un anillo de 6 cuentas. | A una cuenta que solo queda quieta con $e$ se le puede mandar a cualquier lado.
 Lo que falló en el último paso tiene nombre. Dos tics estabilizan a la cuenta 0, así que también tienen que estabilizar a su pareja. Esa es la única condición.
-@ Puntos fijos. | Si $H$ es un subgrupo de $G$ y $X$ tiene acción de $G$, se escribe
+@def - | Puntos fijos | Sea $H$ un subgrupo de $G$ y $X$ un conjunto con acción de $G$. Los **puntos fijos** de $H$ en $X$ forman el conjunto
 = X^H=\{x\in X\mid h\cdot x=x\text{ para todo }h\in H\}
 @/
-@ Proposición. | Evaluar en la clase $eH$ da una biyección
+@prop - | Funciones equivariantes que salen de $G/H$ | Sea $X$ un conjunto con acción de $G$ y $H$ un subgrupo de $G$. Evaluar en la clase $eH$ da una biyección
 = \Hom_{BG}(G/H,X)\cong X^H,\qquad f\mapsto f(eH)
 @/
 > Demostración

@@ -3,7 +3,7 @@
 # cap-topos | 10 | Qué es un topos | Topos | Y | La definición cabe en un renglón. Lo que sigue es ver que muchos sitios distintos dan el mismo topos y que adentro siempre se puede multiplicar, sumar y hablar de grupos.
 ~ Hasta ahora las gavillas se vieron de una en una. Un topos es lo que resulta al verlas todas juntas, con sus flechas. Grothendieck propuso que ese es el verdadero objeto de estudio, y que el sitio es solo una manera de describirlo.
 
-## topos | Las gavillas, todas juntas | Topos | III.1
+## topos | Topos de Grothendieck | Topos | III.1 | Las gavillas, todas juntas.
 Conviene tener a la mano un topos que se pueda dibujar completo. Toma un sitio con dos objetos, $V$ y $E$, y dos flechas de $V$ a $E$, con la topología trivial. ¿Qué es ahí una gavilla?
 % graficas | Una gráfica es una pregavilla | Pulsa una casilla de la tabla para cambiar el origen o el destino de una flecha. | ¿Qué dibuja una pregavilla en este sitio?
 - El sitio | Dos objetos, $V$ y $E$, y dos flechas paralelas. | Este sitio es de los más chicos que hay. Tiene dos objetos y dos flechas que van del primero al segundo.
@@ -83,7 +83,7 @@ Así, para dar una gavilla en $\RR$ basta con decir qué vale en los intervalos 
 ?? ¿Cuántos sitios distintos dan el mismo topos? | Muchísimos. Casi cualquier subcategoría plena y pequeña del topos da uno, siempre que alcance para distinguir flechas (lección [13.2](#giraud)). Y a una así siempre se le puede agregar otro objeto. // Por eso una misma cuenta puede ser difícil en un sitio y fácil en otro. Cambiar de sitio sin cambiar de topos es la técnica que ocupa la última parte del curso.
 ? En los abiertos de $\RR$, ¿cuál de estas familias **no** es densa? | los intervalos con extremos racionales | los intervalos de longitud menor que 1 | los intervalos de longitud mayor que 1 | 2 | Con intervalos largos no se puede cubrir uno corto, porque para cubrirlo hay que usar abiertos que estén dentro de él. | Trata de cubrir el intervalo $(0,\frac12)$ con cada familia.
 
-## limites-topos | Multiplicar, sumar y hacer grupos | Límites | III.2
+## limites-topos | Límites, colímites y objetos en grupos | Límites | III.2 | Multiplicar, sumar y hacer grupos.
 En un topos hay todos los límites y todos los colímites. Los límites se calculan objeto por objeto. En las gráficas eso quiere decir vértices con vértices y flechas con flechas, y el resultado sorprende.
 % productoGraf | Multiplicar gráficas | Arriba está $A$ y a la izquierda, $B$. Cada pedazo del producto tiene su color. | ¿Qué sale al multiplicar una flecha por otra?
 - Dos gráficas | $A$ y $B$ tienen dos vértices y una flecha cada una. | Aquí hay dos gráficas muy sencillas. Cada una es una flecha con sus dos puntas.

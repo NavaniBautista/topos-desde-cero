@@ -1,7 +1,7 @@
 # espacios | 2 | Espacios y gavillas | Gavillas | S | Una gavilla guarda, para cada pedazo de un espacio, los datos que caben ahí, y sabe pegarlos. Es la idea central del curso, y aquí se ve en su lugar de origen.
 ~ El pronóstico del tiempo de un país se arma con el de cada región. Donde dos regiones se enciman, los datos tienen que decir lo mismo. Si lo dicen, hay un solo mapa completo. Este capítulo hace de esa costumbre una definición.
 
-## abiertos | Qué significa «cerca» | Abiertos | I.3
+## abiertos | Espacios topológicos y funciones continuas | Abiertos | I.3 | Qué significa «cerca».
 Un espacio topológico es un conjunto en el que se decidió qué cuenta como «alrededor de un punto». No hacen falta distancias. Basta con decir cuáles partes son **abiertas**, y que esas partes cumplan tres reglas.
 Con tres puntos el juego completo cabe en la pantalla.
 % topologia | Escoge los abiertos | Cada tarjeta es una parte del conjunto, y el punto lleno dice quién está. Las verdes son abiertas. | ¿Qué partes hay que agregar para que se cumplan las reglas?
@@ -10,16 +10,48 @@ Con tres puntos el juego completo cabe en la pantalla.
 - Completa | Con $\{b\}$ ya se cumplen todas las reglas. | Con ese abierto ya se cumplen todas las reglas.
 - El orden escondido | Todo abierto que tiene a $a$ tiene a $b$. La topología se puede leer como un orden entre los puntos. | Fíjate en esto. Todo abierto que tiene al primer punto tiene también al de en medio. Así, la topología se puede leer como un orden entre los puntos.
 + Escoge abiertos para que haya exactamente 5 y uno de ellos sea $\{a\}$. | Hay varias maneras. Una es $\emptyset$, $\{a\}$, $\{a,b\}$, $\{a,c\}$ y el total.
-@ Espacio topológico. | Es un conjunto $X$ con una familia $\Oc(X)$ de partes de $X$, los **abiertos**, tal que
-- El vacío y el total | son abiertos.
-- La unión | de cualquier familia de abiertos es abierta, aunque sean infinitos.
-- La intersección | de dos abiertos es abierta.
+@def I.3.1 | Espacio topológico | Un **espacio topológico** es un conjunto $X$ con una familia $\Oc(X)$ de partes de $X$, los **abiertos**, tal que
+- El vacío y el total | $\emptyset$ y $X$ son abiertos.
+- La unión | de cualquier familia de abiertos es un abierto.
+- La intersección | de una cantidad finita de abiertos es un abierto.
 @/
-@ Función continua. | Una función $f\colon X\to Y$ entre espacios es **continua** si la imagen inversa de cada abierto de $Y$ es un abierto de $X$. Entonces da una función $f^{-1}\colon\Oc(Y)\to\Oc(X)$, que **va al revés** que $f$.
+@def +I.3.1 | Función continua | Una función $f\colon X\to Y$ entre dos espacios es **continua** si $f^{-1}(V)$ es un abierto de $X$ para cada abierto $V$ de $Y$. Entonces da una función $f^{-1}\colon\Oc(Y)\to\Oc(X)$, que **va al revés** que $f$. La composición de dos funciones continuas es continua.
 @/
 Los abiertos de $X$, ordenados por la contención, forman una categoría que también se escribe $\Oc(X)$. Hay una flecha de $V$ a $U$ cuando $V\subseteq U$, y nunca más de una. Casi todo lo que haremos con un espacio usa solo esa categoría, y no los puntos.
 Una **base** de la topología es una familia de abiertos con la que se arman los demás por uniones. En la recta sirven los intervalos. Más adelante veremos que para conocer una gavilla basta conocerla en una base.
-@ Proposición (Alexandrov). | Sea $X$ un conjunto. Dar una relación reflexiva y transitiva $\le$ en $X$ es lo mismo que dar una topología en la que **cualquier** intersección de abiertos es abierta. La correspondencia es esta.
+### Topologías que se construyen
+@def p22 | Cerrados, adherencia y topología generada | Sea $X$ un espacio.
+- Cerrado | es una parte de $X$ cuyo complemento es abierto. Cualquier intersección de cerrados es cerrada, y también la unión de una cantidad finita.
+- Adherencia | de una parte $S\subseteq X$ es el cerrado más chico que la contiene, $\overline S$. Es la intersección de todos los cerrados que contienen a $S$.
+- Más fina | Una topología en un conjunto es **más fina** que otra si tiene todos los abiertos de la otra. Cualquier intersección de topologías es una topología.
+- Generada | La topología **generada** por una familia de partes es la intersección de todas las que la contienen. Es la menos fina en la que esas partes son abiertas.
+@/
+@def p23 | Subespacio y espacio cociente | Sea $f\colon Y\to X$ una función.
+- (i) | Si $X$ es un espacio, la topología menos fina en $Y$ que hace continua a $f$ es la de los abiertos $f^{-1}(U)$, con $U$ abierto de $X$. Si $f$ es inyectiva, $Y$ con esa topología es un **subespacio** de $X$.
+- (ii) | Si $Y$ es un espacio, la topología más fina en $X$ que hace continua a $f$ es la de las partes $V$ tales que $f^{-1}(V)$ es abierto en $Y$. Si $f$ es suprayectiva, $X$ con esa topología es un **cociente** de $Y$.
+@/
+@def I.3.2 | Topología de una métrica | Una **métrica** en un conjunto $X$ es una función $d\colon X\times X\to[0,\infty)$ con $d(x,y)=d(y,x)$, $d(x,z)\le d(x,y)+d(y,z)$ y $d(x,y)=0$ solo cuando $x=y$. Una parte $U$ de $X$ es **abierta** si para cada $x\in U$ hay un $\varepsilon>0$ tal que todo punto $y$ con $d(x,y)<\varepsilon$ está en $U$.
+@/
+@prop p23 | Espacios métricos | Sean $X$ y $Y$ dos espacios métricos.
+- (i) | Una función $f\colon X\to Y$ es continua si y solo si para cada $x\in X$ y cada $\varepsilon>0$ hay un $\eta>0$ tal que $d(x,x')<\eta$ implica $d(f(x),f(x'))<\varepsilon$.
+- (ii) | La topología de un subespacio de $X$ es la de la métrica restringida.
+- (iii) | $X$ es **separado**, o de Hausdorff: dos puntos distintos tienen vecindades abiertas ajenas.
+- (iv) | Un cociente de un espacio métrico puede no ser separado, y entonces no viene de ninguna métrica.
+@/
+> Demostración
++ La primera.
+La bola $B(x,r)=\{y\mid d(x,y)<r\}$ es abierta por la desigualdad del triángulo. Si $f$ es continua, $f^{-1}(B(f(x),\varepsilon))$ es un abierto que tiene a $x$, y contiene una bola $B(x,\eta)$. Al revés, si $V$ es abierto y $f(x)\in V$, hay una bola $B(f(x),\varepsilon)\subseteq V$, y la condición da una bola $B(x,\eta)\subseteq f^{-1}(V)$.
++ La segunda.
+Las bolas del subespacio $S$ son las $S\cap B(x,r)$ con $x\in S$. Un abierto de la métrica restringida es la unión de bolas así, y por eso es la intersección de $S$ con un abierto de $X$. El otro sentido es inmediato.
++ La tercera.
+Si $r=d(x,y)>0$, las bolas de radio $r/2$ alrededor de $x$ y de $y$ son ajenas, por la desigualdad del triángulo.
++ La cuarta.
+Junta en un solo punto todos los reales distintos de 0. El cociente tiene dos puntos, $0$ y $1$. Sus abiertos son $\emptyset$, $\{1\}$ y el total, porque $\RR\setminus\{0\}$ es abierto y $\{0\}$ no lo es. Todo abierto que tiene a $0$ tiene a $1$.
+>/
+### Espacios que vienen de un orden
+@def I.3.3 | Espacio de Alexandrov | Un espacio es **de Alexandrov** si cualquier intersección de abiertos, aunque sea infinita, es abierta. Un **preorden** es una relación $\le$ reflexiva y transitiva. Es un **orden** si además $x\le y\le x$ implica $x=y$.
+@/
+@prop +I.3.3 | Los espacios de Alexandrov son preórdenes | Sea $X$ un conjunto. Dar un preorden en $X$ es lo mismo que dar una topología que lo hace un espacio de Alexandrov. La correspondencia es esta.
 - Del orden a la topología | $U$ es abierto si al subir no se sale: si $x\in U$ y $x\le y$, entonces $y\in U$.
 - De la topología al orden | $x\le y$ si todo abierto que tiene a $x$ tiene a $y$.
 @/
@@ -35,7 +67,7 @@ Si $X$ es finito, toda topología cumple la condición extra. Los espacios finit
 ?? En ese diccionario, ¿qué les corresponde a las funciones continuas? | Las que respetan el orden. Si $f$ es continua y $x\le y$, todo abierto $V$ con $f(x)\in V$ cumple $x\in f^{-1}(V)$, así que $y\in f^{-1}(V)$ y $f(y)\in V$. Entonces $f(x)\le f(y)$. // Al revés, si $f$ respeta el orden y $V$ no se sale al subir, tampoco se sale $f^{-1}(V)$.
 ? En la recta real con sus abiertos de siempre, ¿cuál es la relación $x\le y$ de la proposición? | la de tamaño, de siempre | solo $x=y$ | todos con todos | 1 | Si $x\neq y$ hay un intervalo abierto que tiene a $x$ y no a $y$. El orden no distingue a la recta de un puñado de puntos sueltos, y es que en la recta no cualquier intersección de abiertos es abierta. | ¿Hay un abierto que tenga a $x$ y no a $y$?
 
-## pregavillas | Datos que se restringen | Pregavillas | I.4
+## pregavillas | Pregavillas | Pregavillas | I.4 | Datos que se restringen.
 Quien conoce la temperatura en todo el país la conoce en cada estado. Basta con olvidar lo demás. A eso se le llama **restringir**, y es lo único que se le pide a una pregavilla.
 % restringe | Mirar menos | $V$ está dentro de $U$, y $W$ dentro de $V$. A la derecha, los conjuntos de datos. | ¿Da lo mismo restringir en dos pasos que de un jalón?
 - Una sección | Un dato sobre $U$ se llama **sección** sobre $U$. Aquí es una función. $F(U)$ es el conjunto de todas. | Esta curva es un dato sobre el abierto grande. A un dato así se le llama sección.
@@ -43,11 +75,14 @@ Quien conoce la temperatura en todo el país la conoce en cada estado. Basta con
 - Otra vez | De $V$ a $W$ pasa lo mismo. | Y otra vez, de ese abierto a uno todavía más chico.
 - En dos pasos o en uno | Olvidar en dos pasos es lo mismo que olvidar de una vez. | Olvidar en dos pasos es lo mismo que olvidar todo de una vez. Esa es la única condición importante.
 + En la temperatura, encuentra un $W$ de ancho 2 o más donde la sección solo suba. | Al restringir aparecen propiedades que la sección completa no tiene.
-@ Pregavilla. | Una **pregavilla** $F$ en un espacio $X$ consiste en
+@def I.4.1 | Pregavilla | Sea $X$ un espacio. Una **pregavilla** $F$ en $X$ consiste en
 - Un conjunto | $F(U)$ por cada abierto $U$. Sus elementos son las **secciones** de $F$ sobre $U$.
 - Una función | $F(U)\to F(V)$ por cada $V\subseteq U$. Es la **restricción**, y se escribe $s\mapsto s|_V$.
 - Dos reglas | $s|_U=s$, y si $W\subseteq V\subseteq U$, entonces $(s|_V)|_W=s|_W$.
 Un **morfismo** $\T\alpha\colon F\to G$ es una función $\T{\alpha_U}\colon F(U)\to G(U)$ por cada abierto, que respeta las restricciones, $\T{\alpha_V}(s|_V)=\T{\alpha_U}(s)|_V$.
+@/
+@def p27 | Pregavillas con estructura | Una **pregavilla de grupos**, o de anillos, es una pregavilla $F$ en la que cada $F(U)$ es un grupo, o un anillo, y las restricciones son homomorfismos. Los morfismos entre ellas son los de pregavillas formados por homomorfismos. Si $A$ es una pregavilla de anillos, una **pregavilla de $A$-módulos** es una pregavilla $M$ de grupos abelianos en la que cada $M(U)$ es un módulo sobre $A(U)$ y para todos los $a\in A(U)$, $m\in M(U)$ y $V\subseteq U$
+= (am)|_V=a|_V\,m|_V
 @/
 En el idioma de las categorías, una pregavilla es un **funtor contravariante** de los abiertos a los conjuntos, $F\colon\Oc(X)\op\to\Conj$, y un morfismo es una transformación natural. Ahí no aparece ningún punto de $X$. Por eso la misma definición servirá después para categorías que no vienen de un espacio.
 | Pregavilla | $F(U)$ | al restringir |
@@ -60,7 +95,7 @@ La última es más importante de lo que parece. Es la que representa a $W$, y to
 ?? ¿Qué es una pregavilla en el espacio de un solo punto? ¿Y en el de dos puntos $\{a,b\}$ con abiertos $\emptyset$, $\{b\}$ y el total? | Con un punto hay dos abiertos, el vacío y el total, así que es una función $F(X)\to F(\emptyset)$ cualquiera. // Con el segundo hay tres abiertos en fila, y es una cadena $F(X)\to F(\{b\})\to F(\emptyset)$. Cuando pidamos que sean gavillas, $F(\emptyset)$ tendrá que ser un punto. Quedarán un conjunto en el primer caso y una función en el segundo.
 ? ¿Cuál de estas **no** es una pregavilla en $\RR$, con la restricción usual de funciones? | las funciones inyectivas de $U$ a $\RR$ | las funciones suprayectivas de $U$ a $\RR$ | las funciones crecientes de $U$ a $\RR$ | 1 | Al restringir una función suprayectiva a un intervalo chico casi siempre deja de serlo, así que la restricción no cae en el conjunto que debe. Las otras dos propiedades se conservan al olvidar puntos. | Pregunta qué propiedades se conservan al quitar puntos del dominio.
 
-## pegar | Pegar lo que coincide | Pegar | I.4
+## pegar | Gavillas | Pegar | I.4 | Pegar lo que coincide.
 Lo que falta es el camino de regreso. Si cada quien tiene su dato sobre un pedazo, y donde dos pedazos se enciman los datos coinciden, ¿hay un dato completo? ¿Hay uno solo?
 % pegado | Tres secciones | $U_1$, $U_2$ y $U_3$ cubren al espacio. Cada color es una sección sobre uno de ellos. | ¿Cuándo son tres secciones pedazos de una misma?
 - Tres pedazos | $\X{s_1}$, $\Y{s_2}$ y $\T{s_3}$ están definidas en intervalos que se enciman. | Tenemos tres secciones, cada una sobre su intervalo. Los intervalos se enciman.
@@ -68,15 +103,18 @@ Lo que falta es el camino de regreso. Si cada quien tiene su dato sobre un pedaz
 - Que coincidan | Se corrige $\Y{s_2}$ hasta que coincida con sus dos vecinas. | Corregimos la de en medio hasta que diga lo mismo que sus dos vecinas en cada franja.
 - Una y solo una | Ahora existe una sección $\S s$ en todo el espacio que se restringe a las tres. Y no hay otra. | Y ahora sí. Existe una sección sobre todo el espacio que se restringe a las tres. Además es la única, porque cada punto está en alguno de los intervalos.
 + Arrastra los puntos rosas hasta que se puedan pegar las tres. | Bastó con que coincidieran de dos en dos.
-@ Gavilla. | Una pregavilla $F$ en $X$ es una **gavilla** si, cada vez que un abierto $U$ es la unión de una familia de abiertos $U_i$, se cumple lo siguiente.
-- Datos | Una sección $s_i\in F(U_i)$ por cada $i$, que coinciden de dos en dos.
+@def I.4.2 | Cubierta | Sea $U$ un abierto de $X$. Una **cubierta** de $U$ es una familia $(U_i)_{i\in I}$ de abiertos contenidos en $U$ cuya unión es $U$. Dos secciones $s,t\in F(U)$ de una pregavilla **coinciden localmente** si hay una cubierta de $U$ con $s|_{U_i}=t|_{U_i}$ para todo $i$.
+@/
+@def I.4.3 | Gavilla | Sea $F$ una pregavilla en $X$. Una **familia compatible**[@2] en una cubierta $(U_i)$ de $U$ es una sección $s_i\in F(U_i)$ por cada $i$, tal que para todos los $i,j$
 = s_i|_{U_i\cap U_j}=s_j|_{U_i\cap U_j}
-- Entonces | existe **una única** sección $\S s\in F(U)$ con $\S s|_{U_i}=s_i$ para todo $i$.
-A una familia así se le llama **familia compatible**[@2], y a la sección que resulta, su **amalgama**[@2]. Los morfismos de gavillas son los de pregavillas.
+Una **amalgama**[@2] de la familia es una sección $\S s\in F(U)$ con $\S s|_{U_i}=s_i$ para todo $i$.
+- Separada | $F$ es **separada**[@2] si dos secciones que coinciden localmente son iguales, es decir, si cada familia compatible tiene a lo más una amalgama.
+- Gavilla | $F$ es una **gavilla** si cada familia compatible tiene exactamente una amalgama.
+- Morfismos | Los morfismos de gavillas son los de pregavillas. Las gavillas en $X$ y sus morfismos forman una subcategoría plena de las pregavillas, que se escribe $\E_X$.
 @/
 En una sola línea, la condición dice que este diagrama es un igualador. La primera flecha restringe, y las otras dos comparan por un lado y por el otro.
 = F(U)\longrightarrow\prod_i F(U_i)\rightrightarrows\prod_{i,j}F(U_i\cap U_j)
-@ Proposición. | Las funciones continuas a un espacio $Y$ forman una gavilla en $X$. También las secciones continuas de cualquier función continua $p\colon E\to X$.
+@prop p29 | Las funciones continuas se pegan | Las funciones continuas a un espacio $Y$ forman una gavilla en $X$. También las secciones continuas de cualquier función continua $p\colon E\to X$.
 @/
 > Demostración
 + Hay una función y es única.
@@ -89,11 +127,20 @@ Cada $s_i^{-1}(V)$ es abierto en $U_i$, y como $U_i$ es abierto, también lo es 
 Se pega igual, con $Y=E$. En cada punto $p(s(x))=p(s_i(x))=x$, así que lo que resulta sigue siendo una sección.
 >/
 La demostración usa dos hechos. Para dar una función se puede dar su valor punto por punto, y ser continua se decide alrededor de cada punto. La siguiente lección muestra qué pasa cuando falla el segundo.
+Una gavilla también se puede llevar de un espacio a otro.
+@prop p28 | Restringir a un abierto y empujar | Sea $F$ una pregavilla en $X$.
+- (i) | Si $U$ es un abierto de $X$, los conjuntos $F(V)$ con $V\subseteq U$ forman una pregavilla en $U$, la **restricción** $F|_U$. Es una gavilla si $F$ lo es.
+- (ii) | Si $f\colon X\to Y$ es continua, la regla $V\mapsto F(f^{-1}(V))$ es una pregavilla en $Y$, la **imagen directa** $f_*F$. Es una gavilla si $F$ lo es.
+Las dos construcciones son funtores, y conservan las estructuras de grupo, de anillo y de módulo.
+@/
+> Demostración
+La primera es inmediata, porque las cubiertas de un abierto de $U$ son las mismas en $U$ y en $X$. Para la segunda, si $(V_i)$ es una cubierta de $V$, entonces $(f^{-1}(V_i))$ es una cubierta de $f^{-1}(V)$, y $f^{-1}(V_i\cap V_j)=f^{-1}(V_i)\cap f^{-1}(V_j)$. Una familia compatible de $f_*F$ en la primera es una familia compatible de $F$ en la segunda, y tiene una sola amalgama. Un morfismo $\alpha\colon F\to G$ se restringe a los abiertos que se usan, y así se conservan la composición y las operaciones.
+>/
 !! El vacío también se cubre | El abierto $\emptyset$ es la unión de la familia **vacía**. No hay datos ni condiciones, y aun así debe haber una única sección. En toda gavilla, $F(\emptyset)$ tiene exactamente un elemento.
 ?? ¿Por qué basta con que coincidan de dos en dos? ¿No habría que revisar también de tres en tres? | En $U_i\cap U_j\cap U_k$ las tres coinciden solas, porque son iguales de dos en dos y ser iguales es una relación transitiva. // Cuando las piezas no son elementos de un conjunto sino objetos que se pegan por medio de isomorfismos, ser isomorfos por caminos distintos ya no es automático. Ahí sí se pide una condición en los traslapes triples. Aparecerá con el nombre de *descenso* (lección [8.3](#descenso)).
 ? $X$ es la unión de dos abiertos **ajenos** $U$ y $V$. Una gavilla tiene 3 secciones sobre $U$ y 4 sobre $V$. ¿Cuántas tiene sobre $X$? | 7 | 12 | depende de la gavilla | 1 | Como $U\cap V=\emptyset$ y $F(\emptyset)$ tiene un solo elemento, cualquier pareja coincide en el traslape. Entonces $F(X)\cong F(U)\times F(V)$. | ¿Qué condición les pone el traslape vacío?
 
-## no-gavillas | Lo que no se puede pegar | Lo que falla | I.4
+## no-gavillas | Pregavillas que no son gavillas | Lo que falla | I.4 | Lo que no se puede pegar.
 «Ser constante» y «ser acotada» se conservan al restringir. Forman pregavillas. ¿También se conservan al pegar?
 % propiedades | ¿Local o no? | Arriba, los pedazos. Cada uno tiene la propiedad. Abajo, lo que resulta al pegarlos. | ¿Qué propiedades sobreviven al pegado?
 - Dos constantes | El espacio son dos intervalos separados. En uno la función vale 1 y en el otro, 3. | El espacio son dos intervalos separados, y en cada uno la función es constante. Coinciden en el traslape, porque el traslape es vacío.
@@ -101,11 +148,9 @@ La demostración usa dos hechos. Para dar una función se puede dar su valor pun
 - Acotadas | $x$ es acotada en cada intervalo $(-n,n)$. En toda la recta no lo es. | Con las acotadas pasa algo parecido. En cada intervalo la función cabe en una caja, pero las cajas crecen y ninguna sirve para toda la recta.
 - Cómo se arregla | Si se pide ser constante **alrededor de cada punto**, la propiedad ya se puede revisar por pedazos. | El remedio es pedir menos. Una función es localmente constante si alrededor de cada punto hay un pedacito donde no cambia. Eso sí se conserva al pegar.
 + Encuentra una propiedad que sí se conserve al pegar y que no sea la continuidad. | Se revisa alrededor de cada punto, sin tener que ver el resto.
-Una pregavilla puede fallar de dos maneras, y conviene distinguirlas.
-@ Pregavilla separada. | Una pregavilla es **separada**[@2] si dos secciones que coinciden en cada pedazo de una cubierta son iguales. Es la mitad de la definición de gavilla, la de la unicidad.
-@/
+Una pregavilla puede fallar de dos maneras. Puede faltar la **unicidad** de la amalgama, y entonces no es separada. O puede ser separada y faltar la **existencia**.
 Las constantes y las acotadas son separadas. Lo que les falta es la **existencia** de la amalgama. Para ver fallar la unicidad hay que inventar algo más raro. Sea $F(X)=\{0,1\}$ y sea $F(U)$ un punto para cualquier otro abierto. En un espacio que se cubre con abiertos más chicos que él, las secciones 0 y 1 coinciden en cada pedazo y sin embargo son distintas.
-@ Proposición. | Sea $F$ una gavilla y sea $P$ una subpregavilla, es decir, una parte $P(U)\subseteq F(U)$ por cada abierto, que se conserva al restringir. Entonces $P$ es una gavilla si y solo si **pertenecer a $P$ es local**, o sea que
+@prop - | Cuándo una parte de una gavilla es una gavilla | Sea $F$ una gavilla y sea $P$ una subpregavilla, es decir, una parte $P(U)\subseteq F(U)$ por cada abierto, que se conserva al restringir. Entonces $P$ es una gavilla si y solo si **pertenecer a $P$ es local**, o sea que
 = s|_{U_i}\in P(U_i)\text{ para todo }i\quad\Longrightarrow\quad s\in P(U)
 para cada $s\in F(U)$ y cada cubierta $U=\bigcup_iU_i$.
 @/
@@ -116,6 +161,14 @@ Sea $s\in F(U)$ con cada $s|_{U_i}$ en $P(U_i)$. Esas restricciones son una fami
 Una familia compatible de $P$ lo es también de $F$. Tiene una única amalgama $s\in F(U)$, y sus restricciones están en $P$. Por hipótesis $s\in P(U)$. Es la única, porque en $F$ ya lo era.
 >/
 Con esto se decide rápido. Continua, derivable, positiva y localmente constante son condiciones que se revisan alrededor de cada punto. Acotada, integrable y constante hablan de todo el dominio al mismo tiempo.
+### Funciones derivables y variedades
+En un abierto de $\RR^n$, las funciones de clase $C^k$ son una parte de las continuas, y ser de clase $C^k$ es local. Por la proposición forman una gavilla de anillos. Lo mismo pasa con las funciones holomorfas en un abierto de $\CC^n$. Con esas gavillas se define qué es una variedad, sin hablar de cartas que se cambian.
+@def I.4.4 | Variedad diferenciable | Sea $k\ge1$ un entero, o $k=\infty$. Una **variedad diferenciable** de clase $C^k$ y dimensión $n$ es un espacio $V$ con una subgavilla $\Oc_V$ de la gavilla de anillos de las funciones continuas a $\RR$, que localmente es la de $\RR^n$. Es decir, $V$ tiene una cubierta por abiertos $V_i$ con homeomorfismos $\sigma_i\colon V_i\to U_i$ a abiertos de $\RR^n$, tales que para cada abierto $U\subseteq U_i$ y cada $g\colon U\to\RR$ continua
+= g\text{ es de clase }C^k\iff g\circ\sigma_i\in\Oc_V(\sigma_i^{-1}(U))
+A los elementos de $\Oc_V(W)$ se les llama funciones de clase $C^k$ en $W$.
+@/
+@def I.4.5 | Variedad analítica | Una **variedad analítica** de dimensión $n$ se define igual, con $\CC$ en lugar de $\RR$ y las funciones holomorfas en lugar de las de clase $C^k$. A los elementos de $\Oc_V(W)$ se les llama funciones holomorfas en $W$.
+@/
 ?? ¿Qué gavilla se parece más a la pregavilla constante en $S$? | La de las funciones localmente constantes con valores en $S$. A cada $s\in S$ le toca la función que vale siempre $s$. Donde $U$ es conexo no se agrega nada. Si $U$ tiene dos pedazos separados, aparecen las que valen una cosa en uno y otra en el otro. // Este arreglo se puede hacer con cualquier pregavilla y se llama **gavillificar**[@2]. Le dedicaremos el [capítulo 9](#gavillificacion).
 ? ¿Cuál de estas pregavillas de funciones $U\to\RR$ sí es una gavilla? | las acotadas | las que cumplen $|f(x)|\le 1$ en todo $x$ | las uniformemente continuas | 1 | Que $|f(x)|\le1$ se revisa en cada punto, así que es local. «Acotada» y «uniformemente continua» piden una misma cota o un mismo $\delta$ para todo el dominio. | ¿Cuál se puede revisar punto por punto?
 
@@ -127,13 +180,13 @@ Acerca la lupa a un punto. Lo que queda de una sección cuando la lupa se hace t
 - Gérmenes distintos | En el 6 están separadas. | Aquí ya se separaron. Sus gérmenes son distintos.
 - El caso fino | En el 4 **valen lo mismo**, pero ninguna lupa las muestra iguales. Los gérmenes son distintos. | Este punto es el delicado. Aquí valen lo mismo, pero por chica que sea la lupa, a la derecha ya se separaron. El valor es igual y el germen no.
 + Encuentra un punto donde valgan lo mismo y tengan gérmenes distintos. | Hay dos. En el 4 se separan de a poco y en el 8 se cruzan.
-@ Germen y tallo. | Sea $F$ una pregavilla en $X$ y $x\in X$. Dos secciones $s\in F(U)$ y $t\in F(V)$, con $x\in U\cap V$, tienen el mismo **germen** en $x$ si existe un abierto $W\subseteq U\cap V$ con $x\in W$ donde $s|_W=t|_W$. El germen de $s$ se escribe $s_x$. El **tallo**[@6,9] de $F$ en $x$ es el conjunto de todos los gérmenes.
+@def - | Germen y tallo | Sea $F$ una pregavilla en $X$ y $x\in X$. Dos secciones $s\in F(U)$ y $t\in F(V)$, con $x\in U\cap V$, tienen el mismo **germen** en $x$ si existe un abierto $W\subseteq U\cap V$ con $x\in W$ donde $s|_W=t|_W$. El germen de $s$ se escribe $s_x$. El **tallo**[@6,9] de $F$ en $x$ es el conjunto de todos los gérmenes,
 = F_x=\Colim_{U\ni x}F(U)
 @/
 Un morfismo $\T\alpha\colon F\to G$ manda gérmenes a gérmenes, y da una función $\T{\alpha_x}\colon F_x\to G_x$ en cada tallo.
-@ Teorema. | Sean $F$ y $G$ gavillas en $X$.
-- Los gérmenes deciden | Si $s,t\in F(U)$ y $s_x=t_x$ para todo $x\in U$, entonces $s=t$.
-- Los tallos detectan isomorfismos | $\T\alpha\colon F\to G$ es un isomorfismo si y solo si cada $\T{\alpha_x}$ es una biyección.
+@teo - | Los tallos deciden | Sean $F$ y $G$ gavillas en $X$.
+- (i) | Si $s,t\in F(U)$ y $s_x=t_x$ para todo $x\in U$, entonces $s=t$.
+- (ii) | Un morfismo $\T\alpha\colon F\to G$ es un isomorfismo si y solo si cada $\T{\alpha_x}$ es una biyección.
 @/
 > Demostración
 + Los gérmenes deciden.
@@ -150,10 +203,10 @@ La inversa también las respeta. De $\alpha_V(s|_V)=\alpha_U(s)|_V$ sale $\alpha
 >/
 !! En el cuarto paso se usó la inyectividad | Un morfismo de gavillas puede ser suprayectivo en cada tallo sin serlo en cada abierto. El ejemplo de siempre es $f\mapsto f^2$ entre funciones continuas de $\CC\setminus\{0\}$ en sí mismo. Alrededor de cada punto hay raíz cuadrada, pero no hay una raíz continua de $z$ en todo el espacio.
 Si se plantan todos los tallos, cada uno sobre su punto, se obtiene otro espacio.
-@ Espacio étalé. | Es $E_F=\bigsqcup_{x\in X}F_x$ con la proyección $p\colon E_F\to X$ que manda $s_x$ a $x$. Una base de sus abiertos son las láminas $\{s_x\mid x\in U\}$, una por cada $s\in F(U)$.
+@def - | Espacio étalé | El **espacio étalé** de una pregavilla $F$ es $E_F=\bigsqcup_{x\in X}F_x$ con la proyección $p\colon E_F\to X$ que manda $s_x$ a $x$. Una base de sus abiertos son las láminas $\{s_x\mid x\in U\}$, una por cada $s\in F(U)$.
 @/
 Con esa topología $p$ es un **homeomorfismo local**[@9], porque cada lámina se proyecta de manera biyectiva y continua sobre su $U$, y la proyección manda abiertos en abiertos.
-@ Teorema. | Si $F$ es una gavilla, $F(U)$ es el conjunto de las secciones continuas de $p$ sobre $U$. Si $F$ es solo una pregavilla, esas secciones forman una gavilla $\widetilde F$, la **gavilla asociada** a $F$[@6], que tiene los mismos tallos.
+@teo - | Las gavillas son secciones de su espacio étalé | Si $F$ es una gavilla, $F(U)$ es el conjunto de las secciones continuas de $p$ sobre $U$. Si $F$ es solo una pregavilla, esas secciones forman una gavilla $\widetilde F$, la **gavilla asociada** a $F$[@6], que tiene los mismos tallos.
 @/
 > Demostración
 + De $F$ a las secciones de $p$.

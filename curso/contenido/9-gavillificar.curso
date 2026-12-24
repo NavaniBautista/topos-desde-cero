@@ -1,7 +1,7 @@
 # gavillificacion | 9 | Gavillificar | Gavillificar | P | Toda pregavilla se puede convertir en gavilla de la mejor manera posible. Se hace en dos vueltas de la misma receta. Con eso, los objetos del sitio entran al topos.
 ~ A una pregavilla le pueden sobrar secciones que nadie distingue y le pueden faltar otras que ya están definidas en pedazos. El remedio es juntar las primeras y agregar las segundas. Se dice rápido, y hay que hacerlo dos veces.
 
-## mas | Una vuelta | F⁺ | II.5
+## mas | La construcción $F^+$ | F⁺ | II.5 | Una vuelta.
 La idea es muy directa. Si quieres que cada familia compatible tenga su amalgama, declara que la familia compatible **es** la amalgama.
 % vueltas | Un espacio de dos pedazos | $X$ es la unión de $b$ y $c$, que no se tocan. La pregavilla vale $S$ en todos lados. | ¿Por qué no basta con hacerlo una sola vez?
 - La pregavilla constante | Vale $S$ en $X$, en $b$, en $c$ y también en el vacío. | Un espacio hecho de dos pedazos separados, y una pregavilla que vale lo mismo en todos lados, hasta en el vacío.
@@ -35,7 +35,7 @@ En la figura se ve por qué la hipótesis hace falta. La pregavilla constante no
 ?? ¿Y si primero se juntan las secciones que nadie distingue, y luego se aplica $+$ una sola vez? | También funciona. Sea $F_s$ el cociente de $F$ que identifica a dos secciones cuando coinciden en una criba cubriente. Es separada, y $(F_s)^+$ es una gavilla. // Las flechas de $F$ hacia una gavilla se factorizan por $F_s$ y luego por $(F_s)^+$. Por la propiedad universal, $(F_s)^+\cong F^{++}$. El libro lo hace de esta manera.
 ? Si $F$ ya es una gavilla, ¿qué es $F^+$? | $F$ | un punto en cada objeto | depende del sitio | 0 | Para una gavilla $\Hom(S,F)\cong F(X)$ para toda $S$ cubriente, así que el colímite es $F(X)$. | ¿Cuánto vale $\Hom(S,F)$ si $F$ es gavilla?
 
-## gavillificar | La gavilla asociada | Gavillificar | II.5
+## gavillificar | Gavillificación | Gavillificar | II.5
 Dos vueltas bastan siempre. El resultado se escribe $j^*F$ y se llama la **gavilla asociada** a $F$, o su **gavillificación**[@2].
 % pintar4 | La gavilla constante | La recta se puede cortar. Cada pedazo tiene su color, y pulsarlo lo cambia. | ¿Cuántas secciones gana una pregavilla constante?
 - Un solo pedazo | Las secciones de la gavilla son los colores, igual que en la pregavilla. | Una recta de un solo pedazo. Una función localmente constante aquí es simplemente un color.
@@ -75,7 +75,7 @@ A cada $g\in j^*G(X)$ le toca la criba $\chi(g)$ de las $p$ tales que $p^*g$ est
 ?? ¿Conserva $j^*$ los productos infinitos? | No siempre. Los colímites filtrantes no conmutan con productos infinitos. En cada factor puede hacer falta una cubierta distinta, y con infinitos factores quizá no haya una cubierta que sirva para todos. // Es lo mismo que pasa con los tallos: el tallo de un producto infinito de gavillas no es el producto de los tallos.
 ? ¿Cómo se calcula el producto de dos gavillas? | objeto por objeto, sin más | objeto por objeto, y luego se gavillifica | no siempre existe | 0 | $(F\times G)(X)=F(X)\times G(X)$ ya es una gavilla. Los límites no necesitan corrección. Los colímites sí. | ¿El producto es un límite o un colímite?
 
-## canonico | Los objetos del sitio, dentro del topos | El funtor canónico | II.5
+## canonico | El funtor canónico y las topologías subcanónicas | El funtor canónico | II.5 | Los objetos del sitio, dentro del topos.
 Cada objeto $X$ de $\C$ da una pregavilla $y(X)$, y al gavillificar, una gavilla. Es la manera en que el sitio entra al topos.
 @ Funtor canónico. | Es la composición
 = \ell\colon\C\xrightarrow{\;y\;}\pre{\C}\xrightarrow{\;j^*\;}\gav{\C}{J},\qquad\ell(X)=j^*y(X)

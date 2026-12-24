@@ -23,10 +23,13 @@ const llano=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(
 // Las fórmulas y el código se apartan mientras se da formato al texto, para que unas negritas puedan abarcarlos.
 // Una fórmula que no se puede partir se queda en el mismo renglón que el signo que la acompaña. Si se puede partir, el signo se guarda dentro de su último trozo.
 const parte=/=|<|>|\+|-|\\(?:to|cong|le|ge|in|neq|equiv|circ|times|otimes|colon|mid|cap|cup|sqcup|subseteq|Rightarrow|Leftrightarrow|longrightarrow|mapsto|dashv|vdash|ent|models|wedge|vee|simeq|nat|solo|va|a[xyrtpzsqn])(?![a-z])/;
+// Una fórmula corta, como g·x=x, no se parte aunque tenga dónde.
+const largo=t=>t.replace(/\\(?:mathrm|mathbf|operatorname|text|mathfrak|mathcal|widehat|overline|vec|htmlClass)(?![a-zA-Z])/g,'').replace(/\\[a-zA-Z]+/g,'x').replace(/[{}$^_\\\s,;!]/g,'').length;
+const partible=t=>parte.test(t)&&largo(t)>13;
 export const fmt=s=>{
  const v=[],hueco=s.replace(/\$[^$]+\$|`[^`]+`/g,p=>'\u0001'+(v.push(p)-1)+'\u0002');
  const pone=i=>{const p=v[i];return p[0]==='$'?mates(p.slice(1,-1)):`<code>${esc(p.slice(1,-1))}</code>`};
- return llano(hueco).replace(/([(«¿¡]?)\u0001(\d+)\u0002((?:-[a-záéíóúüñ]+)?[.,;:?!)»]*)/gi,(_,a,i,b)=>(a||b)&&!parte.test(v[i])?`<span class="junto">${a}${pone(i)}${b}</span>`:a+(b&&v[i][0]==='$'?pone(i).replace(/(<\/span>){3}$/,`<span class="signo">${b}</span>$&`):pone(i)+b));
+ return llano(hueco).replace(/([(«¿¡]?)\u0001(\d+)\u0002((?:-[a-záéíóúüñ]+)?[.,;:?!)»]*)/gi,(_,a,i,b)=>(a||b||v[i][0]==='$'&&parte.test(v[i]))&&!partible(v[i])?`<span class="junto">${a}${pone(i)}${b}</span>`:a+(b&&v[i][0]==='$'?pone(i).replace(/(<\/span>){3}$/,`<span class="signo">${b}</span>$&`):pone(i)+b));
 };
 // Una ecuación larga se puede cortar antes de cada igualdad, isomorfismo o equivalencia, y dos unidas por «y» se ponen una debajo de otra si no caben.
 const tiras=s=>{

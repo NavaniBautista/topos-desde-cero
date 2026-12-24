@@ -1,7 +1,7 @@
 # cap-gavillas | 8 | Gavillas en un sitio | Gavillas | P | La definición de gavilla, ahora en cualquier sitio. Dos ejemplos la acompañan todo el capítulo: las cribas cerradas, que son los valores de verdad, y las gavillas que se arman pegando otras gavillas.
 ~ Ya sabemos qué cubre. Una gavilla es una pregavilla que respeta esa opinión: lo que se define en los pedazos de una cubierta, si es compatible, se define en el total.
 
-## gavillas-sitio | La condición de gavilla | Gavilla en un sitio | II.4
+## gavillas-sitio | Gavillas en un sitio | Gavilla en un sitio | II.4 | La misma condición, ahora con cribas.
 Sea $X$ cubierto por $b$ y $c$, que se enciman en $a$. Una pregavilla ahí son cuatro conjuntos. Las secciones de $b$ y de $c$ que coinciden en $a$ forman **parejas compatibles**, y la pregunta es cuántas secciones de $X$ le tocan a cada una.
 % parejas | A cada pareja, una sección | Los círculos azules son $F(b)$ y los rosas, $F(c)$. La bolita dice a dónde se restringen en $F(a)$. Pulsa una casilla para cambiar cuántas secciones de $F(X)$ hay sobre ella. | ¿Cuántas secciones de $X$ debe haber por cada pareja compatible?
 - Dos listas | Cada elemento de $F(b)$ y de $F(c)$ se restringe a dorado o a morado. | Tenemos tres secciones sobre un pedazo y tres sobre el otro. La bolita de color dice cómo se ve cada una en el lugar donde se enciman.
@@ -82,7 +82,7 @@ Pensado como respuesta, un elemento de $\Omega_J(U)$ no dice «sí» ni «no». 
 ?? En los abiertos no vacíos de $\RR$ con la topología densa, ¿qué abiertos corresponden a las cribas cerradas? | No todos. Los abiertos $(-\infty,0)\cup(0,\infty)$ y $\RR$ generan cribas con la misma cerradura, porque la primera ya es densa en $\RR$. // Quedan los **abiertos regulares**, los $V$ que son iguales al interior de su cerradura topológica, sin rayas ni puntos faltantes por dentro. Forman un álgebra de Boole, y ahí la lógica sí es la clásica.
 ? Con la topología **trivial**, ¿cuáles cribas son cerradas? | solo la máxima | todas | solo las generadas por una flecha | 1 | $h^*S$ cubre solo si es máxima, y eso ya quiere decir que $h\in S$. Entonces $\Omega_J=\Omega$. | ¿Qué significa que $h^*S$ cubra?
 
-## descenso | Pegar gavillas enteras | Descenso | II.4
+## descenso | Descenso de gavillas y de módulos | Descenso | II.4 | Pegar gavillas enteras.
 Hasta aquí se pegaron secciones. También se pueden pegar **gavillas**: una sobre cada pedazo, con una regla que dice cómo se ven iguales en los traslapes. Aquí sí aparece la condición de tres en tres.
 % banda | Cuatro tiras en redondo | Cada tira escogió cuál lado es «arriba». El signo dice si dos vecinas están de acuerdo. Pulsa una tira para voltear su elección. | ¿Se pueden poner todas de acuerdo?
 - Cuatro tiras | Cada una es un pedazo de banda sobre un arco del círculo. | Aquí hay cuatro tiras pegadas en redondo. Forman una banda.

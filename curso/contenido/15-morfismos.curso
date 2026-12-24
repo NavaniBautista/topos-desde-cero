@@ -3,7 +3,7 @@
 # cap-morfismos | 15 | Morfismos y puntos | Morfismos | R | Un morfismo de topos es un par de funtores que van en sentidos contrarios. Con ellos un topos tiene puntos, y se sabe qué propiedades se pueden comprobar punto por punto.
 ~ Una función continua $f\colon X\to Y$ lleva puntos de $X$ a $Y$. Con las gavillas hace dos cosas: jala las de $Y$ hasta $X$ y empuja las de $X$ hasta $Y$. Grothendieck se quedó con esas dos y olvidó los puntos. Así se define una flecha entre topos.
 
-## morfismos | Jalar y empujar | Morfismos de topos | IV.1
+## morfismos | Morfismos de topos | Morfismos de topos | IV.1 | Jalar y empujar.
 Empecemos con conjuntos, sin topología. Ahí una gavilla sobre $X$ es una familia de conjuntos, uno por cada punto. A cada uno se le llama **fibra**.
 % vaiven | Fibras de ida y de regreso | Pulsa un punto de $X$ para cambiar a dónde lo manda $f$. | ¿Qué hace una función con las fibras que hay arriba y abajo?
 - Una función | $f$ manda cuatro puntos a tres. Sobre cada punto de $Y$ hay una fibra. | Arriba hay cuatro puntos y abajo hay tres, con una función entre ellos. Cada punto de abajo trae su propio conjunto, su fibra.
@@ -48,7 +48,7 @@ Dos morfismos se componen con $(g\circ f)^*=f^*g^*$. Además entre dos morfismos
 ?? ¿Por qué se pide que $f^*$ conserve los límites finitos? | Porque así lo que se escribe con ellos se puede jalar: grupos, anillos, relaciones de equivalencia. No sale gratis. El funtor que a una gráfica le asocia su conjunto de pedazos es un adjunto izquierdo, y el producto de dos flechas tiene tres pedazos en lugar de uno. // No se pide que conserve todos los límites. Con una función continua eso casi nunca pasa.
 ? $f$ es la única función de un conjunto $X$ de 3 puntos a un punto. Las fibras de $F$ tienen 2, 3 y 4 elementos. ¿Cuántos tiene $f_*F$? | 9 | 24 | 4 | 1 | Hay que escoger un elemento en cada fibra, $2\times3\times4=24$. Son las secciones de $F$ en todo $X$. | Empujar es multiplicar.
 
-## puntos | Un punto es un morfismo | Puntos | IV.1
+## puntos | Puntos de un topos | Puntos | IV.1 | Un punto es un morfismo.
 Un punto de un espacio $X$ es una función continua de $\{*\}$ a $X$. Las gavillas en $\{*\}$ son los conjuntos. Entonces un punto de un topos tiene que ser un morfismo que sale de $\Conj$.
 % esPunto | Cuatro maneras de mirar una gráfica | Cada funtor toma una gráfica y cuenta algo de ella. Se prueba con una flecha $A$. | ¿Cuándo una manera de mirar es un punto?
 - Contar vértices y multiplicar | $A$ tiene 2 vértices y $A\times A$ tiene $2\times2$. | Un punto tiene que respetar los productos. Contar vértices los respeta. La flecha tiene dos, y el producto tiene cuatro.
@@ -95,7 +95,7 @@ $\RR\setminus\{x\}$ es denso, así que cubre a $\RR$ y está en $\mathcal F$. A 
 ?? Las gráficas tienen dos puntos. ¿Hay transformaciones entre ellos? | Sí, dos, del punto que ve las flechas al que ve los vértices: a cada flecha le asocian su origen o su destino. La categoría de los puntos tiene la misma forma que el sitio, al revés. // En general, una flecha $X\to Y$ de $\C$ da $F(Y)\to F(X)$ para toda $F$, y eso es una transformación entre los puntos de $Y$ y de $X$. Así, $\C\op$ está dentro de $\pt(\pre{\C})$. La lección [16.3](#puntos-pregavillas) dice qué más hay.
 ? $G$ tiene más de un elemento. ¿Cuál de estos funtores de $BG$ a $\Conj$ es un punto? | los puntos fijos, $X\mapsto X^G$ | las órbitas, $X\mapsto G\backslash X$ | olvidar la acción | 2 | Los puntos fijos no conservan el epi $G\to1$, porque $G^G=\emptyset$. Las órbitas no conservan productos, porque $G\times G$ tiene tantas órbitas como elementos hay en $G$. | Pruébalos con $G$, con $G\times G$ y con el punto.
 
-## sobrios | Un espacio cabe en su topos | Espacios sobrios | IV.1
+## sobrios | Espacios sobrios | Espacios sobrios | IV.1 | Un espacio cabe en su topos.
 De un espacio $X$ se pasa al topos de sus gavillas. ¿Se puede regresar? Los abiertos siempre se recuperan. Los puntos, casi siempre.
 @ Proposición. | Los abiertos de $X$ son los subobjetos del terminal, con el mismo orden, las mismas uniones y las mismas intersecciones.
 @/
@@ -137,7 +137,7 @@ Los espacios separados son sobrios, y también los espectros de los anillos. Per
 ?? ¿Hay topos que se comporten como un espacio y no vengan de ninguno? | Sí. Todo marco $O$, un orden con uniones e intersecciones finitas que se distribuyen, tiene su topos de gavillas, y no hace falta que $O$ sean los abiertos de algo. A esos «espacios sin puntos» se les llama **locales**[@9]. // El topos sin puntos de la lección anterior es uno. Su marco son los abiertos regulares de $\RR$.
 ? ¿Cuál es el punto que le falta al espacio donde solo los conjuntos finitos son cerrados? | uno que no está en ningún abierto | uno cuya cerradura es todo el espacio | uno que es abierto él solo | 1 | Le toca al cerrado irreducible más grande, el total. Está en todos los abiertos que no son vacíos. Es un punto genérico. | ¿A cuál cerrado irreducible no le toca ningún punto?
 
-## estructuras | Qué viaja con un morfismo | Estructuras | IV.2
+## estructuras | Morfismos y estructuras algebraicas | Estructuras | IV.2 | Qué viaja con un morfismo.
 Si jalas un grupo, sigue siendo un grupo. Si lo empujas, también. Pero hay propiedades que solo viajan en un sentido, y conviene saber cuáles.
 % localNoGlobal | Cierto en cada punto, falso en total | $f$ es una función en cuatro puntos. Pulsa un punto para cambiar su valor. | ¿Lo que pasa en cada punto pasa también en total?
 - Una función | En cada punto vale 0, ½, 1 o 2. | Esta es una función en cuatro puntos. Nos interesa dónde vale cero y dónde vale uno.
