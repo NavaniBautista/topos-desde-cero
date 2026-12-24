@@ -9,30 +9,61 @@ En los espacios se cubre con inclusiones de abiertos. También se podría cubrir
 - La primera imagen inversa | Los puntos de $Y'$ que caen en $U_1$. | Los puntos que caen en el primer abierto forman un abierto de abajo. A veces es de varios pedazos.
 - Las dos juntas | Cubren a $Y'$, porque todo punto cae en alguna. | Y con el segundo abierto pasa lo mismo. Entre los dos cubren todo, porque cualquier punto cae en alguno. Eso es jalar una cubierta.
 + Mueve la función hasta que la imagen inversa de $U_1$ tenga exactamente 3 pedazos. | Se necesitan varias ondas y que la función entre y salga de $U_1$.
-@ Clase geométrica. | Una clase $\mathcal M$ de flechas de $\C$ es **geométrica** si
-- tiene a los isos | en particular a las identidades.
-- se puede componer | si $f$ y $g$ están en $\mathcal M$, también $g\circ f$.
-- se puede jalar | si $f\colon X\to Y$ está en $\mathcal M$ y $Y'\to Y$ es cualquier flecha, existe el producto fibrado $X\times_YY'$ y $X\times_YY'\to Y'$ está en $\mathcal M$.
+@def II.3.1 | Clase geométrica y noción geométrica de cubierta | Sea $\C$ una categoría localmente pequeña.
+- (i) | Una clase $\mathcal M$ de flechas de $\C$ es **geométrica** si contiene a todos los isos, es cerrada bajo la composición y es **estable por cambio de base**: si $f\colon X\to Y$ está en $\mathcal M$ y $Y'\to Y$ es cualquier flecha, existe el producto fibrado $X\times_YY'$ y $X\times_YY'\to Y'$ está en $\mathcal M$.
+- (ii) | Sea $\mathcal M$ una clase geométrica. Una propiedad (R) de las familias $(U_i\to X)$ de flechas de $\mathcal M$ con el mismo destino es una **noción geométrica de cubierta** si cumple las tres condiciones que siguen.
+- (R1) | Toda familia en la que alguna flecha tiene una sección cumple (R).
+- (R2) | Es estable por cambio de base: si $(U_i\to X)$ cumple (R) y $X'\to X$ es cualquier flecha, $(U_i\times_XX'\to X')$ cumple (R).
+- (R3) | Es local: si $(U_i\to X)$ cumple (R) y $(V_j\to X)$ es una familia de $\mathcal M$ tal que, para cada $i$, la familia $(V_j\times_XU_i\to U_i)_j$ cumple (R), entonces $(V_j\to X)$ cumple (R).
 @/
-Con una clase así, y con una idea de qué familias son suficientes (por ejemplo, las que llegan entre todas a cada punto), sale una topología.
-@ Proposición. | Supón que en cada objeto $X$ se escogió una colección $K(X)$ de familias de $\mathcal M$ con destino $X$, tal que
-- los isos cubren | cada iso $X'\to X$, él solo, está en $K(X)$.
-- se jalan | si $(U_i\to X)$ está en $K(X)$ y $Y\to X$ es cualquier flecha, $(U_i\times_XY\to Y)$ está en $K(Y)$.
-- se componen | si $(U_i\to X)$ está en $K(X)$ y cada $(V_{ij}\to U_i)$ está en $K(U_i)$, entonces $(V_{ij}\to X)$ está en $K(X)$.
-Entonces las cribas que contienen a alguna familia de $K$ son las cribas cubrientes de una topología.
+@def II.3.2,p127 | La topología, el sitio grande y el sitio chico | Sea $\C$ una categoría pequeña, $\mathcal M$ una clase geométrica de flechas de $\C$ y (R) una noción geométrica de cubierta.
+- (i) | Las cribas en $X$ que contienen alguna familia de $\mathcal M$ con la propiedad (R) son las cribas cubrientes de una topología $J_{\mathrm R}$ en $\C$.
+- (ii) | El **sitio grande** de un objeto $X$ es la categoría rebanada $\C/X$ con la topología que le da $J_{\mathrm R}$.
+- (iii) | El **sitio chico** de $X$ tiene como objetos solo las flechas $U\to X$ que están en $\mathcal M$, y como flechas de $U_1\to X$ a $U_2\to X$ las $U_1\to U_2$ de $\mathcal M$ que son compatibles con ellas. Cubren las familias que tienen la propiedad (R).
+@/
+> Demostración de que $J_{\mathrm R}$ es una topología
++ Maximalidad.
+La criba máxima de $X$ contiene a $\id_X$, que es un iso y cumple (R) por (R1).
++ Estabilidad.
+Si $S$ contiene a la familia $(U_i\to X)$ y $h\colon Y\to X$, la flecha $U_i\times_XY\to Y$ compuesta con $h$ se factoriza por $U_i\to X$, así que está en $S$. Por lo tanto $h^*S$ contiene a la familia $(U_i\times_XY\to Y)$, que cumple (R).
++ Transitividad.
+Sea $S$ una criba con una familia $(h_i\colon U_i\to X)$ que cumple (R), y $S'$ una criba tal que cada $h_i^*S'$ contiene una familia $(V_{ij}\to U_i)_j$ que cumple (R). Sea $(V\to X)$ la familia de todas las flechas de $\mathcal M$ que están en $S'$. Entre ellas están las composiciones $V_{ij}\to U_i\to X$. Por (R3), usada con la cubierta $(U_i\to X)$, basta ver que $(V\times_XU_i\to U_i)_V$ cumple (R). Por (R3) otra vez, con la cubierta $(V_{ij}\to U_i)_j$, basta que la cumpla $(V\times_XV_{ij}\to V_{ij})_V$. Y la cumple por (R1), porque cuando $V=V_{ij}$ la diagonal es una sección.
+>/
+En el sitio chico la demostración es la misma, con flechas de $\mathcal M$. Sobre un mismo $X$ conviene no mezclar los dos. El sitio chico de un espacio, con las inclusiones de abiertos, es $\Oc(X)$. En el grande se puede evaluar una gavilla en cualquier cosa que esté sobre $X$.
+!! Por qué (R1) habla de secciones | El libro solo pide que cumplan (R) las familias que tienen algún iso. Con eso no siempre sale una topología. En los conjuntos finitos con acción de $\ZZ/4$, toma como (R) que alguna flecha de la familia tenga fibras de 1 o 2 elementos. Cumple lo que pide el libro. Las flechas $\ZZ/4\to\ZZ/2$ y $\ZZ/2\to1$ cubren, pero la criba que genera $\ZZ/4\to1$ no contiene ninguna familia que cumpla (R), y falla la transitividad.
+También se puede empezar por las familias en lugar de la propiedad. Es la forma en que casi siempre se presentan los sitios en geometría.
+@prop p126,pretopologia | Pretopologías | Sea $\C$ una categoría pequeña y $\mathcal M$ una clase geométrica. Una **pretopología**[@2] escoge en cada objeto $X$ una colección $K(X)$ de familias de $\mathcal M$ con destino $X$, tal que
+- (i) | cada iso $X'\to X$, él solo, está en $K(X)$.
+- (ii) | si $(U_i\to X)$ está en $K(X)$ y $Y\to X$ es cualquier flecha, $(U_i\times_XY\to Y)$ está en $K(Y)$.
+- (iii) | si $(U_i\to X)$ está en $K(X)$ y cada $(V_{ij}\to U_i)_j$ está en $K(U_i)$, entonces $(V_{ij}\to X)_{i,j}$ está en $K(X)$.
+Las cribas que contienen a alguna familia de $K$ son las cubrientes de una topología.
 @/
 > Demostración
-+ Máxima.
-Contiene a $\id_X$, que es un iso.
-+ Estable.
-Si $S$ contiene a $(U_i\to X)\in K(X)$ y $h\colon Y\to X$, la flecha $U_i\times_XY\to Y$ compuesta con $h$ se factoriza por $U_i\to X$, así que está en $S$. Por lo tanto $h^*S$ contiene a la familia $(U_i\times_XY\to Y)$, que está en $K(Y)$.
-+ Transitiva.
-Si $S$ contiene a $(h_i\colon U_i\to X)\in K(X)$ y cada $h_i^*S'$ contiene a una $(V_{ij}\to U_i)\in K(U_i)$, entonces las composiciones $V_{ij}\to X$ están en $S'$, y la familia que forman está en $K(X)$.
+La maximalidad y la estabilidad son como antes. Para la transitividad, si $S$ contiene a $(h_i\colon U_i\to X)\in K(X)$ y cada $h_i^*S'$ contiene a una $(V_{ij}\to U_i)_j\in K(U_i)$, las composiciones $V_{ij}\to X$ están en $S'$, y la familia que forman está en $K(X)$.
 >/
-A una colección $K$ de esas se le dice **pretopología**[@2]. Es la forma en que casi siempre se presentan los sitios en geometría.
-Sobre un mismo objeto $X$ hay dos sitios, y conviene no mezclarlos.
-* El sitio **chico** de $X$ tiene como objetos solo las flechas $U\to X$ de $\mathcal M$. El de un espacio, con $\mathcal M$ las inclusiones de abiertos, es $\Oc(X)$.
-* El sitio **grande** de $X$ tiene como objetos **todas** las flechas $T\to X$, aunque no estén en $\mathcal M$. La topología es la misma, pero ahora se puede evaluar una gavilla en cualquier cosa que esté sobre $X$.
+### Espacios, variedades y esquemas
+@lema II.3.3 | Las inmersiones abiertas de los espacios | Sea $\C$ una subcategoría plena de $\Top$, pequeña, que con cada espacio tiene a todos sus abiertos.
+- (i) | Las composiciones de un homeomorfismo con la inclusión de un abierto forman una clase geométrica de flechas de $\C$.
+- (ii) | En esa clase, que las imágenes de las $f_i\colon U_i\to X$ cumplan $X=\bigcup_i\im(f_i)$ es una noción geométrica de cubierta.
+@/
+> Demostración
+El producto fibrado de un abierto $U\subseteq X$ con una función continua $h\colon Y\to X$ es el abierto $h^{-1}(U)$ de $Y$, que está en $\C$. Lo demás de (i) es inmediato. En (ii), si una flecha a $X$ tiene una sección, su imagen es todo $X$. Si los $U_i$ cubren a $X$, los $h^{-1}(U_i)$ cubren a $Y$. Y si los $U_i$ cubren a $X$ y las imágenes de los $V_j$ cubren a cada $U_i$, entonces cubren a $X$.
+>/
+@cor II.3.4 | Las inmersiones abiertas de las categorías geométricas | Lo mismo vale en una subcategoría geométrica $\G$ de los espacios anillados que sea pequeña: las composiciones de un iso con una inmersión abierta forman una clase geométrica, y que las imágenes cubran a $X$ es una noción geométrica de cubierta.
+@/
+> Demostración
+Por la [[I.5.8]], los abiertos de un objeto de $\G$ están en $\G$, y un morfismo $T\to X$ con imagen en un abierto $U$ es un morfismo $T\to U$. Entonces $h^{-1}(U)$ con su gavilla es el producto fibrado en $\G$, y el argumento es el mismo.
+>/
+Se aplica a las variedades que se cubren con una cantidad numerable de cartas, y a los esquemas de presentación finita sobre un esquema fijo. En los esquemas, la topología que resulta es la **topología de Zariski**. Cada esquema $X$ tiene un sitio de Zariski chico, que es $\Oc(X)$, y uno grande.
+@cor II.3.5 | Las sumersiones | Sea $\G$ la categoría de las variedades de clase $C^k$, o la de las analíticas, que se cubren con una cantidad numerable de cartas.
+- (i) | Los morfismos sumersivos forman una clase geométrica de flechas de $\G$.
+- (ii) | En esa clase, que las imágenes cubran a $X$ es una noción geométrica de cubierta. La topología que define se llama la **topología lisa** de $\G$.
+@/
+> Demostración
+La composición de dos derivadas suprayectivas es suprayectiva. El producto fibrado de un sumersivo $X\to S$ con cualquier $Y\to S$ existe y $X\times_SY\to Y$ es sumersivo, por el [[I.9.19]] y la observación que lo sigue. En los puntos, $X\times_SY$ es el producto fibrado de los conjuntos, y la parte (ii) es como en los espacios.
+>/
+@obs p129 | La topología lisa de las variedades es la de siempre | Si $f\colon U\to X$ es sumersivo y $x=f(u)$, por el teorema de la función implícita hay un abierto $V\ni x$ y un morfismo $s\colon V\to U$ con $f\circ s$ igual a la inclusión de $V$. Entonces toda criba que contiene una cubierta de sumersiones contiene una cubierta de abiertos, y las dos topologías de $\G$ coinciden. Los sitios chicos de $X$, en cambio, son distintos: uno tiene como objetos a los abiertos y el otro, a todas las sumersiones hacia $X$.
+@/
 ?? Una gavilla en el sitio grande de los espacios tiene un valor en cada espacio $T$. ¿Qué gavilla es $T\mapsto\{\text{funciones continuas }T\to\RR\}$? | Es la que representa $\RR$. Se pega bien, por la lección [2.3](#pegar), así que es una gavilla. // Hay más gavillas que espacios. En el sitio grande caben, por ejemplo, $T\mapsto\{\text{formas diferenciales en }T\}$, que se porta como un espacio, aunque ninguno la represente.
 ? ¿Cuál de las tres reglas de una topología sale de que las cubiertas se puedan jalar? | la máxima | la estable | la transitiva | 1 | $h^*S$ contiene a la cubierta jalada por $h$. | ¿Cuál habla de una flecha $h\colon U\to X$ cualquiera?
 
@@ -46,22 +77,22 @@ Un número distinto de cero siempre tiene raíz cuadrada, y de hecho tiene dos. 
 + Con la potencia 3, encuentra la abertura con la que los tres pedazos se vuelven uno solo. | Con toda la vuelta, 360°, sin importar la potencia.
 Con abiertos chicos el problema tiene solución local. Pero en la topología de Zariski los abiertos de $\CC\setminus\{0\}$ son el espacio menos unos cuantos puntos. En ninguno hay una función algebraica cuyo cuadrado sea $z$, porque $z$ no es el cuadrado de una fracción de polinomios.
 La salida es no pedir un abierto de adentro. La flecha $w\mapsto w^2$ **es** el lugar donde $z$ tiene raíz: ahí la raíz es $w$. Hay que dejar que esa flecha cubra.
-@ Étale. | Un homomorfismo de anillos $A\to B$ es **étale** si $\Spec B$ se cubre con abiertos básicos donde $B$ se puede escribir como
+@def -,etale-jacobiano | Morfismo étale, con ecuaciones | Un homomorfismo de anillos conmutativos $A\to B$ es **étale** si $\Spec B$ se cubre con abiertos básicos en los que $B$ se puede escribir como
 = A[x_1,\dots,x_n]/(f_1,\dots,f_n)\qquad\text{con}\qquad\det\left(\frac{\partial f_i}{\partial x_j}\right)\text{ invertible}
-Hay tantas ecuaciones como incógnitas, y la derivada nunca se anula. Un morfismo de esquemas es étale si lo es en pedazos afines.
+Hay tantas ecuaciones como incógnitas, y el determinante nunca se anula. Un morfismo de esquemas es étale si lo es en pedazos afines.
 @/
-Es la condición del teorema de la función inversa. Sobre los números complejos, con la topología de siempre, un morfismo étale es un homeomorfismo local[@9]. En el álgebra no hay función inversa que escribir, y entonces la condición se toma como definición.
+Es la condición del teorema de la función inversa. Sobre los números complejos, con la topología de siempre, un morfismo étale es un homeomorfismo local[@9]. En el álgebra no hay función inversa que escribir, y entonces la condición se toma como definición. La lección [7.4](#diferenciales) da otra que no menciona ecuaciones, y es la del libro.
 | $A\to B$ | ¿étale? | porque |
 | $\CC[z,z^{-1}]\to\CC[w,w^{-1}]$, $z=w^2$ | sí | la derivada de $w^2-z$ es $2w$, que es invertible |
 | $\CC[z]\to\CC[w]$, $z=w^2$ | no | $2w$ se anula en $w=0$, donde se juntan las dos raíces |
 | $\RR\to\CC$ | sí | $x^2+1$ tiene derivada $2x$, y $x$ es invertible |
 | $k\to k[x]/(x^2)$ | no | $2x$ se anula en el único punto |
 | $A\to A[\tfrac1f]$ | sí | los abiertos de Zariski son étale |
-Los morfismos étale tienen a los isos, se componen y se jalan. Son una clase geométrica. La **topología étale** es la que resulta con las familias de morfismos étale que juntas llegan a todos los puntos.
+Los morfismos étale forman una clase geométrica. La **topología étale** es la que resulta con las familias de morfismos étale que juntas llegan a todos los puntos. La lección [7.7](#topologias-esquemas) lo demuestra y la compara con las demás.
 Fíjate en la tercera fila. $\Spec\CC\to\Spec\RR$ es una cubierta étale, y eso que $\Spec\RR$ tiene **un solo punto**. Un campo $k$ no tiene abiertos interesantes, pero tiene cubiertas interesantes: sus extensiones separables finitas.
-@ Teorema (Grothendieck). | Las gavillas en el sitio étale chico de $\Spec k$ equivalen a los conjuntos con acción continua del grupo de Galois de $k$. Las que representa una extensión finita y separable son las que tienen una sola órbita.
+@teo -,galois-etale | Grothendieck: el sitio étale de un campo | Las gavillas en el sitio étale chico de $\Spec k$ equivalen a los conjuntos con acción continua del grupo de Galois de $k$. Las que representa una extensión finita y separable son las que tienen una sola órbita.
 @/
-No lo demostraremos, pero ya conoces los dos ingredientes. La correspondencia de Galois está en la tabla de la lección [4.4](#cubrientes), y que las acciones de un grupo son gavillas es la lección [6.4](#catalogo-topologias). La novedad es que el grupo de Galois **es** la geometría de un punto.
+Ya conoces los dos ingredientes. La correspondencia de Galois es el [[I.7.12]], y que las acciones de un grupo son gavillas es la lección [6.4](#catalogo-topologias). La demostración está en la lección [10.2](#comparacion), después del lema de comparación. La novedad es que el grupo de Galois **es** la geometría de un punto.
 !! Los objetos cambian, no solo las cubiertas | En el sitio de Zariski chico de $X$ los objetos son abiertos de $X$. En el étale son flechas $U\to X$, y dos objetos pueden tener varias flechas entre ellos. Ya no es un orden. Por eso hizo falta la definición de la lección [6.3](#topologias).
 ?? ¿Qué es un punto en la topología étale de $\Spec k$? | Uno esperaría que fuera $\Spec k$, pero todavía se puede cubrir con extensiones. Se vuelve indivisible hasta que no hay más extensiones separables, en $\Spec k_s$. // Un punto es entonces $\Spec k_s\to\Spec k$, y mover ese punto sobre sí mismo es un elemento del grupo de Galois. El tallo de una gavilla ahí es un conjunto donde el grupo actúa.
 ? ¿Cuál de estas extensiones de $\ZZ[\tfrac12]$ es étale? | $\ZZ[\tfrac12][x]/(x^2-3)$ | $\ZZ[\tfrac12][x]/(x^2+1)$ | $\ZZ[\tfrac12][x]/(x^2)$ | 1 | La derivada es $2x$. El 2 es invertible, y en la segunda $x\cdot(-x)=1$, así que $x$ también. En la primera $x^2=3$, y $x$ se anula en el punto $(3)$. | ¿En cuál es invertible $2x$?
@@ -74,38 +105,85 @@ No lo demostraremos, pero ya conoces los dos ingredientes. La correspondencia de
 - Otra torsión | Con $\ZZ/15$ salta en $(3)$ y en $(5)$. | Con módulo quince brinca en otros dos lugares.
 - Sin saltos | $\ZZ^3$ vuelve a ser parejo. | Sin torsión todo vuelve a quedar parejo. A eso se le llama ser plano.
 + Encuentra una torsión con la que salte en 2, en 5 y en ningún otro lado. | $m=10$ o $m=20$.
-@ Plano y fielmente plano. | Un módulo $M$ sobre $A$ es **plano** si $M\otimes_A(\,\cdot\,)$ conserva las sucesiones exactas. Es **fielmente plano** si además $M\otimes_AN=0$ solo cuando $N=0$. Un homomorfismo $A\to B$ es plano, o fielmente plano, si $B$ lo es como módulo.
+@def II.3.15 | Módulos y álgebras planos | Sea $A$ un anillo conmutativo.
+- (i) | Un $A$-módulo $M$ es **plano** si el funtor $M\otimes_A(\,\cdot\,)\colon\Mod_A\to\Mod_A$ es exacto. Los colímites los conserva siempre, porque es adjunto izquierdo de $\Hom_A(M,\,\cdot\,)$. Lo que se pide es que conserve los límites finitos, o lo que es lo mismo, los homomorfismos inyectivos.
+- (ii) | Una $A$-álgebra conmutativa $B$ es **plana** si lo es como módulo, es decir, si $N\mapsto B\otimes_AN$ es exacto.
 @/
-Si $A\to B$ es plano, ser fielmente plano equivale a que $\Spec B\to\Spec A$ sea suprayectiva. Los morfismos étale son planos. Estos dos hechos de álgebra conmutativa los usaremos sin demostrarlos. Para los $\ZZ$-módulos finitamente generados, plano quiere decir sin torsión, y es lo que muestra la figura.
-La razón por la que esto importa es el siguiente teorema. Dice que lo que se sabe después de pasar a $B$, y que coincide consigo mismo en el «traslape» $B\otimes_AB$, viene de $A$.
-@ Teorema (descenso fielmente plano). | Si $A\to B$ es fielmente plano y $M$ es un $A$-módulo, este diagrama es un igualador.
-= M\longrightarrow M\otimes_AB\rightrightarrows M\otimes_AB\otimes_AB
-Las dos flechas mandan $m\otimes b$ a $m\otimes b\otimes1$ y a $m\otimes1\otimes b$.
+@prop p141,p142,reglas-planitud | Reglas de la planitud | Sean $A\to B\to C$ homomorfismos de anillos conmutativos y $M$ un $A$-módulo.
+- (i) | Todo módulo libre es plano. Por eso son planas las álgebras de polinomios $A[x_1,\ldots,x_n]$, los cocientes $A[x]/(P)$ con $P$ mónico, y todos los módulos sobre un campo.
+- (ii) | Si $M$ es plano sobre $A$, $B\otimes_AM$ es plano sobre $B$.
+- (iii) | Si $B$ es plana sobre $A$ y $C$ es plana sobre $B$, $C$ es plana sobre $A$.
+- (iv) | $A[\tfrac1f]$ es plana sobre $A$, para todo $f\in A$.
+- (v) | Se revisa en una cubierta. Si $\Spec A=\bigcup_iD(f_i)$, $M$ es plano si y solo si cada $M[\tfrac1{f_i}]$ es plano sobre $A[\tfrac1{f_i}]$. Si $\Spec B=\bigcup_jD(g_j)$, $B$ es plana sobre $A$ si y solo si lo es cada $B[\tfrac1{g_j}]$.
+- (vi) | Un $\ZZ$-módulo es plano si y solo si no tiene torsión.
 @/
 > Demostración
++ Las tres primeras.
+El producto tensorial conserva sumas directas, y una suma directa de homomorfismos inyectivos es inyectiva. Si $P$ es mónico de grado $n$, $A[x]/(P)$ es libre con base $1,x,\ldots,x^{n-1}$. Para (ii) y (iii),
+= (B\otimes_AM)\otimes_BN\cong M\otimes_AN\qquad\text{y}\qquad C\otimes_AN\cong C\otimes_B(B\otimes_AN)
++ La cuarta.
+$A[\tfrac1f]\otimes_AN=N[\tfrac1f]$, por el [[I.4.6]]. Si $N'\to N$ es inyectiva y $\tfrac{n'}{f^k}$ va a cero en $N[\tfrac1f]$, algún $f^ln'$ va a cero en $N$. Entonces $f^ln'=0$ y $\tfrac{n'}{f^k}=0$.
++ La quinta.
+En una dirección son (ii), (iii) y (iv). En la otra, sea $N'\to N$ inyectiva y $K$ el núcleo de $M\otimes N'\to M\otimes N$. Por (iv), $K[\tfrac1{f_i}]$ es el núcleo de lo mismo sobre $A[\tfrac1{f_i}]$, que es cero. Un elemento que es cero en cada $K[\tfrac1{f_i}]$ es cero, así que $K=0$. Con los $g_j$ es igual, porque el núcleo de $B\otimes N'\to B\otimes N$ es un $B$-módulo.
++ La sexta.
+Multiplicar por $n\ne0$ es inyectivo en $\ZZ$. Si $M$ es plano, también lo es en $M$. Al revés, si $M$ no tiene torsión, sus submódulos finitamente generados son libres, y $M$ es su unión, que es un colímite filtrante. Un colímite filtrante de módulos planos es plano, por el [[II.5.4]].
+>/
+@def II.3.18,fielmente-plano | Homomorfismo fielmente plano | Un homomorfismo de anillos conmutativos $A\to B$ es **fielmente plano** si es plano y todo ideal primo de $A$ es la imagen inversa de algún ideal primo de $B$. Es decir, si $B$ es plana y $\Spec B\to\Spec A$ es suprayectiva.
+@/
+@lema II.3.19 | Lo que se ve después de un cambio fielmente plano | Sea $A\to B$ fielmente plano.
+- (i) | Para todo $A$-módulo $M$, el homomorfismo $M\to B\otimes_AM$, $m\mapsto1\otimes m$, es inyectivo. En particular, $A\to B$ es inyectivo.
+- (ii) | Un $A$-módulo $M$ es cero si y solo si $B\otimes_AM$ es cero.
+- (iii) | Una sucesión $M_1\xrightarrow{u}M_2\xrightarrow{v}M_3$ de $A$-módulos con $v\circ u=0$ es exacta si y solo si lo es $B\otimes_AM_1\to B\otimes_AM_2\to B\otimes_AM_3$. En particular, un homomorfismo de $A$-módulos es inyectivo, suprayectivo o un iso si y solo si lo es después de tensorizar con $B$.
+Además, un homomorfismo plano que cumple (ii) es fielmente plano.
+@/
+> Demostración
++ La segunda.
+Sea $m\in M$ distinto de cero. El submódulo $Am$ es isomorfo a $A/I$, con $I\ne A$. Sea $p$ un ideal primo que contiene a $I$ y $q$ un ideal primo de $B$ con imagen inversa $p$. Entonces $IB\subseteq q\ne B$, así que $B\otimes_AA/I=B/IB$ no es cero. Como $B$ es plana, está contenido en $B\otimes_AM$.
++ La tercera.
+Como $B$ es plana, $B\otimes_A(\ker v/\im u)$ es el cociente correspondiente de la segunda sucesión. Uno es cero si y solo si lo es el otro.
++ La primera.
+Por (iii) basta ver que $B\otimes_AM\to B\otimes_AB\otimes_AM$, $b\otimes m\mapsto b\otimes1\otimes m$, es inyectivo. Lo deshace $b\otimes b'\otimes m\mapsto bb'\otimes m$.
++ Al revés.
+Sea $p$ un ideal primo de $A$ y $\kappa(p)$ su campo residual. Si vale (ii), $B\otimes_A\kappa(p)$ no es cero y tiene un ideal primo. Su imagen inversa en $B$ es un primo que está sobre $p$.
+>/
+La razón por la que esto importa es el siguiente resultado. Dice que lo que se sabe después de pasar a $B$, y que coincide consigo mismo en el «traslape» $B\otimes_AB$, viene de $A$. Vale para los elementos de un módulo y también para los módulos.
+@teo II.3.20 | Descenso fielmente plano | Sea $A\to B$ fielmente plano.
+- (i) | Para todo $A$-módulo $M$, este diagrama es un igualador.
+= M\longrightarrow B\otimes_AM\rightrightarrows B\otimes_AB\otimes_AM
+Las dos flechas mandan $b\otimes m$ a $b\otimes1\otimes m$ y a $1\otimes b\otimes m$.
+- (ii) | Sea $M'$ un $B$-módulo. Un **dato de descenso** en $M'$ es un isomorfismo $\T\sigma\colon M'\otimes_AB\to B\otimes_AM'$ de módulos sobre $B\otimes_AB$ que cumple la **condición de cociclo**: de $M'\otimes_AB\otimes_AB$ a $B\otimes_AB\otimes_AM'$,
+= (\id_B\otimes\T\sigma)\circ(\T\sigma\otimes\id_B)=\T{\sigma_{13}}
+donde $\sigma_{13}$ es $\sigma$ aplicado al primer factor y al tercero. Si $M=\{m'\in M'\mid\sigma(m'\otimes1)=1\otimes m'\}$, el homomorfismo $B\otimes_AM\to M'$, $b\otimes m\mapsto bm$, es un isomorfismo.
+- (iii) | Mandar $M$ a $B\otimes_AM$, con el dato de descenso $(b\otimes m)\otimes b'\mapsto b\otimes(b'\otimes m)$, es una equivalencia entre los $A$-módulos y los $B$-módulos con un dato de descenso.
+@/
+> Demostración de (i)
 + Primero, cuando hay regreso.
-Supón que hay un homomorfismo de anillos $\sigma\colon B\to A$ que deshace a $A\to B$. Entonces $M\to M\otimes B$ es inyectiva, porque $\id\otimes\sigma$ la deshace. Sea $t=\sum m_i\otimes b_i$ con $\sum m_i\otimes b_i\otimes1=\sum m_i\otimes1\otimes b_i$. Aplica $\sigma$ en el factor de en medio.
-= \Big(\sum\sigma(b_i)m_i\Big)\otimes1=\sum m_i\otimes b_i=t
+Supón que hay un homomorfismo de anillos $\sigma\colon B\to A$ que deshace a $A\to B$. Entonces $M\to B\otimes_AM$ es inyectiva, porque $\sigma\otimes\id$ la deshace. Sea $t=\sum b_i\otimes m_i$ con $\sum b_i\otimes1\otimes m_i=\sum1\otimes b_i\otimes m_i$. Aplica $\sigma$ en el segundo factor.
+= t=\sum b_i\otimes m_i=1\otimes\Big(\sum\sigma(b_i)m_i\Big)
 Entonces $t$ viene de $M$.
 + Después, el caso general.
-Que el diagrama sea un igualador es la exactitud de $0\to M\to M\otimes B\to M\otimes B\otimes B$, con la resta de las dos flechas. Como $B$ es fielmente plano, basta comprobarla después de aplicar $\otimes_AB$: la homología de lo nuevo es la de antes tensorizada con $B$, y si esa es cero, la otra también.
+Que el diagrama sea un igualador es la exactitud de $0\to M\to B\otimes M\to B\otimes B\otimes M$, con la resta de las dos flechas. Por el [[II.3.19]], basta comprobarla después de aplicar $B\otimes_A(\,\cdot\,)$.
 + Ya tensorizado, hay regreso.
-Lo que resulta es el mismo diagrama, pero para el homomorfismo $B\to B\otimes_AB$, $b\mapsto b\otimes1$, y el $B$-módulo $M\otimes_AB$. Y ese homomorfismo sí se deshace, con la multiplicación $b\otimes b'\mapsto bb'$. Es el primer caso.
+Lo que resulta es el mismo diagrama, pero para el homomorfismo $B\to B\otimes_AB$, $b\mapsto b\otimes1$, y el $B$-módulo $B\otimes_AM$. Y ese homomorfismo sí se deshace, con la multiplicación $b\otimes b'\mapsto bb'$. Es el primer caso.
+>/
+> Demostración de (ii) y (iii)
++ $M$ es un igualador.
+$M$ es el igualador de $\alpha,\beta\colon M'\rightrightarrows B\otimes_AM'$, con $\alpha(m')=1\otimes m'$ y $\beta(m')=\sigma(m'\otimes1)$. Como $B$ es plana, $M\otimes_AB$ es el igualador de $\alpha\otimes\id$ y $\beta\otimes\id$, de $M'\otimes B$ a $B\otimes M'\otimes B$.
++ Se compara con otro.
+Por (i), aplicado a $M'$ como $A$-módulo, $M'$ es el igualador de las dos flechas $e_1(b\otimes m')=1\otimes b\otimes m'$ y $e_2(b\otimes m')=b\otimes1\otimes m'$ de $B\otimes M'$ a $B\otimes B\otimes M'$. Los isomorfismos $\sigma\colon M'\otimes B\to B\otimes M'$ e $\id\otimes\sigma\colon B\otimes M'\otimes B\to B\otimes B\otimes M'$ llevan un diagrama al otro. En efecto,
+= (\id\otimes\sigma)\circ(\alpha\otimes\id)=e_1\circ\sigma\qquad\text{y}\qquad(\id\otimes\sigma)\circ(\beta\otimes\id)=e_2\circ\sigma
+La primera igualdad es directa. La segunda es la condición de cociclo evaluada en los elementos $m'\otimes1\otimes b$.
++ El isomorfismo.
+Por lo tanto $\sigma$ da un isomorfismo $M\otimes_AB\cong M'$. Manda $m\otimes b$ al $m''$ con $1\otimes m''=\sigma(m\otimes b)=(1\otimes b)\,\sigma(m\otimes1)=1\otimes bm$. Es $m''=bm$.
++ La equivalencia.
+Para el dato de descenso de $B\otimes_AM$, los elementos con $\sigma(x\otimes1)=1\otimes x$ son los del igualador de (i), o sea $M$. Las dos construcciones se deshacen. Y un homomorfismo de $B$-módulos compatible con los datos de descenso manda invariantes a invariantes, y está decidido por ellos.
 >/
 Con $M=A$ dice que $A$ es el igualador de $B\rightrightarrows B\otimes_AB$, y de ahí sale un hecho que ocuparemos en el capítulo 9.
-@ Corolario. | Para cualquier anillo $R$, la pregavilla $\Spec A\mapsto\Hom(R,A)$ que representa $\Spec R$ cumple la condición de gavilla con las cubiertas $\Spec B\to\Spec A$ fielmente planas.
+@cor -,representables-planas | Las flechas hacia un esquema afín se pegan | Para cualquier anillo conmutativo $R$, la pregavilla $\Spec A\mapsto\Hom(R,A)$ que representa $\Spec R$ cumple la condición de gavilla con las cubiertas $\Spec B\to\Spec A$ fielmente planas.
 @/
 > Demostración
-+ $\Hom(R,\,\cdot\,)$ conserva igualadores.
-Un homomorfismo $R\to B$ cuyas dos composiciones a $B\otimes_AB$ coinciden toma todos sus valores en $A$.
+Un homomorfismo $R\to B$ cuyas dos composiciones a $B\otimes_AB$ coinciden toma todos sus valores en $A$. O sea que $\Hom(R,\,\cdot\,)$ conserva el igualador.
 >/
-Con esto se arma la escalera de topologías de los esquemas. Cada una acepta más cubiertas que la anterior.
-| Topología | Cubren las familias suprayectivas de |
-| Zariski | inclusiones de abiertos |
-| étale | morfismos étale |
-| fppf | morfismos planos y de presentación finita |
-| fpqc | morfismos planos, con una condición de finitud en cada abierto afín |
-Los nombres vienen del francés, *fidèlement plat* con *présentation finie* o *quasi-compact*.
 ?? ¿Por qué la figura mide la dimensión en cada punto? ¿Ser plano es no tener saltos? | Para módulos finitamente generados sobre $\ZZ$, sí. Un módulo así es $\ZZ^r$ más una parte de torsión. Sin torsión es libre, y es plano y parejo. Con torsión $\ZZ/m$, multiplicar por $m$ es inyectiva en $\ZZ$ y deja de serlo al tensorizar, así que no es plano. // Sin la hipótesis de generación finita falla. $\QQ$ es plano, su dimensión es 1 en $(0)$ y 0 en todos los primos.
 ? $\ZZ\to\QQ$ es plano. ¿Es fielmente plano? | sí | no, porque $\ZZ/2\otimes\QQ=0$ | no, porque no es inyectivo | 1 | $\QQ$ no ve la torsión. En geometría, $\Spec\QQ\to\Spec\ZZ$ solo llega al punto $(0)$ y no cubre. | Busca un módulo distinto de cero que desaparezca al tensorizar.
 
@@ -118,12 +196,11 @@ Una derivada se define con un límite, y en un anillo cualquiera no hay límites
 - Un punto singular | En el pico, cualquier dirección funciona. El espacio de direcciones **salta** de dimensión 1 a 2. | En el pico de esta otra curva pasa algo raro. Cualquier dirección funciona. Hay dos dimensiones de direcciones donde debería haber una.
 + Encuentra, en el nodo o en la cúspide, el punto donde cualquier dirección sirve. | En la cúspide es $t=0$. En el nodo es el cruce, por el que la curva pasa dos veces.
 En fórmulas, $f(p+\varepsilon v)=f(p)+\varepsilon\,\sum_iv_i\,\tfrac{\partial f}{\partial x_i}(p)$. Un vector tangente a $\Spec B$ en $p$ es un homomorfismo de $B$ al anillo $k[\varepsilon]/(\varepsilon^2)$ que hace $\varepsilon=0$ en $p$. Para tener todas las direcciones de todos los puntos en un solo objeto se usan las diferenciales.
-@ Derivación. | Sea $A\to B$ un homomorfismo de anillos y $M$ un $B$-módulo. Una **derivación** es una función $A$-lineal $D\colon B\to M$ con $D(bc)=b\,D(c)+c\,D(b)$.
+@def p132 | Derivación | Sea $A\to B$ un homomorfismo de anillos conmutativos y $M$ un $B$-módulo. Una **derivación** de $B$ sobre $A$ con valores en $M$ es una función $A$-lineal $D\colon B\to M$ con $D(bc)=b\,D(c)+c\,D(b)$. Todas juntas forman el $B$-módulo $\Der_A(B,M)$. Una derivación es cero en $1$ y en las imágenes de los elementos de $A$.
 @/
-@ Diferenciales. | Sea $I$ el núcleo de la multiplicación $B\otimes_AB\to B$. El módulo de **diferenciales** de $B$ sobre $A$ es
+@prop II.3.9 | El módulo de las diferenciales | Sea $I$ el núcleo de la multiplicación $B\otimes_AB\to B$. El $B$-módulo
 = \Omega_{B/A}=I/I^2,\qquad db=1\otimes b-b\otimes1
-@/
-@ Teorema. | $d\colon B\to\Omega_{B/A}$ es una derivación, y es la universal: cada derivación $D\colon B\to M$ es $\S\varphi\circ d$ para una única función $B$-lineal $\S\varphi\colon\Omega_{B/A}\to M$.
+representa al funtor $M\mapsto\Der_A(B,M)$. Es decir, $d\colon B\to\Omega_{B/A}$ es una derivación, y cada derivación $D\colon B\to M$ es $\S\varphi\circ d$ para una única función $B$-lineal $\S\varphi\colon\Omega_{B/A}\to M$. Se llama el módulo de las **diferenciales** de $B$ sobre $A$.
 @/
 > Demostración
 + $d$ es una derivación.
@@ -136,8 +213,289 @@ Si $\sum b_i\otimes c_i\in I$, entonces $\sum b_ic_i=0$, y $\sum b_i\otimes c_i=
 Dada $D$, sea $\varphi(b\otimes c)=b\,D(c)$ en $B\otimes_AB$. Manda $1\otimes c-c\otimes1$ a $D(c)-c\,D(1)=D(c)$, porque $D(1)=0$. Falta ver que es cero en $I^2$. Si $\sum b_i\otimes c_i\in I$, al multiplicarlo por $1\otimes c-c\otimes1$ y aplicar $\varphi$ queda
 = \sum\big(b_iD(c_ic)-b_ic\,D(c_i)\big)=\Big(\sum b_ic_i\Big)D(c)=0
 >/
-Si $B=A[x_1,\dots,x_n]/(f_1,\dots,f_m)$, el módulo $\Omega_{B/A}$ está generado por $dx_1,\dots,dx_n$ con las relaciones $df_j=\sum_i\tfrac{\partial f_j}{\partial x_i}dx_i=0$. Son las derivadas de siempre. Con esto se pueden decir las clases geométricas de otra manera.
-* $A\to B$ es **étale** si es plano, de presentación finita y $\Omega_{B/A}=0$. No hay direcciones para moverse sin moverse en $A$.
-* Es **liso** si es plano, de presentación finita y $\Omega_{B/A}$ es, localmente, un módulo libre de la dimensión de las fibras. No hay picos.
+@cor II.3.10 | Cómo se calculan las diferenciales | Sea $A\to B$ un homomorfismo de anillos conmutativos.
+- (i) | Si $B=A[(x_i)_{i\in I}]$ es un anillo de polinomios, $\Omega_{B/A}$ es el $B$-módulo libre con base $dx_i$.
+- (ii) | Si $B=A[(x_i)_{i\in I}]/(P_j)_{j\in J}$, entonces $\Omega_{B/A}$ es el cociente
+= \Omega_{B/A}=\bigoplus_iB\cdot dx_i\,\Big/\Big(\sum_i\frac{\partial P_j}{\partial x_i}\,dx_i\Big)_{j\in J}
+En particular es de tipo finito, o de presentación finita, si $B$ lo es como $A$-álgebra.
+- (iii) | Si la diagonal $\Spec B\to\Spec B\times_{\Spec A}\Spec B$ es una inmersión abierta, $\Omega_{B/A}=0$. Si $B$ es de tipo finito sobre $A$, también vale al revés.
+@/
+> Demostración
++ Los polinomios.
+Una derivación $D$ del anillo de polinomios está decidida por los valores $m_i=D(x_i)$, que se pueden escoger como se quiera: $D(P)=\sum_i\tfrac{\partial P}{\partial x_i}m_i$. Es lo mismo que una función $B$-lineal desde el módulo libre con base $dx_i$.
++ Los cocientes.
+Una derivación del cociente es una del anillo de polinomios que es cero en cada $P_j$. Eso dice que la función lineal es cero en las relaciones.
++ Si la diagonal es abierta.
+Su imagen es también cerrada, definida por $I$. Entonces $\Spec(B\otimes_AB)$ es la unión ajena de dos abiertos, $B\otimes_AB=B\times C$ e $I=0\times C$. Por lo tanto $I=I^2$.
++ Al revés.
+Si $b_1,\ldots,b_n$ generan $B$ como $A$-álgebra, los $1\otimes b_i-b_i\otimes1$ generan el ideal $I$, porque
+= 1\otimes bc-bc\otimes1=(1\otimes b)(1\otimes c-c\otimes1)+(c\otimes1)(1\otimes b-b\otimes1)
+Como $I$ es finitamente generado e $I=I^2$, por el lema de Nakayama hay un $e\in I$ con $(1-e)I=0$. Entonces $e^2=e$ e $I=(e)$. La diagonal es el abierto $D(1-e)$.
+>/
+@prop p144,cambiar-diferenciales | Las diferenciales al cambiar de anillo | Sean $A\to B$ y $B\to C$ homomorfismos de anillos conmutativos.
+- (i) | Para $g\in B$, $\Omega_{B[1/g]/A}\cong\Omega_{B/A}[\tfrac1g]$. Si $f\in A$ es invertible en $B$, $\Omega_{B/A}\cong\Omega_{B/A[1/f]}$.
+- (ii) | Para toda $A$-álgebra conmutativa $A'$, $\Omega_{A'\otimes_AB/A'}\cong A'\otimes_A\Omega_{B/A}$.
+- (iii) | La sucesión $C\otimes_B\Omega_{B/A}\to\Omega_{C/A}\to\Omega_{C/B}\to0$ es exacta.
+@/
+> Demostración
+Se comparan las derivaciones hacia un módulo $M$ cualquiera. En (i), una derivación de $B$ se extiende a $B[\tfrac1g]$ de una sola manera, con $D(\tfrac b{g^n})=\tfrac{D(b)}{g^n}-\tfrac{n\,b\,D(g)}{g^{n+1}}$, y una derivación que es cero en $A$ es cero en $\tfrac1f$. En (ii), una derivación de $A'\otimes_AB$ sobre $A'$ está decidida por su restricción a $B$, que es cualquier derivación sobre $A$. En (iii), las derivaciones de $C$ sobre $B$ son las derivaciones sobre $A$ que son cero en las imágenes de los elementos de $B$.
+>/
+### Planos, lisos y étales
+@def II.3.17 | Morfismos planos, lisos y étales | Un morfismo de esquemas $X\to S$ es
+- (10) | **plano** si para todo abierto afín $\Spec B$ de $X$ que cae en un abierto afín $\Spec A$ de $S$, $B$ es plana sobre $A$.
+- (11) | **liso** si es plano, es localmente de presentación finita, y $X$ se cubre con abiertos afines $\Spec B$ que caen en abiertos afines $\Spec A$ de $S$ y en los que $\Omega_{B/A}$ es libre, con una base $df_1,\ldots,df_n$ formada por diferenciales, y $n$ es la dimensión de la fibra en cada uno de sus puntos cerrados.
+- (12) | **étale** si es plano, es localmente de presentación finita, y la diagonal $X\to X\times_SX$ es una inmersión abierta.
+@/
+**Localmente de presentación finita** quiere decir que $X$ se cubre con abiertos que son de presentación finita sobre $S$. La lección [7.5](#morfismos-esquemas) lo ve con calma. Por el [[II.3.10]], un morfismo plano y localmente de presentación finita es étale si y solo si sus diferenciales son cero. Es el mismo étale de la lección [7.2](#etale): la condición sobre el determinante dice, por la parte (ii), que $\Omega_{B/A}=0$. Que esas ecuaciones den un álgebra plana, y que toda álgebra étale se pueda escribir así, está demostrado en [SGA 1](https://arxiv.org/abs/math/0206203), exposés I y II.
+@prop II.3.16 | Las coordenadas de un morfismo liso | Sea $A\to B$ liso y sean $f_1,\ldots,f_n\in B$ tales que $df_1,\ldots,df_n$ son una base de $\Omega_{B/A}$. El homomorfismo $A[x_1,\ldots,x_n]\to B$, $x_i\mapsto f_i$, es étale. En particular es plano.
+@/
+> Demostración
++ Las diferenciales son cero.
+Sea $P=A[x_1,\ldots,x_n]$. En la sucesión $B\otimes_P\Omega_{P/A}\to\Omega_{B/A}\to\Omega_{B/P}\to0$ la primera flecha manda $dx_i$ a $df_i$, y es suprayectiva. Entonces $\Omega_{B/P}=0$.
++ Basta ver las fibras.
+Falta ver que $B$ es plana sobre $P$. Las dos son planas y de presentación finita sobre $A$. Por el criterio de platitud por fibras (EGA IV 11.3.10), que no demostramos, basta que $B\otimes_A\kappa(p)$ sea plana sobre $\kappa(p)[x_1,\ldots,x_n]$ para cada ideal primo $p$ de $A$. También se puede extender el campo, así que supongamos que $A=k$ es un campo algebraicamente cerrado.
++ En una fibra.
+Sea $q$ un ideal máximo de $B$ y $m$ su imagen inversa en $P$. Los dos campos residuales son $k$, y como $\Omega_{B/P}=0$, $m$ genera el ideal máximo de $B_q$. Entonces la función de las compleciones, $\widehat P_m\to\widehat B_q$, es suprayectiva. $\widehat P_m$ es un anillo de series en $n$ variables, que es un dominio de dimensión $n$, y $\widehat B_q$ también tiene dimensión $n$, por la definición de liso. Una función suprayectiva así es un isomorfismo.
++ De la compleción al anillo.
+$P_m\to\widehat P_m\cong\widehat B_q$ es plano y $B_q\to\widehat B_q$ es fielmente plano. Por lo tanto $P_m\to B_q$ es plano. Como pasa en todos los ideales máximos, $B$ es plana sobre $P$.
+>/
+!! La dimensión no se puede olvidar | El libro no pide que $n$ sea la dimensión de la fibra, y deja la proposición como problema. Así no es cierta. Si $k$ tiene característica $p$ y $B=k[x]/(x^p)$, la derivada de $x^p$ es cero, y $\Omega_{B/k}$ es libre con base $dx$. Pero $B$ no es plana sobre $k[x]$: multiplicar por $x^p$ es inyectiva en $k[x]$ y es cero en $B$. Su fibra tiene dimensión 0, no 1. En característica cero la condición sale sola.
+@prop p144,p145,lisos-etales | Lisos, étales y espacio afín | Sea $X\to S$ un morfismo de esquemas.
+- (i) | Es liso si y solo si $X$ se cubre con abiertos $U$ para los que $U\to S$ es la composición de un morfismo étale $U\to\Af^n_V$ con la proyección $\Af^n_V\to V$ a un abierto $V$ de $S$. Si $n$ es siempre el mismo se dice que es liso de **dimensión relativa** $n$.
+- (ii) | Los morfismos étales son los lisos de dimensión relativa 0.
+- (iii) | Las clases de los morfismos planos, de los lisos y de los étales son geométricas.
+@/
+> Demostración
++ Las dos primeras.
+Una dirección es la proposición anterior. Para la otra, sea $P=A[x_1,\ldots,x_n]$ y $C=P[y_1,\ldots,y_m]/(g_1,\ldots,g_m)$ con el determinante de $(\partial g_i/\partial y_j)$ invertible. Las relaciones $dg_i=0$ permiten despejar cada $dy_j$, así que $\Omega_{C/A}$ es libre con base $dx_1,\ldots,dx_n$. Las fibras de un morfismo étale son discretas, y entonces las de $\Spec C\to\Spec A$ tienen dimensión $n$. Con $n=0$ resulta (ii).
++ Los planos y los étales.
+Los planos se componen y se jalan por la [[reglas-planitud]]. En los étales, la diagonal de una composición $X\to Y\to Z$ es $X\to X\times_YX\to X\times_ZX$, y la segunda flecha se obtiene de la diagonal de $Y$ por cambio de base. La diagonal de $X\times_SS'$ también se obtiene de la de $X$ por cambio de base.
++ Los lisos.
+El cambio de base es claro con (i). Para componer, si $U\to\Af^n_V$ y $V\to\Af^m_W$ son étales, también lo es $\Af^n_V\to\Af^{n+m}_W$, y $U\to\Af^{n+m}_W$ es étale.
+>/
 ?? ¿Por qué $I/I^2$ se parece a un espacio de direcciones? | $B\otimes_AB$ son las funciones de $X\times X$, e $I$ son las que se anulan en la diagonal. En $I/I^2$ se guarda cómo empiezan a crecer al salirse de la diagonal, sin fijarse en los términos cuadráticos. // Una pareja de puntos infinitamente cercanos es un punto con una dirección. La diferencial $db$ es la función $(x,y)\mapsto b(y)-b(x)$.
 ? ¿Cuánto vale $\Omega_{\CC/\RR}$? | $0$ | $\CC$ | $\RR$ | 0 | $\CC=\RR[x]/(x^2+1)$. Está generado por $dx$ con la relación $2x\,dx=0$. Como $2x=2i$ es invertible, $dx=0$. Es otra manera de ver que $\RR\to\CC$ es étale. | Deriva la ecuación $x^2+1=0$.
+
+## morfismos-esquemas | Clases de morfismos de esquemas | Morfismos | II.3 | Finitos, afines, separados y propios.
+En los esquemas todo morfismo se puede jalar, por el [[I.9.23]]. Por eso hay muchas clases geométricas, y cada una dice algo sobre las fibras. La más delicada es la de los **separados**. En los espacios, separado quiere decir que dos puntos distintos tienen vecindades ajenas. En los esquemas los abiertos son demasiado grandes para pedir eso, y se mira la diagonal.
+% diagonal | La diagonal de dos rectas pegadas | Cada punto del cuadro es una pareja, $\X x$ en una recta y $\Y y$ en la otra. En morado, las parejas que quedan en un mismo punto. | ¿Le falta algo a la diagonal?
+- Dos rectas | El cuadro es el producto de las dos. | Hay dos rectas que se van a pegar. Cada punto de este cuadro es una pareja, un punto de la primera recta y uno de la segunda.
+- Pegar con $y=x$ | Se pega todo menos los ceros. A la diagonal le falta el punto $(0,0)$. | Si cada número se pega con el mismo número, las parejas que quedan en un solo punto forman una línea inclinada. Los ceros no se pegaron, y ahí queda un hoyo.
+- Llegar al hoyo | $(0,0)$ es un punto límite de la diagonal que no está en ella. La diagonal **no es cerrada**. | Ahora acerquemos la pareja al cero. Llega a un lugar que no es parte de la línea. La diagonal no es cerrada, y por eso este espacio no es separado.
+- Pegar con $y=\tfrac1x$ | La hipérbola $xy=1$ es cerrada. La recta proyectiva **sí es separada**. | Si mejor se pega cada número con su inverso, sale una hipérbola. Cuando un número se acerca al cero, el otro se va muy lejos. No falta ningún punto, y la diagonal es cerrada.
++ Con $y=x$, pon a la pareja en el lugar que le falta a la diagonal. | Es $x=0$. Los dos ceros son puntos distintos, así que esa pareja no está en la diagonal.
+@lema II.3.6 | Condiciones de finitud | En la categoría $\Esq$ de los esquemas, estas clases de morfismos son geométricas.
+- (1) | Los morfismos de presentación finita, y los de tipo finito.
+- (2) | Los morfismos $X\to S$ **localmente de presentación finita**, o localmente de tipo finito: $X$ se cubre con abiertos que son de presentación finita, o de tipo finito, sobre $S$.
+- (3) | Los morfismos $p\colon X\to S$ **cuasicompactos**: para todo abierto afín $V$ de $S$, $p^{-1}(V)$ es una unión finita de abiertos afines de $X$.
+@/
+> Demostración
++ Los anillos.
+Si $B$ es una $A$-álgebra de presentación finita y $C$ es una $B$-álgebra de presentación finita, $C$ lo es sobre $A$: se juntan las variables y las ecuaciones. Si $A'$ es una $A$-álgebra, $A'\otimes_AB$ es de presentación finita sobre $A'$, con las mismas ecuaciones.
++ La composición.
+En los tres casos, la imagen inversa de un abierto afín se cubre primero con abiertos afines de $Y$ y luego cada uno de esos con abiertos afines de $X$. En (1) y en (3) las dos veces son una cantidad finita.
++ El cambio de base.
+Sea $S'\to S$ y $V'$ un abierto afín de $S'$. Se cubre con una cantidad finita de abiertos básicos $D(a_k)$ que caen en abiertos afines $V_k$ de $S$. La imagen inversa de $D(a_k)$ en $X\times_SS'$ es la unión de los $U_{kl}\times_{V_k}D(a_k)$, donde los $U_{kl}$ son los abiertos afines que cubren a la imagen inversa de $V_k$. Es una unión finita si lo era la de $X$. Y las álgebras son de presentación finita sobre el anillo de $D(a_k)$, que lo es sobre el de $V'$.
+>/
+@obs p130 | Lo local y lo cuasicompacto | Un morfismo es de presentación finita, o de tipo finito, si y solo si lo es localmente y es cuasicompacto. En un esquema, los abiertos cuasicompactos son las uniones finitas de abiertos afines. Entonces un morfismo es cuasicompacto si y solo si la imagen inversa de cada abierto cuasicompacto es un abierto cuasicompacto.
+@/
+@def II.3.7 | Morfismos afines, finitos e inmersiones | Un morfismo de esquemas $X\to S$ es
+- (4) | **afín** si $X\times_S\Spec A$ es afín para todo morfismo $\Spec A\to S$.
+- (5) | **finito** si es afín y, cuando $X\times_S\Spec A=\Spec B$, $B$ es finitamente generada como módulo sobre $A$.
+- (6) | una **inmersión cerrada** si es finito y además $A\to B$ es suprayectivo.
+- (7) | una **inmersión localmente cerrada** si es una inmersión cerrada en un abierto de $S$, seguida de la inclusión de ese abierto.
+@/
+Estas cuatro clases son geométricas, y para las tres primeras basta con ver los abiertos de una cubierta afín de $S$. Es un caso del [[II.3.23]].
+@lema II.3.8 | La diagonal | Sea $X\to S$ un morfismo de esquemas. La diagonal $X\to X\times_SX$ es
+- (i) | una inmersión cerrada, si $X$ y $S$ son afines.
+- (ii) | una inmersión localmente cerrada, en general.
+@/
+> Demostración
+Si $X=\Spec B$ y $S=\Spec A$, la diagonal es la multiplicación $B\otimes_AB\to B$, que es suprayectiva. En general, se cubre $X$ con abiertos afines $U_i$ que caen en abiertos afines $V_i$ de $S$. Los $U_i\times_{V_i}U_i$ son abiertos de $X\times_SX$, y su unión $W$ contiene a la imagen de la diagonal. La imagen inversa de $U_i\times_{V_i}U_i$ es $U_i$, y ahí la diagonal es una inmersión cerrada. Entonces $X\to W$ es una inmersión cerrada.
+>/
+@def II.3.11 | Morfismos separados y propios | Un morfismo de esquemas $X\to S$ es
+- (8) | **separado** si la diagonal $X\to X\times_SX$ es una inmersión cerrada.
+- (9) | **propio** si es separado, es de tipo finito y es **universalmente cerrado**: para todo $S'\to S$, el morfismo $X\times_SS'\to S'$ manda cerrados a cerrados.
+@/
+@prop p136,p137,separados-propios | Propiedades de los separados y de los propios |
+- (i) | Las dos clases son geométricas.
+- (ii) | Los morfismos afines son separados. Los monos también, y en particular todas las inmersiones.
+- (iii) | Los morfismos finitos son propios. En particular, las inmersiones cerradas son propias.
+@/
+> Demostración
++ La primera.
+La diagonal de una composición $X\to Y\to Z$ es $X\to X\times_YX\to X\times_ZX$, y la segunda flecha es la diagonal de $Y$ después de un cambio de base. La diagonal de $X\times_SS'$ también sale de la de $X$ por cambio de base. Los de tipo finito son una clase geométrica, y ser universalmente cerrado se conserva por composición y por cambio de base.
++ La segunda.
+Si $X\to S$ es afín, sobre cada abierto afín de $S$ se aplica la parte (i) del [[II.3.8]]. Si es un mono, la diagonal es un iso.
++ La tercera.
+Un morfismo finito es afín, y por lo tanto separado. Los finitos se conservan por cambio de base, así que basta ver que $\Spec B\to\Spec A$ es cerrado si $B$ es finitamente generada como módulo. Un cerrado $V(J)$ es $\Spec B/J$. Si $K$ es el núcleo de $A\to B/J$, su imagen está en $V(K)$. Es todo $V(K)$: si $p\supseteq K$ es un ideal primo, $(B/J)_p$ no es cero, porque contiene a $(A/K)_p$, y por el lema de Nakayama tampoco lo es $(B/J)_p/p(B/J)_p$. Un ideal primo de ese anillo está sobre $p$.
+>/
+| En los espacios | En los esquemas sobre $S$ |
+| $X$ es separado, o sea que la diagonal de $X\times X$ es cerrada | $X\to S$ es separado |
+| $X$ es compacto y separado, o sea que $X\times T\to T$ es cerrada para todo $T$ | $X\to S$ es propio |
+La recta afín $\Af^1$ no es propia sobre $\Spec\ZZ$. En $\Af^1\times\Af^1$ la hipérbola $xt=1$ es cerrada, y su proyección en la recta de las $t$ es todo menos el cero. La siguiente lección arregla eso.
+?? La recta con dos orígenes, ¿es de tipo finito? ¿Es universalmente cerrada? | Es de tipo finito, porque se cubre con dos rectas. No es universalmente cerrada, porque la hipérbola sigue sin llegar al cero. // Ser separado y ser universalmente cerrado son cosas distintas. La primera dice que un límite, si existe, es único. La segunda, que siempre existe. Propio quiere decir las dos.
+? ¿Cuál de estos morfismos es finito? | $\Spec\ZZ[\tfrac12]\to\Spec\ZZ$ | $\Spec\ZZ[i]\to\Spec\ZZ$ | $\Af^1\to\Spec\ZZ$ | 1 | $\ZZ[i]$ está generado como módulo por $1$ e $i$. En $\ZZ[\tfrac12]$ hacen falta todas las potencias de $\tfrac12$, y en $\ZZ[x]$ todas las de $x$. | ¿Cuál anillo está generado, como módulo, por una cantidad finita de elementos?
+
+## espacio-proyectivo | El espacio proyectivo | Proyectivo | II.3 | El infinito también cuenta.
+A la hipérbola $xt=1$ le falta un punto. Cuando $t$ llega a 0, la solución se escapa. Si a cada recta se le agrega un punto en el infinito, ya no tiene por dónde.
+% infinito | La recta se enrolla | $t$ corre a lo ancho y $x$ hacia arriba. La curva marca la solución de $t\cdot x=1$, y abajo está su sombra. | ¿Qué pasa con la solución cuando $t$ llega a 0?
+- Una solución en cada $t$ | Es $x=\tfrac1t$. | Para cada número hay que resolver una ecuación. Qué número, multiplicado por él, da uno. La solución es su inverso, y así se dibuja esta curva.
+- En el cero no hay | La solución crece sin límite, y a la sombra le falta un punto. | Al acercarse al cero, la solución crece sin límite. Justo en el cero no hay ninguna, y a la sombra de la curva le falta un punto.
+- Agregar el infinito | Cada recta vertical se cierra en un círculo. | Ahora agreguemos un punto en el infinito a cada línea vertical. Cada una se cierra en un círculo, y todas juntas forman un cilindro.
+- Ya no falta | En $t=0$ la solución es el punto del infinito. | La curva pasa por el infinito justo cuando el número es cero. A la sombra ya no le falta nada, y la curva es cerrada junto con su sombra.
++ Con la recta ya enrollada, encuentra la $t$ cuya solución es el punto del infinito. | Es $t=0$. La ecuación $0\cdot x=y$ tiene la solución $[x:y]=[1:0]$.
+Los puntos de la recta proyectiva se escriben $[x:y]$, y $[x:y]=[ax:ay]$ si $a$ es invertible. La ecuación $tx=y$ tiene siempre una solución, y solo una. En general se empieza con el espacio afín sin el origen y se divide entre los múltiplos.
+@prop II.3.12 | El espacio proyectivo | Sea $n\ge0$ y sea $P\subseteq\Af^{n+1}=\Spec\ZZ[x_0,\ldots,x_n]$ la unión de los abiertos $P_i=D(x_i)$. Se le llama el espacio afín sin el origen. El grupo $\GG_m$ actúa en él por multiplicación, $a\cdot(a_0,\ldots,a_n)=(aa_0,\ldots,aa_n)$.
+- (i) | Hay un esquema $\PP^n$ con un cuadrado que es cartesiano y cocartesiano.
+^ El cociente del espacio afín sin el origen entre la acción del grupo multiplicativo | A:𝔾_m×P 0 0, B:P 1.7 0, C:P 0 1, D:ℙ^n 1.7 1 | A>B {acción} X, A>C {proy} Y o, B>D ., C>D ., esquina A 1 1
+- (ii) | $\PP^n$ es la unión de $n+1$ abiertos afines $\PP^n_i$, que son las imágenes de los $P_i$. El cuadrado con $P_i$ en lugar de $P$ y $\PP^n_i$ en lugar de $\PP^n$ también es cartesiano y cocartesiano.
+= \PP^n_i\cong\Spec\ZZ\big[\tfrac{x_0}{x_i},\ldots,\tfrac{x_n}{x_i}\big]
+@/
+> Demostración
++ Cada pedazo.
+Sea $R_i=\ZZ[\tfrac{x_0}{x_i},\ldots,\tfrac{x_n}{x_i}]$. El anillo de $P_i$ es $R_i[x_i,x_i^{-1}]$, así que $P_i\cong\GG_m\times\Spec R_i$, y la acción multiplica en el primer factor. Para un producto $\GG_m\times Y$ con esa acción, el cuadrado con $\GG_m\times Y\to Y$ es cartesiano. También es cocartesiano: si dos morfismos $u,v\colon\GG_m\times Y\to T$ cumplen que $u$ de la acción es $v$ de la proyección, al evaluar en $a=1$ sale $u=v$, y $u(a,y)=u(1,y)$ para todo $a$. Entonces $u$ se factoriza, de una sola manera, por la proyección a $Y$.
++ Pegar.
+Sea $R$ el anillo de las fracciones de grado 0 de $\ZZ[x_0,\ldots,x_n,\tfrac1{x_0\cdots x_n}]$. Los $R_i$ son subanillos de $R$. El abierto $D(\tfrac{x_j}{x_i})$ de $\Spec R_i$ y el abierto $D(\tfrac{x_i}{x_j})$ de $\Spec R_j$ tienen el mismo anillo, el de las fracciones de grado 0 con abajo solo potencias de $x_i$ y de $x_j$. Se pegan con la identidad de ese anillo, y por eso no hay nada que revisar en los traslapes triples. El resultado es $\PP^n$.
++ Los morfismos.
+Los $P_i\to\PP^n_i$ coinciden en $P_i\cap P_j$ y dan $P\to\PP^n$. El producto $P\times_{\PP^n}P$, visto sobre cada $\PP^n_i$, es $P_i\times_{\PP^n_i}P_i=\GG_m\times P_i$, así que el cuadrado es cartesiano. Un morfismo $P\to T$ que no cambia con la acción se factoriza por cada $\PP^n_i$ de una sola manera, y por eso las factorizaciones coinciden en las intersecciones y se pegan.
+>/
+Si $K$ es un campo, los puntos de $\PP^n$ con valores en $K$ son las rectas por el origen de $K^{n+1}$. Se escriben $[a_0:\cdots:a_n]$.
+@teo II.3.13 | El espacio proyectivo es propio | Para todo $n\ge0$, el morfismo $\PP^n\to\Spec\ZZ$ es propio y de presentación finita.
+@/
+> Demostración
++ Es de presentación finita.
+Es la unión de $n+1$ espacios afines.
++ Es separado.
+Los abiertos $\PP^n_i\times\PP^n_j$ cubren a $\PP^n\times\PP^n$. La imagen inversa de cada uno por la diagonal es $\PP^n_i\cap\PP^n_j$, que es afín, y su anillo está generado por $R_i$ y por $\tfrac{x_i}{x_j}\in R_j$. Entonces $R_i\otimes R_j$ va suprayectivamente a ese anillo, y la diagonal es una inmersión cerrada.
++ Es universalmente cerrado: las ecuaciones.
+Hay que ver que $\PP^n\times T\to T$ es cerrado para todo $T$. Se revisa en una cubierta de $T$, así que sea $T=\Spec A$. Sea $Z$ un cerrado de $\PP^n\times T$ e $I\subseteq A[x_0,\ldots,x_n]$ el ideal que generan los polinomios homogéneos que se anulan en $Z$. Los puntos donde se anula todo $I$ son los de $Z$. En efecto, si un punto de $\PP^n_i\times T$ no está en $Z$, hay una función $g\in A\otimes R_i$ que se anula en $Z\cap(\PP^n_i\times T)$ y no en él. Para $N$ grande, $x_i^{N+1}g$ es un polinomio homogéneo que se anula en todo $Z$ y no en ese punto.
++ Los puntos que no están en la imagen.
+Sea $t\in T$ un punto que no está en la imagen de $Z$, y $\kappa$ su campo residual. Los polinomios de $I$, vistos en $\kappa[x_0,\ldots,x_n]$, no tienen ceros comunes fuera del origen. Por el teorema de los ceros de Hilbert, el ideal que generan contiene a todos los monomios de algún grado $d$. O sea que el $A$-módulo $M=A[x_0,\ldots,x_n]_d/I_d$ cumple $M\otimes_A\kappa=0$.
++ La imagen es cerrada.
+$M$ es finitamente generado. Por el lema de Nakayama hay un $a\in A$ que no se anula en $t$ y con $M[\tfrac1a]=0$. Entonces, sobre cualquier punto de $D(a)$, los polinomios de $I$ siguen generando a todos los monomios de grado $d$ y no tienen ceros comunes. Ningún punto de $D(a)$ está en la imagen de $Z$. El complemento de la imagen es abierto.
+>/
+@cor II.3.14 | Morfismos proyectivos y cuasiproyectivos | Un morfismo de esquemas $X\to S$ es **proyectivo** si es la composición de una inmersión cerrada $X\hookrightarrow\PP^n\times S$ con la proyección a $S$. Es **cuasiproyectivo** si lo mismo vale con una inmersión localmente cerrada.
+- (i) | Las clases de los morfismos proyectivos y de los cuasiproyectivos son geométricas.
+- (ii) | Todo morfismo proyectivo es propio, y todo morfismo cuasiproyectivo es separado.
+@/
+> Demostración
++ La segunda.
+$\PP^n\times S\to S$ es propio por el teorema. Las inmersiones cerradas son propias, y las localmente cerradas son separadas.
++ Isos y cambio de base.
+Los isos son el caso $n=0$, porque $\PP^0=\Spec\ZZ$. El cambio de base es claro.
++ La composición.
+Si $X\hookrightarrow\PP^n\times Y$ y $Y\hookrightarrow\PP^m\times S$, entonces $X\hookrightarrow\PP^n\times\PP^m\times S$. Falta meter $\PP^n\times\PP^m$ en un espacio proyectivo. El **encaje de Segre** manda $([x_i],[y_j])$ a $[x_iy_j]$, en $\PP^{nm+n+m}$. Sobre el abierto donde $z_{ij}\ne0$ es $\PP^n_i\times\PP^m_j$, y las funciones $\tfrac{z_{kj}}{z_{ij}}\mapsto\tfrac{x_k}{x_i}$ y $\tfrac{z_{il}}{z_{ij}}\mapsto\tfrac{y_l}{y_j}$ generan su anillo. Es una inmersión cerrada.
+>/
+?? ¿Por qué el argumento falla si no se quita el origen? | Porque $(0,\ldots,0)$ es un cero común de todos los polinomios homogéneos de grado positivo. Con él, el teorema de los ceros no daría nada. // Quitar el origen y dividir entre los múltiplos son las dos cosas que hacen que las soluciones no se puedan escapar. Es la razón por la que las ecuaciones se estudian con variables de más.
+? ¿Cuántos puntos tiene $\PP^2$ sobre el campo de 3 elementos? | 9 | 13 | 26 | 1 | Hay $27-1=26$ vectores distintos de cero, y cada recta por el origen tiene 2. Son $26/2=13$. | Cuenta los vectores distintos de cero y agrúpalos por rectas.
+
+## topologias-esquemas | Las topologías de los esquemas | Topologías | II.3 | Cuatro maneras de cubrir.
+Ya están las clases de morfismos. Falta decir cuándo una familia cubre, y comparar las topologías que salen.
+% escalera | ¿Desde qué topología cubre? | Abajo, la recta sin el cero. Arriba, una familia de morfismos hacia ella. A la derecha, las topologías, cada una dentro de la siguiente. | ¿Qué tanto se puede aceptar como cubierta?
+- Dos abiertos | $D(z-1)$ y $D(z-2)$. | Abajo está la recta sin el cero, y arriba dos abiertos suyos. A cada uno le falta un punto distinto, y entre los dos llegan a todos. Cubren desde la primera topología, la de Zariski.
+- Las raíces de $z$ | Siempre son dos. Cubre desde la étale. | Ahora, las raíces cuadradas de cada número. Siempre son dos y nunca se tocan. No es un abierto de la recta, pero la segunda topología ya acepta esta cubierta.
+- Las raíces de $z-1$ | En $z=1$ se juntan. Es plana, pero no étale. | Aquí las dos hojas se juntan en un punto. Todavía es plana, y se escribe con una sola ecuación. Por eso cubre desde la tercera topología.
+- Una vecindad y el resto | Los gérmenes en $z=1$ y todo lo demás. Es plana, pero no se escribe con una cantidad finita de datos. | Esta tiene dos pedazos. Uno es más chico que cualquier abierto alrededor de un punto, y el otro es todo lo demás. Es plana, pero no se describe con pocos datos, y solo la acepta la última topología.
++ Encuentra la familia que llega a todos los puntos y no cubre en ninguna. | El punto $z=1$ y todo lo demás. Llega a todos, pero el pedazo de un solo punto no es plano.
+@def +II.3.18,familia-fpqc | Morfismos y familias fpqc | Un morfismo de esquemas es **fielmente plano** si es plano y suprayectivo. Es **fpqc**, del francés *fidèlement plat quasi-compact*, si además es cuasicompacto. Una familia $(S_i\to S)$ de morfismos planos es fpqc si cada abierto afín de $S$ es la unión de las imágenes de una cantidad finita de abiertos afines de los $S_i$.
+@/
+Un morfismo fpqc, él solo, es una familia fpqc. Para casi todo, una familia así se puede cambiar, sobre cada abierto afín $\Spec A$ de $S$, por un solo homomorfismo fielmente plano $A\to B$, donde $B$ es el producto de los anillos de los abiertos afines escogidos.
+!! El libro pide un poco más | Pide que cada $S_i\to S$ sea cuasicompacto y que solo una cantidad finita llegue a cada abierto afín. Esa condición no es local. Si $S$ son dos puntos $s_1$ y $s_2$, toma como $S_1$ al primer punto junto con una infinidad de copias del segundo, y como $S_2$ lo contrario. Sobre cada punto, una de las dos es un iso. Juntas deberían cubrir, y ninguna es cuasicompacta. Con la definición de aquí, que es la de costumbre, sí cubren.
+@lema p153,topologia-cociente | Una cubierta fpqc es un cociente de espacios | Sea $(S_i\to S)$ una familia fpqc. Una parte $T$ de $S$ es abierta, o cerrada, si y solo si lo es su imagen inversa en cada $S_i$.
+@/
+> Demostración
+Basta con los cerrados, y basta con $S=\Spec A$ y un solo $A\to B$ fielmente plano. Sea $V(J)$ la imagen inversa de $T$ en $\Spec B$. Como $\Spec B\to\Spec A$ es suprayectiva, $T$ es la imagen de $\Spec B/J$.
++ Si $T$ tiene a $p$ y $p\subseteq s$, tiene a $s$.
+Sea $q$ un primo de $B$ sobre $s$. El homomorfismo $A_s\to B_q$ es plano y local, y por eso es fielmente plano. Hay un primo $q'\subseteq q$ que está sobre $p$. Como $p\in T$, se tiene $q'\supseteq J$. Entonces $q\supseteq J$ y $s\in T$.
++ $T$ es cerrado.
+Sea $K$ el núcleo de $A\to B/J$, y $s$ un primo que contiene a $K$. Sea $p$ un primo mínimo entre los que contienen a $K$ y están contenidos en $s$. El anillo $(A/K)_p$ tiene un solo primo y está contenido en $(B/J)_p$, que entonces no es cero y tiene un primo sobre $p$. Por lo tanto $p\in T$, y por el paso anterior $s\in T$. Así $T=V(K)$.
+>/
+@cor II.3.21 | Descenso de esquemas | Sea $(S_i\to S)$ una familia fpqc y $S_{ij}=S_i\times_SS_j$.
+- (i) | El funtor $X\mapsto(X\times_SS_i)_i$ es una equivalencia entre los esquemas afines sobre $S$ y las familias de esquemas $X_i$ afines sobre $S_i$ con isomorfismos $\T{\varphi_{ij}}\colon X_i\times_{S_i}S_{ij}\cong X_j\times_{S_j}S_{ij}$ que cumplen la condición de cociclo $\varphi_{jk}\circ\varphi_{ij}=\varphi_{ik}$ sobre $S_i\times_SS_j\times_SS_k$. Lo mismo vale para los esquemas finitos y para los subesquemas cerrados.
+- (ii) | Sea $X$ un esquema sobre $S$, $X_i=X\times_SS_i$ y $X_{ij}=X\times_SS_{ij}$. Para cada abierto $U$ de $X$, con imágenes inversas $U_i$ y $U_{ij}$, este diagrama es un igualador.
+= \Oc_X(U)\longrightarrow\prod_i\Oc_{X_i}(U_i)\rightrightarrows\prod_{i,j}\Oc_{X_{ij}}(U_{ij})
+@/
+> Demostración
++ La primera, con un solo homomorfismo.
+Sea $S=\Spec A$ y la familia $\Spec B\to\Spec A$. Un esquema afín sobre $S$ es una $A$-álgebra conmutativa. La equivalencia del [[II.3.20]] conserva los productos tensoriales, y por eso manda álgebras a álgebras.
++ Los finitos y los cerrados.
+Si $B\otimes_AM$ es finitamente generado, una cantidad finita de elementos de $M$ lo genera. El homomorfismo $A^n\to M$ que dan es suprayectivo después de tensorizar, y por el [[II.3.19]] lo es. Un subesquema cerrado es un cociente de $A$, y ser suprayectivo también se ve después de tensorizar.
++ En general.
+Los esquemas afines sobre $S$ se pegan en los abiertos de $S$, así que $S$ puede ser afín. Se escogen abiertos afines $W_1,\ldots,W_m$ de los $S_i$ que lo cubran, y con su unión ajena se hace el descenso. El esquema $X$ que resulta tiene isomorfismos con los datos sobre cada $W_k$. Para tenerlos sobre todo $S_i$, se usa que los morfismos también descienden, con la familia fpqc $(S_i\times_SW_k\to S_i)_k$.
++ La segunda.
+Los dos lados son gavillas en $U$, así que $U=\Spec C$ puede ser afín y caer en un abierto afín $\Spec A$ de $S$. La familia se cambia por un solo $A\to B$. Es el [[II.3.20]] para el homomorfismo fielmente plano $C\to C\otimes_AB$ y el módulo $C$.
+>/
+@def II.3.22 | Propiedades locales para una noción de cubierta | Sea (R) una propiedad de las familias de flechas de $\C$ con el mismo destino. Una clase geométrica $\mathcal M$ es **local para (R)** si una flecha cuadrable $X\to S$ está en $\mathcal M$ siempre que haya una familia $(S_i\to S)$ con la propiedad (R) tal que cada $X\times_SS_i\to S_i$ esté en $\mathcal M$.
+@/
+@teo II.3.23 | Lo que se puede revisar después de una cubierta fpqc | En la categoría de los esquemas, estas clases de morfismos son locales para la propiedad fpqc.
+- (0) | Los isomorfismos.
+- (1) | Los morfismos de presentación finita, y los de tipo finito.
+- (2) | Los que son localmente de presentación finita, y los que son localmente de tipo finito.
+- (3) | Los cuasicompactos.
+- (4) | Los afines.
+- (5) | Los finitos.
+- (6) | Las inmersiones cerradas.
+- (7) | Las inmersiones abiertas, y las inmersiones localmente cerradas que son cuasicompactas.
+- (8) | Los separados.
+- (9) | Los propios.
+- (10) | Los planos.
+- (11) | Los lisos.
+- (12) | Los étales.
+@/
+> Demostración
+Se puede suponer que $S=\Spec A$ y que la familia es $S'=\Spec B\to S$, con $A\to B$ fielmente plano. Se escribe $X'=X\times_SS'$.
++ (0) Isomorfismos.
+Si $X'\to S'$ es un iso, cada fibra de $X\to S$ tiene un solo punto, así que $X\to S$ es una biyección. Si $U$ es un abierto de $X$, la imagen inversa en $S'$ de su imagen es la imagen de un abierto de $X'$, que es abierta. Por el [[topologia-cociente]], la imagen de $U$ es abierta, y $X\to S$ es un homeomorfismo. Las funciones coinciden por la parte (ii) del [[II.3.21]].
++ (4), (5) y (6) Afines, finitos e inmersiones cerradas.
+Si $X'=\Spec C'$, sea $C=\Oc_X(X)$. Por la parte (ii) del [[II.3.21]], $C$ es el igualador de $C'\rightrightarrows\Oc(X'\times_XX')$, y por la parte (i), $B\otimes_AC=C'$. El morfismo $X\to\Spec C$ es un iso después de pasar a $S'$, y entonces lo es, por (0). Que $C$ sea finita sobre $A$, o un cociente de $A$, se ve después de tensorizar.
++ (7) Inmersiones.
+Si $X'\to S'$ es una inmersión abierta, la imagen $U$ de $X$ tiene una imagen inversa abierta y es abierta. $X\to U$ es un iso por (0). Si es una inmersión localmente cerrada y cuasicompacta, sea $I$ el núcleo de $A\to\Oc_X(X)$ y $Y=\Spec A/I$. Como $X$ es una unión finita de abiertos afines y $B$ es plana, $B\otimes_AI$ es el núcleo de $B\to\Oc_{X'}(X')$. Entonces $Y\times_SS'$ es el subesquema cerrado más chico por el que pasa $X'$, y $X'$ es un abierto suyo. Se aplica el caso anterior a $X\to Y$.
++ (8) Separados.
+Es (6) para la diagonal, que se jala a la diagonal de $X'$.
++ (3), (2) y (1) Condiciones de finitud.
+$X'\to X$ es suprayectiva. Si $X'$ es una unión finita de abiertos afines, es cuasicompacto, y su imagen $X$ también. Para (2), sea $C$ una $A$-álgebra con $B\otimes_AC$ de tipo finito. Una cantidad finita de elementos de $C$ la genera, y $A[x_1,\ldots,x_n]\to C$ es suprayectivo después de tensorizar. Entonces lo es. Si además $B\otimes_AC$ es de presentación finita, el núcleo es un ideal que resulta finitamente generado al pasar a $B$, y por el mismo argumento ya lo era. (1) es (2) con (3).
++ (9) Propios.
+Falta ver que es universalmente cerrado. Si $Z$ es un cerrado de $X$, la imagen inversa en $S'$ de su imagen es la imagen de un cerrado de $X'$, que es cerrada. Por el [[topologia-cociente]], la imagen de $Z$ es cerrada. Después de un cambio de base la situación es la misma.
++ (10) Planos.
+Sea $X=\Spec C$ con $B\otimes_AC$ plana sobre $B$. Si $N'\to N$ es inyectiva y $K$ es el núcleo de $C\otimes_AN'\to C\otimes_AN$, entonces $B\otimes_AK$ es el núcleo de lo mismo después de pasar a $B$, que es cero. Por lo tanto $K=0$.
++ (12) y (11) Étales y lisos.
+Étale es (2), (10) y (7) para la diagonal. Si $X'\to S'$ es liso, $X\to S$ es plano y localmente de presentación finita. Sea $X=\Spec C$. $\Omega_{C/A}$ es de presentación finita, y es plano, porque lo es después de tensorizar. Un módulo plano de presentación finita es localmente libre, y se puede escoger una base de diferenciales, porque ellas lo generan. La dimensión de una fibra no cambia al extender el campo, así que coincide con el rango.
+>/
+El libro enuncia (7) para todas las inmersiones localmente cerradas. Su demostración usa que $B\otimes_AI$ es ese núcleo, y para eso hace falta que $X$ sea cuasicompacto.
+@cor II.3.24 | Las nociones de cubierta de los esquemas | En la categoría de los esquemas,
+- (i) | ser fpqc es una noción geométrica de cubierta en la clase de los morfismos planos.
+- (ii) | ser suprayectiva en conjunto es una noción geométrica de cubierta en la clase de los morfismos planos y localmente de presentación finita. Esas familias se llaman **fppf**, de *fidèlement plat de présentation finie*. También lo es en la clase de los lisos y en la de los étales.
+- (iii) | toda familia fppf es fpqc.
+@/
+> Demostración
++ (R1) y (R2) para fpqc.
+Si $S_0\to S$ tiene una sección $s$ y $V$ es un abierto afín de $S$, $s(V)$ es cuasicompacto. Está en una unión finita de abiertos afines de $S_0$ que caen en $V$, y sus imágenes cubren a $V$. Para el cambio de base $S'\to S$, un abierto afín $V'$ de $S'$ se cubre con una cantidad finita de abiertos afines $V'_k$ que caen en abiertos afines $V_k$ de $S$. Si los $W_{kl}$ cubren a $V_k$, los $W_{kl}\times_{V_k}V'_k$ son afines y cubren a $V'_k$.
++ (R3) para fpqc.
+Sea $(U_i\to S)$ fpqc y $(V_j\to S)$ una familia de morfismos planos que es fpqc sobre cada $U_i$. Sea $V$ un abierto afín de $S$. Lo cubren una cantidad finita de abiertos afines $W_k$ de los $U_i$, y a cada $W_k$, una cantidad finita de abiertos afines de los $V_j\times_SU_i$. Las imágenes de estos últimos en los $V_j$ son cuasicompactas y están sobre $V$. Una cantidad finita de abiertos afines de los $V_j$ que caen en $V$ las contiene, y cubre a $V$.
++ Las suprayectivas.
+Se argumenta con los puntos, como en los espacios. Un punto de $S'$ y uno de $S_i$ con la misma imagen vienen de un punto de $S_i\times_SS'$.
++ De fppf a fpqc.
+Un morfismo plano y localmente de presentación finita es una función abierta. Es un teorema que no demostramos y que está en el [Stacks Project](https://stacks.math.columbia.edu/tag/01UA). Entonces las imágenes de los abiertos afines de los $S_i$ que caen en $V$ son abiertas, y como $V$ es cuasicompacto, una cantidad finita lo cubre.
+>/
+@def II.3.25 | Las topologías de los esquemas | Sea $\G$ una subcategoría plena de $\Esq$, pequeña, cerrada bajo productos fibrados y que con cada $S$ tiene a todas las inmersiones abiertas y a todos los morfismos de presentación finita hacia $S$. Las nociones de cubierta anteriores definen topologías en $\G$,
+= J_{\mathrm{Zar}}\subseteq J_{\text{ét}}\subseteq J_{\text{fppf}}\subseteq J_{\text{fpqc}}
+la de Zariski, la étale, la fppf y la fpqc, y también la **topología lisa**. Cada objeto de $\G$ tiene, para cada una, un sitio grande y un sitio chico.
+@/
+| Topología | Cubren las familias que llegan a todos los puntos y están formadas por |
+| Zariski | inmersiones abiertas |
+| étale | morfismos étales |
+| lisa | morfismos lisos |
+| fppf | morfismos planos y localmente de presentación finita |
+| fpqc | morfismos planos, con la condición de finitud en cada abierto afín |
+@prop p157,lisa-etale | La topología lisa es la étale | Las topologías lisa y étale de $\G$ coinciden. Los sitios chicos no: el liso de $X$ tiene más objetos que el étale.
+@/
+> Demostración
+Un morfismo étale es liso. Al revés, hay que ver que toda cubierta lisa contiene una étale en la criba que genera. Sea $X'\to X$ liso y $x$ un punto de su imagen. Por la [[lisos-etales]] se puede suponer que $X'\to X$ es $U\to\Af^n_V\to V$, con $U\to\Af^n_V$ étale. Su imagen $W$ es un abierto de $\Af^n_V$, y su parte sobre $x$ es un abierto de $\Af^n_{\kappa(x)}$ que no es vacío.
++ Un punto racional.
+Si $\kappa(x)$ es infinito, ese abierto tiene un punto con coordenadas en $\kappa(x)$. Si es finito, tiene un punto con coordenadas en una extensión finita y separable. Se levanta el polinomio de esa extensión a uno mónico $f$ con coeficientes en $\Oc_X$, cerca de $x$, y $\Oc_X[t]/(f)$ es étale donde $f'$ es invertible. Después de ese cambio étale de base, el punto es racional.
++ Una sección.
+Se levantan sus coordenadas a funciones cerca de $x$. Dan una sección $s\colon V'\to\Af^n_{V'}$ que, al achicar $V'$, cae en $W$. El producto fibrado $U\times_{\Af^n}V'\to V'$ es étale, su imagen tiene a $x$, y se factoriza por $X'\to X$.
+>/
+?? ¿Por qué no usar siempre la más fina? | Porque mientras más fina, menos gavillas hay y más difícil es calcularlas. La étale basta para la cohomología con coeficientes finitos, que fue el motivo por el que se inventó. La fppf y la fpqc se usan cuando aparecen cubiertas inseparables o compleciones. // Con la fpqc hay además un problema de tamaño. Un esquema tiene demasiadas cubiertas fpqc para formar un conjunto, y por eso aquí se trabaja dentro de una categoría pequeña $\G$.
+? Sea $k$ un campo de característica $p$. ¿Desde qué topología cubre el morfismo $\Af^1_k\to\Af^1_k$, $x\mapsto x^p$? | la étale | la fppf | ninguna | 1 | $k[x]$ es libre de rango $p$ sobre $k[x^p]$, así que es plano y de presentación finita, y llega a todos los puntos. No es étale: $\Omega$ está generado por $dx$ con la relación $p\,x^{p-1}dx=0$, que no dice nada. | Calcula la derivada de $x^p$.

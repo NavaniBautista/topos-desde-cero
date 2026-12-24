@@ -12,7 +12,11 @@ const macros={'\\va':'\\xrightarrow{\\;#1\\;}',...Object.fromEntries([...'xyrtpz
  '\\Geom':'\\mathbf{Geom}','\\Flat':'\\mathbf{Plano}','\\mods':'#1\\text{-}\\mathbf{mod}(#2)','\\ent':'\\vdash_{#1}',
  ...Object.fromEntries('Conj Mon Grp Ab Ani Top Esq Afin Mod Cat Ord Topos'.split(' ').map(n=>['\\'+n,`\\mathbf{${n}}`]))};
 for(const T of 'XYRTSPZQN')macros['\\'+T]=`\\htmlClass{t${T}}{#1}`;
+// En un renglón, un paréntesis con una composición o un producto no se parte: (h∘k)* queda junto.
+const trasOperador=/(?:\\[A-Z][a-zA-Z]*|\\(?:im|ker|det|pt|nuc|dim)|\\operatorname\*?\{[^}]*\})(?:[_^](?:\{[^}]*\}|\\?\w+))*\s*$/;
+const juntos=t=>t.replace(/\(([^()]*\\(?:circ|cdot|times|otimes|wedge|cap|cup)(?![a-z])[^()]*)\)/g,(m,x,i)=>x.length>34||trasOperador.test(t.slice(0,i))?m:`{${m}}`);
 export const mates=(t,displayMode=false)=>{
+ if(!displayMode)t=juntos(t);
  try{return katex.renderToString(t,{throwOnError:true,displayMode,macros:{...macros},trust:x=>x.command==='\\htmlClass',strict:k=>k==='htmlExtension'?'ignore':'error',output:'htmlAndMathml'})}
  catch(e){console.error('Revisa la fórmula:',t);throw e}
 };
@@ -24,7 +28,7 @@ const llano=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(
 // Una fórmula que no se puede partir se queda en el mismo renglón que el signo que la acompaña. Si se puede partir, el signo se guarda dentro de su último trozo.
 const parte=/=|<|>|\+|-|\\(?:to|cong|le|ge|in|neq|equiv|circ|times|otimes|colon|mid|cap|cup|sqcup|subseteq|Rightarrow|Leftrightarrow|longrightarrow|mapsto|dashv|vdash|ent|models|wedge|vee|simeq|nat|solo|va|a[xyrtpzsqn])(?![a-z])/;
 // Una fórmula corta, como g·x=x, no se parte aunque tenga dónde.
-const largo=t=>t.replace(/\\(?:mathrm|mathbf|operatorname|text|mathfrak|mathcal|widehat|overline|vec|htmlClass)(?![a-zA-Z])/g,'').replace(/\\[a-zA-Z]+/g,'x').replace(/[{}$^_\\\s,;!]/g,'').length;
+const largo=t=>t.replace(/\\(?:mathrm|mathbf|operatorname|text|mathfrak|mathcal|widehat|overline|vec|htmlClass)(?![a-zA-Z])/g,'').replace(/\\([A-Z][a-zA-Z]{2,}|im|ker|det|dim|nuc)(?![a-zA-Z])/g,'$1').replace(/\\[a-zA-Z]+/g,'x').replace(/[{}$^_\\\s,;!]/g,'').length;
 const partible=t=>parte.test(t)&&largo(t)>13;
 export const fmt=s=>{
  const v=[],hueco=s.replace(/\$[^$]+\$|`[^`]+`/g,p=>'\u0001'+(v.push(p)-1)+'\u0002');

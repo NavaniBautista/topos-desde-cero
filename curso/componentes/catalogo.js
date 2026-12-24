@@ -13,6 +13,7 @@ import {basta,relacion,sumaLinea,angulo} from './escenas/topos.js';
 import {tabla,donde} from './escenas/verdad.js';
 import {examen,dividir,funtores,orbitaPar} from './escenas/giraud.js';
 import {vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar} from './escenas/morfismos.js';
+import {diagonal,infinito,escalera} from './escenas/esquemas.js';
 import {jalaAbierto,sombra,escalonada} from './escenas/puentes.js';
 import {subGraf,abreCierra,sobreG} from './escenas/subtopos.js';
 import {idioma,escoge,cuantos,viaja,deduce,formulasPQ} from './escenas/logica.js';
@@ -25,7 +26,7 @@ const completas={
  chicas,meter,regla,cubriente,
  caras,hilos,armar,kan,transversal,
  criba,jalar,axiomas,juzga,indivisibles,
- jalarCubierta,raices,saltos,tangente,
+ jalarCubierta,raices,saltos,tangente,diagonal,infinito,escalera,
  parejas,cerradura,banda,vueltas,pintar4,identifica,
  graficas,productoGraf,subgrafica,omegaGraf,pruebas,
  basta,relacion,sumaLinea,angulo,

@@ -11,25 +11,31 @@ Una criba de cocina deja pasar lo que es suficientemente fino. Y lo que pasó co
 - Generar | Con dos piezas que no tienen que ver, entran las partes de una y las de la otra. | Podemos empezar con dos piezas. Entran las partes de una y las partes de la otra, y ya. Decimos que esas dos generan la criba.
 - La máxima | Si entra la identidad de $X$, entran todas. | Si entra la pieza completa entran todas. Es la criba máxima.
 + Encuentra una criba con exactamente 5 flechas. | Por ejemplo, un cuarto con sus dos octavos y otros dos octavos sueltos.
-@ Criba. | Sea $X$ un objeto de $\C$. Una **criba**[@2,3,4,5] en $X$ es una colección $S$ de flechas con destino $X$ tal que
+@def II.1.1 | Criba | Sea $X$ un objeto de una categoría $\C$. Una **criba**[@2,3,4,5] en $X$ es una colección $S$ de flechas con destino $X$ tal que
 = \X p\in S\quad\Longrightarrow\quad\R{p\circ f}\in S
-para cada $\X p\colon U\to X$ y cada $f\colon U'\to U$. La criba que **genera** una familia $p_i\colon U_i\to X$ está formada por las flechas que se factorizan por alguna $p_i$.
+para cada $\X p\colon U\to X$ y cada $f\colon U'\to U$. La criba que **genera** una familia $p_i\colon U_i\to X$ está formada por las flechas que se factorizan por alguna $p_i$. Es la más chica que contiene a la familia.
 @/
-Las uniones y las intersecciones de cribas son cribas. Hay una más grande, la **máxima**, que tiene a todas las flechas hacia $X$ y la genera $\P{\id_X}$, y una más chica, la vacía.
+@obs p117,p118 | Operaciones con cribas | Sea $X$ un objeto de $\C$.
+- (i) | La colección vacía es una criba en $X$. La de todas las flechas hacia $X$ también, y se llama la **criba máxima**. La genera $\P{\id_X}$.
+- (ii) | Toda unión y toda intersección de cribas en $X$ es una criba en $X$.
+- (iii) | Si $\Z F\colon\C\to\C'$ es una equivalencia débil y $X'\cong\Z F(X)$, las cribas en $X'$ corresponden una a una con las cribas en $X$. Una criba en $X'$ está decidida por sus flechas que salen de objetos $\Z F(U)$, y esas son las flechas $U\to X$.
+- (iv) | Por lo anterior, si $\C$ es esencialmente pequeña, las cribas en $X$ forman un conjunto.
+@/
 Hay otra manera de decir lo mismo, y será la que más se use.
-@ Proposición. | Una criba en $X$ es lo mismo que una subpregavilla $S\subseteq y(X)$.
+@prop p118,cribas-subpregavillas | Las cribas son subpregavillas | Sea $X$ un objeto de una categoría localmente pequeña $\C$. Una criba en $X$ es lo mismo que un subobjeto $S\subseteq y(X)$ en la categoría $\pre{\C}$, donde $y(X)=\Hom(\,\cdot\,,X)$.
 @/
 > Demostración
 + Una subpregavilla es una parte de cada conjunto, cerrada al restringir.
 Dar $S(U)\subseteq y(X)(U)=\Hom(U,X)$ por cada $U$ es dar una colección de flechas hacia $X$. En $y(X)$, restringir $p\colon U\to X$ por $f\colon U'\to U$ es componer, $p\circ f$. Que $S$ sea cerrada al restringir es, palabra por palabra, la condición de criba.
 >/
-| Categoría | Una criba en $X$ es |
-| los abiertos de un espacio | una familia de abiertos dentro de $X$ que, con cada uno, tiene a todos los más chicos |
-| un orden | un conjunto de elementos menores o iguales que $X$ que no se sale al bajar |
-| un monoide $M$ | un **ideal derecho**, una parte $S$ con $sm\in S$ para todo $s\in S$ y $m\in M$ |
-| $(\NN_{\ge1},\cdot)$, los naturales con el producto | un conjunto cerrado al tomar múltiplos |
-En la última está la criba más famosa. Los números compuestos forman una criba: cualquier múltiplo de un compuesto es compuesto. Lo que queda fuera es el 1 y los primos. Es la **criba de Eratóstenes**.
-@ Proposición. | Un monoide es un grupo si y solo si su única criba que no es vacía es la máxima.
+@ej p118 | Cribas en categorías conocidas | Son las siguientes.
+- Un espacio | En $\Oc(X)$, una criba en $U$ es una familia $S$ de abiertos contenidos en $U$ que, con cada $V$, tiene a todos los abiertos $V'\subseteq V$. La que genera una familia $(U_i)$ está formada por los abiertos contenidos en alguno de los $U_i$. En un espacio métrico, los abiertos de diámetro a lo más $\varepsilon$ contenidos en $U$ forman una criba en $U$.
+- Un orden | Una criba en $u$ es un conjunto $S$ de elementos $v\le u$ tal que, si $v\in S$ y $v'\le v$, entonces $v'\in S$. En $(\RR,\le)$, las cribas en $x$ que no son vacías son las semirrectas $(-\infty,a)$ y $(-\infty,a]$ con $a\le x$.
+- Un monoide | En un monoide $M$, visto como categoría, una criba es un **ideal derecho**: una parte $S$ con $sm\in S$ para todo $s\in S$ y $m\in M$.
+- Los naturales | En $(\NN_{\ge1},\cdot)$ una criba es un conjunto que con cada número tiene a todos sus múltiplos.
+@/
+En el último ejemplo está la criba más famosa. Los números compuestos forman una criba, porque cualquier múltiplo de un compuesto es compuesto. Lo que queda fuera es el 1 y los primos. Es la **criba de Eratóstenes**.
+@prop p118 | Los grupos, vistos por sus cribas | Un monoide es un grupo si y solo si su única criba que no es vacía es la máxima.
 @/
 > Demostración
 + Si es un grupo.
@@ -48,16 +54,24 @@ Una criba en $X$ dice algo de cada objeto que llega a $X$. Si $\X h\colon U\to X
 - La criba que le toca | Son las partes de $U$ que están en $S$. Se escribe $\X h^*S$. | Le tocan las partes suyas que ya estaban en la criba. Aquí solo es una de sus dos mitades.
 - Si $U$ ya estaba en $S$ | Entonces le toca todo. | Si la pieza ya estaba en la criba le toca todo, porque todas sus partes también estaban.
 + Encuentra un $U$ que no esté en $S$ y que, aun así, quede cubierto por pedazos de $S$. | Es la mitad izquierda. Sus dos cuartos están en $S$, pero ella no.
-@ Imagen inversa de una criba. | Sea $S$ una criba en $X$ y $\X h\colon U\to X$ una flecha. Su **imagen inversa** es la criba en $U$
+@def II.1.2 | Imagen inversa de una criba | Sea $S$ una criba en $X$ y $\X h\colon U\to X$ una flecha de $\C$. La **imagen inversa** de $S$ por $\X h$ es la criba en $U$
 = \X h^*S=\{\,p\colon V\to U\mid \X h\circ p\in S\,\}
 @/
-Tres hechos se comprueban con la pura definición.
-* $\id_X^*S=S$ y $(h\circ k)^*S=k^*(h^*S)$.
-* $h\in S$ si y solo si $h^*S$ es la criba máxima. En efecto, $h^*S$ es máxima cuando tiene a $\id_U$, o sea cuando $h\circ\id_U\in S$.
-* Vista como subpregavilla, $h^*S$ es el producto fibrado de $S\subseteq y(X)$ con $y(h)\colon y(U)\to y(X)$.
+@prop p119,propiedades-imagen-inversa | Propiedades de la imagen inversa | Sea $S$ una criba en $X$ y sean $k\colon V\to U$ y $h\colon U\to X$ dos flechas de $\C$.
+- (i) | $\id_X^*S=S$ y $(h\circ k)^*S=k^*(h^*S)$.
+- (ii) | $h\in S$ si y solo si $h^*S$ es la criba máxima de $U$.
+- (iii) | Si $\C$ es localmente pequeña, $h^*S\subseteq y(U)$ es el producto fibrado de $S\subseteq y(X)$ con $y(h)\colon y(U)\to y(X)$.
 ^ El cuadrado cartesiano que define a la imagen inversa de una criba | A:h^{*}S 0 0, B:S 1.4 0, D:y(U) 0 1, E:y(X) 1.4 1 | A>B ., A>D . . mono, B>E . . mono, D>E y(h) X o, esquina A 1 1
-El primero dice algo importante. Si $\Omega(X)$ es el conjunto de las cribas en $X$, la imagen inversa hace de $\Omega$ una **pregavilla**.
-= \Omega\colon\C\op\to\Conj,\qquad\Omega(X)=\{\text{cribas en }X\}
+@/
+> Demostración
++ Las dos primeras.
+Una flecha $p$ está en $(h\circ k)^*S$ si $h\circ k\circ p\in S$, y está en $k^*(h^*S)$ si $k\circ p\in h^*S$. Las dos cosas dicen lo mismo. La criba $h^*S$ es la máxima cuando tiene a $\id_U$, o sea cuando $h\circ\id_U=h$ está en $S$.
++ La tercera.
+Un elemento del producto fibrado en el objeto $V$ es una pareja formada por $p\colon V\to U$ y $q\in S(V)$ con $h\circ p=q$. Es lo mismo que una $p$ con $h\circ p\in S$.
+>/
+@def p119,pregavilla-cribas | La pregavilla de las cribas | Sea $\C$ una categoría pequeña. Por la parte (i), la imagen inversa hace de los conjuntos de cribas una pregavilla en $\C$,
+= \Omega\colon\C\op\to\Conj,\qquad\Omega(X)=\{\text{cribas en }X\},\qquad\Omega(h)=h^*
+@/
 : Para lo que sigue. | $\Omega$ será el conjunto de los valores de verdad. Preguntar si algo es cierto «en $X$» no se responde con sí o no, sino con la lista de los lugares donde sí lo es. Esa lista es una criba (lección [12.3](#clasificador)).
 ?? Si $h$ y $k$ son dos flechas distintas de $U$ a $X$, ¿puede pasar que $h^*S=k^*S$? | Sí. $h^*S$ solo recuerda cuándo se cae en $S$, no por dónde. Con la criba máxima todas las imágenes inversas son máximas, y con la vacía todas son vacías. // En las acciones de un monoide se ve bien: para un ideal derecho $S$ y $m\in M$, $m^*S=\{n\mid mn\in S\}$.
 ? En los naturales con el producto, sea $S$ la criba de los múltiplos de 6. ¿Cuál es $4^*S$, los $n$ con $4n\in S$? | los múltiplos de 6 | los múltiplos de 3 | todos | 1 | $4n$ es múltiplo de 6 si y solo si $n$ es múltiplo de 3. | ¿Qué le falta a $4n$ para ser múltiplo de 6?
@@ -70,34 +84,50 @@ Ya podemos decir qué pasa por una criba. Falta decidir cuáles cribas **cubren*
 - Cubrir los pedazos | La mitad derecha se cambió por piezas más chicas que la cubren. | La tercera regla es la más interesante. Cambiemos la mitad derecha por pedazos más chicos que la cubran.
 - Queda cubierto el total | Si cada pieza de una cubierta se cubre, todo junto cubre a $X$. | Aunque ya no quede ninguna de las dos mitades, el total sigue cubierto. Cubrir los pedazos de una cubierta es cubrir el total.
 + Cubre a $X$ con exactamente 3 piezas que no se enciman. | Una mitad y dos cuartos.
-@ Topología de Grothendieck. | Sea $\C$ una categoría pequeña. Una **topología** $J$ en $\C$ es una colección $J(X)$ de cribas en cada objeto $X$, las cribas **cubrientes**[@5], tal que
-- Máxima | la criba máxima de $X$ está en $J(X)$.
-- Estable | si $S\in J(X)$ y $h\colon U\to X$, entonces $h^*S\in J(U)$.
-- Transitiva | si $S\in J(X)$ y $S'$ es una criba en $X$ tal que $h^*S'\in J(U)$ para cada $h\colon U\to X$ de $S$, entonces $S'\in J(X)$.
-Una familia de flechas **cubre** si la criba que genera es cubriente. Una pareja $(\C,J)$ es un **sitio**[@2,3,4].
+@def II.2.1 | Topología de Grothendieck | Sea $\C$ una categoría pequeña. Una **topología** de Grothendieck en $\C$ es una regla $J$ que a cada objeto $X$ le asocia un conjunto $J(X)$ de cribas en $X$, las cribas **cubrientes**[@5], y que cumple tres axiomas.
+- (M) | **Maximalidad.** La criba máxima de cada objeto $X$ está en $J(X)$.
+- (S) | **Estabilidad.** Si $S\in J(X)$ y $h\colon U\to X$ es una flecha, entonces $h^*S\in J(U)$.
+- (T) | **Transitividad.** Si $S\in J(X)$ y $S'$ es una criba en $X$ tal que $h^*S'\in J(U)$ para cada $h\colon U\to X$ de $S$, entonces $S'\in J(X)$.
 @/
-De las tres reglas salen dos consecuencias que se usan todo el tiempo.
-@ Proposición. | Sea $J$ una topología en $\C$.
-- Agrandar no hace daño | Si $S\in J(X)$ y $S\subseteq S'$, entonces $S'\in J(X)$.
-- Dos cubiertas a la vez | Si $S,S'\in J(X)$, entonces $S\cap S'\in J(X)$.
+@def II.2.2 | Sitio | Un **sitio**[@2,3,4] es una pareja $(\C,J)$ formada por una categoría pequeña $\C$ y una topología de Grothendieck $J$ en $\C$.
+@/
+@obs p120 | Cómo se habla de una topología | Sea $J$ una topología en $\C$.
+- (i) | Una familia de flechas $U_i\to X$ **cubre** a $X$ si la criba que genera está en $J(X)$. El axioma (M) dice que $\id_X$ cubre a $X$.
+- (ii) | La definición permite que la criba vacía cubra a algunos objetos.
+- (iii) | Si $J_1\subseteq J_2$ son dos topologías en $\C$, se dice que $J_2$ es **más fina** que $J_1$.
+@/
+De los axiomas salen dos consecuencias que se usan todo el tiempo.
+@prop -,consecuencias-axiomas | Consecuencias de los axiomas | Sea $J$ una topología en $\C$ y sean $S$ y $S'$ dos cribas en $X$.
+- (i) | Si $S\in J(X)$ y $S\subseteq S'$, entonces $S'\in J(X)$.
+- (ii) | Si $S\in J(X)$ y $S'\in J(X)$, entonces $S\cap S'\in J(X)$.
 @/
 > Demostración
-+ Agrandar.
-Si $h\in S$, entonces $h\in S'$, y por eso $h^*S'$ es máxima. Por la primera regla es cubriente. Como pasa para toda $h\in S$, la tercera regla da $S'\in J(X)$.
-+ Intersecar.
-Si $h\in S$, entonces $h^*(S\cap S')=h^*S\cap h^*S'=h^*S'$, porque $h^*S$ es máxima. Por la segunda regla $h^*S'$ es cubriente, y por la tercera también lo es $S\cap S'$.
++ La primera.
+Si $h\in S$, entonces $h\in S'$, y por eso $h^*S'$ es máxima. Por (M) es cubriente. Como pasa para toda $h\in S$, el axioma (T) da $S'\in J(X)$.
++ La segunda.
+Si $h\in S$, entonces $h^*(S\cap S')=h^*S\cap h^*S'=h^*S'$, porque $h^*S$ es máxima. Por (S) la criba $h^*S'$ es cubriente, y por (T) también lo es $S\cap S'$.
 >/
-> La topología de siempre en un espacio $X$ cumple las tres reglas
-+ La definición.
-En $\Oc(X)$, una criba $S$ en $U$ es cubriente si la unión de sus abiertos es $U$.
-+ Máxima.
-La criba máxima tiene a $U$.
-+ Estable.
-Si $V\subseteq U$, la criba que le toca a $V$ está formada por los abiertos de $S$ que están dentro de $V$. Entre ellos están los $W\cap V$ con $W\in S$, y su unión es $U\cap V=V$.
-+ Transitiva.
-Si $S$ cubre a $U$ y $S'$ cubre a cada $V\in S$, la unión de $S'$ tiene a todos los $V$, y entonces a $U$.
+@prop p121,sitio-localizado | El sitio localizado en un objeto | Sea $(\C,J)$ un sitio y $S$ un objeto de $\C$. En la categoría rebanada $\C/S$, decide que una familia de flechas $(U_i\to S)\to(X\to S)$ cubre si la familia $U_i\to X$ cubre a $X$ en $\C$. Es una topología. El sitio que resulta se escribe $(\C/S,J)$ y se llama el **localizado** de $(\C,J)$ en $S$.
+@/
+> Demostración
+Una flecha de $\C/S$ hacia $X\to S$ está decidida por la flecha $U\to X$ de $\C$, porque $U\to S$ es la composición. Entonces las cribas en $X\to S$ corresponden una a una con las cribas en $X$, y la correspondencia conserva las imágenes inversas. Los tres axiomas pasan de $\C$ a $\C/S$.
 >/
-Lo único que se usó de los abiertos es que las intersecciones finitas **se distribuyen** sobre las uniones. Un orden con esas dos operaciones y esa propiedad se llama **marco**, y tiene una topología igual a esta, tenga puntos o no.
+### Las topologías de los espacios y de los marcos
+@def II.2.3 | Marco | Un **marco** es un conjunto ordenado $O$ en el que toda familia $(u_i)$ tiene un supremo $\bigvee_iu_i$, toda familia finita tiene un ínfimo $u_1\wedge\dots\wedge u_n$, y los ínfimos finitos se distribuyen sobre los supremos:
+= u\wedge\bigvee_iu_i=\bigvee_i(u\wedge u_i)
+Por ejemplo, los abiertos de un espacio $X$, ordenados por la inclusión, forman el marco $\Oc(X)$. El libro los llama *treillis*.
+@/
+@prop p121,p122,topologia-marco | La topología canónica de un marco | Sea $O$ un marco, visto como categoría. Hay una topología en $O$ en la que una criba $S$ en $u$ cubre si y solo si $\bigvee S=u$. En el marco $\Oc(X)$ de un espacio es la topología de siempre: una familia de abiertos $U_i\subseteq U$ cubre si $\bigcup_iU_i=U$.
+@/
+> Demostración
++ Maximalidad.
+La criba máxima de $u$ tiene a $u$.
++ Estabilidad.
+Si $\bigvee S=u$ y $v\le u$, la criba que le toca a $v$ tiene a los elementos $w\wedge v$ con $w\in S$. Su supremo es al menos $\bigvee_{w\in S}(w\wedge v)=v\wedge\bigvee S=v$.
++ Transitividad.
+Si $\bigvee S=u$ y $S'$ cubre a cada $v\in S$, entonces $\bigvee S'\ge v$ para cada $v\in S$, y $\bigvee S'\ge u$.
+>/
+Nada de eso menciona puntos. Un marco puede no venir de ningún espacio, y de todos modos es un sitio.
 ?? ¿Puede cubrir la criba vacía? | Sí, y en la topología de siempre lo hace: cubre al abierto $\emptyset$, que es la unión de ninguna familia. En una gavilla eso obliga a $F(\emptyset)$ a ser un punto. // Si en alguna topología la criba vacía cubre a **todos** los objetos, solo hay una gavilla, la que vale un punto en cada uno.
 ? Sea $S$ una criba cubriente en $X$ y $h\colon U\to X$ una flecha de $S$. ¿Qué se sabe de $h^*S$? | es cubriente, pero quizá no máxima | es la máxima | puede ser vacía | 1 | Si $h\in S$, todas las composiciones $h\circ p$ están en $S$, así que $h^*S$ tiene a todas las flechas hacia $U$. | ¿Está la identidad de $U$ en $h^*S$?
 
@@ -113,40 +143,79 @@ En una misma categoría puede haber muchas topologías, y cada una tiene su prop
 | **trivial** | es la máxima |
 | **densa** | para toda $h\colon U\to X$, la criba $h^*S$ no es vacía |
 | **atómica** | no es vacía |
-| la que ve un subespacio $Y$ | sus abiertos cubren a $U\cap Y$, aunque dejen huecos fuera de $Y$ |
-| la de una medida | unas cuantas piezas, a lo más numerables, dejan fuera un conjunto de medida cero |
-: La densa en un espacio. | Se pone en los abiertos que **no son vacíos**. Si $\emptyset$ fuera un objeto, cualquier criba no vacía lo tendría, y todas cubrirían. Sin él, $S$ cubre a $U$ justo cuando la unión de sus abiertos es un conjunto denso en $U$.
-La penúltima fila tiene su chiste. Se puede hablar de un subespacio $Y$ sin cambiar de categoría, solo con cambiar de topología. En la lección [18.1](#subtopos) eso se volverá un teorema.
+@ej p122 | Tres topologías que olvidan algo | Son topologías las que siguen.
+- Un subespacio | Sea $Y$ una parte de un espacio $X$. En $\Oc(X)$, una familia de abiertos $U_i\subseteq U$ cubre si $\bigcup_i(U_i\cap Y)=U\cap Y$. Con $Y=X$ es la de siempre.
+- Un elemento de un marco | Sea $y$ un elemento de un marco $O$. Una familia $u_i\le u$ cubre si $\bigvee_i(u_i\wedge y)=u\wedge y$. Con $O=\Oc(X)$ y $y$ un abierto, es un caso del ejemplo anterior.
+- Una medida | Sea $X$ un conjunto con una medida $\mu$ y $O$ el orden de sus partes medibles. Una familia $Y_i\subseteq Y$ cubre si tiene una subfamilia numerable $(Y_{i_n})$ con $\mu\big(Y\setminus\bigcup_nY_{i_n}\big)=0$.
+@/
+> Demostración
+En los tres casos el axioma (M) es inmediato. Para (S), si la familia $(u_i)$ cubre a $u$ y $v\le u$, los $u_i\wedge v$ cubren a $v$, porque los ínfimos se distribuyen sobre los supremos, y las intersecciones, sobre las uniones. Para (T), se cubre a $u$ y luego a cada pedazo. En el caso de la medida, una unión numerable de familias numerables es numerable, y una unión numerable de conjuntos de medida cero tiene medida cero.
+>/
+El primer ejemplo tiene su chiste. Se puede hablar de un subespacio $Y$ sin cambiar de categoría, solo con cambiar de topología. En la lección [18.1](#subtopos) eso se volverá un teorema.
+@prop p123,topologia-densa | La topología densa | Sea $\C$ una categoría pequeña. Las cribas $S$ en $X$ tales que $h^*S$ no es vacía para ninguna flecha $h\colon U\to X$ forman una topología. Dicho de otra manera, $S$ cubre si toda $h\colon U\to X$ se puede componer con una $g\colon V\to U$ de modo que $h\circ g\in S$.
+@/
+> Demostración
+Si $S$ es la máxima, $h^*S$ tiene a $\id_U$. La estabilidad está en la definición, porque $(h\circ k)^*S=k^*(h^*S)$. Para la transitividad, sea $S$ cubriente y $S'$ con $h^*S'$ cubriente para cada $h\in S$. Dada $h\colon U\to X$, hay una $g$ con $h\circ g\in S$. Como $(h\circ g)^*S'$ no es vacía, hay una $k$ con $h\circ g\circ k\in S'$. Entonces $g\circ k\in h^*S'$.
+>/
+@obs p123 | La topología densa de un espacio | En los abiertos **que no son vacíos** de un espacio, $S$ cubre a $U$ en la topología densa justo cuando la unión de sus abiertos es un conjunto denso en $U$. Hay que quitar a $\emptyset$. Si fuera un objeto, cualquier criba no vacía lo tendría, y todas cubrirían.
+@/
 La atómica es la más sencilla de escribir, pero no siempre existe.
-@ Proposición. | Las cribas que no son vacías forman una topología en $\C$ si y solo si dos flechas con el mismo destino siempre se pueden completar a un cuadrado que conmuta. Esa es la **condición de Ore**.
+@def II.2.4 | Categoría codirigida y topología atómica | Sea $\C$ una categoría.
+- (i) | $\C$ es **codirigida** si dos flechas $X\to Y\leftarrow Z$ con el mismo destino siempre se pueden completar a un cuadrado que conmuta. También se dice que cumple la **condición de Ore**. Es **dirigida** si $\C\op$ es codirigida.
 ^ Dos flechas hacia Y, desde X y desde Z, que se completan con W | W 0 0, Z 1.2 0, X 0 1, Y 1.2 1 | W>Z . S -, W>X . S -, Z>Y f X, X>Y h Y o
+- (ii) | Si $\C$ es pequeña y codirigida, su **topología atómica** es la que tiene como cubrientes a todas las cribas que no son vacías.
+@/
+@prop p124 | Cuándo existe la topología atómica | Sea $\C$ una categoría pequeña. Las cribas que no son vacías forman una topología en $\C$ si y solo si $\C$ es codirigida. En ese caso, es también la topología densa.
 @/
 > Demostración
 + La condición basta.
 La máxima no es vacía, porque tiene a la identidad. Para la estabilidad, sea $f\colon Z\to Y$ una flecha de $S$ y $h\colon X\to Y$ cualquiera. Se completa el cuadrado con $W$. La flecha $W\to X$, al componer con $h$, da $f$ compuesta con algo, que está en $S$. Entonces está en $h^*S$, que no es vacía. La transitividad es directa: si $S$ tiene a $h$ y $h^*S'$ tiene a $p$, entonces $S'$ tiene a $h\circ p$.
 + La condición es necesaria.
-Dadas $f$ y $h$, la criba que genera $f$ no es vacía. Si las no vacías son una topología, tampoco lo es su imagen inversa por $h$. Hay entonces una $W\to X$ que, compuesta con $h$, se factoriza por $f$. Ese es el cuadrado.
+Dadas $f\colon Z\to Y$ y $h\colon X\to Y$, la criba que genera $f$ no es vacía. Si las no vacías son una topología, tampoco lo es su imagen inversa por $h$. Hay entonces una $W\to X$ que, compuesta con $h$, se factoriza por $f$. Ese es el cuadrado.
++ Es la densa.
+Una criba cubriente de la densa no es vacía, porque $\id_X^*S=S$. Al revés, si las no vacías son una topología y $S$ no es vacía, cada $h^*S$ es cubriente, y por lo tanto no es vacía.
 >/
-Con la condición de Ore, la densa y la atómica son la misma. La categoría de los conjuntos finitos con las funciones inyectivas, volteada, la cumple. Las gavillas que salen de ahí forman el **topos de Schanuel**, que en computación modela los nombres de variables.
+La categoría de los conjuntos finitos con las funciones inyectivas, volteada, es codirigida. Las gavillas que salen de su topología atómica forman el **topos de Schanuel**, que en computación modela los nombres de variables.
 !! Cubrir no es acercarse | Una topología de Grothendieck no dice qué puntos están cerca. Dice qué familias de flechas se van a considerar suficientes para reconstruir un objeto. Hay ejemplos, como el de la medida, donde no hay ningún punto que valga la pena.
 ?? ¿Qué topologías tiene un grupo $G$, visto como categoría con un solo objeto? | Por la lección [6.1](#cribas) solo hay dos cribas, la vacía y la máxima. La máxima siempre cubre. Entonces hay dos topologías: la trivial, en la que la vacía no cubre, y la otra, en la que sí. // Las gavillas de la primera son todos los conjuntos con acción de $G$. La segunda tiene una sola gavilla. Un grupo no admite más que esas dos opciones.
 ? En la recta con la topología **densa**, ¿cubren a $\RR$ los abiertos $(-\infty,0)$ y $(0,\infty)$? | sí | no, falta el 0 | no, porque son dos | 0 | Cualquier abierto que no sea vacío se encuentra con alguno de los dos. Para la densa eso basta. En la de siempre no cubren. | ¿Hay algún abierto no vacío que no toque a ninguno de los dos?
 
 ## generar | El conjunto de las topologías | Todas | II.2 | Todas las topologías de una categoría.
-La intersección de cualquier familia de topologías es otra topología. Basta leer las tres reglas para verlo. Entonces, si se tiene una lista de cribas que uno quiere que cubran, hay una topología más chica que las incluye. Es la que **genera** la lista.
-Si $J\subseteq J'$, se dice que $J'$ es **más fina**. Las topologías de $\C$, ordenadas así, tienen ínfimos y supremos. Cuando la categoría es un orden finito se pueden ver todas.
+Dos topologías en una misma categoría se pueden comparar, intersecar y juntar.
+@prop p120,p121,topologia-generada | La topología que genera una familia de cribas | Sea $\C$ una categoría pequeña.
+- (i) | La intersección $X\mapsto\bigcap_iJ_i(X)$ de una familia de topologías en $\C$ es una topología en $\C$.
+- (ii) | Para toda familia de cribas de $\C$ hay una topología que las tiene como cubrientes y que está contenida en todas las que las tienen. Es la topología que la familia **genera**.
+- (iii) | Ordenadas por la inclusión, las topologías de $\C$ tienen todos los ínfimos y todos los supremos. El supremo $\bigvee_iJ_i$ es la que generan todas juntas, y para una topología $J'$ se tiene $J'\supseteq\bigvee_iJ_i$ si y solo si $J'\supseteq J_i$ para cada $i$.
+@/
+> Demostración
+Cada axioma dice que ciertas cribas están en $J$ siempre que otras lo estén. Si vale para cada $J_i$, vale para la intersección. En (ii) se toma la intersección de todas las topologías que tienen a la familia. Hay al menos una, la que acepta todas las cribas. La parte (iii) es (ii) con la unión de las $J_i$.
+>/
+Cuando la categoría es un orden finito se pueden ver todas.
 % indivisibles | Escoger lo que no se puede partir | El orden tiene cuatro objetos. Pulsa uno para decidir si es indivisible, es decir, si solo lo cubre la criba máxima. | ¿Cuántas topologías hay en este orden?
 - Nadie se puede partir | Si todos son indivisibles, sale la topología trivial. | Cuatro objetos en orden. Empecemos con todos indivisibles, lo que quiere decir que a cada uno solo lo cubre la criba máxima.
 - La criba más chica | En un orden finito cada objeto tiene una criba cubriente mínima. Es la que generan los indivisibles que tiene abajo. | A la derecha está, para cada objeto, la criba más chica que lo cubre. Por ahora es siempre la máxima.
 - Partir a $X$ | Ahora $\{a,b,c\}$ cubre a $X$. Es la cubierta de dos abiertos que se enciman en $a$. | Si el de arriba se puede partir, lo cubren los otros tres. Es como un espacio cubierto por dos abiertos que se enciman en el de abajo.
 - Partir también a $a$ | $a$ queda cubierto por la criba vacía. Se porta como el conjunto vacío. | Y si el de abajo también se puede partir, como no tiene nada más chico, lo cubre la criba vacía. Se comporta como un conjunto vacío.
 + Haz que $b$ y $c$ cubran a $X$ y que a nadie lo cubra la criba vacía. | Solo $X$ se puede partir. Es la topología de dos abiertos que se traslapan.
-@ Proposición. | Sea $\C$ un orden finito. Las topologías en $\C$ corresponden uno a uno con las partes $O$ del conjunto de objetos. A cada $O$ le toca la topología
+@lema II.2.5 | Topologías con una cubierta mínima | Sea $\C$ una categoría pequeña y $M$ una colección de flechas de $\C$ tal que
+- (i) | si $f\colon U\to X$ está en $M$ y $h\colon X\to Y$ es cualquier flecha, $h\circ f$ está en $M$.
+- (ii) | cada flecha de $M$ es la composición de dos flechas de $M$.
+Hay una topología $J_M$ en $\C$ en la que una criba en $X$ cubre si y solo si tiene a todas las flechas de $M$ con destino $X$.
+@/
+> Demostración
++ Maximalidad y estabilidad.
+La criba máxima tiene a todas. Sea $S\in J_M(X)$, $h\colon U\to X$ y $f\colon V\to U$ en $M$. Por (i), $h\circ f$ está en $M$ y entonces en $S$. Por lo tanto $f\in h^*S$.
++ Transitividad.
+Sea $S\in J_M(X)$ y $S'$ con $h^*S'$ cubriente para cada $h\in S$. Una flecha $f$ de $M$ con destino $X$ es $f=g\circ k$, con $g$ y $k$ en $M$. Como $g\in S$, la criba $g^*S'$ cubre y tiene a $k$. Entonces $f=g\circ k\in S'$.
+>/
+@obs p124 | Cuáles topologías son de esa forma | Las $J_M$ son las topologías en las que cada objeto $X$ tiene una criba cubriente $S_X$ contenida en todas las demás. En efecto, si es así, la colección $M$ de las flechas de todas las $S_X$ cumple (i), por la estabilidad, y cumple (ii), porque las composiciones de una flecha de $S_X$ con una de $S_U$ generan una criba que cubre a $X$, por la transitividad. Un caso es $M=\{U\to X\mid U\in O\}$, donde $O$ es una parte cualquiera de los objetos.
+@/
+@prop -,topologias-orden | Las topologías de un orden finito | Sea $\C$ un orden finito. Las topologías en $\C$ corresponden una a una con las partes $O$ del conjunto de objetos. A cada $O$ le toca la topología
 = S\text{ cubre a }X\iff S\text{ tiene a todos los }o\in O\text{ con }o\le X
 @/
 > Demostración
 + Cada $O$ da una topología.
-La máxima los tiene a todos. Si $S$ tiene a todos los $o\le X$ y $U\le X$, también tiene a los $o\le U$. Y si $S$ cubre a $X$ y $S'$ cubre a cada elemento de $S$, sea $o\in O$ con $o\le X$. Está en $S$, y $S'$ lo cubre, así que tiene a $o$.
+Es la $J_M$ de la observación anterior, con $M=\{o\to X\mid o\in O\}$. Cumple (i), y cumple (ii) porque $o\to X$ es ella misma compuesta con $\id_o$.
 + De una topología se lee $O$.
 Dada $J$, sea $O$ el conjunto de los objetos a los que solo cubre la criba máxima. Con la topología de $O'$, el objeto $x$ está en $O$ si y solo si está en $O'$: si $x\notin O'$, los elementos estrictamente menores que $x$ forman una criba que lo cubre y no es máxima.
 + La topología $J$ es la de su $O$.

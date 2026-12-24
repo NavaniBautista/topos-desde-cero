@@ -60,6 +60,8 @@ limites	filtered colimit	colímite filtrante	-	2
 elementos	category of elements	categoría de los elementos	-	-
 elementos	slice category	categoría rebanada	-	2
 kan	Kan extension	extensión de Kan	-	9,10
+limites-geometricos	submersion	sumersión	-	-
+limites-geometricos	transversal	transversal	-	-
 cribas	sieve	criba	-	2,3,4,5
 cribas	generated sieve	criba generada	-	-
 imagen-inversa	pullback of a sieve	imagen inversa de una criba	-	-
@@ -81,6 +83,13 @@ planos	descent	descenso	-	-
 diferenciales	derivation	derivación	-	-
 diferenciales	differentials	diferenciales	-	-
 diferenciales	smooth morphism	morfismo liso	-	-
+morfismos-esquemas	quasi-compact morphism	morfismo cuasicompacto	-	-
+morfismos-esquemas	closed immersion	inmersión cerrada	-	-
+morfismos-esquemas	separated, proper	separado, propio	-	-
+espacio-proyectivo	projective space	espacio proyectivo	-	-
+espacio-proyectivo	Segre embedding	encaje de Segre	-	-
+topologias-esquemas	Zariski, étale, fppf and fpqc topologies	topologías de Zariski, étale, fppf y fpqc	-	-
+topologias-esquemas	fpqc-local property	propiedad local para la fpqc	-	-
 gavillas-sitio	sheaf on a site	gavilla en un sitio	-	2,3
 cribas-cerradas	closed sieve	criba cerrada	-	-
 cribas-cerradas	closure	cerradura	-	-
