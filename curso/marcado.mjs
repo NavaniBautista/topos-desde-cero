@@ -26,7 +26,7 @@ const parte=/=|<|>|\+|-|\\(?:to|cong|le|ge|in|neq|equiv|circ|times|otimes|colon|
 export const fmt=s=>{
  const v=[],hueco=s.replace(/\$[^$]+\$|`[^`]+`/g,p=>'\u0001'+(v.push(p)-1)+'\u0002');
  const pone=i=>{const p=v[i];return p[0]==='$'?mates(p.slice(1,-1)):`<code>${esc(p.slice(1,-1))}</code>`};
- return llano(hueco).replace(/([(«¿¡]?)\u0001(\d+)\u0002([.,;:?!)»]*)/g,(_,a,i,b)=>(a||b)&&!parte.test(v[i])?`<span class="junto">${a}${pone(i)}${b}</span>`:a+pone(i)+b);
+ return llano(hueco).replace(/([(«¿¡]?)\u0001(\d+)\u0002((?:-[a-záéíóúüñ]+)?[.,;:?!)»]*)/gi,(_,a,i,b)=>(a||b)&&!parte.test(v[i])?`<span class="junto">${a}${pone(i)}${b}</span>`:a+pone(i)+b);
 };
 // Una ecuación larga se corta antes de cada signo de igual, y dos unidas por «y» se ponen una debajo de otra si no caben.
 const tiras=s=>{

@@ -77,9 +77,9 @@ export const saltos=escena({
 
 // ---------- 7.4 Direcciones tangentes ----------
 const CUR=[
- {n:'círculo',f:'x^2 + y^2 − 1',p:t=>[Math.cos(Math.PI*t),Math.sin(Math.PI*t)],d:([x,y])=>[2*x,2*y],r:[-1,1],e:104,o:[0,0]},
- {n:'cúspide',f:'y^2 − x^3',p:t=>[1.5*t*t,1.837*t*t*t],d:([x,y])=>[-3*x*x,2*y],r:[-1,1],e:92,o:[.75,0]},
- {n:'nodo',f:'y^2 − x^2(x + 1)',p:t=>[(1.5*t)**2-1,1.5*t*((1.5*t)**2-1)],d:([x,y])=>[-3*x*x-2*x,2*y],r:[-1,1],e:92,o:[0,0]}
+ {n:'círculo',f:'x^2 + y^2 − 1',p:t=>[Math.cos(Math.PI*t),Math.sin(Math.PI*t)],d:([x,y])=>[2*x,2*y],m:1,e:104,o:[0,0]},
+ {n:'cúspide',f:'y^2 − x^3',p:t=>[t*t,t*t*t],d:([x,y])=>[-3*x*x,2*y],m:1.22,e:92,o:[.75,0]},
+ {n:'nodo',f:'y^2 − x^2(x + 1)',p:t=>[(1.25*t)**2-1,1.25*t*((1.25*t)**2-1)],d:([x,y])=>[-3*x*x-2*x,2*y],m:1.2,e:92,o:[0,0]}
 ];
 export const tangente=escena({
  tam:[660,366],
@@ -87,12 +87,12 @@ export const tangente=escena({
  inicio:{k:uno(0,3),t:.3,g:12,u:0,w:0},libre:{u:1,w:1},ajuste:{k:uno(0,3),t:.2,g:60,u:1,w:1},
  pasos:[{ms:1700,a:{u:1}},{ms:1600,a:{w:1}},{ms:2200,a:{g:144}},{ms:2600,a:{k:()=>uno(1,3),t:()=>0,g:u=>144-80*u}}],
  dibuja({k,t,g,u,w}){
-  const q=CUR[cual(k)],o=[214,184],E=q.e,en=([x,y])=>[o[0]+(x-q.o[0])*E,o[1]-(y-q.o[1])*E],p=q.p(t),P=en(p),ps=veces(161,i=>en(q.p(mezcla(-1,mezcla(-1,1,u),i/160)))).filter(z=>z[1]>14&&z[1]<354&&z[0]<430);
+  const q=CUR[cual(k)],o=[214,184],E=q.e,en=([x,y])=>[o[0]+(x-q.o[0])*E,o[1]-(y-q.o[1])*E],p=q.p(t),P=en(p),ps=veces(161,i=>en(q.p(mezcla(-q.m,mezcla(-q.m,q.m,u),i/160)))).filter(z=>z[1]>14&&z[1]<354&&z[0]<430);
   let c=rect(14,14,400,338,C.niebla,'none',0,16)+linea(ps,C.X,4.6);
-  const dir=[Math.cos(g*Math.PI/180),Math.sin(g*Math.PI/180)],[gx,gy]=q.d(p),val=gx*dir[0]+gy*dir[1],sing=Math.hypot(gx,gy)<1e-6,ok=Math.abs(val)<.06,L=96;
-  c+=op(w,linea([[P[0]-dir[0]*L*.55,P[1]+dir[1]*L*.55],P],C[ok?'S':'Y'],2.4,'none','stroke-dasharray="4 6"')+va(P,[P[0]+dir[0]*L,P[1]-dir[1]*L],{T:ok?'S':'Y',ra:9,rb:0,g:4,n:'v',t:24}))+op(u,punto(...P,9.5,C.P,C.lamina,2.6)+mat(P[0]-16,P[1]+26,'[P:p]',{t:23,halo:true}));
+  const dir=[Math.cos(g*Math.PI/180),Math.sin(g*Math.PI/180)],[gx,gy]=q.d(p),val=gx*dir[0]+gy*dir[1],sing=Math.hypot(gx,gy)<1e-6,ok=Math.abs(val)<.06,L=88;
+  c+=op(w,linea([[P[0]-dir[0]*L*.55,P[1]+dir[1]*L*.55],P],C[ok?'S':'Y'],2.4,'none','stroke-dasharray="4 6"')+va(P,[P[0]+dir[0]*L,P[1]-dir[1]*L],{T:ok?'S':'Y',ra:9,rb:0,g:4,n:'v',t:24}))+op(u,punto(...P,9.5,C.P,C.lamina,2.6)+mat(P[0]+(P[0]<60?20:-16),P[1]+26,'[P:p]',{t:23,halo:true}));
   const X=537;
-  c+=mat(X,58,'f',{t:23})+mat(X,86,q.f,{t:21});
+  c+=mat(X,74,`f = ${q.f}`,{t:20});
   const vv=ok&&Math.abs(val)<.005?0:Math.round(val*100)/100;
   c+=op(w,mat(X,146,'f(p + ε v)',{t:23})+mat(X,176,'=',{t:22})+rect(X-104,190,208,54,ok?C.Ss:C.Qs,'none',0,12)+mat(X,225,vv===0?'0':`${cifra(vv)} ε`,{t:28,color:ok?C.St:C.Qt}));
   // La aguja: qué tanto se sale de la curva.

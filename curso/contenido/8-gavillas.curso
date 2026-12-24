@@ -1,0 +1,124 @@
+# cap-gavillas | 8 | Gavillas en un sitio | Gavillas | P | La definición de gavilla, ahora en cualquier sitio. Dos ejemplos la acompañan todo el capítulo: las cribas cerradas, que son los valores de verdad, y las gavillas que se arman pegando otras gavillas.
+~ Ya sabemos qué cubre. Una gavilla es una pregavilla que respeta esa opinión: lo que se define en los pedazos de una cubierta, si es compatible, se define en el total.
+
+## gavillas-sitio | La condición de gavilla | Gavilla en un sitio | II.4
+Sea $X$ cubierto por $b$ y $c$, que se enciman en $a$. Una pregavilla ahí son cuatro conjuntos. Las secciones de $b$ y de $c$ que coinciden en $a$ forman **parejas compatibles**, y la pregunta es cuántas secciones de $X$ le tocan a cada una.
+% parejas | A cada pareja, una sección | Los círculos azules son $F(b)$ y los rosas, $F(c)$. La bolita dice a dónde se restringen en $F(a)$. Pulsa una casilla para cambiar cuántas secciones de $F(X)$ hay sobre ella. | ¿Cuántas secciones de $X$ debe haber por cada pareja compatible?
+- Dos listas | Cada elemento de $F(b)$ y de $F(c)$ se restringe a dorado o a morado. | Tenemos tres secciones sobre un pedazo y tres sobre el otro. La bolita de color dice cómo se ve cada una en el lugar donde se enciman.
+- Las compatibles | De las 9 parejas, 4 coinciden en $F(a)$. | De las nueve parejas solo nos sirven las que tienen el mismo color. Son cuatro.
+- Falta una | Una pareja compatible no viene de ninguna sección de $X$. | Aquí hay una pareja compatible que nadie logra pegar. Falla la existencia.
+- Sobra una | Otra pareja viene de dos secciones distintas. | Y aquí hay dos secciones distintas que se ven igual en los dos pedazos. Falla la unicidad.
++ Ajusta $F(X)$ hasta que $F$ sea una gavilla. | Exactamente una sección por cada pareja compatible, ni más ni menos.
+Con cribas, la definición se escribe sin hablar de traslapes.
+@ Familia compatible. | Sea $S$ una criba en $X$ y $F$ una pregavilla. Una **familia compatible**[@2] en $S$ es un elemento $s_p\in F(U)$ por cada $p\colon U\to X$ de $S$, tal que
+= f^*(s_p)=s_{p\circ f}
+para cada $f\colon U'\to U$. Es lo mismo que una flecha de pregavillas $S\to F$.
+@/
+@ Gavilla. | Una pregavilla $F$ es una **gavilla** en el sitio $(\C,J)$ si para cada criba cubriente $S\in J(X)$, cada familia compatible en $S$ viene de un único $s\in F(X)$, es decir, $s_p=p^*(s)$. Dicho con flechas, si la función
+= F(X)\cong\Hom(y(X),F)\longrightarrow\Hom(S,F)
+que restringe a $S\subseteq y(X)$ es una biyección. Las gavillas y las transformaciones entre ellas forman la categoría $\gav{\C}{J}$. Si la función solo es inyectiva, $F$ es **separada**.
+@/
+Esta definición no menciona ningún producto fibrado. Pero cuando los hay, se recupera la condición conocida.
+@ Proposición. | Si $S$ está generada por una familia $p_i\colon U_i\to X$ y existen los productos fibrados $U_{ij}=U_i\times_XU_j$, entonces $\Hom(S,F)$ es el igualador de
+= \prod_iF(U_i)\rightrightarrows\prod_{i,j}F(U_{ij})
+@/
+> Demostración
++ De una familia en $S$ a una en los generadores.
+Se toma $s_i=s_{p_i}$. En $U_{ij}$ las dos composiciones a $X$ son la misma flecha $p$, así que las dos restricciones, la de $s_i$ y la de $s_j$, son $s_p$.
++ De los generadores a toda la criba.
+Sea $(s_i)$ en el igualador. Una flecha $p\in S$ es de la forma $p=p_i\circ f$. Se define $s_p=f^*(s_i)$. Si también $p=p_j\circ g$, entonces $f$ y $g$ dan una sola flecha $u\colon U\to U_{ij}$, y $f^*(s_i)$ y $g^*(s_j)$ son la restricción por $u$ del mismo elemento de $F(U_{ij})$. Está bien definida, y es compatible.
++ Las dos se deshacen.
+Una familia compatible está determinada por sus valores en los generadores, porque $s_{p_i\circ f}=f^*(s_{p_i})$.
+>/
+| Sitio | ¿Qué es una gavilla? |
+| cualquier $\C$ con la topología trivial | cualquier pregavilla |
+| los abiertos de un espacio, con la de siempre | una gavilla en el sentido de la lección [2.3](#pegar) |
+| un orden finito con los indivisibles $O$ | una pregavilla en $O$, sin condiciones |
+| $\C$ con la atómica | una $F$ con $F(X)\to F(Y)$ inyectiva para toda $f\colon Y\to X$, y cuya imagen son los $t$ con $g^*t=h^*t$ siempre que $f\circ g=f\circ h$ |
+En la última fila está escondida la teoría de Galois. Si $Y\to X$ viene de una extensión de Galois con grupo $G$, la condición dice $F(X)=F(Y)^G$, los puntos fijos.
+!! La misma pregavilla puede ser o no ser gavilla | Ser gavilla depende de la topología. Mientras más cribas cubran, más condiciones hay que cumplir y quedan **menos** gavillas. Si $J\subseteq J'$, toda $J'$-gavilla es una $J$-gavilla.
+?? Un límite de gavillas, calculado objeto por objeto, ¿es una gavilla? | Sí. $\Hom(y(X),\,\cdot\,)$ y $\Hom(S,\,\cdot\,)$ conservan límites. Si para cada $F_i$ la función $\Hom(y(X),F_i)\to\Hom(S,F_i)$ es biyectiva, también lo es la que resulta en el límite. // Con los colímites no pasa. La unión ajena de dos gavillas, hecha objeto por objeto, no es gavilla: en dos abiertos ajenos se puede tomar una sección de cada una, y la pareja no viene de ninguna de las dos. Por eso hace falta gavillificar.
+? En la topología trivial, ¿cuáles pregavillas son gavillas? | ninguna | todas | solo las representables | 1 | La única criba cubriente es la máxima, que es $y(X)$, y la condición es $F(X)\cong\Hom(y(X),F)$. Es el lema de Yoneda. | ¿Qué cribas cubren en la topología trivial?
+
+## cribas-cerradas | Cribas cerradas | Cerradas | II.4
+En la lección [6.2](#imagen-inversa) las cribas formaron una pregavilla $\Omega$. ¿Es una gavilla? No siempre. A veces dos cribas distintas dicen lo mismo en cada pedazo de una cubierta. El arreglo es quedarse con una de ellas, la que ya tiene adentro todo lo que cubre.
+% cerradura | Completar una criba | En verde, la criba. En dorado, lo que ella cubre y todavía no tiene. | ¿Cuándo tiene una criba todo lo que cubre?
+- Una criba | Tiene la mitad izquierda y unos octavos. | Empecemos con una criba. Tiene toda la mitad izquierda y tres pedacitos del otro lado.
+- Lo que ya cubre | Dos octavos vecinos cubren un cuarto que no está en la criba. Se agrega. | Dos de esos pedacitos juntos cubren una pieza más grande que no está en la criba. Al agregar las que faltan se obtiene su cerradura.
+- El abierto que le toca | Una criba cerrada queda decidida por la **unión** de sus piezas. | Una criba cerrada queda decidida por su unión, así que es lo mismo que una parte del intervalo. Es la franja verde de abajo.
+- Otra criba, la misma cerradura | Esta otra cubre lo mismo. Al cerrarlas se vuelven iguales. | Esta es otra criba, distinta de la primera. Pero cubre exactamente lo mismo, y al cerrarlas quedan iguales.
++ Encuentra la criba más chica cuya cerradura es la máxima. | Los ocho pedazos del último piso, y nada más.
+@ Cerradura. | Sea $S$ una criba en $X$. Su **cerradura** es
+= \overline S=\{\,h\colon U\to X\mid h^*S\in J(U)\,\}
+$S$ es **$J$-cerrada** si $S=\overline S$, o sea si $h^*S\in J(U)$ implica $h\in S$. Las cribas cerradas en $X$ forman el conjunto $\Omega_J(X)$.
+@/
+@ Lema. | $\overline S$ es una criba cerrada, contiene a $S$ y cumple $h^*\overline S=\overline{h^*S}$.
+@/
+> Demostración
++ Es una criba y contiene a $S$.
+Si $h^*S$ cubre, también cubre $f^*(h^*S)=(h\circ f)^*S$. Y si $h\in S$, $h^*S$ es máxima.
++ Conmuta con la imagen inversa.
+$g\in h^*\overline S$ quiere decir que $(h\circ g)^*S=g^*(h^*S)$ cubre, o sea que $g\in\overline{h^*S}$.
++ Es cerrada.
+Supón que $h^*\overline S$ cubre a $U$. Para cada $g\in h^*\overline S$, la criba $g^*(h^*S)$ cubre. Por la tercera regla de las topologías, $h^*S$ cubre a $U$, así que $h\in\overline S$.
+>/
+@ Teorema. | $\Omega_J$ es una gavilla.
+@/
+> Demostración
++ Es una pregavilla.
+Por el lema, si $S$ es cerrada, $h^*S=h^*\overline S=\overline{h^*S}$ también lo es.
++ Unicidad.
+Sean $S,S'$ cerradas en $X$ y $R\in J(X)$ tales que $h^*S=h^*S'$ para toda $h\in R$. Toma $k\in S$. Para cada $g\in k^*R$ se tiene $k\circ g\in R$, y $(k\circ g)^*S'=(k\circ g)^*S$ es máxima, porque $k\circ g\in S$. Entonces $k\circ g\in S'$. Así, $k^*S'$ contiene a $k^*R$, que cubre. Como $S'$ es cerrada, $k\in S'$. Por simetría, $S=S'$.
++ Existencia: la criba.
+Sea $R\in J(X)$ y sea $S_h$ una criba cerrada por cada $h\in R$, con $g^*S_h=S_{h\circ g}$. Define $S=\{h\circ g\mid h\in R,\ g\in S_h\}$, que es una criba en $X$.
++ Existencia: $h^*S=S_h$.
+Si $g\in S_h$, entonces $h\circ g\in S$. Al revés, supón que $h\circ g=h'\circ g'$ con $h'\in R$ y $g'\in S_{h'}$. Entonces $g^*S_h=S_{h\circ g}=S_{h'\circ g'}=g'^*S_{h'}$, que es máxima porque $g'\in S_{h'}$. Por lo tanto $g\in S_h$.
++ Existencia: cerrar.
+La criba $\overline S$ es cerrada, y $h^*\overline S=\overline{h^*S}=\overline{S_h}=S_h$ para cada $h\in R$.
+>/
+En un espacio con la topología de siempre, una criba cerrada en $U$ es lo mismo que un abierto $V\subseteq U$. A $V$ le toca la criba de los abiertos contenidos en $V$. Entonces
+= \Omega_J(U)=\{\text{abiertos }V\subseteq U\}
+Pensado como respuesta, un elemento de $\Omega_J(U)$ no dice «sí» ni «no». Dice **en qué parte de $U$ es cierto**.
+?? En los abiertos de $\RR$ con la topología densa, ¿qué abiertos corresponden a las cribas cerradas? | No todos. Los abiertos $(-\infty,0)\cup(0,\infty)$ y $\RR$ generan cribas con la misma cerradura, porque la primera ya es densa en $\RR$. // Quedan los **abiertos regulares**, los $V$ que son iguales al interior de su cerradura topológica, sin rayas ni puntos faltantes por dentro. Forman un álgebra de Boole, y ahí la lógica sí es la clásica.
+? Con la topología **trivial**, ¿cuáles cribas son cerradas? | solo la máxima | todas | solo las generadas por una flecha | 1 | $h^*S$ cubre solo si es máxima, y eso ya quiere decir que $h\in S$. Entonces $\Omega_J=\Omega$. | ¿Qué significa que $h^*S$ cubra?
+
+## descenso | Pegar gavillas enteras | Descenso | II.4
+Hasta aquí se pegaron secciones. También se pueden pegar **gavillas**: una sobre cada pedazo, con una regla que dice cómo se ven iguales en los traslapes. Aquí sí aparece la condición de tres en tres.
+% banda | Cuatro tiras en redondo | Cada tira escogió cuál lado es «arriba». El signo dice si dos vecinas están de acuerdo. Pulsa una tira para voltear su elección. | ¿Se pueden poner todas de acuerdo?
+- Cuatro tiras | Cada una es un pedazo de banda sobre un arco del círculo. | Aquí hay cuatro tiras pegadas en redondo. Forman una banda.
+- Cada quien escoge | Todas escogieron el mismo lado. Los cuatro signos son $+$. | Cada tira escoge cuál de sus lados se llama arriba. Aquí todas están de acuerdo.
+- Voltear una | Cambian los dos signos de sus orillas. La banda es la misma. | Si una cambia de opinión, cambian los signos de sus dos orillas. La banda sigue siendo la misma, solo cambió cómo la describimos.
+- La de Möbius | Con media torsión queda un desacuerdo que no se puede quitar, solo mover. | Si la banda tiene media torsión siempre queda un desacuerdo. Voltear tiras lo cambia de lugar, pero no lo quita. Es la banda de Mébius.
++ En la banda de Möbius, deja un solo desacuerdo. | Uno es lo mínimo. El producto de los signos es siempre $-$.
+@ Dato de pegado. | Sea $X=\bigcup_iU_i$ un espacio con una cubierta. Un **dato de pegado** es una gavilla $F_i$ en cada $U_i$ y un isomorfismo $\T{\varphi_{ij}}\colon F_i\to F_j$ de sus restricciones a $U_i\cap U_j$, tales que en cada traslape triple
+= \T{\varphi_{jk}}\circ\T{\varphi_{ij}}=\T{\varphi_{ik}}
+Esa es la **condición de cociclo**.
+@/
+@ Teorema. | Todo dato de pegado viene de una gavilla $F$ en $X$, con isomorfismos $F|_{U_i}\cong F_i$ compatibles con los $\varphi_{ij}$. $F$ es única salvo un isomorfismo único.
+@/
+> Demostración
++ La definición de $F$.
+Para un abierto $V$, sea $F(V)$ el conjunto de las familias $(s_i)$ con $s_i\in F_i(V\cap U_i)$ y $\varphi_{ij}(s_i)=s_j$ en $V\cap U_i\cap U_j$. Es una gavilla, porque es un límite de gavillas.
++ Restringida a $U_k$ es $F_k$.
+Si $V\subseteq U_k$, la función $F(V)\to F_k(V)$, $(s_i)\mapsto s_k$, tiene inversa. A $s\in F_k(V)$ le toca la familia $s_i=\varphi_{ki}(s|_{V\cap U_i})$. Está en $F(V)$ justo por la condición de cociclo: $\varphi_{ij}(\varphi_{ki}(s))=\varphi_{kj}(s)$. Y $\varphi_{kk}=\id$, porque $\varphi_{kk}\circ\varphi_{kk}=\varphi_{kk}$ y es invertible.
++ Es única.
+Si $F'$ es otra con isomorfismos $\psi_i\colon F'|_{U_i}\to F_i$ compatibles, a una sección $s$ de $F'$ se le asocia la familia $(\psi_i(s))$. Es un morfismo $F'\to F$ que en cada $U_i$ es un isomorfismo, y entonces lo es, porque basta verlo en los tallos.
+>/
+En la figura, las $F_i$ son todas iguales y los $\varphi_{ij}$ son $+1$ o $-1$. Voltear la tira $i$ es componer con $-1$. Dos datos que solo difieren en eso dan la misma banda. Lo que no se puede quitar volteando es un elemento de un grupo, $H^1(S^1,\{\pm1\})$, que tiene dos elementos: el cilindro y Möbius.
+En geometría algebraica lo que más se pega son módulos.
+@ Gavillas de módulos. | Un **sitio anillado** es un sitio con una gavilla de anillos $\Oc$. Un **$\Oc$-módulo** es una gavilla $\mathcal M$ con una estructura de $\Oc(X)$-módulo en cada $\mathcal M(X)$, compatible con las restricciones. Es **localmente libre** de rango $n$ si cada objeto tiene una cubierta donde $\mathcal M\cong\Oc^n$.
+@/
+@ Teorema. | Sea $A$ un anillo y $M$ un $A$-módulo. La regla $\Spec B\mapsto M\otimes_AB$ es una gavilla $\widetilde M$ en los esquemas afines sobre $\Spec A$, con las cubiertas fielmente planas.
+@/
+> Demostración
++ Es el teorema de la lección [7.3](#planos).
+Si $B\to C$ es fielmente plano, aplicado al $B$-módulo $M\otimes_AB$ dice que
+= M\otimes_AB\longrightarrow M\otimes_AC\rightrightarrows M\otimes_A(C\otimes_BC)
+es un igualador. Esa es la condición de gavilla para la cubierta $\Spec C\to\Spec B$.
++ Una familia finita.
+Si $B\to C_1,\dots,B\to C_n$ son planos y juntos cubren, se juntan en uno solo, $B\to C_1\times\dots\times C_n$, que es fielmente plano. Como $M\otimes_A(C_1\times\dots\times C_n)$ es el producto de los $M\otimes_AC_i$, se aplica el paso anterior.
+>/
+Las gavillas que localmente son de la forma $\widetilde M$ se llaman **cuasi-coherentes**. Si además $M$ es de presentación finita, el libro las llama **coherentes**. Otros textos piden un poco más, pero si el anillo es noetheriano las dos definiciones coinciden. Son los módulos de la geometría algebraica. Un haz vectorial es una localmente libre, y la banda de Möbius es la más sencilla que no es trivial.
+!! De dos en dos ya no basta | Con secciones, coincidir de dos en dos era suficiente porque la igualdad es transitiva. Con isomorfismos hay que **pedir** que $\varphi_{jk}\circ\varphi_{ij}$ sea $\varphi_{ik}$. En el círculo no se nota, porque los arcos no se enciman de tres en tres.
+?? ¿Qué cambia si en lugar de $\{+1,-1\}$ se pega con números de $\RR$, sumando? | Es el juego del principio del curso. Cada pedazo se puede subir o bajar, y el desacuerdo total al dar la vuelta no cambia. $H^1(S^1,\RR)=\RR$, un número real por cada manera distinta de no cerrar. // La cohomología mide exactamente eso: cuánto falta para que lo que se puede hacer en cada lugar se pueda hacer en todo.
+? Cuatro tiras en redondo tienen los signos $+,-,-,-$. ¿Qué banda forman? | un cilindro | una de Möbius | no se pueden pegar | 1 | El producto es $-$. Al voltear tiras se pueden quitar dos de los tres desacuerdos, pero queda uno. | Multiplica los signos.

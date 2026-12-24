@@ -7,6 +7,7 @@ import {chicas,meter,regla,cubriente} from './escenas/yoneda.js';
 import {caras,hilos,armar,kan} from './escenas/limites.js';
 import {criba,jalar,axiomas,juzga,indivisibles} from './escenas/cribas.js';
 import {jalarCubierta,raices,saltos,tangente} from './escenas/geometria.js';
+import {parejas,cerradura,banda,vueltas,pintar4,identifica} from './escenas/gavillas.js';
 
 const completas={
  cuadrado,collares,equivariante,
@@ -15,7 +16,8 @@ const completas={
  chicas,meter,regla,cubriente,
  caras,hilos,armar,kan,
  criba,jalar,axiomas,juzga,indivisibles,
- jalarCubierta,raices,saltos,tangente
+ jalarCubierta,raices,saltos,tangente,
+ parejas,cerradura,banda,vueltas,pintar4,identifica
 };
 // Cada figura muestra solo la parte del lienzo que usa.
 const recorta=(e,v)=>v?{...e,vista:v,dibuja:S=>e.dibuja(S).map(s=>s.replace(/viewBox="[^"]*"/,`viewBox="${v.join(' ')}"`))}:e;

@@ -1,0 +1,143 @@
+# cap-geometria | 7 | Los sitios de la geometría | Sitios | P | En geometría algebraica los abiertos de Zariski son demasiado grandes. La salida no es buscar abiertos más chicos, sino permitir que cubran otras flechas. De ahí salen la topología étale y las demás.
+~ La raíz cuadrada de $z$ no se puede escoger de manera continua en todo el plano sin el cero. Con pedazos chicos sí se puede. Pero en la topología de Zariski no hay pedazos chicos. ¿Entonces?
+
+## sitio-geometrico | Cubrir con flechas | Clases de flechas | II.3
+En los espacios se cubre con inclusiones de abiertos. También se podría cubrir con otras flechas, siempre que se porten bien en un punto: una cubierta se tiene que poder **jalar**.
+% jalarCubierta | Jalar una cubierta | $Y$ está en vertical, cubierto por $U_1$ y $U_2$. La curva es una función $\R h\colon Y'\to Y$. | Si $U_1$ y $U_2$ cubren a $Y$, ¿qué cubren sus imágenes inversas?
+- Una cubierta | $U_1$ y $U_2$ cubren a $Y$ y se enciman en una franja. | Aquí está el espacio, parado. Lo cubren dos abiertos que se enciman un poco.
+- Una función | $\R h$ manda cada punto de $Y'$ a una altura. | Ahora una función que llega a él desde otro espacio, el de abajo. A cada punto le toca una altura.
+- La primera imagen inversa | Los puntos de $Y'$ que caen en $U_1$. | Los puntos que caen en el primer abierto forman un abierto de abajo. A veces es de varios pedazos.
+- Las dos juntas | Cubren a $Y'$, porque todo punto cae en alguna. | Y con el segundo abierto pasa lo mismo. Entre los dos cubren todo, porque cualquier punto cae en alguno. Eso es jalar una cubierta.
++ Mueve la función hasta que la imagen inversa de $U_1$ tenga exactamente 3 pedazos. | Se necesitan varias ondas y que la función entre y salga de $U_1$.
+@ Clase geométrica. | Una clase $\mathcal M$ de flechas de $\C$ es **geométrica** si
+- tiene a los isos | en particular a las identidades.
+- se puede componer | si $f$ y $g$ están en $\mathcal M$, también $g\circ f$.
+- se puede jalar | si $f\colon X\to Y$ está en $\mathcal M$ y $Y'\to Y$ es cualquier flecha, existe el producto fibrado $X\times_YY'$ y $X\times_YY'\to Y'$ está en $\mathcal M$.
+@/
+Con una clase así, y con una idea de qué familias son suficientes (por ejemplo, las que llegan entre todas a cada punto), sale una topología.
+@ Proposición. | Supón que en cada objeto $X$ se escogió una colección $K(X)$ de familias de $\mathcal M$ con destino $X$, tal que
+- los isos cubren | cada iso $X'\to X$, él solo, está en $K(X)$.
+- se jalan | si $(U_i\to X)$ está en $K(X)$ y $Y\to X$ es cualquier flecha, $(U_i\times_XY\to Y)$ está en $K(Y)$.
+- se componen | si $(U_i\to X)$ está en $K(X)$ y cada $(V_{ij}\to U_i)$ está en $K(U_i)$, entonces $(V_{ij}\to X)$ está en $K(X)$.
+Entonces las cribas que contienen a alguna familia de $K$ son las cribas cubrientes de una topología.
+@/
+> Demostración
++ Máxima.
+Contiene a $\id_X$, que es un iso.
++ Estable.
+Si $S$ contiene a $(U_i\to X)\in K(X)$ y $h\colon Y\to X$, la flecha $U_i\times_XY\to Y$ compuesta con $h$ se factoriza por $U_i\to X$, así que está en $S$. Por lo tanto $h^*S$ contiene a la familia $(U_i\times_XY\to Y)$, que está en $K(Y)$.
++ Transitiva.
+Si $S$ contiene a $(h_i\colon U_i\to X)\in K(X)$ y cada $h_i^*S'$ contiene a una $(V_{ij}\to U_i)\in K(U_i)$, entonces las composiciones $V_{ij}\to X$ están en $S'$, y la familia que forman está en $K(X)$.
+>/
+A una colección $K$ de esas se le dice **pretopología**[@2]. Es la forma en que casi siempre se presentan los sitios en geometría.
+Sobre un mismo objeto $X$ hay dos sitios, y conviene no mezclarlos.
+* El sitio **chico** de $X$ tiene como objetos solo las flechas $U\to X$ de $\mathcal M$. El de un espacio, con $\mathcal M$ las inclusiones de abiertos, es $\Oc(X)$.
+* El sitio **grande** de $X$ tiene como objetos **todas** las flechas $T\to X$, aunque no estén en $\mathcal M$. La topología es la misma, pero ahora se puede evaluar una gavilla en cualquier cosa que esté sobre $X$.
+?? Una gavilla en el sitio grande de los espacios tiene un valor en cada espacio $T$. ¿Qué gavilla es $T\mapsto\{\text{funciones continuas }T\to\RR\}$? | Es la que representa $\RR$. Se pega bien, por la lección [2.3](#pegar), así que es una gavilla. // Hay más gavillas que espacios. En el sitio grande caben, por ejemplo, $T\mapsto\{\text{formas diferenciales en }T\}$, que se porta como un espacio, aunque ninguno la represente.
+? ¿Cuál de las tres reglas de una topología sale de que las cubiertas se puedan jalar? | la máxima | la estable | la transitiva | 1 | $h^*S$ contiene a la cubierta jalada por $h$. | ¿Cuál habla de una flecha $h\colon U\to X$ cualquiera?
+
+## etale | La topología étale | Étale | II.3
+Un número distinto de cero siempre tiene raíz cuadrada, y de hecho tiene dos. ¿Se puede escoger una sin dar brincos?
+% raices | Raíces sobre una región | A la derecha, una región del plano sin el cero. A la izquierda, todas las raíces de sus puntos. | ¿Hasta dónde se puede escoger una raíz?
+- Una región angosta | Arriba hay dos regiones, y cada una es una raíz bien escogida. | Tomemos un sector del plano. Sus raíces cuadradas forman dos regiones separadas. Escoger una de ellas es escoger una raíz.
+- Una región ancha | Las dos crecen, pero siguen separadas. | Si el sector se abre casi hasta dar la vuelta, las dos regiones crecen pero todavía no se tocan.
+- Toda la vuelta | Al cerrarse, las dos se vuelven una sola. Ya no se puede escoger. | Al completar la vuelta las dos regiones se juntan en una sola. Ya no hay manera de escoger.
+- Una vuelta | Abajo se da una vuelta y arriba solo media. $w$ termina en $-w$. | Se ve al caminar. El punto de abajo da una vuelta completa y regresa, pero su raíz solo dio media vuelta y terminó del otro lado.
++ Con la potencia 3, encuentra la abertura con la que los tres pedazos se vuelven uno solo. | Con toda la vuelta, 360°, sin importar la potencia.
+Con abiertos chicos el problema tiene solución local. Pero en la topología de Zariski los abiertos de $\CC\setminus\{0\}$ son el espacio menos unos cuantos puntos. En ninguno hay una función algebraica cuyo cuadrado sea $z$, porque $z$ no es el cuadrado de una fracción de polinomios.
+La salida es no pedir un abierto de adentro. La flecha $w\mapsto w^2$ **es** el lugar donde $z$ tiene raíz: ahí la raíz es $w$. Hay que dejar que esa flecha cubra.
+@ Étale. | Un homomorfismo de anillos $A\to B$ es **étale** si $\Spec B$ se cubre con abiertos básicos donde $B$ se puede escribir como
+= A[x_1,\dots,x_n]/(f_1,\dots,f_n)\qquad\text{con}\qquad\det\left(\frac{\partial f_i}{\partial x_j}\right)\text{ invertible}
+Hay tantas ecuaciones como incógnitas, y la derivada nunca se anula. Un morfismo de esquemas es étale si lo es en pedazos afines.
+@/
+Es la condición del teorema de la función inversa. Sobre los números complejos, con la topología de siempre, un morfismo étale es un homeomorfismo local[@9]. En el álgebra no hay función inversa que escribir, y entonces la condición se toma como definición.
+| $A\to B$ | ¿étale? | porque |
+| $\CC[z,z^{-1}]\to\CC[w,w^{-1}]$, $z=w^2$ | sí | la derivada de $w^2-z$ es $2w$, que es invertible |
+| $\CC[z]\to\CC[w]$, $z=w^2$ | no | $2w$ se anula en $w=0$, donde se juntan las dos raíces |
+| $\RR\to\CC$ | sí | $x^2+1$ tiene derivada $2x$, y $x$ es invertible |
+| $k\to k[x]/(x^2)$ | no | $2x$ se anula en el único punto |
+| $A\to A[\tfrac1f]$ | sí | los abiertos de Zariski son étale |
+Los morfismos étale tienen a los isos, se componen y se jalan. Son una clase geométrica. La **topología étale** es la que resulta con las familias de morfismos étale que juntas llegan a todos los puntos.
+Fíjate en la tercera fila. $\Spec\CC\to\Spec\RR$ es una cubierta étale, y eso que $\Spec\RR$ tiene **un solo punto**. Un campo $k$ no tiene abiertos interesantes, pero tiene cubiertas interesantes: sus extensiones separables finitas.
+@ Teorema (Grothendieck). | Las gavillas en el sitio étale chico de $\Spec k$ equivalen a los conjuntos con acción continua del grupo de Galois de $k$. Las que representa una extensión finita y separable son las que tienen una sola órbita.
+@/
+No lo demostraremos, pero ya conoces los dos ingredientes. La correspondencia de Galois está en la tabla de la lección [4.4](#cubrientes), y que las acciones de un grupo son gavillas es la lección [6.4](#catalogo-topologias). La novedad es que el grupo de Galois **es** la geometría de un punto.
+!! Los objetos cambian, no solo las cubiertas | En el sitio de Zariski chico de $X$ los objetos son abiertos de $X$. En el étale son flechas $U\to X$, y dos objetos pueden tener varias flechas entre ellos. Ya no es un orden. Por eso hizo falta la definición de la lección [6.3](#topologias).
+?? ¿Qué es un punto en la topología étale de $\Spec k$? | Uno esperaría que fuera $\Spec k$, pero todavía se puede cubrir con extensiones. Se vuelve indivisible hasta que no hay más extensiones separables, en $\Spec k_s$. // Un punto es entonces $\Spec k_s\to\Spec k$, y mover ese punto sobre sí mismo es un elemento del grupo de Galois. El tallo de una gavilla ahí es un conjunto donde el grupo actúa.
+? ¿Cuál de estas extensiones de $\ZZ[\tfrac12]$ es étale? | $\ZZ[\tfrac12][x]/(x^2-3)$ | $\ZZ[\tfrac12][x]/(x^2+1)$ | $\ZZ[\tfrac12][x]/(x^2)$ | 1 | La derivada es $2x$. El 2 es invertible, y en la segunda $x\cdot(-x)=1$, así que $x$ también. En la primera $x^2=3$, y $x$ se anula en el punto $(3)$. | ¿En cuál es invertible $2x$?
+
+## planos | Planos, y descender | Planos | II.3
+¿Qué tan grande puede ser una cubierta y seguir sirviendo? La condición que hace falta se llama ser *plano*, y se entiende mejor viendo qué pasa cuando falla.
+% saltos | La altura de un módulo | En cada primo $p$, la dimensión de $M/pM$. En $(0)$, la de $M\otimes\QQ$. | ¿Cuándo tiene un módulo la misma altura en todos lados?
+- Un módulo libre | $\ZZ^2$ tiene dimensión 2 en todos los puntos. | Un módulo tiene una altura en cada primo, que es su dimensión cuando se hace cero ese primo. Con dos copias de los enteros la altura es dos en todas partes.
+- Con torsión | $\ZZ/6$ no se ve en casi ningún lado, pero salta en $(2)$ y en $(3)$. | Agreguemos los enteros módulo seis. En casi todos los primos no se notan, pero en el dos y en el tres la altura brinca.
+- Otra torsión | Con $\ZZ/15$ salta en $(3)$ y en $(5)$. | Con módulo quince brinca en otros dos lugares.
+- Sin saltos | $\ZZ^3$ vuelve a ser parejo. | Sin torsión todo vuelve a quedar parejo. A eso se le llama ser plano.
++ Encuentra una torsión con la que salte en 2, en 5 y en ningún otro lado. | $m=10$ o $m=20$.
+@ Plano y fielmente plano. | Un módulo $M$ sobre $A$ es **plano** si $M\otimes_A(\,\cdot\,)$ conserva las sucesiones exactas. Es **fielmente plano** si además $M\otimes_AN=0$ solo cuando $N=0$. Un homomorfismo $A\to B$ es plano, o fielmente plano, si $B$ lo es como módulo.
+@/
+Si $A\to B$ es plano, ser fielmente plano equivale a que $\Spec B\to\Spec A$ sea suprayectiva. Los morfismos étale son planos. Para los $\ZZ$-módulos finitamente generados, plano quiere decir sin torsión, y es lo que muestra la figura.
+La razón por la que esto importa es el siguiente teorema. Dice que lo que se sabe después de pasar a $B$, y que coincide consigo mismo en el «traslape» $B\otimes_AB$, viene de $A$.
+@ Teorema (descenso fielmente plano). | Si $A\to B$ es fielmente plano y $M$ es un $A$-módulo, este diagrama es un igualador.
+= M\longrightarrow M\otimes_AB\rightrightarrows M\otimes_AB\otimes_AB
+Las dos flechas mandan $m\otimes b$ a $m\otimes b\otimes1$ y a $m\otimes1\otimes b$.
+@/
+> Demostración
++ Primero, cuando hay regreso.
+Supón que hay un homomorfismo de anillos $\sigma\colon B\to A$ que deshace a $A\to B$. Entonces $M\to M\otimes B$ es inyectiva, porque $\id\otimes\sigma$ la deshace. Sea $t=\sum m_i\otimes b_i$ con $\sum m_i\otimes b_i\otimes1=\sum m_i\otimes1\otimes b_i$. Aplica $\sigma$ en el factor de en medio.
+= \Big(\sum\sigma(b_i)m_i\Big)\otimes1=\sum m_i\otimes b_i=t
+Entonces $t$ viene de $M$.
++ Después, el caso general.
+Que el diagrama sea un igualador es la exactitud de $0\to M\to M\otimes B\to M\otimes B\otimes B$, con la resta de las dos flechas. Como $B$ es fielmente plano, basta comprobarla después de aplicar $\otimes_AB$: la homología de lo nuevo es la de antes tensorizada con $B$, y si esa es cero, la otra también.
++ Ya tensorizado, hay regreso.
+Lo que resulta es el mismo diagrama, pero para el homomorfismo $B\to B\otimes_AB$, $b\mapsto b\otimes1$, y el $B$-módulo $M\otimes_AB$. Y ese homomorfismo sí se deshace, con la multiplicación $b\otimes b'\mapsto bb'$. Es el primer caso.
+>/
+Con $M=A$ dice que $A$ es el igualador de $B\rightrightarrows B\otimes_AB$, y de ahí sale un hecho que ocuparemos en el capítulo 9.
+@ Corolario. | Para cualquier anillo $R$, la pregavilla $\Spec A\mapsto\Hom(R,A)$ que representa $\Spec R$ cumple la condición de gavilla con las cubiertas $\Spec B\to\Spec A$ fielmente planas.
+@/
+> Demostración
++ $\Hom(R,\,\cdot\,)$ conserva igualadores.
+Un homomorfismo $R\to B$ cuyas dos composiciones a $B\otimes_AB$ coinciden toma todos sus valores en $A$.
+>/
+Con esto se arma la escalera de topologías de los esquemas. Cada una acepta más cubiertas que la anterior.
+| Topología | Cubren las familias suprayectivas de |
+| Zariski | inclusiones de abiertos |
+| étale | morfismos étale |
+| fppf | morfismos planos y de presentación finita |
+| fpqc | morfismos planos, con una condición de finitud en cada abierto afín |
+Los nombres vienen del francés, *fidèlement plat* con *présentation finie* o *quasi-compact*.
+?? ¿Por qué la figura mide la dimensión en cada punto? ¿Ser plano es no tener saltos? | Para módulos finitamente generados sobre $\ZZ$, sí. Un módulo así es $\ZZ^r$ más una parte de torsión. Sin torsión es libre, y es plano y parejo. Con torsión $\ZZ/m$, multiplicar por $m$ es inyectiva en $\ZZ$ y deja de serlo al tensorizar, así que no es plano. // Sin la hipótesis de generación finita falla. $\QQ$ es plano, su dimensión es 1 en $(0)$ y 0 en todos los primos.
+? $\ZZ\to\QQ$ es plano. ¿Es fielmente plano? | sí | no, porque $\ZZ/2\otimes\QQ=0$ | no, porque no es inyectivo | 1 | $\QQ$ no ve la torsión. En geometría, $\Spec\QQ\to\Spec\ZZ$ solo llega al punto $(0)$ y no cubre. | Busca un módulo distinto de cero que desaparezca al tensorizar.
+
+## diferenciales | Direcciones sin límites | Diferenciales | II.3
+Una derivada se define con un límite, y en un anillo cualquiera no hay límites. Hay un truco viejo que sí funciona: tomar un $\varepsilon$ tan chico que $\varepsilon^2=0$.
+% tangente | Moverse un poquito | $f$ se anula en la curva. Se evalúa en $p+\varepsilon v$, con $\varepsilon^2=0$. | ¿En qué direcciones se puede mover uno sin salirse de la curva?
+- Un punto de la curva | En $\P p$ la ecuación vale 0. | Tenemos una curva y un punto en ella. Ahí la ecuación vale cero.
+- Una dirección cualquiera | $f(p+\varepsilon v)$ ya no es cero. Es un múltiplo de $\varepsilon$. | Movámonos un poquito, un épsilon cuyo cuadrado es cero. La ecuación deja de valer cero, así que en esta dirección uno se sale.
+- La dirección tangente | Ahora sí vale cero. Es la recta tangente, sin haber usado límites. | Si giramos la dirección, hay una en la que la ecuación sigue valiendo cero. Es la tangente, y no hizo falta ningún límite.
+- Un punto singular | En el pico, cualquier dirección funciona. El espacio de direcciones **salta** de dimensión 1 a 2. | En el pico de esta otra curva pasa algo raro. Cualquier dirección funciona. Hay dos dimensiones de direcciones donde debería haber una.
++ Encuentra, en el nodo o en la cúspide, el punto donde cualquier dirección sirve. | En la cúspide es $t=0$. En el nodo es el cruce, por el que la curva pasa dos veces.
+En fórmulas, $f(p+\varepsilon v)=f(p)+\varepsilon\,\sum_iv_i\,\tfrac{\partial f}{\partial x_i}(p)$. Un vector tangente a $\Spec B$ en $p$ es un homomorfismo de $B$ al anillo $k[\varepsilon]/(\varepsilon^2)$ que hace $\varepsilon=0$ en $p$. Para tener todas las direcciones de todos los puntos en un solo objeto se usan las diferenciales.
+@ Derivación. | Sea $A\to B$ un homomorfismo de anillos y $M$ un $B$-módulo. Una **derivación** es una función $A$-lineal $D\colon B\to M$ con $D(bc)=b\,D(c)+c\,D(b)$.
+@/
+@ Diferenciales. | Sea $I$ el núcleo de la multiplicación $B\otimes_AB\to B$. El módulo de **diferenciales** de $B$ sobre $A$ es
+= \Omega_{B/A}=I/I^2,\qquad db=1\otimes b-b\otimes1
+@/
+@ Teorema. | $d\colon B\to\Omega_{B/A}$ es una derivación, y es la universal: cada derivación $D\colon B\to M$ es $\S\varphi\circ d$ para una única función $B$-lineal $\S\varphi\colon\Omega_{B/A}\to M$.
+@/
+> Demostración
++ $d$ es una derivación.
+En $B\otimes_AB$ se tiene
+= 1\otimes bc-bc\otimes1=(1\otimes b)(1\otimes c-c\otimes1)+(c\otimes1)(1\otimes b-b\otimes1)
+En $I/I^2$ da lo mismo multiplicar por $1\otimes b$ que por $b\otimes1$, porque su diferencia está en $I$. Entonces $d(bc)=b\,dc+c\,db$.
++ Los $db$ generan.
+Si $\sum b_i\otimes c_i\in I$, entonces $\sum b_ic_i=0$, y $\sum b_i\otimes c_i=\sum(b_i\otimes1)(1\otimes c_i-c_i\otimes1)$. Por eso $\varphi$ es única, si existe: tiene que mandar $db$ a $D(b)$.
++ Existe.
+Dada $D$, sea $\varphi(b\otimes c)=b\,D(c)$ en $B\otimes_AB$. Manda $1\otimes c-c\otimes1$ a $D(c)-c\,D(1)=D(c)$, porque $D(1)=0$. Falta ver que es cero en $I^2$. Si $\sum b_i\otimes c_i\in I$, al multiplicarlo por $1\otimes c-c\otimes1$ y aplicar $\varphi$ queda
+= \sum\big(b_iD(c_ic)-b_ic\,D(c_i)\big)=\Big(\sum b_ic_i\Big)D(c)=0
+>/
+Si $B=A[x_1,\dots,x_n]/(f_1,\dots,f_m)$, el módulo $\Omega_{B/A}$ está generado por $dx_1,\dots,dx_n$ con las relaciones $df_j=\sum_i\tfrac{\partial f_j}{\partial x_i}dx_i=0$. Son las derivadas de siempre. Con esto se pueden decir las clases geométricas de otra manera.
+* $A\to B$ es **étale** si es plano, de presentación finita y $\Omega_{B/A}=0$. No hay direcciones para moverse sin moverse en $A$.
+* Es **liso** si es plano, de presentación finita y $\Omega_{B/A}$ es, localmente, un módulo libre de la dimensión de las fibras. No hay picos.
+?? ¿Por qué $I/I^2$ se parece a un espacio de direcciones? | $B\otimes_AB$ son las funciones de $X\times X$, e $I$ son las que se anulan en la diagonal. En $I/I^2$ se guarda cómo empiezan a crecer al salirse de la diagonal, sin fijarse en los términos cuadráticos. // Una pareja de puntos infinitamente cercanos es un punto con una dirección. La diferencial $db$ es la función $(x,y)\mapsto b(y)-b(x)$.
+? ¿Cuánto vale $\Omega_{\CC/\RR}$? | $0$ | $\CC$ | $\RR$ | 0 | $\CC=\RR[x]/(x^2+1)$. Está generado por $dx$ con la relación $2x\,dx=0$. Como $2x=2i$ es invertible, $dx=0$. Es otra manera de ver que $\RR\to\CC$ es étale. | Deriva la ecuación $x^2+1=0$.

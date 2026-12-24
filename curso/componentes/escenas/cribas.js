@@ -117,7 +117,7 @@ export const indivisibles=escena({
   c+=QN.map((n,i)=>{const p=QP[n],on=w[i]>.5;return punto(...p,23,on?C.S:C.caja,on?C.lamina:C.S,on?2:2.4,on?'':'stroke-dasharray="6 5"')+mat(p[0],p[1]+8,n,{t:25,color:on?C.sobre:C.St})}).join('');
   // A la derecha, la criba más chica que cubre a cada objeto.
   c+=op(r,texto(470,46,'la criba más chica que cubre a cada uno',C.grafito,15.5)+['X','b','c','a'].map((n,i)=>{const y=84+i*56,g=BAJO[n].filter(m=>O.includes(m)),max=O.includes(n);
-   return rect(322,y-26,300,48,max?C.niebla:C.Ps,'none',0,11)+mat(348,y+6,n,{t:24})+mat(382,y+5,':',{t:22})+(g.length?mat(400,y+6,`⦃${g.length===BAJO[n].length||max?BAJO[n].join(', '):[...new Set(g.flatMap(m=>BAJO[m]))].sort().join(', ')}⦄`,{t:21,ancla:'start'}):mat(400,y+6,'∅',{t:23,ancla:'start'}))+texto(608,y+4,max?'solo la máxima':g.length?'le basta con menos':'no necesita nada',max?C.suave:C.Pt,14.5,'end')}).join(''));
+   return rect(318,y-26,308,48,max?C.niebla:C.Ps,'none',0,11)+mat(338,y+6,n,{t:24})+mat(358,y+5,':',{t:22})+(g.length?mat(370,y+6,`⦃${g.length===BAJO[n].length||max?BAJO[n].join(', '):[...new Set(g.flatMap(m=>BAJO[m]))].sort().join(', ')}⦄`,{t:21,ancla:'start'}):mat(370,y+6,'∅',{t:23,ancla:'start'}))+texto(618,y+4,max?'la máxima':g.length?'basta con menos':'no necesita nada',max?C.suave:C.Pt,14.5,'end')}).join(''));
   const F=n=>O.includes(n)?`F(${n})`:n==='a'?'1':n==='X'?null:`F(${n})`;
   return [lamina('',c,{w:640,h:366,desc:'Un orden de cuatro objetos en el que se escoge cuáles son indivisibles'})];
  },

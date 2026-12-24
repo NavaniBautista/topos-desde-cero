@@ -1,0 +1,118 @@
+# gavillificacion | 9 | Gavillificar | Gavillificar | P | Toda pregavilla se puede convertir en gavilla de la mejor manera posible. Se hace en dos vueltas de la misma receta. Con eso, los objetos del sitio entran al topos.
+~ A una pregavilla le pueden sobrar secciones que nadie distingue y le pueden faltar otras que ya están definidas en pedazos. El remedio es juntar las primeras y agregar las segundas. Se dice rápido, y hay que hacerlo dos veces.
+
+## mas | Una vuelta | F⁺ | II.5
+La idea es muy directa. Si quieres que cada familia compatible tenga su amalgama, declara que la familia compatible **es** la amalgama.
+% vueltas | Un espacio de dos pedazos | $X$ es la unión de $b$ y $c$, que no se tocan. La pregavilla vale $S$ en todos lados. | ¿Por qué no basta con hacerlo una sola vez?
+- La pregavilla constante | Vale $S$ en $X$, en $b$, en $c$ y también en el vacío. | Un espacio hecho de dos pedazos separados, y una pregavilla que vale lo mismo en todos lados, hasta en el vacío.
+- Primera vuelta | El vacío queda con un solo punto. Sobre $X$ no se agregó nada, porque dos colores distintos **no coinciden** en el vacío de antes. | En la primera vuelta el vacío se corrige y queda con un solo punto. Pero arriba no cambió nada, porque al comparar los dos pedazos todavía se usó el vacío de antes.
+- Segunda vuelta | Ahora el traslape ya no pide nada, y caben todas las parejas. | En la segunda vuelta comparar en el vacío ya no pide nada. Entonces arriba caben todas las combinaciones.
+- Una tercera | Ya es una gavilla, y repetir no hace nada. | Una tercera vuelta ya no cambia nada. Eso quiere decir que ya es una gavilla.
++ Escoge $S$ y el número de vueltas para que haya 9 secciones sobre $X$. | Con 3 elementos y dos vueltas, $3\times3=9$.
+@ $F^+$. | Sea $F$ una pregavilla en un sitio $(\C,J)$. En cada objeto $X$ se define
+= F^+(X)=\Colim_{S\in J(X)}\Hom(S,F)
+Un elemento es una familia compatible $(s_p)_{p\in S}$ en alguna criba cubriente. Dos familias son iguales en $F^+(X)$ si coinciden en una criba cubriente contenida en las dos.
+@/
+El colímite es filtrante, porque $S\cap S'$ cubre si $S$ y $S'$ cubren. Para restringir por $h\colon Y\to X$ se pasa a la criba $h^*S$ y a la familia $(s_{h\circ q})_q$. Hay una flecha $\eta\colon F\to F^+$ que manda $s$ a la familia de todas sus restricciones.
+@ Teorema. | Sea $F$ una pregavilla.
+- Una vuelta separa | $F^+$ es separada.
+- Si ya era separada, pega | si $F$ es separada, $\eta$ es inyectiva y $F^+$ es una gavilla.
+- Es lo mejor posible | toda flecha $\alpha\colon F\to G$ hacia una gavilla se factoriza por $\eta$ de una única manera.
+@/
+> Demostración
++ $F^+$ es separada.
+Sean $x,y\in F^+(X)$, dados por familias $(x_p)$ y $(y_p)$ en una misma $S$. Supón que coinciden al restringir por cada $h$ de una $R\in J(X)$. Eso dice que para cada $h\in R$ hay una $S_h\in J(U_h)$, contenida en $h^*S$, con $x_{h\circ q}=y_{h\circ q}$ para toda $q\in S_h$. Sea $T=\{h\circ q\mid h\in R,\,q\in S_h\}$. Como $h^*T\supseteq S_h$, por transitividad $T$ cubre a $X$. En $T$ las dos familias coinciden, así que $x=y$.
++ Si $F$ es separada, $\eta$ es inyectiva.
+Si $s$ y $t$ tienen la misma imagen, coinciden en una criba cubriente, y entonces $s=t$.
++ Si $F$ es separada, $F^+$ pega.
+Sea $R\in J(X)$ y $(z_h)_{h\in R}$ una familia compatible de $F^+$. Cada $z_h$ es una familia $(x^h_q)_{q\in S_h}$. Sea $T=\{h\circ q\}$ como antes, que cubre a $X$. En $p=h\circ q$ se define $w_p=x^h_q$.
++ Está bien definida.
+Si $h\circ q=h'\circ q'$, por compatibilidad $q^*z_h=q'^*z_{h'}$. Pero al restringir la familia $z_h$ por una $q$ de su propia criba queda $\eta(x^h_q)$. Así, $\eta(x^h_q)=\eta(x^{h'}_{q'})$, y como $\eta$ es inyectiva, $x^h_q=x^{h'}_{q'}$. Entonces $w=(w_p)_{p\in T}$ es un elemento de $F^+(X)$ que se restringe a cada $z_h$. Es único porque $F^+$ es separada.
++ La propiedad universal.
+Sea $\alpha\colon F\to G$ con $G$ gavilla. Un elemento de $F^+(X)$ es una familia $(s_p)_{p\in S}$, y $(\alpha(s_p))$ es una familia compatible en $G$, que tiene una única amalgama en $G(X)$. Esa es la imagen. No hay otra opción, porque su restricción a cada $p\in S$ tiene que ser $\alpha(s_p)$.
+>/
+En la figura se ve por qué la hipótesis hace falta. La pregavilla constante no es separada, y el culpable es el vacío: la criba vacía cubre a $\emptyset$, así que dos elementos cualesquiera de $F(\emptyset)$ deberían ser iguales.
+?? ¿Y si primero se juntan las secciones que nadie distingue, y luego se aplica $+$ una sola vez? | También funciona. Sea $F_s$ el cociente de $F$ que identifica a dos secciones cuando coinciden en una criba cubriente. Es separada, y $(F_s)^+$ es una gavilla. // Las flechas de $F$ hacia una gavilla se factorizan por $F_s$ y luego por $(F_s)^+$. Por la propiedad universal, $(F_s)^+\cong F^{++}$. El libro lo hace de esta manera.
+? Si $F$ ya es una gavilla, ¿qué es $F^+$? | $F$ | un punto en cada objeto | depende del sitio | 0 | Para una gavilla $\Hom(S,F)\cong F(X)$ para toda $S$ cubriente, así que el colímite es $F(X)$. | ¿Cuánto vale $\Hom(S,F)$ si $F$ es gavilla?
+
+## gavillificar | La gavilla asociada | Gavillificar | II.5
+Dos vueltas bastan siempre. El resultado se escribe $j^*F$ y se llama la **gavilla asociada** a $F$, o su **gavillificación**[@2].
+% pintar4 | La gavilla constante | La recta se puede cortar. Cada pedazo tiene su color, y pulsarlo lo cambia. | ¿Cuántas secciones gana una pregavilla constante?
+- Un solo pedazo | Las secciones de la gavilla son los colores, igual que en la pregavilla. | Una recta de un solo pedazo. Una función localmente constante aquí es simplemente un color.
+- Un corte | Ahora hay dos pedazos, cada uno con libertad de escoger. | Hagamos un corte. Ahora hay dos pedazos y cada uno puede tener su propio color.
+- Dos colores | Esta sección está en la gavilla y no en la pregavilla. | Esta combinación no estaba en la pregavilla constante, porque no es de un solo color. En la gavilla sí está.
+- Más cortes | Con $k$ pedazos y $n$ colores hay $n^k$ secciones. | Con más cortes hay más secciones nuevas. Todas son constantes de cerca, aunque de lejos no lo sean.
++ Corta y escoge colores para que la gavilla tenga exactamente 8 secciones. | Tres pedazos con dos colores, $2^3=8$.
+@ Teorema. | El funtor que olvida $j_*\colon\gav{\C}{J}\to\pre{\C}$ tiene un adjunto izquierdo, $j^*F=F^{++}$.
+= \Hom_{\gav{\C}{J}}(j^*F,G)\cong\Hom_{\pre{\C}}(F,G)
+Además $j^*$ **conserva los límites finitos**, y $j^*F\cong F$ si $F$ ya era gavilla.
+@/
+> Demostración
++ El adjunto.
+$F^+$ es separada y entonces $F^{++}$ es una gavilla. Aplicando dos veces la propiedad universal, cada flecha $F\to G$ hacia una gavilla se factoriza de manera única por $F\to F^+\to F^{++}$.
++ Los límites finitos.
+En cada $X$, el funtor $F\mapsto\Hom(S,F)$ conserva límites. El colímite sobre $J(X)$ es filtrante, y por la lección [5.2](#limites) los colímites filtrantes de conjuntos conmutan con límites finitos. Entonces $F\mapsto F^+$ los conserva, y $j^*$ también.
+>/
+Este teorema es el motor de todo lo que sigue. El adjunto izquierdo conserva colímites porque es izquierdo. Que **además** conserve límites finitos es especial, y es lo que hace que un topos se parezca tanto a los conjuntos.
+De aquí sale cómo se calcula en $\gav{\C}{J}$.
+* Los **límites** son los de las pregavillas, objeto por objeto.
+* Los **colímites** se hacen como pregavillas y después se les aplica $j^*$.
+@ Proposición. | Sea $\alpha\colon F\to G$ una flecha de pregavillas.
+- $j^*\alpha$ es mono | si y solo si $\alpha$ es **localmente inyectiva**: si $\alpha(s)=\alpha(t)$, entonces $s$ y $t$ coinciden en una criba cubriente.
+- $j^*\alpha$ es epi | si y solo si $\alpha$ es **localmente suprayectiva**: para cada $g\in G(X)$ hay una criba cubriente $S$ con $p^*g$ en la imagen de $\alpha$ para toda $p\in S$.
+@/
+> Demostración
++ Un hecho para empezar.
+Todo elemento de $j^*F(X)$ viene de $F$ al pasar a una criba cubriente, y dos elementos de $F$ dan lo mismo en $j^*F$ si y solo si coinciden en una criba cubriente. Se sigue de la construcción.
++ Mono.
+Un mono de gavillas es inyectivo en cada objeto, porque los límites se calculan ahí. Si $j^*\alpha$ es inyectiva y $\alpha(s)=\alpha(t)$, entonces $s$ y $t$ dan lo mismo en $j^*F$, y coinciden en una cubierta. Al revés, si $x,y\in j^*F(X)$ tienen la misma imagen, en una cubierta vienen de $s,t$ en $F$ cuyas imágenes coinciden localmente en $G$. Entonces $s$ y $t$ coinciden localmente, y $x=y$.
++ Localmente suprayectiva implica epi.
+Sean $\beta,\gamma\colon j^*G\to H$ iguales al componer con $j^*\alpha$. Para $g\in G(X)$, las secciones $\beta(g)$ y $\gamma(g)$ coinciden en cada $p$ de una cubierta, porque ahí $g$ viene de $F$. Como $H$ es gavilla, $\beta(g)=\gamma(g)$.
++ Epi implica localmente suprayectiva.
+A cada $g\in j^*G(X)$ le toca la criba $\chi(g)$ de las $p$ tales que $p^*g$ está localmente en la imagen de $j^*F$. Es cerrada, y $\chi\colon j^*G\to\Omega_J$ es una flecha de gavillas. La flecha que siempre vale la criba máxima es otra. Las dos coinciden en lo que viene de $F$. Si $j^*\alpha$ es epi, son iguales, y eso dice que todo $g$ está localmente en la imagen.
+>/
+!! Epi no es suprayectiva en cada objeto | Es la advertencia de la lección [2.5](#tallos), ahora en cualquier sitio. $f\mapsto f^2$ en las funciones que nunca se anulan es un epi de gavillas, y en el plano sin el cero no alcanza a $z$.
+?? ¿Conserva $j^*$ los productos infinitos? | No siempre. Los colímites filtrantes no conmutan con productos infinitos. En cada factor puede hacer falta una cubierta distinta, y con infinitos factores quizá no haya una cubierta que sirva para todos. // Es lo mismo que pasa con los tallos: el tallo de un producto infinito de gavillas no es el producto de los tallos.
+? ¿Cómo se calcula el producto de dos gavillas? | objeto por objeto, sin más | objeto por objeto, y luego se gavillifica | no siempre existe | 0 | $(F\times G)(X)=F(X)\times G(X)$ ya es una gavilla. Los límites no necesitan corrección. Los colímites sí. | ¿El producto es un límite o un colímite?
+
+## canonico | Los objetos del sitio, dentro del topos | El funtor canónico | II.5
+Cada objeto $X$ de $\C$ da una pregavilla $y(X)$, y al gavillificar, una gavilla. Es la manera en que el sitio entra al topos.
+@ Funtor canónico. | Es la composición
+= \ell\colon\C\xrightarrow{\;y\;}\pre{\C}\xrightarrow{\;j^*\;}\gav{\C}{J},\qquad\ell(X)=j^*y(X)
+@/
+Por la adjunción y por Yoneda, sigue contando secciones: $\Hom(\ell(X),F)\cong F(X)$ para toda gavilla $F$. Pero puede confundir flechas.
+% identifica | Dos flechas que se pueden confundir | $a$ y $b$ son distintas, pero coinciden después de $f$. Escoge qué familias cubren a $U$. | ¿Cuándo se vuelven iguales dos flechas al entrar al topos?
+- En la categoría | $a\circ f=b\circ f$, pero $a\circ g\neq b\circ g$. | En la categoría hay dos flechas paralelas distintas. Si vienes por arriba no notas la diferencia, pero si vienes por abajo sí.
+- Con la topología trivial | $\ell$ es el encaje de Yoneda. No se pierde nada. | Con la topología trivial el topos las distingue, igual que la categoría.
+- Si cubre $f$ | $a$ y $b$ coinciden en una cubierta de $U$. En el topos son la misma. | Ahora decidamos que la flecha de arriba cubre. Las dos coinciden en una cubierta, y para las gavillas eso es ser iguales.
+- Si cubren las dos juntas | En $g$ se distinguen, así que siguen siendo dos. | Si para cubrir hacen falta las dos, ya no basta con coincidir en una. En la otra se notan distintas.
++ Escoge qué cubre a $U$ para que $\ell(a)$ y $\ell(b)$ sean la misma flecha. | Solo si cubre $f$ por sí sola.
+@ Proposición. | Sea $S$ una criba en $X$. Entonces $S\in J(X)$ si y solo si la familia $\ell(U)\to\ell(X)$, con $U\to X$ en $S$, es **epi** en conjunto. Y $\ell(a)=\ell(b)$ si y solo si $a$ y $b$ coinciden en una criba cubriente.
+@/
+> Demostración
++ Si $S$ cubre.
+Para toda gavilla $F$, $\Hom(\ell(X),F)\cong F(X)\cong\Hom(S,F)\cong\Hom(j^*S,F)$. Por Yoneda $j^*S\cong\ell(X)$. Y $S$ es la unión de las imágenes de los $y(U)$, así que la familia $\ell(U)\to\ell(X)$ es epi en conjunto.
++ Si la familia es epi.
+Entonces $S\to y(X)$ es localmente suprayectiva, por la proposición de la lección anterior. Aplicado a $\id_X\in y(X)(X)$, hay una $R\in J(X)$ con $p^*(\id_X)=p\in S$ para toda $p\in R$. O sea $R\subseteq S$, y $S$ cubre.
++ La igualdad de flechas.
+Es que dos elementos de $y(X)(U)$ dan lo mismo en $j^*y(X)$ si y solo si coinciden en una cubierta.
+>/
+La primera parte se puede leer al revés: **la topología se recupera del topos**. Cubrir es ser epi después de aplicar $\ell$.
+@ Topología subcanónica. | Una topología $J$ es **subcanónica**[@3] si todas las pregavillas representables $y(X)$ son gavillas. Equivale a que $\ell$ sea pleno y fiel, y entonces $\ell=y$.
+@/
+@ Teorema. | En toda categoría pequeña hay una topología subcanónica que contiene a todas las demás subcanónicas. Se llama la topología **canónica**[@2,3].
+@/
+> Demostración
++ La topología de una pregavilla.
+Dada una pregavilla $F$, sea $J_F(X)$ el conjunto de las cribas $S$ tales que, para toda $h\colon U\to X$, la función $F(U)\to\Hom(h^*S,F)$ es biyectiva. Veamos que es una topología. La máxima está y la estabilidad está en la definición. Falta la transitividad.
++ Transitividad, unicidad.
+Sean $S\in J_F(X)$ y $S'$ con $h^*S'\in J_F$ para toda $h\in S$. Si $x,y\in F(X)$ coinciden en $S'$, para cada $h\in S$ los elementos $h^*x$ y $h^*y$ coinciden en $h^*S'$, y son iguales. Entonces $x$ y $y$ coinciden en $S$, y $x=y$.
++ Transitividad, existencia.
+Sea $(x_p)_{p\in S'}$ compatible. Para cada $h\in S$, la familia $(x_{h\circ q})_{q\in h^*S'}$ tiene una amalgama $z_h$. Por unicidad, las $z_h$ son compatibles en $S$, y tienen una amalgama $x$. Hay que ver que $p^*x=x_p$ para $p\in S'$. Si $q\in p^*S$, entonces $p\circ q$ está en $S$ y en $S'$, y $q^*p^*x=z_{p\circ q}=x_{p\circ q}=q^*x_p$. Como $p^*S\in J_F$, se sigue $p^*x=x_p$. Lo mismo vale para cada $h^*S'$, así que $S'\in J_F(X)$.
++ La canónica.
+$J_F$ es la topología más fina para la que $F$ es gavilla. La intersección de las $J_{y(Y)}$, con $Y$ en $\C$, es una topología. Es la más fina para la que todas las $y(Y)$ son gavillas.
+>/
+Casi todas las topologías que se usan en geometría son subcanónicas. Para los espacios con las cubiertas abiertas, es que las funciones continuas se pegan. Para la fpqc de los esquemas, el corazón de la prueba es el corolario de la lección [7.3](#planos).
+!! Con una topología que no es subcanónica se pierde información | Un objeto del sitio puede volverse irreconocible en el topos. A veces es justo lo que se busca. En la lógica, dos fórmulas que la teoría demuestra equivalentes se confunden al entrar al topos clasificante.
+?? Toda gavilla $F$ es un colímite de las $\ell(X)$. ¿Por qué? | Como pregavilla, $F\cong\Colim_{\el F}y(X)$ (lección [5.3](#elementos)). El funtor $j^*$ es adjunto izquierdo, así que conserva ese colímite, y $j^*F=F$. Entonces $F\cong\Colim_{\el F}\ell(X)$. // En particular, si dos flechas $F\rightrightarrows G$ son distintas, alguna $\ell(X)\to F$ las distingue. Los objetos del sitio alcanzan para probarlo todo.
+? Si $J$ es subcanónica, ¿qué se puede decir de $\ell$? | es pleno y fiel | es una equivalencia | conserva coproductos | 0 | $\ell(X)=y(X)$, y el encaje de Yoneda es pleno y fiel. No es una equivalencia, porque en el topos hay muchos más objetos. | ¿Qué funtor es $\ell$ cuando las representables ya son gavillas?

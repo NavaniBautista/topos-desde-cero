@@ -97,8 +97,8 @@ const ARTE=[
   const u=fase(t,.1,.8),X=[20,48,78],Y=[76,50,24],d=trazo(`M20 76H48V50H78V24H98`,B,4),a=trazo(`M6 76H20V50H48V24H78`,B,4,'none','stroke-dasharray="7 6"');
   return op(u,d)+op(u,a)+X.map((x,i)=>punto(x,Y[i],7.5,'#ffd35a',B,2.6)).join('')}},
  {pose:.8,arte(t){ // Una criba: el aro, la malla y los granos que pasan.
-  const g=[[34,0],[52,.18],[70,.36],[43,.5],[61,.68]];
-  return linea([[14,34],[22,56],[82,56],[90,34]],B,5)+[30,41,52,63,74].map(x=>linea([[x,52],[x,60]],B,2.6)).join('')+g.map(([x,d])=>{const u=((t+d)%1),y=16+u*84;return punto(x,y,5.4,y>58?'#241d3d':B)}).join('')}},
+  const [x,y,a,b]=[52,36,37,15],malla=veces(7,i=>{const u=-27+9*i,h=b*Math.sqrt(1-(u/a)**2);return linea([[x+u,y-h],[x+u,y+h]],B,2)}).join('')+[-7.5,0,7.5].map(v=>{const w=a*Math.sqrt(1-(v/b)**2);return linea([[x-w,y+v],[x+w,y+v]],B,2)}).join('');
+  return [[30,0],[41,.45],[52,.2],[63,.7],[74,.35],[36,.62],[58,.9],[68,.08]].map(([q,d])=>{const u=(t+d)%1;return op(1-u**4,punto(q,58+u*42,4.2,'#241d3d'))}).join('')+trazo(`M${x-a} ${y}v10a${a} ${b} 0 0 0 ${2*a} 0v-10`,B,4.6,TONO.P[0])+malla+ovalo(x,y,a,b,'none',B,4.6)+[[38,28],[60,34]].map(([q,z])=>punto(q,z,7,'#241d3d',B,2.4)).join('')}},
  {pose:.7,arte(t){ // Dos hojas que se juntan en un punto, sobre una recta.
   const u=mezcla(-34,34,fase(t,.05,.95)),y=x=>13*Math.sqrt(Math.abs(x+36)/8);
   const h=s=>linea(veces(21,i=>{const x=-36+72*i/20;return [52+x,42-s*y(x)*.95]}),B,4.6);
@@ -106,7 +106,7 @@ const ARTE=[
  {pose:1,arte(t){ // Dos piezas de rompecabezas que embonan.
   const s=22*(1-fase(t,.1,.75)),A='M14 28H50V42a8 8 0 1 1 0 18V76H14Z',Z='M50 28H90V76H50V60a8 8 0 1 0 0-18Z';
   return `<g transform="translate(${n2(-s*.5)} 0)">${trazo(A,B,3,B)}</g><g transform="translate(${n2(s*.8)} 0)">${trazo(Z,B,3.4,'rgba(36,29,61,.82)')}</g>`}},
- {pose:.5,arte(t){ // F con uno y luego dos signos más.
+ {pose:.8,arte(t){ // F con uno y luego dos signos más.
   const a=fase(t,.05,.3),b=fase(t,.45,.7);return `<text class="mi" x="38" y="74" font-size="66" text-anchor="middle" fill="${B}" style="font-family:KaTeX_Math">F</text>`+[[70,34,a],[88,34,b]].map(([x,y,o])=>op(Math.max(o,t===0?1:0),linea([[x-7,y],[x+7,y]],B,5)+linea([[x,y-7],[x,y+7]],B,5))).join('')}}
 ];
 const FORMA='M12 4L93 8Q100 9 99 17L101 90Q101 98 93 99L14 101Q5 101 5 92L3 13Q3 5 12 4Z';

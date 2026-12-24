@@ -81,3 +81,14 @@ planos	descent	descenso	-	-
 diferenciales	derivation	derivación	-	-
 diferenciales	differentials	diferenciales	-	-
 diferenciales	smooth morphism	morfismo liso	-	-
+gavillas-sitio	sheaf on a site	gavilla en un sitio	-	2,3
+cribas-cerradas	closed sieve	criba cerrada	-	-
+cribas-cerradas	closure	cerradura	-	-
+descenso	descent datum	dato de pegado	dato de descenso	-
+descenso	cocycle condition	condición de cociclo	-	-
+descenso	quasi-coherent sheaf	gavilla cuasi-coherente	-	-
+gavillificar	sheafification	gavillificación	gavilla asociada	2,6
+gavillificar	locally surjective	localmente suprayectiva	-	-
+canonico	canonical functor	funtor canónico	-	-
+canonico	subcanonical topology	topología subcanónica	-	3
+canonico	canonical topology	topología canónica	-	2,3
