@@ -92,3 +92,37 @@ gavillificar	locally surjective	localmente suprayectiva	-	-
 canonico	canonical functor	funtor canónico	-	-
 canonico	subcanonical topology	topología subcanónica	-	3
 canonico	canonical topology	topología canónica	-	2,3
+topos	topos (Grothendieck topos)	topos, topos de Grothendieck	-	2,5
+comparacion	dense subcategory	subcategoría densa	-	-
+comparacion	comparison lemma	lema de comparación	-	-
+limites-topos	internal group	grupo interno	-	-
+relaciones	equivalence relation	relación de equivalencia	-	2
+relaciones	effective equivalence relation	relación de equivalencia efectiva	-	2
+relaciones	quotient	cociente	-	2
+relaciones	epi-mono factorization	factorización epi-mono	-	11
+sumas	disjoint coproducts	sumas ajenas	coproductos disjuntos	2
+sumas	universal colimits	colímites universales	-	2
+modulos	ringed topos	topos anillado	-	-
+modulos	abelian category	categoría abeliana	-	-
+modulos	exact sequence	sucesión exacta	-	-
+exponenciales	exponential	exponencial	-	11
+exponenciales	internal Hom	Hom interno	-	-
+exponenciales	tensor product	producto tensorial	-	-
+subobjetos	Heyting algebra	álgebra de Heyting	-	11
+subobjetos	negation, implication	negación, implicación	-	11
+subobjetos	Boolean topos	topos booleano	-	-
+clasificador	subobject classifier	clasificador de subobjetos	-	3
+clasificador	characteristic morphism	morfismo característico	-	11
+clasificador	truth value	valor de verdad	-	11
+clasificador	power object	objeto conjunto potencia	-	11
+logica-interna	internal logic	lógica interna	-	3
+logica-interna	Kripke–Joyal semantics	semántica de Kripke-Joyal	-	3
+separantes	separating family, generators	familia separante	generadores, familia generadora	2
+giraud	Giraud's theorem	teorema de Giraud	-	2
+giraud	elementary topos	topos elemental	-	11
+inyectivos	injective object	objeto inyectivo	-	-
+inyectivos	cohomology	cohomología	-	5
+representar	representability	representabilidad	-	-
+colimites-geometricos	geometric quotient	cociente geométrico	-	-
+colimites-geometricos	torsor	torsor	espacio principal homogéneo	-
+colimites-geometricos	algebraic space	espacio algebraico	-	-

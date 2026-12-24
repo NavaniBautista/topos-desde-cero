@@ -98,7 +98,7 @@ const ARTE=[
   return op(u,d)+op(u,a)+X.map((x,i)=>punto(x,Y[i],7.5,'#ffd35a',B,2.6)).join('')}},
  {pose:.8,arte(t){ // Una criba: el aro, la malla y los granos que pasan.
   const [x,y,a,b]=[52,36,37,15],malla=veces(7,i=>{const u=-27+9*i,h=b*Math.sqrt(1-(u/a)**2);return linea([[x+u,y-h],[x+u,y+h]],B,2)}).join('')+[-7.5,0,7.5].map(v=>{const w=a*Math.sqrt(1-(v/b)**2);return linea([[x-w,y+v],[x+w,y+v]],B,2)}).join('');
-  return [[30,0],[41,.45],[52,.2],[63,.7],[74,.35],[36,.62],[58,.9],[68,.08]].map(([q,d])=>{const u=(t+d)%1;return op(1-u**4,punto(q,58+u*42,4.2,'#241d3d'))}).join('')+trazo(`M${x-a} ${y}v10a${a} ${b} 0 0 0 ${2*a} 0v-10`,B,4.6,TONO.P[0])+malla+ovalo(x,y,a,b,'none',B,4.6)+[[38,28],[60,34]].map(([q,z])=>punto(q,z,7,'#241d3d',B,2.4)).join('')}},
+  return [[30,0],[41,.45],[52,.2],[63,.7],[74,.35],[36,.62],[58,.9],[68,.08]].map(([q,d])=>{const u=(t+d)%1;return op(1-u**4,punto(q,58+u*42,4.2,'#241d3d'))}).join('')+trazo(`M${x-a} ${y}v10a${a} ${b} 0 0 0 ${2*a} 0v-10`,B,4.6,TONO.P[0])+malla+ovalo(x,y,a,b,'none',B,4.6)+[[31,30,5.5],[45,27,8.5],[62,33,6.5],[73,28,4.5]].map(([q,z,w])=>punto(q,z,w,'#241d3d',B,2.4)).join('')}},
  {pose:.7,arte(t){ // Dos hojas que se juntan en un punto, sobre una recta.
   const u=mezcla(-34,34,fase(t,.05,.95)),y=x=>13*Math.sqrt(Math.abs(x+36)/8);
   const h=s=>linea(veces(21,i=>{const x=-36+72*i/20;return [52+x,42-s*y(x)*.95]}),B,4.6);
@@ -107,7 +107,35 @@ const ARTE=[
   const s=22*(1-fase(t,.1,.75)),A='M14 28H50V42a8 8 0 1 1 0 18V76H14Z',Z='M50 28H90V76H50V60a8 8 0 1 0 0-18Z';
   return `<g transform="translate(${n2(-s*.5)} 0)">${trazo(A,B,3,B)}</g><g transform="translate(${n2(s*.8)} 0)">${trazo(Z,B,3.4,'rgba(36,29,61,.82)')}</g>`}},
  {pose:.8,arte(t){ // F con uno y luego dos signos más.
-  const a=fase(t,.05,.3),b=fase(t,.45,.7);return `<text class="mi" x="38" y="74" font-size="66" text-anchor="middle" fill="${B}" style="font-family:KaTeX_Math">F</text>`+[[70,34,a],[88,34,b]].map(([x,y,o])=>op(Math.max(o,t===0?1:0),linea([[x-7,y],[x+7,y]],B,5)+linea([[x,y-7],[x,y+7]],B,5))).join('')}}
+  const a=fase(t,.05,.3),b=fase(t,.45,.7);return `<text class="mi" x="38" y="74" font-size="66" text-anchor="middle" fill="${B}" style="font-family:KaTeX_Math">F</text>`+[[70,34,a],[88,34,b]].map(([x,y,o])=>op(Math.max(o,t===0?1:0),linea([[x-7,y],[x+7,y]],B,5)+linea([[x,y-7],[x,y+7]],B,5))).join('')}},
+ {pose:.2,arte(t){ // Una gráfica dentro de un círculo: el topos la ve completa.
+  const p=ronda(3,...O,22,90),k=Math.floor(t*3)%3;return punto(...O,42,'none',B,4)+p.map((q,i)=>va(q,p[(i+1)%3],{...F,g:3.8,ra:8,rb:10,cabeza:11})).join('')+p.map((q,i)=>i===k?punto(...q,8.5,'#ffd35a',B,2.6):bola(q,7)).join('')}},
+ {pose:.55,arte(t){ // La recta enrollada sobre su cociente, el círculo.
+  const u=t*3,h=x=>[52+32*Math.cos(2*Math.PI*x),50-x*15+9*Math.sin(2*Math.PI*x)];
+  const hilo=(m)=>veces(12,i=>{const x=i/4,y=x+.25,atras=i%4>1;return atras===m?linea(veces(9,j=>h(mezcla(x,y,j/8))),B,m?2.6:5,'none',m?'opacity=".62"':''):''}).join('');
+  const q=h(u%3);return hilo(true)+hilo(false)+ovalo(52,86,32,9,'none',B,4.4)+linea([[q[0],q[1]],[q[0],86+9*Math.sin(2*Math.PI*u)]],B,2,'none','stroke-dasharray="3 5"')+punto(...q,7,'#ffd35a',B,2.4)+punto(q[0],86+9*Math.sin(2*Math.PI*u),5,'#ffd35a',B,2)}},
+ {pose:.12,arte(t){ // Verdadero hasta aquí: una parte de todo lo que se pregunta.
+  const r=mezcla(17,29,.5+.5*Math.sin(2*Math.PI*t));return punto(...O,42,'none',B,3.6,'stroke-dasharray="8 7"')+trazo(`M${52-r} 54C${52-r} ${52-r*1.1} ${52+r*.9} ${48-r*1.05} ${52+r} 50S${52+r*.4} ${54+r} 52 ${54+r*.95}S${52-r} ${52+r*.8} ${52-r} 54Z`,B,3,'rgba(255,255,255,.96)')+trazo('M41 53L49.500 61.500L65 44',TONO.Y[0],6.5)}},
+ {pose:1,arte(t){ // La lista de condiciones, palomeada.
+  return trazo('M22 12H82Q88 12 88 18V88Q88 94 82 94H22Q16 94 16 88V18Q16 12 22 12Z',B,3.8)+[31,53,75].map((y,i)=>linea([[50,y],[77,y]],B,4.4)+trazo(`M26 ${y}L32.500 ${y+6.5}L43 ${y-7}`,'#ffd35a',5.6,'none',`opacity="${n2(fase(t,.1+i*.25,.25+i*.25))}"`)).join('')}},
+ {pose:.72,arte(t){ // El hueco que deja un funtor y el objeto que lo llena.
+  const u=fase(t,.1,.7),x=mezcla(24,66,u);return punto(66,52,26,'none',B,3.8,'stroke-dasharray="8 7"')+punto(x,52,mezcla(17,20.5,u),B)+punto(x,52,6.5,'#ffd35a')}},
+ {pose:.5,arte(t){ // Un punto es una manera de mirarlo todo.
+  const x=52+9*Math.sin(2*Math.PI*t);return trazo('M8 52Q30 20 52 20T96 52Q74 84 52 84T8 52Z',B,4.6)+punto(x,52,19,'none',B,4)+punto(x,52,9.5,'#ffd35a',B,2.6)}},
+ {pose:1,arte(t){ // Siempre hay alguien más arriba que mira a los dos.
+  const f=[[[52,18]],[[35,51],[69,51]],[[18,84],[52,84],[86,84]]],u=fase(t,0,.8);return [0,1].map(i=>f[i].map((q,j)=>[0,1].map(d=>va(q,f[i+1][j+d],{...F,g:3.6,ra:9,rb:10,cabeza:10,u:Math.max(.001,fase(u,i*.4,.6+i*.4))})).join('')).join('')).join('')+f.flat().map((q,i)=>i?bola(q,7):punto(...q,8.5,'#ffd35a',B,2.6)).join('')}},
+ {pose:.5,arte(t){ // Un puente que se cruza en los dos sentidos.
+  const x=mezcla(20,84,.5-.5*Math.cos(2*Math.PI*t));return linea([[6,58],[98,58]],B,5)+trazo('M14 58V90M52 58V90M90 58V90',B,4.6)+trazo('M14 90Q14 68 33 68T52 90M52 90Q52 68 71 68T90 90',B,3.4)+trazo('M12 20H88',B,3.4)+trazo('M20 12L11 20L20 28M80 12L89 20L80 28',B,3.4)+punto(x,46,7.5,'#ffd35a',B,2.4)}},
+ {pose:.5,arte(t){ // De todos los puntos se queda con los que pasan.
+  const c=[mezcla(44,60,.5+.5*Math.sin(2*Math.PI*t)),54];return veces(25,i=>{const q=[16+(i%5)*18,16+Math.floor(i/5)*18],d=Math.hypot(q[0]-c[0],q[1]-c[1])<27;return punto(...q,d?6.6:3.4,d?'#ffd35a':B,d?B:'none',d?2.2:0,d?'':'opacity=".72"')}).join('')+punto(...c,31,'none',B,3.6)}},
+ {pose:.5,arte(t){ // Una hoja con la receta y dos lugares donde se prepara.
+  const u=fase(t,.05,.7);return trazo('M10 16H42L50 24V88H10Z',B,3.8)+[36,50,64].map(y=>linea([[18,y],[41,y]],B,3.6)).join('')+va([50,44],[76,28],{...F,g:3.4,ra:5,rb:14,cabeza:10})+va([50,62],[76,78],{...F,g:3.4,ra:5,rb:14,cabeza:10})+punto(79,27,12.5,'#ffd35a',B,2.8)+rect(67.500,67,24,24,'#ffd35a',B,2.8,4)}},
+ {pose:1,arte(t){ // Un árbol de deducción, de las hipótesis a la conclusión.
+  const r=(x,y,w,k)=>op(fase(t,k,k+.18),rect(x-w/2,y-5.5,w,11,k>.7?'#ffd35a':B,'none',0,5.5));return r(28,20,34,0)+r(76,20,34,.12)+linea([[8,34],[96,34]],B,3)+r(52,48,46,.34)+r(18,48,14,.34)+linea([[8,62],[82,62]],B,3)+r(45,78,56,.72)}},
+ {pose:.8,arte(t){ // Un modelo y sus copias.
+  const h=(x,y,r,a=0)=>`M${veces(6,i=>{const q=enGrados(x,y,r,30+60*i+a);return n2(q[0])+' '+n2(q[1])}).join('L')}Z`;return [[20,82],[52,82],[84,82]].map(([x,y],i)=>va([52,34],[x,y],{...F,g:3.2,ra:24,rb:16,cabeza:9,tenue:.7})+op(fase(t,i*.18,.3+i*.18)||(t===0?1:0),trazo(h(x,y,13),B,3.4))).join('')+trazo(h(52,32,23),B,3.4,'#ffd35a')}},
+ {pose:.5,arte(t){ // Una bandera en el terreno que escoge un axioma.
+  const o=2.6*Math.sin(2*Math.PI*t);return trazo('M4 82Q26 56 48 70T100 60V104H4Z',B,3.6,'rgba(255,255,255,.26)')+linea([[44,70],[44,12]],B,4.4)+trazo(`M44 14Q58 ${n2(10+o)} 70 14T92 14V44Q80 ${n2(48-o)} 68 44T44 44Z`,B,2.6,'#ffd35a')+trazo('M60 20V39M60 29.500H77','#241d3d',4.4)}}
 ];
 const FORMA='M12 4L93 8Q100 9 99 17L101 90Q101 98 93 99L14 101Q5 101 5 92L3 13Q3 5 12 4Z';
 const pose=i=>ARTE[i]?.pose??.6;

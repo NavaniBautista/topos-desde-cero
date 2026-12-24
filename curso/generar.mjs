@@ -110,7 +110,7 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
   // Para pensar: una pregunta abierta con su respuesta doblada.
   else if(f.startsWith('?? ')){const [a,b]=campos(s);if(!b)throw Error('Falta la respuesta de '+a);html+=`<details class="pensar"><summary><span>Para pensar</span><b>${fmt(a)}</b>${icono('abajo','baja-icono')}</summary><p>${b.split(' // ').map(F).join('</p><p>')}</p></details>`}
   else if(f.startsWith('@ ')){
-   const [a,b]=campos(s);html+=`<div class="definicion"><b>${fmt(a)}</b> ${b?`<p>${F(b)}</p>`:''}`;let tabla=false;
+   const [a,b]=campos(s);html+=`<div class="definicion"><b>${F(a)}</b> ${b?`<p>${F(b)}</p>`:''}`;let tabla=false;
    const cierra=()=>{if(tabla){html+='</dl>';tabla=false}};
    while(filas[++i]!=='@/'){const g=filas[i];if(g===undefined)throw Error('Falta @/ en '+a);if(!g.trim())continue;
     if(g.startsWith('- ')){const [d,t]=campos(g.slice(2));html+=(tabla?'':'<dl class="ficha">')+`<div><dt>${fmt(d)}</dt><dd>${t.split(' // ').map(x=>x.startsWith('= ')?ecuacion(x.slice(2)):`<p>${F(x)}</p>`).join('')}</dd></div>`;tabla=true;continue}

@@ -1,0 +1,124 @@
+# cocientes | 11 | Cocientes y sumas | Cocientes | Y | En un topos los cocientes y las sumas se portan como en los conjuntos. Eso ya no pasa en los espacios ni en los grupos abelianos, y es lo que distingue a un topos de las demás categorías.
+~ Los límites existen en muchas categorías. Lo raro de un topos está del otro lado, en los colímites. Un cociente recuerda exactamente qué se identificó, una suma no encima sus sumandos, y las dos cosas se pueden mirar por partes.
+
+## relaciones | Un cociente recuerda qué se juntó | Cocientes | III.3
+Identificar elementos de un conjunto es dar una lista de parejas. No cualquier lista sirve. Tiene que ser reflexiva, simétrica y transitiva. Lo bueno es que, si lo es, se recupera completa mirando el cociente.
+% relacion | Una relación y su cociente | Pulsa una casilla para poner o quitar esa pareja de $R$. | ¿Qué listas de parejas vienen de un cociente?
+- Todas las parejas | $X$ tiene 4 elementos, y $X\times X$, 16 parejas. | Un conjunto de cuatro elementos, y la cuadrícula con todas sus parejas.
+- Una relación | $R$ está hecha de dos bloques, y cada bloque es una clase. | Escojamos algunas parejas. Aquí el uno se relaciona con el dos, y el tres con el cuatro. Se ven dos bloques.
+- El cociente | Cada clase se vuelve un punto. | Como la relación es reflexiva, simétrica y transitiva, hay un cociente. Cada bloque se vuelve un solo punto.
+- Una pareja de más | $(2,3)$ sin $(3,2)$ rompe la simetría y la transitividad. | Si agregamos una sola pareja la lista se echa a perder. Faltan la pareja al revés y todas las que se deducen de ella.
++ Forma una relación de equivalencia con dos clases, una de 3 elementos y otra de 1. | Son 10 parejas. Las 9 del bloque grande y la del elemento solo.
+@ Relación de equivalencia. | Sea $X$ un objeto de una categoría con límites finitos. Una **relación de equivalencia** en $X$ es un subobjeto $R\hookrightarrow X\times X$ tal que, para cada $Y$, las parejas de $\Hom(Y,R)$ forman una relación de equivalencia en el conjunto $\Hom(Y,X)$. Es **efectiva**[@2] si hay un epi $p\colon X\to Q$ tal que
+- El cociente viene de $R$ | $Q$ es el coigualador de las dos proyecciones $R\rightrightarrows X$.
+- $R$ viene del cociente | $R=X\times_QX$, las parejas que caen en el mismo lugar.
+^ Las dos proyecciones de R a X y el cociente de X a Q | R 0 0, X 1.4 0, Q 2.8 0 | R>X π_1 X c14, R>X π_2 Y c-14 o, X>Q p S epi
+@/
+@ Teorema. | En un topos,
+- Efectivas | toda relación de equivalencia es efectiva.
+- Epis | todo epi $p\colon X\to Q$ es el coigualador de $X\times_QX\rightrightarrows X$.
+- Balance | toda flecha que es mono y epi es un isomorfismo.
+- Imagen | toda flecha $u\colon X\to Y$ se factoriza como un epi seguido de un mono, $X\twoheadrightarrow\im u\hookrightarrow Y$, y de una única manera.
+@/
+> Demostración
++ Las relaciones son efectivas.
+En $\gav{\C}{J}$, $R(U)$ es una relación de equivalencia en el conjunto $X(U)$, para cada $U$. Sea $P$ la pregavilla $P(U)=X(U)/R(U)$. Entre las pregavillas, $P$ es el coigualador de $R\rightrightarrows X$, y $R=X\times_PX$, porque así es en los conjuntos. El funtor $j^*$ conserva los colímites y los límites finitos, y no cambia a $R$ ni a $X$. Entonces $Q=j^*P$ es el coigualador, y $R=X\times_QX$.
++ Todo epi es un cociente.
+Sea $p\colon X\to Q$ un epi de gavillas, $R=X\times_QX$ y $P(U)=X(U)/R(U)$. La función $P(U)\to Q(U)$ es inyectiva. Como $p$ es epi, es localmente suprayectiva, y entonces $P\to Q$ también. Una flecha inyectiva y localmente suprayectiva hacia una gavilla induce un isomorfismo $j^*P\cong Q$: en cada $g\in Q(U)$, las secciones de $P$ que le tocan en una cubierta son únicas, y por lo tanto compatibles. Por el paso anterior, $Q$ es el coigualador de $R\rightrightarrows X$.
++ El balance.
+Si $p$ es mono, las dos proyecciones de $X\times_QX$ son iguales, y el coigualador de dos flechas iguales es $X$. Si además es epi, ese coigualador es $Q$.
++ La imagen.
+Sea $R=X\times_YX$ y $\im u$ su cociente, que es la gavilla asociada a $U\mapsto X(U)/R(U)$. Esa pregavilla se encaja en $Y$, y $j^*$ conserva los monos, así que $\im u\hookrightarrow Y$. Si $X\twoheadrightarrow I\hookrightarrow Y$ es otra factorización, $X\times_IX=X\times_YX=R$, y por el segundo paso $I$ también es el cociente de $X$ entre $R$.
+>/
+En las gavillas, $\im u$ se puede describir sin hacer cocientes. Una sección $y\in Y(U)$ está en la imagen si **viene de $X$ al pasar a una cubierta** de $U$.
+| El topos | Un cociente de $X$ es |
+| $\Conj$ | una partición de $X$ |
+| $\B G$ | una partición que $G$ respeta: si $x\sim y$, entonces $gx\sim gy$ |
+| las gráficas | juntar vértices y juntar flechas, y al juntar dos flechas juntar también sus puntas |
+| las gavillas en un espacio | juntar secciones que cerca de cada punto se identifican |
+Pegar espacios también es esto. En la lección [3.4](#esquemas), un esquema $X$ con una cubierta de abiertos $U_i$ es el cociente de la suma $\coprod U_i$ entre la relación $\coprod U_{ij}$, la que dice qué puntos son el mismo.
+!! Un epi puede no tener sección | En los conjuntos, de cada clase se puede escoger un elemento. En un topos no siempre. En $\B G$, la flecha de $G$ al punto es epi, y una sección sería un elemento de $G$ que todos los demás dejan fijo. Si $G$ tiene más de un elemento, no hay. Aquí **falla el axioma de elección**.
+?? El círculo es la recta enrollada. ¿Quién es la relación? | $x\sim y$ cuando $x-y$ es un entero. Dar una pareja así es dar $x$ y un entero $n$, con $y=x+n$. Entonces $R\cong\ZZ\times\RR$, una infinidad de copias de la recta, que al meterlas en $\RR\times\RR$ se ven como rectas paralelas. // Las relaciones de esta forma, $R\cong G\times X$, son las de los grupos que actúan libremente. Vuelven a aparecer en la lección [14.2](#colimites-geometricos).
+? En $\B G$, ¿cuáles son los cocientes de $G$, con la acción de multiplicar por la izquierda? | solo $G$ y el punto | los $G/H$, uno por cada subgrupo $H$ | uno por cada subconjunto de $G$ | 1 | Una partición de $G$ que se respeta al multiplicar por la izquierda queda decidida por la clase de $e$, que tiene que ser un subgrupo $H$. Las demás clases son las $gH$. | ¿Qué clase puede tener al neutro?
+
+## sumas | Sumas que se dejan jalar | Sumas | III.4
+La suma de dos conjuntos no los encima. Y si tomas una parte $D$ de la suma, es lo mismo tomar la parte y luego separarla que separar primero. Suena obvio, y en los espacios vectoriales es falso.
+% sumaLinea | Jalar una suma | $D$ es una parte de la suma de $A$ y $B$. | ¿Da lo mismo sumar y después mirar en $D$ que mirar en $D$ y después sumar?
+- Dos conjuntos | $A$ y $B$ no se tocan. | Aquí están dos conjuntos que no se tocan. Juntos forman la suma.
+- Una parte | Los puntos de $D$ son los que tiene en $A$ más los que tiene en $B$. | Tomemos una parte de la suma. Sus puntos son los que toma de un lado más los que toma del otro. Las dos cuentas siempre coinciden.
+- Dos rectas | En el plano, $D\cap A=0$ y $D\cap B=0$, pero $D$ está en $A+B$. | Con espacios vectoriales es distinto. La suma de dos rectas es todo el plano. Una tercera recta está adentro de la suma, y a cada una la toca nada más en el cero.
+- Solo en los ejes | Si $D$ es uno de los ejes, las cuentas coinciden. | Solo si la tercera recta es una de las otras dos sale bien la cuenta.
++ En los espacios vectoriales, gira $D$ hasta que los dos lados sean iguales. | Solo pasa cuando $D=A$ o $D=B$.
+@ Teorema. | En un topos,
+- Universales | para cada $h\colon S'\to S$, el cambio de base $(F\to S)\mapsto(F\times_SS'\to S')$ conserva todos los colímites.
+- Ajenas | en una suma $F_1\sqcup F_2$ las inclusiones son monos y $F_1\times_{F_1\sqcup F_2}F_2=\emptyset$.
+- Filtrantes | los colímites filtrantes conmutan con los límites finitos.
+@/
+> Demostración
++ En los conjuntos: jalar es copiar fibras.
+Dar $F\to S$ es dar una familia de conjuntos, la fibra $F_s$ de cada $s\in S$. Un colímite de conjuntos sobre $S$ se calcula fibra por fibra. Y $F\times_SS'$ es la familia que en $s'$ tiene la fibra $F_{h(s')}$. Da igual hacer el colímite y luego copiar las fibras que copiarlas y luego hacer el colímite. Que las sumas de conjuntos sean ajenas es claro, y los filtrantes son el teorema de la lección [5.2](#limites).
++ En las pregavillas.
+Todo se calcula objeto por objeto.
++ En las gavillas.
+Un colímite de gavillas $F_i$ es $j^*P$, con $P$ el colímite como pregavillas. Como $j^*$ conserva límites finitos y colímites,
+= (j^*P)\times_SS'\cong j^*(P\times_SS')\cong j^*\Colim(F_i\times_SS')
+que es el colímite de las $F_i\times_SS'$ entre las gavillas. Las otras dos propiedades pasan igual: valen para pregavillas, solo hablan de colímites y de límites finitos, y $j^*$ los conserva.
+>/
+En particular $S\times(F\sqcup G)\cong(S\times F)\sqcup(S\times G)$. En un topos la multiplicación se reparte sobre la suma, como con los números. Las categorías donde uno suma módulos no se portan así.
+@ Proposición. | En un topos,
+- El vacío es estricto | si hay una flecha $X\to\emptyset$, entonces $X\cong\emptyset$.
+- Topos o aditiva | si el inicial y el terminal son isomorfos, el topos es trivial. Por eso los grupos abelianos, los módulos y los espacios vectoriales nunca forman un topos, salvo en el caso trivial.
+@/
+> Demostración
++ El vacío es estricto.
+$\emptyset$ es el colímite del diagrama vacío. Al cambiar de base por $X\to\emptyset$ se conserva, así que $\emptyset\times_\emptyset X=X$ es el colímite del diagrama vacío, o sea el inicial.
++ Si el inicial es terminal.
+Todo objeto tiene una flecha hacia el terminal, que ahora es el inicial. Por lo anterior, todo objeto es inicial.
+>/
+?? ¿Puede ser un topos la categoría opuesta a un topos? | Solo si es trivial. Si $\E\op$ fuera un topos, su inicial sería el terminal $1$ de $\E$, y sería estricto. En $\E$ eso diría que cualquier objeto con una flecha desde $1$ es isomorfo a $1$. Pero $1\sqcup1$ tiene una. Entonces $1\sqcup1\cong1$, y como sus dos inclusiones son ajenas, $1=\emptyset$. // Por eso $\Conj\op$ no es un topos. En los conjuntos la suma no se reparte sobre la multiplicación.
+? En las gavillas de un espacio, ¿qué es una sección de $F\sqcup G$ en un abierto $U$? | una sección de $F$ en $U$ o una de $G$ en $U$ | una sección de $F$ y otra de $G$ | una manera de partir $U$ en dos abiertos ajenos, con una sección de $F$ en uno y una de $G$ en el otro | 2 | La suma se hace como pregavilla y luego se gavillifica, así que en cada pedazo de una cubierta se puede escoger distinto. Donde se escogió $F$ y donde se escogió $G$ son dos abiertos ajenos que forman $U$. Si $U$ es conexo, uno de los dos es vacío. | Recuerda la gavilla constante de la figura 9.2.
+
+## modulos | Módulos y sucesiones exactas | Módulos | III.2, III.3 y III.4
+En un topos no se puede restar. Para restar están sus grupos abelianos y sus módulos internos. Ellos no forman un topos, pero heredan lo suficiente para tener un álgebra lineal completa. Lo nuevo es que ahora todo pasa **localmente**, y eso deja huecos que se pueden medir.
+% angulo | El ángulo que no cierra | En cada punto del círculo, $g$ escoge una dirección, la de la manecilla. | Si cerca de cada punto hay un ángulo, ¿hay uno en todo el círculo?
+- Una función al círculo | $\Y g$ manda cada punto a una dirección. | En cada punto del círculo hay una manecilla que apunta a algún lado. Eso es una función del círculo en el círculo.
+- Cerca sí hay ángulo | En un arco, $\Y g=e^{2\pi i\S f}$ con $\S f$ continua. | En un arco corto se puede medir la manecilla con un ángulo que cambia sin saltos.
+- Al dar la vuelta | $\S f$ termina una unidad más arriba de donde empezó. | Sigamos hasta dar la vuelta completa. La manecilla regresó, pero el ángulo quedó una unidad más arriba. No cierra.
+- Si $g$ no da vueltas | El ángulo regresa al mismo valor y sí cierra. | Si la manecilla solo se mece, sin dar la vuelta, el ángulo sí regresa a su valor.
++ Encuentra una $g$ cuyo ángulo termine dos unidades **más abajo**. | Da dos vueltas en el sentido contrario.
+@ Módulos en un topos. | Sea $A$ un anillo interno de un topos $\E$. La pareja $(\E,A)$ es un **topos anillado**, y sus $A$-módulos internos forman la categoría $\Mod_A$. En un sitio son las gavillas de módulos de la lección [8.3](#descenso).
+@/
+@ Teorema. | $\Mod_A$ es una **categoría abeliana**.
+- Se suma | los $\Hom(M,N)$ son grupos abelianos, y la suma y el producto de dos módulos son lo mismo, $M\oplus N$.
+- Hay límites y colímites | todos los pequeños.
+- Imagen y núcleo | para cada $u\colon M\to N$ se tiene $M/\nuc u\cong\im u$.
+- Filtrantes | los colímites filtrantes conmutan con los límites finitos.
+@/
+> Demostración
++ Para pregavillas de módulos.
+Límites, colímites, núcleos e imágenes se calculan objeto por objeto, y las cuatro afirmaciones son ciertas en los módulos sobre cada anillo $A(U)$.
++ $j^*$ manda módulos en módulos.
+Una estructura de módulo se escribe con productos finitos, y $j^*$ los conserva. Es adjunto izquierdo del que olvida, también entre los módulos: si $M\to N$ es lineal y $N$ es una gavilla, la única extensión $j^*M\to N$ es lineal, porque lo es localmente.
++ Para gavillas.
+Los límites son los de las pregavillas, y los colímites son los de las pregavillas seguidos de $j^*$. Para $u\colon M\to N$ entre gavillas, sea $P$ el cociente $M/\nuc u$ hecho como pregavilla. $P$ es isomorfo a la imagen de $u$ como pregavilla. Al aplicar $j^*$, el lado izquierdo es el cociente de gavillas y el derecho es $\im u$. La exactitud de los filtrantes se prueba igual.
+>/
+@ Sucesión exacta. | $M\va{u}N\va{v}Q$ es **exacta** en $N$ si $\im u=\nuc v$. En un sitio quiere decir que $v\circ u=0$ y que cada $n\in N(U)$ con $v(n)=0$ viene de $M$ **al pasar a una cubierta** de $U$.
+@/
+La figura es una sucesión exacta. Sea $\F$ la gavilla de las funciones continuas a $\RR$ en el círculo, y $\G$ la de las funciones continuas a $S^1$, con la multiplicación.
+@ Proposición. | La sucesión $0\to\ZZ\to\F\va{e}\G\to0$, con $e(\S f)=e^{2\pi i\S f}$, es exacta. Pero $\F(S^1)\to\G(S^1)$ no es suprayectiva, y
+= \G(S^1)\,/\,e(\F(S^1))\cong\ZZ
+La clase de $g$ es el número de vueltas que da.
+@/
+> Demostración
++ Exacta en $\F$.
+$e^{2\pi if}=1$ si $f$ solo toma valores enteros. Como es continua, es localmente constante, o sea una sección de la gavilla constante $\ZZ$.
++ Exacta en $\G$.
+Cada punto tiene una vecindad donde $g$ no llega a cierta dirección, y ahí se puede medir el ángulo de manera continua. Así, $g$ está localmente en la imagen.
++ El número de vueltas.
+Dada $g$, parte $[0,1]$ en tramos chicos, escoge un ángulo continuo en cada uno y ajústalo con un entero para que pegue con el anterior. Resulta $f\colon[0,1]\to\RR$ con $g=e^{2\pi if}$, única salvo sumarle un entero. Como $g$ vale lo mismo en 0 y en 1, $f(1)-f(0)$ es un entero $n$ que solo depende de $g$. Si $g$ y $g'$ se multiplican, sus enteros se suman.
++ El cociente.
+Hay un ángulo continuo en todo el círculo si y solo si $f(1)=f(0)$, o sea $n=0$. Y todo entero aparece, con $g(x)=e^{2\pi inx}$.
+>/
+Tomar las secciones en todo el espacio conserva los núcleos, porque es un límite. Pero no conserva los cocientes. Lo que se pierde no es un accidente: es un grupo, y se llama $H^1(S^1,\ZZ)$. La lección [13.3](#inyectivos) dice cómo construirlo siempre.
+?? ¿Qué tiene que ver esto con el paisaje del principio del curso? | Es el mismo juego. En cuatro arcos que cubren el círculo hay un ángulo $f_i$, y cada uno se puede subir o bajar un entero, como los pedazos del cerro. En los traslapes los ángulos difieren en enteros $n_{ij}$. Mover los pedazos cambia los $n_{ij}$ pero no su suma alrededor del círculo, que es el número de vueltas. // La segunda ronda del juego no se podía ganar porque su suma no era cero. Los $n_{ij}$ son un dato de pegado como los de la banda de Möbius, con enteros en lugar de signos.
+? $v\colon N\to Q$ es un epi de gavillas de módulos. ¿Qué se sabe de $N(U)\to Q(U)$? | es suprayectiva | cada elemento de $Q(U)$ viene de $N$ al pasar a una cubierta de $U$ | nada | 1 | Es lo que significa ser epi en las gavillas. En la figura, $g$ viene de un ángulo en cada arco, pero no en todo el círculo. | Compara con la figura, donde $N=\F$ y $Q=\G$.

@@ -1,0 +1,103 @@
+# representable | 14 | Cuándo un funtor es un objeto | Representar | Y | Muchos objetos se definen por lo que se puede hacer con ellos, o sea por un funtor. Las gavillas dicen cuándo ese funtor viene de un objeto de verdad, y qué hacer cuando no.
+~ En geometría casi nunca se construye un espacio punto por punto. Se dice qué debe ser una flecha hacia él y se pregunta si existe. El sitio da una primera respuesta muy rápida: si el funtor no es una gavilla, no existe.
+
+## representar | Funtores que vienen de un objeto | Representar | III.9 y III.10
+Un funtor $P\colon\C\op\to\Conj$ es una lista de deseos. $P(U)$ son las flechas que nos gustaría tener de $U$ a un objeto que quizá no exista. Si existe, $P$ se tiene que portar como sus flechas, y las flechas se pegan.
+El sitio de la figura es otra vez el de los conjuntos finitos. Ahí ser gavilla es muy concreto: $F(2)$ debe tener exactamente un elemento por cada pareja de elementos de $F(1)$.
+% funtores | ¿Quién lo representa? | Cada casilla es una pareja de elementos de $F(1)$. Adentro van los elementos de $F(2)$ que se ven así en cada punto. | ¿Cómo se nota que un funtor no viene de un objeto?
+- Lo que se sabe en un punto | $F(1)$ tiene dos elementos: el subconjunto vacío y el completo. | Contemos subconjuntos. En un conjunto de un solo punto hay dos. O el punto está, o no está.
+- Lo que hay en dos puntos | Cuatro subconjuntos, uno en cada casilla. | En un conjunto de dos puntos hay cuatro. Cada uno se conoce por lo que hace en cada punto, así que cae uno en cada casilla.
+- Hay quien lo represente | Un subconjunto de $n$ es una función de $n$ a $\{\text{no},\text{sí}\}$. | Eso es buena señal. Y en efecto, un subconjunto es lo mismo que una función a un conjunto de dos respuestas.
+- Con relaciones de equivalencia, no | En un punto hay una. En dos puntos hay dos, y se ven igual. | Ahora contemos relaciones de equivalencia. En un punto hay una sola. Pero en dos puntos hay dos, y mirando punto por punto no se distinguen. Ningún conjunto las representa.
++ Encuentra un funtor que tenga 4 elementos en $F(2)$ y que nadie represente. | Los preórdenes. Son 4 en dos puntos, pero en cada punto se ven igual.
+@ Proposición. | Si $P$ es representable, es una gavilla para toda topología subcanónica. En particular, lo es para la canónica.
+@/
+> Demostración
++ Es la definición.
+Una topología es subcanónica si los $\Hom(\,\cdot\,,X)$ son gavillas (lección [9.3](#canonico)).
+>/
+Al revés no vale. En $\gav{\C}{J}$ hay muchas más gavillas que objetos en $\C$. Pero buscar entre las gavillas es una buena estrategia: ahí todo existe, y después solo hay que preguntar si el resultado es representable.
+@ Proposición (calcular afuera y regresar). | Sea $J$ subcanónica, con $\ell\colon\C\hookrightarrow\gav{\C}{J}$.
+- Límites | un diagrama $(X_d)$ de $\C$ tiene límite en $\C$ si y solo si la gavilla $\Lim\ell(X_d)$ es representable, y en ese caso lo representa el límite.
+- Exponenciales | si existen los productos $X\times Y$ en $\C$, existe $Z^X$ en $\C$ si y solo si la gavilla $\ell(Z)^{\ell(X)}$ es representable.
+@/
+> Demostración
++ Límites.
+$(\Lim\ell(X_d))(Y)=\Lim\Hom(Y,X_d)$. Que un objeto $L$ represente a ese funtor es la definición de que $L$ sea el límite.
++ Exponenciales.
+$\ell$ conserva productos, y es pleno y fiel. Entonces
+= \ell(Z)^{\ell(X)}(Y)=\Hom(\ell(Y)\times\ell(X),\ell(Z))=\Hom(Y\times X,Z)
+Que un objeto represente a ese funtor es la definición de la exponencial.
+>/
+En los esquemas hay un criterio que sí es completo. Un subfuntor $V\subseteq P$ es un **abierto** si para cada $\Spec B\to P$ la imagen inversa de $V$ es un abierto de $\Spec B$.
+@ Teorema. | Un funtor $P\colon\Afin\op\to\Conj$ es el de las flechas hacia un esquema si y solo si
+- Se pega | es una gavilla para la topología de Zariski.
+- Está hecho de pedazos afines | hay abiertos $U_i\subseteq P$, representados por esquemas afines, que cubren: sus imágenes inversas en cada $\Spec B$ lo cubren.
+@/
+> Demostración
++ Un esquema lo cumple.
+Las flechas hacia un esquema se pegan, y sus abiertos afines lo cubren.
++ Pegar los pedazos.
+Al revés, $U_{ij}=U_i\times_PU_j$ es un abierto de $U_i$ y también de $U_j$. En los traslapes triples las identificaciones son compatibles, porque todo son subfuntores de $P$. Por la lección [3.4](#esquemas) hay un esquema $X$ formado por los $U_i$ pegados en los $U_{ij}$. Por el lema de comparación, $P$ se extiende a una gavilla en todos los esquemas. Las inclusiones $U_i\to P$ coinciden en los $U_{ij}$, y dan $X\to P$.
++ Es inyectiva.
+Sean $a,b\colon T\to X$ con la misma imagen en $P$. En el abierto $a^{-1}(U_i)\cap b^{-1}(U_j)$ dan una flecha a $U_i\times_PU_j=U_{ij}$, que está en $X$, así que ahí son iguales. Esos abiertos cubren a $T$.
++ Es suprayectiva.
+Sea $t\colon T\to P$. Los abiertos $T_i=T\times_PU_i$ cubren a $T$, y cada uno tiene su flecha $T_i\to U_i\to X$. En $T_i\cap T_j$ coinciden, por el paso anterior, y se pegan.
+>/
+| $P(T)$ es | ¿Es una gavilla? | Lo representa |
+| las funciones en $T$ | sí | la recta afín $\Af^1$ |
+| las funciones invertibles en $T$ | sí | $\GG_m=\Spec\ZZ[x,x^{-1}]$ |
+| los cocientes de $\Oc_T^{n+1}$ que son localmente libres de rango 1 | sí | el espacio proyectivo $\PP^n$ |
+| los haces de rectas en $T$, salvo isomorfismo | no | nadie |
+!! Un funtor que cuenta clases de isomorfismo casi nunca se pega | En la última fila, todo haz de rectas es trivial cerca de cada punto. Si el funtor fuera una gavilla, todos serían triviales. El problema es que al tomar clases se olvidan los isomorfismos, que eran los que decían cómo pegar.
+?? ¿Y si se gavillifica ese funtor? | A veces funciona. Para las familias de haces de rectas en una curva fija $P$, $T\mapsto\{\text{haces de rectas en }P\times T\}$ no es una gavilla. Pero, si $P$ es una curva proyectiva y lisa, su gavilla asociada para la topología étale sí es representable. Es el **esquema de Picard**. // La otra salida es no tomar clases, y guardar en cada $T$ la categoría completa de haces con sus isomorfismos. Eso lleva a los campos, o *stacks*, que ya no son gavillas de conjuntos.
+? $F$ es una gavilla en los conjuntos finitos y $F(1)$ tiene 3 elementos. ¿Cuántos tiene $F(4)$? | 12 | 64 | 81 | 2 | $F(4)=F(1)^4$, y $3^4=81$. | ¿Qué cubre al conjunto de 4 puntos?
+
+## colimites-geometricos | Cocientes que sí se portan bien | Cocientes geométricos | III.9 y III.10
+Con los límites no hay sorpresas. Con los colímites sí. Un objeto de $\C$ puede ser el cociente dentro de $\C$ y no serlo entre las gavillas. Cuando las dos cosas coinciden, el cociente es **geométrico**, y se puede saber qué flechas llegan a él.
+% orbitaPar | Parejas de la misma órbita | A la derecha, cada pareja $(x,y)$ con $y$ en la órbita de $x$. En azul la pareja $(x,x)$ y en rosa $(x,g\cdot x)$. | ¿Qué estropea un punto que el grupo no mueve?
+- Media vuelta | Un grupo de dos elementos. $g$ manda cada punto al opuesto. | Un círculo, y la media vuelta. Cada punto tiene un compañero, el que está enfrente.
+- El cociente | Al juntar los opuestos queda otro círculo. | Si juntamos cada punto con el de enfrente, queda otra vez un círculo, que se recorre dos veces.
+- Las parejas | Forman dos curvas separadas, una por cada elemento del grupo. | Miremos todas las parejas de puntos de la misma órbita. Forman dos curvas que nunca se tocan. Una es la del que no mueve nada, y la otra es la de la media vuelta.
+- El espejo | Hay dos puntos que el espejo no mueve, y ahí las curvas se cruzan. | Ahora cambiemos la media vuelta por un espejo. Hay dos puntos que se quedan en su lugar. Ahí las dos curvas se cruzan, y el cociente se echa a perder.
++ Con el espejo, lleva a $x$ a un lugar donde las dos curvas se crucen. | Son los puntos fijos, a los $0°$ y a los $180°$.
+@ Colímite geométrico. | Sea $J$ una topología subcanónica en $\C$ y $(X_d)$ un diagrama con flechas compatibles $X_d\to X$. $X$ es un **colímite geométrico** si $\ell(X)=\Colim\ell(X_d)$ en $\gav{\C}{J}$.
+@/
+@ Teorema. | $X$ es un colímite geométrico de $(X_d)$ si y solo si
+- Cubren | la familia $X_d\to X$ es cubriente.
+- Se conectan | si $a\colon U\to X_d$ y $b\colon U\to X_{d'}$ dan la misma flecha $U\to X$, hay una cubierta de $U$ en la que $a$ y $b$ se unen con una cadena de flechas del diagrama.
+En ese caso $X$ también es el colímite en $\C$.
+@/
+> Demostración
++ El colímite, como pregavilla.
+Sea $P=\Colim y(X_d)$. Los elementos de $P(U)$ son las flechas $U\to X_d$, y dos representan lo mismo si las une una cadena de flechas del diagrama. Las $X_d\to X$ dan una flecha $\alpha\colon P\to y(X)$, y $\Colim\ell(X_d)=j^*P$. Hay que ver cuándo $j^*\alpha$ es un isomorfismo.
++ Epi y mono.
+En un topos basta con que sea epi y mono. Por la lección [9.2](#gavillificar), es epi si $\alpha$ es localmente suprayectiva, y mono si es localmente inyectiva.
++ Localmente suprayectiva.
+Aplicado a $\id_X$, dice que hay una cubierta de $X$ cuyas flechas se factorizan por las $X_d\to X$. Es la primera condición. Y si se cumple, basta jalarla para tenerla en cualquier $U\to X$.
++ Localmente inyectiva.
+Es, palabra por palabra, la segunda condición.
++ El colímite en $\C$.
+Como $\ell$ es pleno y fiel,
+= \Hom(X,Z)=\Hom(\ell(X),\ell(Z))=\Lim\Hom(\ell(X_d),\ell(Z))=\Lim\Hom(X_d,Z)
+>/
+El caso más importante es el cociente entre un grupo.
+@ Corolario. | Sea $G$ un grupo interno de $\C$ que actúa en $X$, y $p\colon X\to Q$ con $p(g\cdot x)=p(x)$. Supón que existen los productos fibrados que siguen. $Q$ es el cociente geométrico de $X$ entre $G$ si y solo si
+- La proyección cubre | $p\colon X\to Q$ es cubriente.
+- Las parejas vienen del grupo | $G\times X\to X\times_QX$, $(g,x)\mapsto(g\cdot x,x)$, es cubriente.
+^ La acción y la proyección de G por X en X, y el cociente Q | A:G×X 0 0, X 1.5 0, Q 2.9 0 | A>X g·x X c14, A>X x Y c-14 o, X>Q p S epi
+Si además la acción es libre, la segunda flecha es un isomorfismo, $G\times X\cong X\times_QX$. Entonces se dice que $X\to Q$ es un **torsor**.
+@/
+> Demostración
++ Es el teorema con el diagrama $G\times X\rightrightarrows X$.
+Dos flechas $a,b\colon U\to X$ que dan lo mismo en $Q$ son una flecha $U\to X\times_QX$. Que las una una cadena es que haya $g\colon U\to G$ con $a=g\cdot b$, porque en un grupo una cadena se reduce a un solo paso. Que eso pase en una cubierta, para todo $U$, es que $G\times X\to X\times_QX$ sea cubriente.
++ Si la acción es libre.
+$G\times X\to X\times X$ es mono, y entonces la segunda flecha también lo es. En el topos es epi y mono, así que es un isomorfismo, y $\ell$ es pleno y fiel.
+>/
+En la figura, con la media vuelta, $X\times_QX$ son dos círculos ajenos, uno por cada elemento del grupo, y todo está bien. Con el espejo también se puede cubrir a $Q$, que es un segmento. Falla la segunda condición. Alrededor de un cruce, las parejas forman una cruz, y una cruz no se puede subir ni en pedazos chicos a dos curvas separadas.
+Hay cocientes que deberían existir en geometría y no son esquemas. La solución es la de siempre: quedarse con la gavilla.
+@ Espacio algebraico. | Un **espacio algebraico** es una gavilla $P$, en los esquemas con la topología étale, que tiene una familia de flechas $X_i\to P$ con los $X_i$ esquemas, tal que para cada esquema $T\to P$ los $X_i\times_PT$ son esquemas, étales sobre $T$, y lo cubren.
+@/
+Es la definición de esquema con «étale» en lugar de «abierto». El libro la da en general: se escoge una clase de flechas y una manera de cubrir, y se agregan a $\C$ los funtores que así se pueden cubrir. Por el lema de comparación, agregar esos objetos no cambia el topos.
+?? ¿Por qué $U\mapsto G(U)\backslash X(U)$ no siempre son las flechas de $U$ al cociente? | Con la media vuelta, la identidad $Q\to Q$ es una flecha al cociente. Si viniera de una órbita de flechas $Q\to X$, habría una sección continua del círculo que da dos vueltas, y no la hay. // Cerca de cada punto sí la hay. Por eso las flechas al cociente son la gavilla asociada a $U\mapsto G(U)\backslash X(U)$, y no esa pregavilla.
+? Un grupo finito $G$ actúa libremente en $X$ y $Q$ es el cociente geométrico. ¿Qué es $X\times_QX$? | $X$ | $G\times X$ | $X\times X$ | 1 | Una pareja de puntos con la misma imagen es $(g\cdot x,x)$ para un único $g$. Es lo que muestran las dos curvas separadas de la figura. | ¿Cuántas parejas $(y,x)$ hay por cada $x$?

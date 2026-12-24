@@ -8,6 +8,13 @@ import {caras,hilos,armar,kan} from './escenas/limites.js';
 import {criba,jalar,axiomas,juzga,indivisibles} from './escenas/cribas.js';
 import {jalarCubierta,raices,saltos,tangente} from './escenas/geometria.js';
 import {parejas,cerradura,banda,vueltas,pintar4,identifica} from './escenas/gavillas.js';
+import {graficas,productoGraf,subgrafica,omegaGraf,pruebas,cierra} from './escenas/graficas.js';
+import {basta,relacion,sumaLinea,angulo} from './escenas/topos.js';
+import {tabla,donde} from './escenas/verdad.js';
+import {examen,dividir,funtores,orbitaPar} from './escenas/giraud.js';
+import {vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar} from './escenas/morfismos.js';
+import {jalaAbierto,sombra,escalonada} from './escenas/puentes.js';
+import {subGraf,abreCierra,sobreG} from './escenas/subtopos.js';
 
 const completas={
  cuadrado,collares,equivariante,
@@ -17,7 +24,14 @@ const completas={
  caras,hilos,armar,kan,
  criba,jalar,axiomas,juzga,indivisibles,
  jalarCubierta,raices,saltos,tangente,
- parejas,cerradura,banda,vueltas,pintar4,identifica
+ parejas,cerradura,banda,vueltas,pintar4,identifica,
+ graficas,productoGraf,subgrafica,omegaGraf,pruebas,
+ basta,relacion,sumaLinea,angulo,
+ tabla,donde,
+ examen,dividir,funtores,orbitaPar,
+ vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar,
+ jalaAbierto,sombra,escalonada,
+ subGraf,cierra,abreCierra,sobreG
 };
 // Cada figura muestra solo la parte del lienzo que usa.
 const recorta=(e,v)=>v?{...e,vista:v,dibuja:S=>e.dibuja(S).map(s=>s.replace(/viewBox="[^"]*"/,`viewBox="${v.join(' ')}"`))}:e;

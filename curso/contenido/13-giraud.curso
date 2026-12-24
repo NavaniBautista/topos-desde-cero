@@ -1,0 +1,147 @@
+# cap-giraud | 13 | El teorema de Giraud | Giraud | Y | Un topos se definió diciendo cómo se fabrica. El teorema de Giraud dice cómo se reconoce: una lista corta de propiedades basta para saber que una categoría es un topos, y de paso da un sitio.
+~ Si alguien te da una categoría, ¿cómo sabes si es un topos? Con la definición habría que adivinar un sitio. Giraud encontró una lista de propiedades que se pueden comprobar desde adentro. Varias ya las conocemos, porque son las de los dos capítulos anteriores.
+
+## separantes | Con qué se prueba una igualdad | Separantes | III.7
+Para ver que dos funciones entre conjuntos son iguales se prueban punto por punto. En un topos los puntos no siempre alcanzan. Hay que probar con más formas. La pregunta es con cuáles basta.
+% pruebas | Dos flechas casi iguales | $f$ y $g$ van de $A$ a $B$ y difieren en un solo lugar, marcado en amarillo. Escoge con qué gráficas chicas se prueba. | ¿Con qué formas hay que probar para notar la diferencia?
+- Dos morfismos distintos | $f$ y $g$ mandan la flecha amarilla a dos flechas distintas. | Estos dos morfismos de gráficas casi coinciden. Solo se distinguen en la flecha amarilla.
+- Probar con un punto | Un punto solo ve vértices, y en los vértices coinciden. | Si probamos con un punto solo vemos los vértices, y en los vértices son iguales. No lo nota.
+- Probar con una flecha | Una flecha sí llega al lugar donde difieren. | Si probamos con una flecha, la podemos poner justo donde difieren. Ahora sí se nota.
+- Si difieren en un vértice suelto | Ninguna flecha llega ahí. Hace falta el punto. | Pero si la diferencia está en un vértice suelto, ninguna flecha llega hasta ahí. Entonces sí hace falta el punto.
++ Escoge las pruebas que hacen falta para notar cualquier diferencia, sin que sobre ninguna. | El punto y la flecha. Son los dos representables, y el lazo no agrega nada.
+@ Familia separante. | Un conjunto de objetos $(X_i)$ de una categoría es una **familia separante** si para cada dos flechas distintas $f,g\colon X\to Y$ hay alguna $h\colon X_i\to X$ con $f\circ h\neq g\circ h$. También se dice que los $X_i$ son **generadores**[@2].
+@/
+@ Proposición. | En $\gav{\C}{J}$ los objetos $\ell(X)$, con $X$ en $\C$, forman una familia separante. Si hay sumas, que $(X_i)$ sea separante equivale a que para todo $E$ sea un epi
+= \coprod_{i,\ h\colon X_i\to E}X_i\longrightarrow E
+@/
+> Demostración
++ Los $\ell(X)$ separan.
+Si $f,g\colon F\to G$ son distintas, hay un $X$ y un $x\in F(X)$ con $f(x)\neq g(x)$. Ese $x$ es una flecha $\ell(X)\to F$.
++ La equivalencia.
+Dos flechas que salen de $E$ coinciden en todas las $h$ si y solo si coinciden al componer con la flecha de la suma. Que eso obligue a que sean iguales es decir que esa flecha es epi.
+>/
+Con una familia separante se puede construir el objeto que representa a un funtor. El siguiente teorema es de los más útiles de la teoría.
+@ Teorema (de representabilidad). | Sea $\E$ un topos. Un funtor $P\colon\E\op\to\Conj$ es representable si y solo si convierte colímites en límites.
+@/
+> Demostración
++ Un representable lo cumple.
+$\Hom(\Colim E_d,E)\cong\Lim\Hom(E_d,E)$ es la definición de colímite.
++ Lo que se busca.
+Sea $P$ un funtor que convierte colímites en límites. Mira las parejas $(E,x)$ con $x\in P(E)$. Una flecha $(E,x)\to(E',x')$ es una $u\colon E\to E'$ con $u^*x'=x$. Hay que encontrar una pareja $(T,t)$ a la que cada pareja llegue de una única manera. Estas parejas tienen colímites: si $E=\Colim E_d$, los $x_d$ forman un único elemento de $P(E)=\Lim P(E_d)$.
++ Una pareja que casi sirve.
+Sea $(X_i)$ una familia separante y $G=\coprod_{i,\,x\in P(X_i)}X_i$, con el elemento $g\in P(G)$ que en cada sumando vale $x$. Dada $(E,x)$, sea $E'=\coprod_{i,\,h\colon X_i\to E}X_i$, que tiene un epi $q\colon E'\to E$. Mandar el sumando de $h$ al sumando de $h^*x$ da una flecha $(E',q^*x)\to(G,g)$.
++ Pasar a un cociente.
+Sea $G'$ el colímite de $E\leftarrow E'\to G$. Tiene un elemento $g'$ que se restringe a $x$ y a $g$, y $G\to G'$ es epi, porque $q$ lo es. Entonces toda $(E,x)$ llega a algún cociente $(G',g')$ de $(G,g)$.
++ Juntar todos los cocientes.
+Los cocientes de $G$ forman un conjunto, porque corresponden a relaciones de equivalencia en $G$ (lección [11.1](#relaciones)). Sea $(T,t)$ el colímite de todos los cocientes $(G',g')$ bajo $(G,g)$. Es un cociente de $G$, y toda $(E,x)$ llega a él.
++ De una única manera.
+Si $a,b\colon(E,x)\to(T,t)$, sea $c\colon T\to T'$ su coigualador, con el elemento $t'$ que le toca. $(T',t')$ es otro cociente de $(G,g)$, así que hay $r\colon T'\to T$ con $r\circ c=\id_T$, porque $G\to T$ es epi. Entonces $c$ es mono, y $c\circ a=c\circ b$ da $a=b$.
+>/
+@ Corolario. | Sea $L\colon\E\to\D$ un funtor de un topos a una categoría localmente pequeña. $L$ tiene adjunto derecho si y solo si conserva colímites.
+@/
+> Demostración
++ Un adjunto izquierdo siempre los conserva.
++ Si los conserva.
+Para cada $D$ en $\D$, el funtor $E\mapsto\Hom(L(E),D)$ convierte colímites en límites. El objeto que lo representa es $R(D)$, con $\Hom(E,R(D))\cong\Hom(L(E),D)$.
+>/
+Las exponenciales de la lección [12.1](#exponenciales) son un caso, porque $X\times(\,\cdot\,)$ conserva colímites. También $\forall_f$. En la parte cuatro, este corolario dará gratis la mitad de cada morfismo de topos.
+?? ¿Hay también una familia que separe por el otro lado, con flechas que salen de $Y$? | Sí, los objetos $\Omega^{\ell(X)}$. Si $f,g\colon F\to G$ son distintas en $x\in F(X)$, la gráfica de $f(x)\colon\ell(X)\to G$ es un subobjeto de $G\times\ell(X)$, o sea una flecha $G\to\Omega^{\ell(X)}$. Esa flecha distingue a $f$ de $g$. // Con ella se prueba el teorema al revés: un funtor de un topos a $\Conj$ es representable si y solo si conserva límites, y un funtor que sale de un topos tiene adjunto izquierdo si y solo si conserva límites.
+? En $\B G$, ¿cuál objeto basta, él solo, para distinguir flechas? | el punto | $G$, con la acción de multiplicar | el vacío | 1 | $\Hom(G,X)=X$, así que probar con $G$ es ver todos los elementos. El punto solo ve los que están fijos. | ¿Qué son las flechas equivariantes que salen de cada uno?
+
+## giraud | Cómo se reconoce un topos | Giraud | III.8
+Aquí está la lista. Cada condición es algo que los conjuntos cumplen y que ya demostramos para los topos. Lo que sorprende es que no haga falta nada más.
+% examen | El examen de Giraud | Escoge una categoría y mira qué condiciones cumple. | ¿Qué le falta a una categoría para ser un topos?
+- Los conjuntos | Cumplen las seis. | Estas son las seis condiciones. Los conjuntos las cumplen todas, y no es casualidad, porque de ahí se sacaron.
+- Los abiertos de un espacio | Toda flecha es epi, y una inclusión no es un cociente. | Los abiertos de un espacio, ordenados por inclusión, fallan en una. Ahí toda flecha es epi, hasta las que no deberían.
+- Los espacios | Fallan tres. Hay cocientes que se echan a perder al jalarlos. | La categoría de todos los espacios falla en tres. Por eso conviene pasar de los espacios a las gavillas.
+- Las gráficas | Son pregavillas, así que cumplen todo. | Las gráficas pasan el examen completo. Ya sabíamos que son un topos.
++ Encuentra la categoría que **solo** falla en que los colímites se dejen jalar. | Los grupos abelianos. Es lo que mostraban las tres rectas de la figura 11.2.
+@ Teorema (Giraud[@2]). | Una categoría localmente pequeña $\E$ es un topos si y solo si
+- Límites | tiene límites finitos y todos los colímites pequeños.
+- Cocientes | toda relación de equivalencia es efectiva.
+- Epis | todo epi $E\to Q$ es el coigualador de $E\times_QE\rightrightarrows E$.
+- Universales | los cambios de base conservan colímites.
+- Familia separante | hay un conjunto de objetos que es una familia separante.
+En ese caso, sea $\C\subseteq\E$ una subcategoría plena y pequeña cuyos objetos forman una familia separante, y sea $J$ la topología en la que una criba cubre a $X$ si es epi en conjunto. Entonces
+= H\colon\E\xrightarrow{\ \simeq\ }\gav{\C}{J},\qquad H(E)=\Hom(\,\cdot\,,E)
+@/
+La demostración es larga y no tiene partes difíciles. Todo está hecho con las cinco condiciones. Decir que una familia es **epi en conjunto** es decir que la flecha desde su suma es epi.
+> Demostración de que un topos las cumple
++ Ya están probadas.
+Los límites y los colímites en la lección [10.3](#limites-topos), los cocientes y los epis en la [11.1](#relaciones), los colímites universales en la [11.2](#sumas) y la familia separante en la [13.1](#separantes).
+>/
+> Demostración de que la lista basta
++ Los epis se dejan jalar, y hay balance.
+Un epi $E\to Q$ es un coigualador. Al cambiar de base por $Q'\to Q$ sigue siéndolo, así que $E\times_QQ'\to Q'$ es epi. Y si un epi es mono, es el coigualador de dos flechas iguales, y por lo tanto un isomorfismo.
++ Hay imágenes.
+Sea $u\colon E'\to E$ y $R=E'\times_EE'$, que es una relación de equivalencia. Sea $I$ su cociente, con $R=E'\times_IE'$. La flecha $E'\times_EE'\to I\times_EI$ es epi, y después de ella las dos proyecciones a $I$ coinciden. Entonces las dos proyecciones son iguales, y $I\to E$ es mono.
++ El vacío es estricto.
+Es la prueba de la lección [11.2](#sumas), que solo usa que los colímites son universales.
++ Las sumas son ajenas: donde dos copias se confunden.
+Sean $i_1,i_2\colon1\to1\sqcup1$ las inclusiones, que son monos, y $W$ su producto fibrado, el lugar donde coinciden. Sea $Z$ un objeto con una flecha a $W$. Por universalidad $Z\sqcup Z=Z\times(1\sqcup1)$, y sus dos inclusiones son iguales. Dos flechas $f,g\colon Z\to Y$ forman una sola $Z\sqcup Z\to Y$, que al componer con las inclusiones da $f$ y $g$. Por lo tanto $f=g$, siempre. Entonces $\emptyset\to Z$ es epi. Es mono porque el vacío es estricto. Por el balance, $Z\cong\emptyset$. En particular $W\cong\emptyset$.
++ Las sumas son ajenas: el caso general.
+$F_1\sqcup F_2$ tiene una flecha a $1\sqcup1$. Al cambiar de base por $i_1$ queda $F_1\sqcup(F_2\times W)=F_1$. Así, $F_1\to F_1\sqcup F_2$ es la imagen inversa de un mono, y $F_1\times_{F_1\sqcup F_2}F_2$ tiene una flecha a $W\cong\emptyset$. Lo mismo vale para cualquier familia, porque $\coprod F_i=F_{i_0}\sqcup\coprod_{i\neq i_0}F_i$.
++ $J$ es una topología.
+La criba máxima tiene a la identidad. Si $S$ es epi en conjunto en $X$ y $h\colon X'\to X$, entonces los $U\times_XX'$ son epi en conjunto en $X'$. Cada uno recibe una familia epi de objetos $V$ de $\C$, y las flechas $V\to X'$ que resultan están en $h^*S$. Así, $h^*S$ cubre. Y si $S$ cubre a $X$ y $h^*S'$ cubre para cada $h\in S$, dos flechas que coinciden en $S'$ coinciden al componer con cada $h\in S$, y son iguales.
++ $H(E)$ es una gavilla.
+Sea $S\in J(X)$ y $(z_u)$ una familia compatible, $z_u\colon U\to E$ por cada $u\in S$. Forman $z\colon\coprod U\to E$. Como $\coprod U\to X$ es epi, $X$ es el coigualador de $\coprod U\times_XU'\rightrightarrows\coprod U$. Hay que ver que $z$ da lo mismo en las dos proyecciones de $U\times_XU'$, y basta probar con $V\to U\times_XU'$, con $V$ en $\C$. Son $k\colon V\to U$ y $k'\colon V\to U'$ con $u\circ k=u'\circ k'$, y $z_u\circ k=z_{u\circ k}=z_{u'}\circ k'$. Entonces hay una única flecha $X\to E$.
++ $H$ es pleno y fiel.
+El mismo argumento, con la familia de todas las flechas $U\to E$ que salen de $\C$, dice que $E$ es el colímite de los $U$ sobre los elementos de $H(E)$. Entonces $\Hom(E,E')$ es el límite de los $\Hom(U,E')=H(E')(U)$, que es $\Hom(H(E),H(E'))$ por la lección [5.3](#elementos).
++ $H$ conserva límites, familias epi y sumas.
+Los límites, porque es un $\Hom$. Sea $(E_i\to E)$ epi en conjunto y $x\colon U\to E$. Los $E_i\times_EU$ son epi en conjunto en $U$, y con objetos de $\C$ que los cubran se obtiene una cubierta de $U$ donde $x$ viene de algún $E_i$. Eso es ser localmente suprayectiva. Para una suma $E=\coprod E_i$, los $H(E_i)\to H(E)$ son monos y epi en conjunto. Además son ajenos, porque $H(\emptyset)$ es el inicial: $\emptyset\to U$ es siempre mono, así que es epi solo si $U\cong\emptyset$. En el topos $\gav{\C}{J}$ eso dice que $H(E)$ es la suma.
++ Toda gavilla $F$ viene de $\E$: la relación.
+Hay un epi $\coprod\ell(U_i)\to F$, y $\coprod\ell(U_i)=H(X)$ con $X=\coprod U_i$. Sea $R=H(X)\times_FH(X)$, contenida en $H(X\times X)$. También hay un epi $H(Y)\to R$. La composición $H(Y)\to H(X\times X)$ viene de una flecha $Y\to X\times X$. Si $R'$ es su imagen en $\E$, entonces $H(Y)\to H(R')$ es epi y $H(R')\to H(X\times X)$ es mono, y por lo tanto $R=H(R')$.
++ Toda gavilla $F$ viene de $\E$: el cociente.
+Como $H$ es pleno, fiel y conserva límites finitos, $R'$ es una relación de equivalencia en $X$: la diagonal, el intercambio y la composición se factorizan por $R'$ porque se factorizan por $R$. Sea $E$ su cociente, con $R'=X\times_EX$. Entonces $H(X)\to H(E)$ es epi y $H(X)\times_{H(E)}H(X)=H(R')=R$. Por la lección [11.1](#relaciones), $H(E)$ es el cociente de $H(X)$ entre $R$, o sea $F$.
+>/
+: Otra versión. | El enunciado original de Giraud pide que las sumas sean ajenas, en lugar de que todo epi sea un cociente. Aquí se sigue la versión del libro, y lo ajeno sale de las otras condiciones.
+@ Corolario. | Todo topos es $\gav{\C}{J}$ para un sitio en el que $\C$ tiene límites finitos y $J$ es subcanónica.
+@/
+> Demostración
++ Se cierra la familia.
+A una familia separante pequeña se le agregan los límites finitos de sus diagramas, luego los de los nuevos, y así, una cantidad numerable de veces. Sigue siendo pequeña y sigue separando. En el teorema, $\Hom(\,\cdot\,,X)$ es una gavilla para cada $X$ de $\C$, así que $J$ es subcanónica.
+>/
+!! Un topos no tiene un sitio favorito | Cada subcategoría pequeña que separa da un sitio, y son tantas que no forman un conjunto. Ninguna es «la buena». Lo que se demuestra con una vale para el topos.
+?? ¿Qué sitio sale para $\B G$ si se toma como familia separante solo a $G$? | $\C$ tiene un objeto, y sus flechas son los endomorfismos equivariantes de $G$, que son las multiplicaciones por la derecha. Es otra vez el grupo. Cubren las cribas que no son vacías, y como en un grupo solo está la máxima, la topología es la trivial. // Si se toman todos los $G/H$, sale el sitio de las órbitas con la topología atómica. Son dos sitios muy distintos y el mismo topos.
+? ¿Por qué los conjuntos **finitos** no forman un topos de Grothendieck? | porque no tienen productos | porque no tienen la suma de una infinidad de conjuntos | porque no tienen clasificador de subobjetos | 1 | Tienen productos, exponenciales y $\Omega$. Solo les faltan los colímites infinitos. A las categorías así se les llama **topos elementales**[@11]. | ¿Cuál de las seis condiciones falla en la figura?
+
+## inyectivos | Extender siempre | Inyectivos | III.7
+Un homomorfismo definido en los múltiplos de 3, ¿se puede extender a todos los enteros? Depende de a dónde llega. Hay grupos que siempre lo permiten, y en cualquier topos anillado hay suficientes de esos. Con ellos se construye la cohomología.
+% dividir | Repartir en partes iguales | $f$ está definida en los múltiplos de $n$. Extenderla a $\ZZ$ es encontrar $g(1)$ con $n\cdot g(1)=f(n)$. | ¿Cuándo se puede extender un homomorfismo?
+- La pregunta | $f$ manda 3 a 12. ¿A dónde se manda el 1? | Tenemos una función definida solo en los múltiplos de tres. Manda el tres al doce. Queremos extenderla a todos los enteros.
+- Tres saltos iguales | Si $3\cdot g(1)=12$, entonces $g(1)=4$. | Hace falta un número que en tres saltos iguales llegue al doce. Es el cuatro. Se puede extender.
+- A veces no se puede | $3\cdot g(1)=7$ no tiene solución en $\ZZ$. | Pero si el tres va al siete no hay ningún entero que sirva. Los saltos caen entre dos números.
+- En el círculo siempre se puede | Cualquier ángulo se parte en tres. | Si en lugar de enteros usamos ángulos, siempre se puede. Cualquier ángulo se deja repartir en partes iguales.
++ Con $n=5$, encuentra en $\ZZ$ un valor de $f(5)$, distinto de 0, que sí se pueda extender. | Los múltiplos de 5, o sea 5 y 10.
+@ Objeto inyectivo. | Un objeto $I$ es **inyectivo** si para cada mono $M'\hookrightarrow M$ toda flecha $M'\to I$ se extiende a $M\to I$.
+^ Una flecha de M' a I que se extiende a M | A:M' 0 0, I 1.4 0, M 0 1 | A>I f Y, A>M . . mono, M>I g S - o
+Una categoría tiene **suficientes inyectivos** si todo objeto tiene un mono hacia un inyectivo.
+@/
+Sea $(\E,A)$ un topos anillado, con $\E=\gav{\C}{J}$. Para cada $X$ de $\C$ hay un módulo $A[X]$ con $\Hom_A(A[X],M)=M(X)$, la gavilla asociada a $U\mapsto\bigoplus_{U\to X}A(U)$. Sea $G$ la suma de todos los $A[X]$.
+@ Lema (Baer). | Para que un módulo $I$ sea inyectivo basta con que se extiendan las flechas $G'\to I$ definidas en submódulos $G'\subseteq G$.
+@/
+> Demostración
++ La extensión más grande.
+Sea $M'\subseteq M$ y $f\colon M'\to I$. Mira las extensiones $(N,g)$ con $M'\subseteq N\subseteq M$. La unión de una cadena de extensiones es una extensión, porque esa unión es un colímite. Por el lema de Zorn hay una máxima $(N,g)$.
++ Si $N\neq M$, crece.
+Hay un $m\in M(X)$ que no está en $N$, y da una flecha $h\colon G\to M$ cuya imagen no cabe en $N$. Sea $G'=h^{-1}(N)$. Por hipótesis $g\circ h\colon G'\to I$ se extiende a $k\colon G\to I$. En $N+h(G)$ se define $n+h(s)\mapsto g(n)+k(s)$. Está bien definida, porque si $h(s)\in N$, entonces $s\in G'$ y $k(s)=g(h(s))$. Es una extensión más grande, y no puede ser.
+>/
+@ Teorema. | $\Mod_A$ tiene suficientes inyectivos.
+@/
+> Demostración
++ Un paso.
+Dado $M$, toma todas las parejas $(G',f)$ con $G'\subseteq G$ y $f\colon G'\to M$. Sea $M_1$ el colímite de $M\leftarrow\bigoplus G'\to\bigoplus G$. La flecha $\bigoplus G'\to\bigoplus G$ es mono, y por eso $M\to M_1$ también. Toda $f\colon G'\to M$ se extiende a $G\to M_1$.
++ Repetir muchas veces.
+Se define $M_{\alpha+1}=(M_\alpha)_1$, y en los ordinales límite, $M_\lambda=\Colim_{\alpha<\lambda}M_\alpha$. Sea $\kappa$ un cardinal regular más grande que el número de submódulos de $G$, e $I=M_\kappa$. Es una unión de monos, y $M\hookrightarrow I$.
++ $I$ es inyectivo.
+Sea $f\colon G'\to I$. Los submódulos $f^{-1}(M_\alpha)$ crecen con $\alpha$ y su unión es $G'$, porque los colímites filtrantes son exactos. Toman menos de $\kappa$ valores distintos, así que desde algún $\beta<\kappa$ ya no cambian, y $G'=f^{-1}(M_\beta)$. Entonces $f$ llega a $M_\beta$ y se extiende a $G\to M_{\beta+1}\subseteq I$. Por el lema, $I$ es inyectivo.
+>/
+Con suficientes inyectivos, cada módulo se puede escribir con inyectivos, $0\to M\to I^0\to I^1\to I^2\to\cdots$, en una sucesión exacta.
+@ Cohomología. | Sea $M$ un módulo y $M\to I^\bullet$ una resolución como la anterior. El grupo $H^n(X,M)$ es el núcleo de $I^n(X)\to I^{n+1}(X)$ entre la imagen de $I^{n-1}(X)$. No depende de la resolución.
+@/
+Se cumple $H^0(X,M)=M(X)$, porque tomar secciones conserva núcleos. Y cada sucesión exacta $0\to M'\to M\to M''\to0$ da una sucesión exacta larga
+= 0\to M'(X)\to M(X)\to M''(X)\to H^1(X,M')\to H^1(X,M)\to\cdots
+$H^1(X,M')$ mide lo que le falta a $M(X)\to M''(X)$ para ser suprayectiva. En la lección [11.3](#modulos) faltaba $\ZZ$, y por eso $H^1(S^1,\ZZ)=\ZZ$. Toda la cohomología de la geometría, la de los espacios, la étale y la de los grupos, es esta misma definición en distintos topos.
+!! No siempre hay suficientes proyectivos | Lo contrario, escribir todo módulo como cociente de uno que se deje levantar, puede fallar en un topos. En las pregavillas sí se puede, porque los $A[X]$ sirven. Con gavillas ya no.
+?? En la sucesión $0\to\ZZ\to\F\to\G\to0$ de la lección 11.3, ¿por qué $H^1(S^1,\F)=0$? | Porque las funciones continuas se pueden promediar. Si $0\to\F\to M\to Q\to0$ es exacta y $q\in Q(S^1)$, hay $m_i\in M(U_i)$ que van a $q$. Sus diferencias $m_i-m_j$ son funciones $c_{ij}$. Con una partición de la unidad $(\rho_k)$ se forma $c_i=\sum_k\rho_kc_{ik}$, y entonces $c_i-c_j=c_{ij}$. // Los $m_i-c_i$ coinciden en los traslapes y se pegan. Así, $M(S^1)\to Q(S^1)$ siempre es suprayectiva, y con $M$ inyectivo eso da $H^1(S^1,\F)=0$. Los enteros no se pueden promediar, y por eso a ellos sí les falta.
+? ¿Cuál de estos grupos abelianos es inyectivo? | $\ZZ$ | $\QQ$ | $\ZZ/2$ | 1 | En $\QQ$ siempre se puede dividir entre $n$, y por el lema de Baer eso basta. En $\ZZ$ no se puede dividir el 1 entre 2, y en $\ZZ/2$ tampoco. | ¿En cuál se puede repartir cualquier elemento en $n$ partes iguales?

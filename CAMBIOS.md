@@ -1,5 +1,14 @@
 # Cambios
 
+## 0.3.0
+
+La tercera parte, *Topos*, completa.
+
+* 15 lecciones en 5 capítulos: qué es un topos, cocientes y sumas, exponenciales y verdad, el teorema de Giraud y cuándo un funtor es un objeto.
+* Las gráficas dirigidas como ejemplo que se puede dibujar completo, con su clasificador de dos vértices y cinco flechas.
+* Demostraciones completas del lema de comparación, del teorema de representabilidad, del teorema de Giraud y de que hay suficientes inyectivos.
+* Las fórmulas largas se cortan antes de cada igualdad, isomorfismo o equivalencia cuando no caben en un renglón.
+
 ## 0.2.0
 
 La segunda parte, *Sitios*, completa.

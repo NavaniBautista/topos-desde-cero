@@ -1,0 +1,129 @@
+=== Topos | Un topos es la categoría de todas las gavillas de un sitio. Se parece tanto a la de los conjuntos que ahí se puede multiplicar, sumar, tomar cocientes, juntar funciones y hasta razonar. Esta parte dice en qué se parecen, en qué no, y cómo reconocer un topos aunque nadie diga de qué sitio viene.
+
+# cap-topos | 10 | Qué es un topos | Topos | Y | La definición cabe en un renglón. Lo que sigue es ver que muchos sitios distintos dan el mismo topos y que adentro siempre se puede multiplicar, sumar y hablar de grupos.
+~ Hasta ahora las gavillas se vieron de una en una. Un topos es lo que resulta al verlas todas juntas, con sus flechas. Grothendieck propuso que ese es el verdadero objeto de estudio, y que el sitio es solo una manera de describirlo.
+
+## topos | Las gavillas, todas juntas | Topos | III.1
+Conviene tener a la mano un topos que se pueda dibujar completo. Toma un sitio con dos objetos, $V$ y $E$, y dos flechas de $V$ a $E$, con la topología trivial. ¿Qué es ahí una gavilla?
+% graficas | Una gráfica es una pregavilla | Pulsa una casilla de la tabla para cambiar el origen o el destino de una flecha. | ¿Qué dibuja una pregavilla en este sitio?
+- El sitio | Dos objetos, $V$ y $E$, y dos flechas paralelas. | Este sitio es de los más chicos que hay. Tiene dos objetos y dos flechas que van del primero al segundo.
+- Dos conjuntos y dos funciones | $F(V)$, $F(E)$ y las dos restricciones de $F(E)$ a $F(V)$. | Una pregavilla aquí son dos conjuntos, y dos funciones que van al revés. A cada elemento del segundo conjunto le tocan dos del primero. Uno se llama origen y el otro destino.
+- Es una gráfica | $F(V)$ son los vértices y $F(E)$, las flechas. | Si el primer conjunto son puntos y el segundo son flechas, acabamos de describir un dibujo. Una pregavilla en este sitio es una gráfica dirigida.
+- Cambiar una función | Al cambiar un destino aparece un lazo. | Cambiar un valor de la tabla es mover la punta de una flecha. Aquí el origen y el destino quedaron iguales, y eso es un lazo.
++ Cambia la tabla para que las tres flechas formen un solo ciclo por los tres vértices. | Cada vértice tiene que ser origen de una flecha y destino de otra, y al seguirlas se pasa por los tres.
+@ Topos. | Un **topos**[@2,5] es una categoría equivalente a $\gav{\C}{J}$, la de las gavillas en algún sitio $(\C,J)$ con $\C$ pequeña. También se le dice **topos de Grothendieck**.
+@/
+Las flechas de un topos son las transformaciones naturales. En las gráficas son las funciones que mandan vértices a vértices y flechas a flechas, y respetan el origen y el destino. El lema de Yoneda también se puede dibujar. $y(V)$ es un punto solo, y $y(E)$ es una flecha con sus dos puntas. Una flecha de gráficas $y(E)\to F$ es lo mismo que escoger una flecha de $F$.
+Ya conocemos varios topos.
+| El topos | Un sitio que lo da | Un objeto es |
+| $\Conj$ | un objeto y su identidad | un conjunto |
+| $\B G$ | un grupo $G$ visto como categoría | un conjunto donde actúa $G$ |
+| las gavillas en un espacio $X$ | los abiertos de $X$, con la topología de siempre | una gavilla en $X$ |
+| las gráficas dirigidas | $V\rightrightarrows E$ | una gráfica |
+| los conjuntos que cambian una vez | dos objetos y una flecha entre ellos | una función $A\to B$ |
+| el topos étale de un campo $K$ | las extensiones finitas y separables de $K$ | un conjunto con una acción continua del grupo de Galois |
+! Un topos es solo una categoría | El sitio no forma parte de la definición. Por eso todo lo que se diga de un topos debe poder decirse con objetos y flechas, y no debe cambiar al pasar a una categoría equivalente.
+Los topos comparten con $\Conj$ todo lo que se puede **construir**: límites, colímites, cocientes, conjuntos de funciones, partes. No comparten dos costumbres. En un topos puede fallar el axioma de elección, que dice que todo epi tiene una sección, y puede fallar el tercero excluido, que dice que una parte y su complemento forman el total. En el capítulo [12](#verdad) se verá dónde fallan.
+@ Proposición. | Si un topos $\E$ no es equivalente a la categoría con un solo objeto y una sola flecha, entonces $\E$ no es una categoría pequeña, ni equivalente a una pequeña.
+@/
+> Demostración
++ Cada conjunto deja su huella.
+Para un conjunto $A$, sea $1_A$ la suma de una copia del terminal $1$ por cada $a\in A$. Sus inclusiones $i_a\colon1\to1_A$ son distintas entre sí. Si $i_a=i_b$ con $a\neq b$, el producto fibrado de $i_a$ con $i_b$ sería $1$. Pero en un topos las sumas son ajenas, y ese producto fibrado es el inicial $\emptyset$ (lección [11.2](#sumas)). Entonces $1\cong\emptyset$.
++ Si $1\cong\emptyset$.
+Todo objeto $X$ tiene una flecha $X\to1\cong\emptyset$, y en un topos eso obliga a $X\cong\emptyset$ (la misma lección). El topos sería el trivial.
++ No hay un tope.
+Si no es el trivial, $\Hom(1,1_A)$ tiene al menos tantos elementos como $A$, para cada conjunto $A$. En una categoría equivalente a una pequeña los conjuntos de flechas tienen un tamaño máximo.
+>/
+?? La categoría con un solo objeto y una sola flecha, ¿es un topos? | Sí, es el **topos trivial**. Son las gavillas en la categoría vacía. También sale de cualquier sitio donde la criba vacía cubre a todos los objetos, porque ahí toda gavilla tiene un solo elemento en cada lugar. // Corresponde al espacio vacío, que solo tiene una gavilla.
+? ¿Qué es una flecha entre dos gráficas, vistas como pregavillas en $V\rightrightarrows E$? | cualquier función entre los vértices | una función entre los vértices y otra entre las flechas, que respetan el origen y el destino | cualquier función entre las flechas | 1 | Una transformación natural tiene una componente en $V$ y otra en $E$. Que sea natural quiere decir que conmuta con las dos restricciones, que son el origen y el destino. | ¿Cuántas componentes tiene una transformación natural en este sitio?
+
+## comparacion | El lema de comparación | Comparación | III.1
+Dos sitios distintos pueden dar el mismo topos. La manera más común de lograrlo es borrar objetos. Si los que quedan alcanzan para cubrir a los demás, no se pierde nada.
+El sitio de la figura son los conjuntos finitos. Una familia cubre si sus imágenes juntas llenan el conjunto. La gavilla cuenta las maneras de pintar un conjunto con dos colores.
+% basta | ¿Con cuáles basta? | Pulsa un conjunto para borrarlo o para regresarlo. Un signo de interrogación marca lo que ya no se puede saber. | ¿Cuántos objetos se pueden borrar sin perder el topos?
+- Los valores | $F(n)$ son las maneras de pintar $n$ puntos. | Tenemos cuatro conjuntos, desde el vacío hasta el de tres puntos. Abajo están las maneras de pintar cada uno con dos colores.
+- Solo el punto | Cada conjunto está cubierto por sus puntos, y $F(n)=F(1)^n$. | Borremos todo menos el punto. No se pierde nada, porque pintar un conjunto es pintar cada uno de sus puntos.
+- Solo el de dos | El de dos puntos también cubre al punto y al de tres. | También alcanza con quedarnos solo con el de dos puntos. De ahí se recupera el punto, porque el par cubre al punto.
+- Solo el vacío | El vacío no cubre a nadie más que a sí mismo. | Pero si nada más dejamos el vacío, todo se pierde. El vacío no puede cubrir a nadie más.
++ Quita el punto y haz que lo que quede todavía alcance. | Cualquier conjunto que no sea vacío cubre al punto, y el punto cubre a los demás.
+@ Subcategoría densa. | Sea $(\C,J)$ un sitio. Una subcategoría plena $\C'\subseteq\C$ es **densa** si todo objeto de $\C$ tiene una cubierta formada por objetos de $\C'$. La **topología inducida** $J'$ en $\C'$ dice que una criba $R$ cubre a $U$ si la criba que genera en $\C$ cubre a $U$.
+@/
+@ Teorema (lema de comparación). | Si $\C'$ es densa en $(\C,J)$, restringir a $\C'$ es una equivalencia
+= \gav{\C}{J}\simeq\gav{\C'}{J'}
+Su inversa manda una gavilla $F'$ en $\C'$ a
+= F(X)=\Lim_{(U\to X)}F'(U)
+donde $U\to X$ recorre todas las flechas hacia $X$ que salen de objetos de $\C'$.
+@/
+Un elemento de ese límite es una familia compatible $(s_u)$, con $s_u\in F'(U)$ por cada $u\colon U\to X$ con $U$ en $\C'$. La demostración usa todo el tiempo un truco: refinar.
+> Demostración
++ Refinar.
+Si $S\in J(X)$, las flechas de $S$ que salen de objetos de $\C'$ generan otra criba cubriente. En efecto, cada $h\colon W\to X$ de $S$ se puede componer con una cubierta $W_i\to W$ hecha con objetos de $\C'$, y las compuestas siguen en $S$. Por transitividad, lo que generan cubre a $X$.
++ Una gavilla se conoce por sus valores en $\C'$.
+Sea $F$ una $J$-gavilla. La criba $S$ generada por todas las flechas de $\C'$ a $X$ cubre a $X$. Veamos que $F(X)$ es el conjunto de las familias compatibles $(s_u)$. Dada una, se extiende a $S$ con $s_{u\circ k}=k^*s_u$. Está bien definida: si $u\circ k=u'\circ k'$ sale de $W$, se toma una cubierta $w_i\colon W_i\to W$ con $W_i$ en $\C'$. Entonces $w_i^*k^*s_u=s_{u\circ k\circ w_i}=w_i^*k'^*s_{u'}$, y como $F$ es separada, $k^*s_u=k'^*s_{u'}$. La familia extendida tiene una única amalgama en $F(X)$.
++ La restricción es una gavilla, y restringir es pleno y fiel.
+El mismo argumento, con la criba que genera $R\in J'(U)$, dice que $F(U)$ es el conjunto de las familias compatibles en $R$. Entonces $F|_{\C'}$ es una $J'$-gavilla. Y como $F(X)$ y $G(X)$ son límites de sus valores en $\C'$, cada $F|_{\C'}\to G|_{\C'}$ se extiende de una única manera a $F\to G$.
++ Toda gavilla de $\C'$ es una restricción: cómo pegar.
+Sea $F'$ una $J'$-gavilla, y $F(X)$ el conjunto de las familias compatibles $s=(s_u)$. Si $X$ está en $\C'$, $F(X)=F'(X)$, por Yoneda. Hay que ver que $F$ es una gavilla. Sea $S\in J(X)$ y $(s^p)_{p\in S}$ una familia compatible de $F$. Toma $u\colon U\to X$ con $U$ en $\C'$. Las flechas $r$ de $\C'$ con $u\circ r\in S$ forman una criba $R\in J'(U)$, por el primer paso. Los elementos $s^{u\circ r}_{\id}$ son compatibles, así que hay un único $t_u\in F'(U)$ con $r^*t_u=s^{u\circ r}_{\id}$.
++ Toda gavilla de $\C'$ es una restricción: comprobar.
+Por unicidad, las $t_u$ son compatibles y forman $t\in F(X)$. Si $p\in S$, entonces $p\circ u\in S$, y $t_{p\circ u}=s^{p\circ u}_{\id}=s^p_u$. Eso dice que $p^*t=s^p$. Además $t$ es única, porque sus $t_u$ están obligadas.
+>/
+Con este teorema varias cosas que ya vimos se vuelven una sola.
+@ Corolario. | El lema explica tres hechos de un solo golpe.
+- Basta una base | las gavillas en un espacio $X$ son las gavillas en cualquier base de sus abiertos.
+- Órdenes finitos | si $O$ son los indivisibles de un orden finito, sus gavillas son las pregavillas en $O$ (lección [6.5](#generar)).
+- Conjuntos finitos | las gavillas en los conjuntos finitos son los conjuntos, porque el punto solo ya es denso.
+@/
+> Demostración
++ Las tres subcategorías son densas.
+Todo abierto es unión de abiertos de la base. En un orden finito todo elemento está cubierto por los indivisibles que tiene debajo. Y todo conjunto finito está cubierto por sus puntos.
++ Las topologías inducidas.
+En una base, la inducida es la de siempre: cubre lo que tiene la unión completa. En los indivisibles y en el punto solo cubre la criba máxima, y las gavillas son todas las pregavillas.
+>/
+Así, para dar una gavilla en $\RR$ basta con decir qué vale en los intervalos chicos. Es lo que se hizo con el espectro en la lección [3.3](#estructural), donde $\Oc$ se definió nada más en los abiertos básicos.
+?? ¿Cuántos sitios distintos dan el mismo topos? | Muchísimos. Casi cualquier subcategoría plena y pequeña del topos da uno, siempre que alcance para distinguir flechas (lección [13.2](#giraud)). Y a una así siempre se le puede agregar otro objeto. // Por eso una misma cuenta puede ser difícil en un sitio y fácil en otro. Cambiar de sitio sin cambiar de topos es la técnica que ocupa la última parte del curso.
+? En los abiertos de $\RR$, ¿cuál de estas familias **no** es densa? | los intervalos con extremos racionales | los intervalos de longitud menor que 1 | los intervalos de longitud mayor que 1 | 2 | Con intervalos largos no se puede cubrir uno corto, porque para cubrirlo hay que usar abiertos que estén dentro de él. | Trata de cubrir el intervalo $(0,\frac12)$ con cada familia.
+
+## limites-topos | Multiplicar, sumar y hacer grupos | Límites | III.2
+En un topos hay todos los límites y todos los colímites. Los límites se calculan objeto por objeto. En las gráficas eso quiere decir vértices con vértices y flechas con flechas, y el resultado sorprende.
+% productoGraf | Multiplicar gráficas | Arriba está $A$ y a la izquierda, $B$. Cada pedazo del producto tiene su color. | ¿Qué sale al multiplicar una flecha por otra?
+- Dos gráficas | $A$ y $B$ tienen dos vértices y una flecha cada una. | Aquí hay dos gráficas muy sencillas. Cada una es una flecha con sus dos puntas.
+- El producto | Cuatro parejas de vértices, pero una sola pareja de flechas. | En el producto los vértices son parejas de vértices, y las flechas son parejas de flechas. Salen cuatro vértices y nada más una flecha.
+- Por el lazo | Multiplicar por un vértice con su lazo no cambia nada. | Si multiplicamos por un vértice con un lazo, no cambia nada. Ese lazo hace el papel del número uno.
+- Dos ciclos | Un ciclo de 2 por otro da dos ciclos separados. | Y un ciclo de dos por otro ciclo de dos no da un ciclo más grande. Da dos, y no se tocan.
++ Encuentra dos gráficas cuyo producto sea un solo ciclo de 6. | El ciclo de 2 por el de 3. Se vuelve al principio cuando los dos dieron la vuelta, y eso tarda 6 pasos.
+@ Proposición. | Un topos $\gav{\C}{J}$ tiene los límites y los colímites de todos los diagramas pequeños.
+- Límites | se calculan objeto por objeto, $(\Lim F_i)(X)=\Lim F_i(X)$.
+- Colímites | se calculan objeto por objeto y después se gavillifica.
+- El terminal | $1(X)$ tiene un solo elemento en todo $X$.
+- El inicial | $\emptyset(X)$ es vacío, salvo en los objetos que cubre la criba vacía. Ahí tiene un solo elemento.
+@/
+> Demostración
++ Los límites.
+El límite de unas gavillas, hecho objeto por objeto, es una gavilla (pregunta de la lección [8.1](#gavillas-sitio)). Tiene la propiedad universal entre las pregavillas, y con más razón entre las gavillas.
++ Los colímites.
+Sea $P$ el colímite de las $F_i$ como pregavillas. Para toda gavilla $G$,
+= \Hom(j^*P,G)\cong\Hom(P,G)\cong\Lim\Hom(F_i,G)
+Entonces $j^*P$ es el colímite entre las gavillas.
++ El inicial.
+Es $j^*$ de la pregavilla vacía $P$. Una criba $S$ que no es vacía no tiene ninguna flecha hacia $P$, y la vacía tiene exactamente una. Por lo tanto $P^+(X)$ tiene un elemento si la criba vacía cubre a $X$, y si no, ninguno. Como $P$ es separada, $P^+$ ya es la gavilla.
+>/
+La última parte se nota en los espacios. Ahí la criba vacía cubre al abierto vacío, así que la gavilla inicial tiene un elemento en $\emptyset$ y ninguno en los demás abiertos.
+Con productos se puede decir qué es un grupo sin hablar de elementos.
+@ Grupo interno. | En una categoría con productos finitos, un **grupo interno** es un objeto $G$ con flechas $m\colon G\times G\to G$, $e\colon1\to G$ e $i\colon G\to G$ que cumplen, como diagramas, la asociatividad, el neutro y los inversos. Igual se definen los monoides, los anillos y los módulos internos.
+@/
+@ Proposición. | Dar una estructura de grupo interno en $G$ es dar una estructura de grupo en cada conjunto $\Hom(X,G)$, compatible con las flechas $X'\to X$. En $\gav{\C}{J}$, un grupo interno es lo mismo que una **gavilla de grupos**.
+@/
+> Demostración
++ Por Yoneda.
+$\Hom(X,G\times G)=\Hom(X,G)\times\Hom(X,G)$. Una operación en cada $\Hom(X,G)$, compatible con las flechas, es una transformación natural de $\Hom(\,\cdot\,,G\times G)$ a $\Hom(\,\cdot\,,G)$, o sea una flecha $m\colon G\times G\to G$. Lo mismo con $e$ y con $i$. Dos flechas son iguales si y solo si lo son las transformaciones, así que las leyes de los grupos valen para $m$ si y solo si valen en cada $\Hom(X,G)$.
++ En un sitio.
+Los productos se calculan objeto por objeto. Una flecha $m\colon G\times G\to G$ es una operación en cada $G(U)$, compatible con las restricciones, y las leyes se comprueban en cada $G(U)$.
+>/
+| El topos | Un grupo interno es |
+| $\Conj$ | un grupo |
+| $\B G$ | un grupo $H$ donde $G$ actúa por automorfismos |
+| las gavillas en un espacio | una gavilla de grupos, como la de las funciones continuas con la suma |
+| las gráficas | dos grupos, uno de vértices y otro de flechas, con dos homomorfismos |
+!! El «punto» de las gráficas es un lazo | El objeto terminal tiene un vértice y una flecha de ese vértice a sí mismo. Entonces una flecha $1\to F$ no escoge un vértice de $F$. Escoge un lazo, y puede no haber ninguno. Un objeto de un topos puede no tener puntos y no ser vacío.
+?? En el producto de dos flechas, ¿por qué no salen los lados del cuadrado? | Un lado sería avanzar en $A$ y quedarse quieto en $B$, una pareja formada por una flecha y un vértice. Las flechas del producto son parejas de flechas, y en $B$ no hay una flecha para quedarse quieto. // Si cada vértice trajera su propio lazo, sí saldrían. Esas son las **gráficas reflexivas**, que forman otro topos, con otro sitio.
+? El producto de un ciclo de 2 por uno de 4 tiene 8 vértices y 8 flechas. ¿En cuántos ciclos queda? | en 1 | en 2 | en 4 | 1 | Desde cualquier vértice se regresa cuando los dos ciclos han dado vueltas completas, a los $\mcm(2,4)=4$ pasos. Son ciclos de 4, y $8/4=2$. | ¿En cuántos pasos regresa un vértice a su lugar?

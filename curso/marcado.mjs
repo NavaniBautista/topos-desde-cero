@@ -28,11 +28,11 @@ export const fmt=s=>{
  const pone=i=>{const p=v[i];return p[0]==='$'?mates(p.slice(1,-1)):`<code>${esc(p.slice(1,-1))}</code>`};
  return llano(hueco).replace(/([(«¿¡]?)\u0001(\d+)\u0002((?:-[a-záéíóúüñ]+)?[.,;:?!)»]*)/gi,(_,a,i,b)=>(a||b)&&!parte.test(v[i])?`<span class="junto">${a}${pone(i)}${b}</span>`:a+pone(i)+b);
 };
-// Una ecuación larga se corta antes de cada signo de igual, y dos unidas por «y» se ponen una debajo de otra si no caben.
+// Una ecuación larga se puede cortar antes de cada igualdad, isomorfismo o equivalencia, y dos unidas por «y» se ponen una debajo de otra si no caben.
 const tiras=s=>{
  if(s.length<30||/\\begin|&/.test(s))return [s];
  const v=[''];let n=0;
- for(const c of s){if('([{'.includes(c))n++;if(')]}'.includes(c))n--;if(c==='='&&!n)v.push('{}=');else v[v.length-1]+=c}
+ for(let i=0;i<s.length;i++){const c=s[i];if('([{'.includes(c))n++;if(')]}'.includes(c))n--;const r=!n&&(c==='='?['=']:s.slice(i).match(/^\\(?:cong|iff|simeq)(?![a-zA-Z])/));if(r){v.push('{}'+r[0]);i+=r[0].length-1}else v[v.length-1]+=c}
  return v;
 };
 export const ecuacion=s=>{
