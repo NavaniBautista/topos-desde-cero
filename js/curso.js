@@ -262,20 +262,26 @@ const recortes={
  dividir:[37,24,621,311],
  funtores:[21,6,622,351],
  orbitaPar:[4,24,665,314],
- vaiven:[14,74,663,314],
+ vaiven:[14,74,663,313],
  esPunto:[5,13,672,328],
  sobrio:[29,0,601,342],
  localNoGlobal:[1,24,674,306],
- filtro:[27,1,586,345],
- asigna:[9,6,611,334],
+ filtro:[27,2,586,344],
+ asigna:[9,6,610,334],
  bajar:[25,24,589,343],
  jalaAbierto:[37,7,535,368],
  sombra:[29,38,629,311],
  escalonada:[43,8,554,391],
- subGraf:[0,5,672,339],
+ subGraf:[11,5,660,339],
  cierra:[36,25,665,282],
  abreCierra:[34,22,648,277],
- sobreG:[18,14,625,334]
+ sobreG:[18,14,625,333],
+ idioma:[0,6,717,306],
+ escoge:[6,0,691,307],
+ cuantos:[9,30,688,328],
+ viaja:[5,6,776,321],
+ deduce:[26,12,651,308],
+ formulasPQ:[14,6,662,331]
 };
 
 return {recortes};
@@ -2153,9 +2159,9 @@ const sombra=escena({
  inicio:{u:1,w:6,h:[0,1],t:0,s:0,k:0},libre:{t:1,s:1,k:1},ajuste:{u:0,w:3,h:[1,0],t:1,s:1,k:1},
  pasos:[{ms:1700,a:{t:1}},{ms:1900,a:{s:1}},{ms:1900,a:{k:1}},{ms:1900,a:{w:3}}],
  dibuja({u,w,h,t,s,k}){
-  const H=h[1],yA=86,yB=mezcla(86,176,H),Y=296,U=[SX(u),SX(u)+LS],W=[SX(w),SX(w)+LS],com=[Math.max(U[0],W[0]),Math.min(U[1],W[1])],hay=com[1]>com[0]+1,mw=(W[0]+W[1])/2,lw=mw+(Math.min(Math.abs(mw-U[0]),Math.abs(mw-U[1]))<18?26:0);let c='';
+  const H=h[1],yA=86,yB=mezcla(86,176,H),Y=296,U=[SX(u),SX(u)+LS],W=[SX(w),SX(w)+LS],com=[Math.max(U[0],W[0]),Math.min(U[1],W[1])],hay=com[1]>com[0]+1,mw=(W[0]+W[1])/2,cerca=U.find(x=>Math.abs(mw-x)<24),lw=cerca===undefined?mw:cerca+24;let c='';
   c+=op(t,linea([[40,86],[600,86]],C.linea,3)+linea([[40,176],[600,176]],C.linea,3)+linea([[40,Y],[600,Y]],C.suave,3)+mat(626,140,'X',{t:24})+mat(626,Y+8,'Y',{t:24})+va([626,164],[626,Y-20],{T:'Z',ra:0,rb:0,g:3,n:'f',t:21}));
-  c+=op(t,linea([[U[0],yA-(H<.5&&hay?6:0)],[U[1],yA-(H<.5&&hay?6:0)]],C.X,11)+mat((U[0]+U[1])/2,yA-22,'U',{t:23,color:C.Xt})+linea([[W[0],yB+(H<.5&&hay?6:0)],[W[1],yB+(H<.5&&hay?6:0)]],C.Y,11)+mat(H<.5?lw:W[1]+20,yB+(H<.5?36:7),'W',{t:23,color:C.Yt}));
+  c+=op(t,linea([[U[0],yA-(H<.5&&hay?6:0)],[U[1],yA-(H<.5&&hay?6:0)]],C.X,11)+mat((U[0]+U[1])/2,yA-22,'U',{t:23,color:C.Xt})+linea([[W[0],yB+(H<.5&&hay?6:0)],[W[1],yB+(H<.5&&hay?6:0)]],C.Y,11)+mat(lw,yB+(H<.5?36:-20),'W',{t:23,color:C.Yt}));
   c+=op(s,[[U,yA,'X',-7],[W,yB,'Y',7]].map(([q,y,T,d])=>q.map(x=>linea([[x,y+8],[x,Y+d]],C[T],1.3,'none','stroke-dasharray="3 5"')).join('')+linea([[q[0],Y+d],[q[1],Y+d]],C[T],9)).join('')+(hay?rect(com[0],Y-17,com[1]-com[0],34,'none',C.R,3,8)+texto((com[0]+com[1])/2,Y+40,'las sombras se enciman',C.Rt,15.5,'middle','font-weight="650"'):texto(320,Y+40,'las sombras no se tocan',C.grafito,15.5)));
   // Una cubierta de la sombra de U, y cómo sube.
   const m=(U[0]+U[1])/2,P=[[U[0],m+16],[m-16,U[1]]];
@@ -2185,7 +2191,7 @@ const escalonada=escena({
   c+=op(p,(tot?si:no)(64,378,11)+texto(84,383,tot?'cada renglón tiene una casilla: ρ es plano':'hay renglones sin casillas: ρ no es plano',tot?C.St:C.grafito,15.5,'start','font-weight="600"'));
   return [lamina('',c,{w:640,h:392,desc:'Una función creciente entre dos órdenes y las parejas que quedan debajo de ella'})];
  },
- lee({r}){const n=r.reduce((a,x)=>a+red(x)+1,0);return `La categoría coma tiene ${plural(n,'objeto','objetos')}, las casillas moradas. Los puntos verdes son los de la forma (ρ(${v('c')}), ${v('c')}).`},
+ lee({r}){const n=r.reduce((a,x)=>a+red(x)+1,0);return `La categoría coma tiene ${plural(n,'objeto','objetos')}, las casillas moradas. Los puntos verdes son los de la forma (${v('c')}, ρ(${v('c')})).`},
  meta:({r})=>red(r[5])===5&&r.slice(0,5).every(x=>red(x)===0)
 });
 
@@ -2219,7 +2225,7 @@ const subGraf=escena({
  dibuja({j,m,t,s}){
   const J=cual(j),M=m.map(red),n=M.reduce((a,b)=>a+b,0),es=[true,M.every(x=>x===1),false,false][J];let c='';
   c+=op(t,mat(40,40,'F',{t:26})+rect(20,54,270,146,C.niebla,'none',0,18))+dosV([[95,127],[215,127]],m,k=>TM[k],t);
-  c+=op(t,mat(66,264,'1',{t:18})+mat(66,316,'2',{t:18})+texto(145,228,'cuántas flechas de cada una a cada una',C.grafito,14.5)+veces(4,k=>rect(92+(k%2)*56,236+(k>>1)*52,50,46,C.caja,C[TM[k]],2,9)+fuerte(117+(k%2)*56,266+(k>>1)*52,M[k],C[TM[k]+'t'],20)).join(''));
+  c+=op(t,mat(66,264,'1',{t:18})+mat(66,316,'2',{t:18})+texto(145,228,'flechas de uno a otro',C.grafito,14.5)+veces(4,k=>rect(92+(k%2)*56,236+(k>>1)*52,50,46,C.caja,C[TM[k]],2,9)+fuerte(117+(k%2)*56,266+(k>>1)*52,M[k],C[TM[k]+'t'],20)).join(''));
   c+=op(s,va([308,127],[366,127],{T:'P',ra:0,rb:0,g:4})+mat(336,108,'j^*',{t:22,color:C.Pt})+rect(384,54,278,146,C.Ps,'none',0,18)+mat(404,40,'j^*F',{t:26,color:C.Pt,ancla:'start'}));
   if(J===0)c+=dosV([[463,127],[583,127]],m,k=>TM[k],s);
   else if(J===1)c+=dosV([[463,127],[583,127]],[1,1,1,1],()=>'P',s);
@@ -2275,6 +2281,173 @@ const sobreG=escena({
 
 return {subGraf,abreCierra,sobreG};
 })();
+const m_escenas_logica_js=(()=>{
+// Capítulos 19 y 20. Lenguajes, fórmulas, cuantificadores y demostraciones.
+const {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,op,fase,mezcla,cual,elige,veces,uno,si,no,v,lista,juicio,xml}=m_dibujo_js;
+const {va,vuelve}=m_flechas_js;
+const {escena}=m_guion_js;
+const {plural}=m_escenas_comun_js;
+
+const red=x=>Math.round(x),cambia=(a,i,f)=>a.map((x,j)=>j===i?f(x):x),conjunto=a=>a.length?`{${a.join(', ')}}`:'∅';
+
+// ---------- 19.1 Un símbolo de relación y cuatro axiomas ----------
+const P4=[[132,68],[214,154],[132,240],[50,154]],AN4=[90,0,270,180],TX=y=>300+y*37,TY=x=>84+x*37;
+const rel=(...ps)=>veces(16,n=>ps.includes((Math.floor(n/4)+1)*10+n%4+1)?1:0); // 12 quiere decir R(1, 2)
+const hay=(R,x,y)=>R[4*x+y]>.5,busca=(R,f)=>{for(let x=0;x<4;x++)for(let y=0;y<4;y++)for(let z=0;z<4;z++){const q=f(x,y,z);if(q)return q}return null};
+const AXIO=[
+ {n:'refleja',s:'⊤ ⊢ R(x, x)',f:R=>busca(R,x=>!hay(R,x,x)&&[x,x])},
+ {n:'transitiva',s:'R(x, y) ∧ R(y, z) ⊢ R(x, z)',f:R=>busca(R,(x,y,z)=>hay(R,x,y)&&hay(R,y,z)&&!hay(R,x,z)&&[x,z])},
+ {n:'simétrica',s:'R(x, y) ⊢ R(y, x)',f:R=>busca(R,(x,y)=>hay(R,x,y)&&!hay(R,y,x)&&[y,x])},
+ {n:'antisimétrica',s:'R(x, y) ∧ R(y, x) ⊢ x = y',f:R=>busca(R,(x,y)=>x<y&&hay(R,x,y)&&hay(R,y,x)&&[x,y])}];
+const idioma=escena({
+ tam:[700,336],controles:[],sueltos:['R'],
+ inicio:{R:rel(),t:0,j:0},libre:{t:1,j:1},ajuste:{R:rel(12,23,11),t:1,j:1},
+ pasos:[{ms:1700,a:{t:1}},{ms:1700,a:{R:rel(12,24,13)}},{ms:1700,a:{j:1}},{ms:1900,a:{R:()=>rel(11,22,33,44,12,13,14,24)}}],
+ zonas:({R})=>veces(16,n=>{const x=Math.floor(n/4),y=n%4;return {x:TX(y),y:TY(x),w:33,h:33,nombre:`R(${x+1}, ${y+1}) ${R[n]>.5?'se cumple':'no se cumple'}`,puesta:R[n]>.5,parche:{R:cambia(R,n,q=>q>.5?0:1)},ms:0}}),
+ dibuja({R,t,j}){
+  const mal=AXIO.map(a=>a.f(R)),T=mal[1];let c='';
+  const fl=(x,y,o,q)=>x===y?vuelve(P4[x],AN4[x],{r:17,R:16,g:3.4,o,...q}):va(P4[x],P4[y],{c:R[4*y+x]>.02||(T&&T[0]===x&&T[1]===y&&hay(R,y,x))?15:0,ra:19,rb:20,g:3.4,o,...q});
+  c+=veces(16,n=>R[n]>.02?fl(Math.floor(n/4),n%4,R[n]*t,{T:'X'}):'').join('');
+  if(T&&T[0]!==T[1])c+=fl(T[0],T[1],j,{T:'Q',guion:true});
+  c+=op(t,P4.map((p,i)=>punto(...p,16,C.caja,C.tinta,2.2)+fuerte(p[0],p[1]+6,i+1,C.tinta,17)).join(''));
+  c+=op(t,mat(TX(0)+70,34,'R(x, y)',{t:21,color:C.Xt})+veces(4,i=>texto(TX(i)+16.5,76,i+1,C.grafito,15)+texto(286,TY(i)+22,i+1,C.grafito,15)).join('')+mat(TX(3)+44,78,'y',{t:17,color:C.grafito})+mat(286,TY(3)+58,'x',{t:17,color:C.grafito}));
+  c+=veces(16,n=>op(t,rect(TX(n%4),TY(Math.floor(n/4)),33,33,R[n]>.5?C.Xs:C.caja,R[n]>.5?C.X:C.linea,R[n]>.5?2.4:1.4,7)+(R[n]>.5?punto(TX(n%4)+16.5,TY(Math.floor(n/4))+16.5,6.5,C.X):''))).join('');
+  c+=op(j,AXIO.map((a,i)=>(mal[i]?no:si)(476,30+i*58,10.5)+texto(494,35.5+i*58,a.n,mal[i]?C.grafito:C.tinta,16.5,'start','font-weight="650"')+mat(494,57+i*58,a.s,{t:16.5,ancla:'start',color:mal[i]?C.grafito:C.tinta})).join(''));
+  const pil=(x,w,s,ok)=>rect(x,262,w,40,ok?C.Ss:C.niebla,ok?C.S:'none',2,20)+texto(x+w/2,287.5,s,ok?C.St:C.grafito,15.5,'middle',ok?'font-weight="650"':'');
+  c+=op(j,pil(466,112,'es un orden',!mal[0]&&!mal[1]&&!mal[3])+pil(586,110,'equivalencia',!mal[0]&&!mal[1]&&!mal[2]));
+  return [lamina('',c,{w:700,h:336,desc:'Una relación entre cuatro elementos, dibujada con flechas y con una tabla, y los axiomas que cumple'})];
+ },
+ lee({R}){const m=AXIO.map(a=>a.f(R)),k=AXIO.filter((a,i)=>!m[i]).map(a=>a.n);return R.every(x=>x<.5)?'Nadie está relacionado con nadie. Esa también es una <b>estructura</b>.':m[1]&&m[1][0]!==m[1][1]?`No es transitiva: falta R(${m[1].map(x=>x+1).join(', ')}), la flecha roja.`:k.length===4?'Cumple los cuatro axiomas. La relación es la <b>igualdad</b>.':!m[0]&&!m[1]&&!m[3]?'Es un <b>modelo</b> de la teoría de los órdenes.':!m[0]&&!m[1]&&!m[2]?'Es un <b>modelo</b> de la teoría de las relaciones de equivalencia.':k.length?`Es ${lista(k)}.`:'No cumple ninguno de los cuatro axiomas.'},
+ meta:({R})=>AXIO.every(a=>!a.f(R))
+});
+
+// ---------- 19.2 Una fórmula escoge una parte ----------
+const P6=[[58,96],[158,62],[268,104],[70,236],[196,262],[338,196]],F6=[[0,1],[1,2],[3,4],[4,3],[2,5]],L6=1;
+const a6=[...F6,[L6,L6]],flecha6=(x,y)=>a6.some(([p,q])=>p===x&&q===y),seis=[0,1,2,3,4,5];
+const PAR=[
+ {l:'sale alguna',s:'∃y (x → y)',f:x=>seis.some(y=>flecha6(x,y))},
+ {l:'llega alguna',s:'∃y (y → x)',f:x=>seis.some(y=>flecha6(y,x))},
+ {l:'tiene lazo',s:'x → x',f:x=>flecha6(x,x)},
+ {l:'va y regresa',s:'∃y (x → y ∧ y → x)',f:x=>seis.some(y=>flecha6(x,y)&&flecha6(y,x))}];
+const partes=(a,k,b)=>{const A=seis.map(PAR[cual(a)].f),B=seis.map(PAR[cual(b)].f);return [A,B,A.map((x,i)=>cual(k)===0?x&&B[i]:x||B[i])]};
+const nums=m=>seis.filter(i=>m[i]).map(i=>i+1);
+const escoge=escena({
+ tam:[700,336],
+ controles:[elige('a','Primera',PAR.map(p=>p.l),'X'),elige('k','Se unen con',['y','o'],'S'),elige('b','Segunda',PAR.map(p=>p.l),'Y')],
+ inicio:{a:uno(0,4),k:[1,0],b:uno(1,4),t:0,p:0,q:0,r:0},libre:{t:1,p:1,q:1,r:1},ajuste:{a:uno(2,4),k:[0,1],b:uno(1,4),t:1,p:1,q:1,r:1},
+ pasos:[{ms:1700,a:{t:1}},{ms:1600,a:{p:1}},{ms:1900,a:{q:1,r:1},ventana:{q:[0,.5],r:[.5,1]}},{ms:1700,a:{k:()=>[0,1]}}],
+ dibuja({a,k,b,t,p,q,r}){
+  const [A,B,D]=partes(a,k,b);let c='';
+  c+=F6.map(([x,y],i)=>va(P6[x],P6[y],{c:x>2&&y>2&&y<5?13:0,ra:33,rb:34,g:3,T:'N',u:fase(t,i*.12,.45+i*.12)})).join('')+op(fase(t,.5,1),vuelve(P6[L6],90,{r:19,R:32,g:3,T:'N'}));
+  c+=P6.map((z,i)=>op(fase(t,i*.08,.35+i*.08),(A[i]?op(p,punto(...z,22,'none',C.X,4)):'')+(B[i]?op(q,punto(...z,28,'none',C.Y,4)):'')+punto(...z,16,C.caja,C.tinta,2)+(D[i]?op(r,punto(...z,16,C.S,C.lamina,2.2)):'')+fuerte(z[0],z[1]+6,i+1,D[i]&&r>.5?C.sobre:C.tinta,17))).join('');
+  const caja=(y,T,s,m,o)=>op(o,rect(398,y,290,66,C[T+'s'],'none',0,14)+mat(416,y+28,s,{t:20,ancla:'start',color:C[T+'t']})+texto(416,y+53,conjunto(nums(m)),C.tinta,16,'start'));
+  c+=op(t,mat(28,34,'M',{t:25}))+caja(18,'X',PAR[cual(a)].s,A,p)+caja(108,'Y',PAR[cual(b)].s,B,q);
+  c+=op(r,rect(398,206,290,92,C.Ss,'none',0,14)+texto(416,234,cual(k)===0?'las dos cosas':'al menos una',C.St,16.5,'start','font-weight="650"')+mat(672,235,cual(k)===0?'∧':'∨',{t:24,ancla:'end',color:C.St})+fuerte(416,274,conjunto(nums(D)),C.tinta,22,'start'));
+  return [lamina('',c,{w:700,h:336,desc:'Una gráfica y los vértices que cumplen dos fórmulas'})];
+ },
+ lee({a,k,b}){const [A,B,D]=partes(a,k,b);return `${cual(k)===0?'La <b>y</b> es la intersección':'La <b>o</b> es la unión'} de ${conjunto(nums(A))} con ${conjunto(nums(B))}. Queda ${conjunto(nums(D))}.`},
+ meta:({a,k,b})=>nums(partes(a,k,b)[2]).join()==='2,3,4,5'
+});
+
+// ---------- 19.3 La sombra y la columna llena ----------
+const QX=c=>78+c*50,QY=r=>90+r*38,seisC=f=>veces(6,f),col=(R,c)=>veces(4,r=>R[6*r+c]>.5),algo=(R,c)=>col(R,c).some(Boolean),lleno=(R,c)=>col(R,c).every(Boolean);
+const celdas=(...ps)=>veces(24,n=>ps.includes(n%6*10+Math.floor(n/6))?1:0); // columna y renglón
+const cuantos=escena({
+ tam:[700,372],controles:[],sueltos:['R','S'],
+ inicio:{R:celdas(),S:seisC(c=>c<4?1:0),t:0,e:0,a:0,s:0},libre:{t:1,e:1,a:1,s:1},ajuste:{R:celdas(0,2,3,10,11,12,13,31,43),S:[1,1,0,1,0,0],t:1,e:1,a:1,s:1},
+ pasos:[{ms:1900,a:{t:1,R:celdas(0,2,3,10,11,12,13,31)},ventana:{t:[0,.45],R:[.45,1]}},{ms:1600,a:{e:1}},{ms:1600,a:{a:1}},{ms:1700,a:{s:1}}],
+ zonas:({R,S})=>[...veces(24,n=>({x:QX(n%6),y:QY(Math.floor(n/6)),w:46,h:34,nombre:`Casilla ${n%6+1}, ${Math.floor(n/6)+1}`,puesta:R[n]>.5,parche:{R:cambia(R,n,q=>q>.5?0:1)},ms:0})),...seisC(c=>({x:QX(c),y:318,w:46,h:30,nombre:`S en ${c+1}`,puesta:S[c]>.5,parche:{S:cambia(S,c,q=>q>.5?0:1)},ms:0}))],
+ dibuja({R,S,t,e,a,s}){
+  const E=seisC(c=>algo(R,c)),A=seisC(c=>lleno(R,c)),dS=S.map(x=>x>.5);let c='';
+  c+=op(t,mat(62,QY(0)+76,'R',{t:24,ancla:'end',color:C.Xt}));
+  c+=op(s,seisC(k=>dS[k]?rect(QX(k)-3,QY(0)-4,52,156,C.Ps,'none',0,9):'').join(''));
+  c+=veces(24,n=>op(t,rect(QX(n%6),QY(Math.floor(n/6)),46,34,R[n]>.5?C.X:C.caja,R[n]>.5?'none':C.linea,1.4,7))).join('');
+  const fila=(y,T,m,o,x)=>op(o,mat(62,y+22,x,{t:21,ancla:'end',color:C[T+'t']})+seisC(k=>rect(QX(k),y,46,30,m[k]?C[T]:C.caja,m[k]?'none':C.linea,1.4,7)).join(''));
+  c+=fila(40,'R',A,a,'∀y R')+fila(262,'S',E,e,'∃y R')+fila(318,'P',dS,s,'S');
+  const sub=(m,n)=>m.every((x,i)=>!x||n[i]),en=veces(24,n=>R[n]>.5),pS=veces(24,n=>dS[n%6]);
+  const par=(y,T,s1,o1,s2,o2)=>rect(406,y,282,104,C[T+'s'],'none',0,16)+(o1?si:no)(432,y+30,10.5)+mat(452,y+36.5,s1,{t:20,ancla:'start'})+(o2?si:no)(432,y+76,10.5)+mat(452,y+82.5,s2,{t:20,ancla:'start'})+mat(654,y+60,'⇔',{t:28,color:C[T+'t']});
+  c+=op(s,par(86,'S','∃y R ⊆ S',sub(E,dS),'R ⊆ p^{-1}(S)',sub(en,pS))+par(208,'R','S ⊆ ∀y R',sub(dS,A),'p^{-1}(S) ⊆ R',sub(pS,en)));
+  return [lamina('',c,{w:700,h:372,desc:'Una parte de un producto, la sombra que deja abajo y las columnas que están llenas'})];
+ },
+ lee({R,S}){const E=seisC(c=>algo(R,c)?c+1:0).filter(Boolean),A=seisC(c=>lleno(R,c)?c+1:0).filter(Boolean);return `${v('x')} cumple ∃${v('y')} R si su columna tiene <b>algo</b>: ${conjunto(E)}. Cumple ∀${v('y')} R si está <b>llena</b>: ${conjunto(A)}.`},
+ meta:({R})=>seisC(c=>algo(R,c)&&!lleno(R,c)).every(Boolean)&&R.filter(x=>x>.5).length===6
+});
+
+// ---------- 19.4 Qué viaja con un homomorfismo ----------
+const PM=[[62,62],[190,106],[62,162],[190,228]],FM=[[0,1],[1,2],[3,2]],PN=[[452,58],[588,128],[486,236]],FN=[[0,1],[1,2],[2,2]],ABC='ABC';
+const enM=(x,y)=>FM.some(([p,q])=>p===x&&q===y),enN=(x,y)=>FN.some(([p,q])=>p===x&&q===y);
+const VIA=[
+ {l:'sale alguna',s:'∃y (x → y)',f:(x,h,n)=>veces(n,y=>h(x,y)).some(Boolean)},
+ {l:'llega alguna',s:'∃y (y → x)',f:(x,h,n)=>veces(n,y=>h(y,x)).some(Boolean)},
+ {l:'no sale ninguna',s:'¬ ∃y (x → y)',f:(x,h,n)=>!veces(n,y=>h(x,y)).some(Boolean)},
+ {l:'no tiene lazo',s:'¬ (x → x)',f:(x,h)=>!h(x,x)}];
+const viaja=escena({
+ tam:[680,336],
+ controles:[elige('k','La fórmula',VIA.map(q=>q.l),'S')],sueltos:['u'],
+ inicio:{k:uno(0,4),u:[0,1,2,1],t:0,f:0},libre:{t:1,f:1},ajuste:{k:uno(3,4),u:[0,1,1,1],t:1,f:1},
+ pasos:[{ms:2000,a:{t:1}},{ms:1600,a:{f:1}},{ms:1600,a:{k:()=>uno(1,4),f:u=>u}},{ms:1600,a:{k:()=>uno(3,4),f:u=>u}}],
+ zonas:({u})=>PM.map((p,i)=>({x:p[0],y:p[1],r:26,nombre:`El vértice ${i+1} va al ${ABC[red(u[i])]}`,parche:{u:cambia(u,i,q=>(red(q)+1)%3)},ms:0})),
+ dibuja({k,u,t,f}){
+  const U=u.map(red),K=VIA[cual(k)],A=veces(4,i=>K.f(i,enM,4)),B=veces(3,i=>K.f(i,enN,3)),roto=FM.map(([a,b])=>!enN(U[a],U[b])),mal=veces(4,i=>A[i]&&!B[U[i]]);let c='';
+  c+=op(t,rect(14,16,244,262,C.niebla,'none',0,20)+rect(410,16,256,262,C.niebla,'none',0,20)+mat(30,44,'M',{t:24})+mat(650,44,'N',{t:24,ancla:'end'}));
+  c+=FM.map(([a,b],i)=>va(PM[a],PM[b],{ra:20,rb:21,g:3.4,T:roto[i]?'Q':'N',guion:roto[i],u:fase(t,.1+i*.1,.5+i*.1)})).join('');
+  c+=FN.map(([a,b],i)=>a===b?op(fase(t,.4,.8),vuelve(PN[a],270,{r:18,R:19,g:3.4,T:'N'})):va(PN[a],PN[b],{ra:20,rb:21,g:3.4,T:'N',u:fase(t,.1+i*.1,.5+i*.1)})).join('');
+  c+=PM.map((p,i)=>va(p,PN[U[i]],{ra:24,rb:26,g:2.2,c:i===0&&U[i]===2?-38:10,T:f>.5&&A[i]?(mal[i]?'Q':'S'):'N',color:f>.5&&A[i]?'':C.suave,guion:true,u:fase(t,.5,1)})).join('');
+  const bola=(p,s,on,T)=>punto(...p,17,on&&f>.5?C[T]:C.caja,on&&f>.5?C.lamina:C.tinta,2.2)+fuerte(p[0],p[1]+6,s,on&&f>.5?C.sobre:C.tinta,17);
+  c+=op(t,PM.map((p,i)=>bola(p,i+1,A[i],mal[i]?'Q':'S')).join('')+PN.map((p,i)=>bola(p,ABC[i],B[i],'S')).join(''));
+  const es=!roto.some(Boolean),va1=!mal.some(Boolean);
+  c+=op(t,juicio(34,308,es?1:0,es?'respeta las flechas':'rompe una flecha'))+op(f,mat(334,40,K.s,{t:18,color:C.St})+juicio(400,308,va1?1:0,va1?'lo que cumple la fórmula la sigue cumpliendo':'alguien deja de cumplirla',{t:15.5}));
+  return [lamina('',c,{w:680,h:336,desc:'Dos gráficas, una función entre sus vértices y los que cumplen una fórmula en cada una'})];
+ },
+ lee({k,u}){const U=u.map(red),K=VIA[cual(k)],A=veces(4,i=>K.f(i,enM,4)),B=veces(3,i=>K.f(i,enN,3)),m=veces(4,i=>i).filter(i=>A[i]&&!B[U[i]]);return FM.some(([a,b])=>!enN(U[a],U[b]))?'Una flecha de M no cae en ninguna flecha de N, así que esto no es un homomorfismo.':m.length?`${m.length===1?'El vértice':'Los vértices'} ${lista(m.map(i=>i+1))} ${m.length===1?'cumple':'cumplen'} la fórmula en M, pero su imagen no la cumple en N. La <b>negación no viaja</b>.`:'Todo el que cumple la fórmula en M llega a alguien que la cumple en N.'},
+ meta:({u})=>u.every(x=>red(x)===2)
+});
+
+// ---------- 20.1 Escoger la regla que sigue ----------
+const LINEA=['y','y · 1','y · (x · z)','(y · x) · z','1 · z','z'],REGLA=[{s:'a · 1 = a ,   1 · a = a',T:'X'},{s:'a · (b · c) = (a · b) · c',T:'R'},{s:'y · x = 1',T:'T'},{s:'x · z = 1',T:'Y'}],SIGUE=[0,3,1,2,0],LY=i=>42+i*50;
+const deduce=escena({
+ tam:[680,336],controles:[],sueltos:['n','e'],
+ inicio:{n:0,e:0,t:0},libre:{t:1},ajuste:{n:0,e:0,t:1},
+ pasos:[{ms:1500,a:{t:1}},{ms:2000,a:{n:2}},{ms:1500,a:{n:3}},{ms:2000,a:{n:5}}],
+ zonas:({n})=>REGLA.map((r,i)=>({x:394,y:60+i*62,w:272,h:50,nombre:`Usar ${r.s}`,parche:n>=4.5?{n:0,e:0}:SIGUE[red(n)]===i?{n:red(n)+1,e:0}:{e:i+1},ms:n>=4.5?0:420})),
+ dibuja({n,e,t}){
+  let c=op(t,texto(394,38,'Lo que se puede usar',C.grafito,15.5,'start'));
+  c+=LINEA.map((s,i)=>{const o=i?fase(n,i-.75,i):t,fin=i===5;return op(o,(i?mat(44,LY(i)+7,'=',{t:23,color:C.grafito}):'')+rect(66,LY(i)-19,170,38,fin?C.Ss:i?C.niebla:C.Xs,'none',0,11)+mat(151,LY(i)+7.5,s,{t:21,color:fin?C.St:C.tinta}))}).join('');
+  c+=SIGUE.map((k,i)=>op(fase(n,i+.4,i+1),trazo(`M242 ${LY(i)+4}q14 21 0 42`,C[REGLA[k].T],2.6)+punto(264,LY(i)+25,6.5,C[REGLA[k].T]))).join('');
+  c+=op(t,REGLA.map((r,i)=>{const mal=red(e)===i+1,y=60+i*62;return rect(394,y,272,50,mal?C.Qs:C[r.T+'s'],mal?C.Q:C[r.T],2.2,13)+mat(530,y+32,r.s,{t:i?21:18.5,color:mal?C.Qt:C[r.T+'t']})}).join(''));
+  return [lamina('',c,{w:680,h:336,desc:'Una demostración escrita renglón por renglón y las reglas que se pueden usar'})];
+ },
+ lee({n,e}){const k=red(n);return red(e)?`Esa regla no sirve para cambiar ${v('y')} en ${v('z')} desde el último renglón. Prueba con otra.`:k>=5?`Se llegó de ${v('y')} a ${v('z')}. Quedó <b>demostrado</b> que ${v('y')}·${v('x')} = 1 ∧ ${v('x')}·${v('z')} = 1 ⊢ ${v('y')} = ${v('z')}.`:k?`Van ${plural(k,'paso','pasos')}. Cada uno usa un axioma o una de las dos hipótesis.`:`Hay que llegar de ${v('y')} a ${v('z')}.`},
+ meta:({n,e})=>red(n)>=5&&!red(e)
+});
+
+// ---------- 20.2 Las fórmulas con p y q ----------
+const AXPQ=[{s:'p ⊢ q',f:(p,q)=>!p||q},{s:'q ⊢ p',f:(p,q)=>!q||p},{s:'⊤ ⊢ p ∨ q',f:(p,q)=>p||q},{s:'p ∧ q ⊢ ⊥',f:(p,q)=>!(p&&q)}],MOD=[[0,0],[1,0],[0,1],[1,1]];
+const FPQ=[{s:'⊤',p:[176,36],f:()=>1},{s:'p ∨ q',p:[176,102],f:(p,q)=>p||q},{s:'p',p:[88,172],f:p=>p},{s:'q',p:[264,172],f:(p,q)=>q},{s:'p ∧ q',p:[176,242],f:(p,q)=>p&&q},{s:'⊥',p:[176,308],f:()=>0}],ORD=[[0,1],[1,2],[1,3],[2,4],[3,4],[4,5]];
+const quedan=a=>MOD.filter(m=>AXPQ.every((x,i)=>!(a[i]>.5)||x.f(...m)));
+const clases=a=>{const M=quedan(a),h=FPQ.map(F=>M.map(m=>F.f(...m)?1:0).join('')+'|'),k=[...new Set(h)];return k.map(q=>FPQ.map((_,i)=>i).filter(i=>h[i]===q))};
+const donde6=a=>{const w=[];clases(a).forEach(g=>{const x=g.reduce((s,i)=>s+FPQ[i].p[0],0)/g.length,y=g.reduce((s,i)=>s+FPQ[i].p[1],0)/g.length;g.forEach(i=>w[i]=[x,y])});return w};
+const formulasPQ=escena({
+ tam:[680,344],controles:[],sueltos:['a'],
+ inicio:{a:[0,0,0,0],t:0,m:0},libre:{t:1,m:1},ajuste:{a:[1,0,0,0],t:1,m:1},
+ pasos:[{ms:1900,a:{t:1,m:1},ventana:{t:[0,.6],m:[.5,1]}},{ms:1700,a:{a:[1,0,0,0]}},{ms:1900,a:{a:()=>[0,0,1,1]}},{ms:1900,a:{a:()=>[1,1,1,1]}}],
+ zonas:({a})=>AXPQ.map((x,i)=>({x:392,y:26+i*46,w:274,h:38,nombre:`Axioma ${x.s}, ${a[i]>.5?'puesto':'sin poner'}`,puesta:a[i]>.5,parche:{a:cambia(a,i,q=>q>.5?0:1)},ms:620})),
+ dibuja({a,t,m}){
+  const lo=a.map(x=>x>.98?1:0),hi=a.map(x=>x>.02?1:0),f=Math.max(0,...a.map(x=>x%1)),A=donde6(lo),B=donde6(hi),P=FPQ.map((_,i)=>[mezcla(A[i][0],B[i][0],f),mezcla(A[i][1],B[i][1],f)]);let c='';
+  c+=op(t,ORD.map(([i,j])=>Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1])>24?linea([P[i],P[j]],C.suave,2.6):'').join(''));
+  const quieto=f<.02||f>.98,g=quieto?clases(f>.98?hi:lo):FPQ.map((_,i)=>[i]);
+  c+=g.map(k=>{const s=k.map(i=>FPQ[i].s).join(' = '),[x,y]=P[k[0]],w=Math.max(46,s.length*9.6+24);return op(t,rect(x-w/2,y-19,w,38,k.length>1?C.Ps:C.Xs,k.length>1?C.P:C.X,2.2,19)+mat(x,y+7,s,{t:20,color:k.length>1?C.Pt:C.Xt}))}).join('');
+  c+=op(t,AXPQ.map((x,i)=>{const on=a[i]>.5,y=26+i*46;return rect(392,y,274,38,on?C.Rs:C.caja,on?C.R:C.linea,on?2.4:1.6,11)+rect(406,y+10,18,18,on?C.R:C.caja,on?C.R:C.suave,2,5)+(on?trazo(`M410 ${y+19}l4 4 7 -8`,C.sobre,2.4):'')+mat(442,y+26,x.s,{t:20,ancla:'start',color:on?C.Rt:C.tinta})}).join('')+texto(392,244,'Modelos que quedan',C.grafito,15.5,'start'));
+  const M=quedan(a);
+  c+=op(m,MOD.map((q,i)=>{const on=M.includes(q),x=392+i*69,s=q[0]&&q[1]?'p, q':q[0]?'p':q[1]?'q':'nada';return rect(x,256,62,46,on?C.Ss:C.niebla,on?C.S:'none',2.2,10)+(s==='nada'?texto(x+31,285,s,on?C.St:C.suave,15.5):mat(x+31,286,s,{t:20,color:on?C.St:C.suave}))+(on?'':linea([[x+10,292],[x+52,266]],C.Q,2.4))}).join(''));
+  return [lamina('',c,{w:680,h:344,desc:'Las fórmulas que se escriben con p y q, ordenadas por implicación, y los axiomas que las identifican'})];
+ },
+ lee({a}){const n=clases(a).length,m=quedan(a).length;return m?`Quedan ${plural(n,'fórmula distinta','fórmulas distintas')} y ${plural(m,'modelo','modelos')}. ${n===2?'Cada fórmula es verdadera o falsa.':'Las que se demuestran equivalentes son la misma.'}`:'No queda ningún modelo. La teoría es <b>contradictoria</b>: demuestra que ⊤ ⊢ ⊥, y todas las fórmulas son la misma.'},
+ meta:({a})=>clases(a).length===2
+});
+
+return {idioma,escoge,cuantos,viaja,deduce,formulasPQ};
+})();
 const m_catalogo_js=(()=>{
 // Todas las figuras del curso, por su nombre en los archivos de contenido/.
 const {recortes}=m_recortes_js;
@@ -2293,6 +2466,7 @@ const {examen,dividir,funtores,orbitaPar}=m_escenas_giraud_js;
 const {vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar}=m_escenas_morfismos_js;
 const {jalaAbierto,sombra,escalonada}=m_escenas_puentes_js;
 const {subGraf,abreCierra,sobreG}=m_escenas_subtopos_js;
+const {idioma,escoge,cuantos,viaja,deduce,formulasPQ}=m_escenas_logica_js;
 
 const completas={
  cuadrado,collares,equivariante,
@@ -2309,7 +2483,9 @@ const completas={
  examen,dividir,funtores,orbitaPar,
  vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar,
  jalaAbierto,sombra,escalonada,
- subGraf,cierra,abreCierra,sobreG
+ subGraf,cierra,abreCierra,sobreG,
+ idioma,escoge,cuantos,viaja,
+ deduce,formulasPQ
 };
 // Cada figura muestra solo la parte del lienzo que usa.
 const recorta=(e,v)=>v?{...e,vista:v,dibuja:S=>e.dibuja(S).map(s=>s.replace(/viewBox="[^"]*"/,`viewBox="${v.join(' ')}"`))}:e;
