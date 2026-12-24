@@ -124,7 +124,7 @@ El producto tensorial conserva sumas directas, y una suma directa de homomorfism
 + La cuarta.
 $A[\tfrac1f]\otimes_AN=N[\tfrac1f]$, por el [[I.4.6]]. Si $N'\to N$ es inyectiva y $\tfrac{n'}{f^k}$ va a cero en $N[\tfrac1f]$, algún $f^ln'$ va a cero en $N$. Entonces $f^ln'=0$ y $\tfrac{n'}{f^k}=0$.
 + La quinta.
-En una dirección son (ii), (iii) y (iv). En la otra, sea $N'\to N$ inyectiva y $K$ el núcleo de $M\otimes N'\to M\otimes N$. Por (iv), $K[\tfrac1{f_i}]$ es el núcleo de lo mismo sobre $A[\tfrac1{f_i}]$, que es cero. Un elemento que es cero en cada $K[\tfrac1{f_i}]$ es cero, así que $K=0$. Con los $g_j$ es igual, porque el núcleo de $B\otimes N'\to B\otimes N$ es un $B$-módulo.
+En una dirección son (ii), (iii) y (iv). En la otra, sea $N'\to N$ inyectiva y $K$ el núcleo de $M\otimes N'\to M\otimes N$. Por (iv), $K[\tfrac1{f_i}]$ es el núcleo de lo mismo sobre $A[\tfrac1{f_i}]$, que es cero. Un elemento que es cero en cada $K[\tfrac1{f_i}]$ es cero, por el [[pegar-modulo]], así que $K=0$. Con los $g_j$ es igual, porque el núcleo de $B\otimes N'\to B\otimes N$ es un $B$-módulo.
 + La sexta.
 Multiplicar por $n\ne0$ es inyectivo en $\ZZ$. Si $M$ es plano, también lo es en $M$. Al revés, si $M$ no tiene torsión, sus submódulos finitamente generados son libres, y $M$ es su unión, que es un colímite filtrante. Un colímite filtrante de módulos planos es plano, por el [[II.5.4]].
 >/

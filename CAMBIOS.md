@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.3.0
+
+Segunda parte de la edición formal: los 65 enunciados numerados del capítulo II del libro, con su demostración. Con los del capítulo I ya son 149 de 415.
+
+* Los capítulos 6 a 9 se escribieron de nuevo.
+* Tres lecciones nuevas sobre esquemas: los morfismos afines, finitos, separados y propios (7.5), el espacio proyectivo (7.6) y las topologías étale, fppf y fpqc, con el descenso y las propiedades que se pueden revisar después de una cubierta (7.7).
+* Gavillas de módulos y el módulo tangente (8.4), módulos coherentes (8.5) y ejemplos de topologías subcanónicas (9.4).
+* Seis figuras nuevas con voz.
+* Donde un enunciado del libro necesita una hipótesis más, la lección dice cuál y da el contraejemplo.
+
 ## 1.2.0
 
 Empieza la edición formal. El propósito es que estén los 415 enunciados numerados del libro, con todas sus hipótesis, su demostración, su número y un enlace a su página. En esta versión están los del capítulo I.

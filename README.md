@@ -23,7 +23,7 @@ Las palabras de este tema vienen del campo: germen, tallo, gavilla y criba. Por 
 
 ## Qué hay en el curso
 
-Son 78 lecciones en 22 capítulos. Cada lección trae
+Son 84 lecciones en 22 capítulos. Cada lección trae
 
 * una figura que se explica por pasos, con voz, y que se puede tocar,
 * un reto que se comprueba solo,
@@ -34,7 +34,7 @@ Son 78 lecciones en 22 capítulos. Cada lección trae
 | Parte | Capítulos | De qué trata |
 | --- | --- | --- |
 | Antes de los topos | 1 a 5 | Acciones de grupos, gavillas en un espacio, el espectro de un anillo, Yoneda, adjuntos, límites y Kan |
-| Sitios | 6 a 9 | Cribas, topologías de Grothendieck, los sitios de la geometría, gavillas y gavillificación |
+| Sitios | 6 a 9 | Cribas, topologías de Grothendieck, los sitios de la geometría, el espacio proyectivo, gavillas, módulos coherentes y gavillificación |
 | Topos | 10 a 14 | La definición, cocientes y sumas, exponenciales, el clasificador de subobjetos, Giraud y representabilidad |
 | La geometría de los topos | 15 a 18 | Morfismos, puntos, Diaconescu, morfismos y comorfismos de sitios, subtopos y localización |
 | La lógica de los topos | 19 a 22 | Teorías, modelos, demostraciones, topos clasificantes, equivalencia de Morita y la dualidad de Caramello |
@@ -55,7 +55,7 @@ Las traducciones del [glosario](https://navanibautista.github.io/topos-desde-cer
 
 ## La narración
 
-Una voz explica los 312 pasos de las figuras y el dibujo se mueve a su ritmo. Son 37 minutos a velocidad normal. Empieza a 1.5× y se elige de 0.6× a 3×. Es una voz sintética. De cada paso se hicieron varias tomas, se transcribieron para comprobar que dicen lo que deben y se conservó la mejor. También se puede callar, porque todo lo necesario está escrito.
+Una voz explica los 336 pasos de las figuras y el dibujo se mueve a su ritmo. Son 41 minutos a velocidad normal. Empieza a 1.5× y se elige de 0.6× a 3×. Es una voz sintética. De cada paso se hicieron varias tomas, se transcribieron para comprobar que dicen lo que deben y se conservó la mejor. También se puede callar, porque todo lo necesario está escrito.
 
 ## Correrlo en tu computadora
 

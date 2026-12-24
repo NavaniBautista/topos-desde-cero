@@ -95,12 +95,17 @@ cribas-cerradas	closed sieve	criba cerrada	-	-
 cribas-cerradas	closure	cerradura	-	-
 descenso	descent datum	dato de pegado	dato de descenso	-
 descenso	cocycle condition	condición de cociclo	-	-
-descenso	quasi-coherent sheaf	gavilla cuasi-coherente	-	-
+gavillas-modulos	ringed site	sitio anillado	-	-
+gavillas-modulos	sheaf of modules	gavilla de módulos	-	-
+gavillas-modulos	locally free	localmente libre	-	-
+gavillas-modulos	differential operator	operador diferencial	-	-
+coherentes	quasi-coherent, coherent	cuasicoherente, coherente	-	-
 gavillificar	sheafification	gavillificación	gavilla asociada	2,6
 gavillificar	locally surjective	localmente suprayectiva	-	-
 canonico	canonical functor	funtor canónico	-	-
 canonico	subcanonical topology	topología subcanónica	-	3
 canonico	canonical topology	topología canónica	-	2,3
+subcanonicas	strict epimorphism	epimorfismo estricto	-	-
 topos	topos (Grothendieck topos)	topos, topos de Grothendieck	-	2,5
 comparacion	dense subcategory	subcategoría densa	-	-
 comparacion	comparison lemma	lema de comparación	-	-

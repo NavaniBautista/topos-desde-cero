@@ -1,4 +1,4 @@
-# cap-gavillas | 8 | Gavillas en un sitio | Gavillas | P | La definición de gavilla, ahora en cualquier sitio. Dos ejemplos la acompañan todo el capítulo: las cribas cerradas, que son los valores de verdad, y las gavillas que se arman pegando otras gavillas.
+# cap-gavillas | 8 | Gavillas en un sitio | Gavillas | P | La definición de gavilla, ahora en cualquier sitio. Dos ejemplos la acompañan todo el capítulo: las cribas cerradas, que son los valores de verdad, y las gavillas que se arman pegando otras gavillas. Al final, las gavillas de módulos.
 ~ Ya sabemos qué cubre. Una gavilla es una pregavilla que respeta esa opinión: lo que se define en los pedazos de una cubierta, si es compatible, se define en el total.
 
 ## gavillas-sitio | Gavillas en un sitio | Gavilla en un sitio | II.4 | La misma condición, ahora con cribas.
@@ -10,17 +10,28 @@ Sea $X$ cubierto por $b$ y $c$, que se enciman en $a$. Una pregavilla ahí son c
 - Sobra una | Otra pareja viene de dos secciones distintas. | Y aquí hay dos secciones distintas que se ven igual en los dos pedazos. Falla la unicidad.
 + Ajusta $F(X)$ hasta que $F$ sea una gavilla. | Exactamente una sección por cada pareja compatible, ni más ni menos.
 Con cribas, la definición se escribe sin hablar de traslapes.
-@ Familia compatible. | Sea $S$ una criba en $X$ y $F$ una pregavilla. Una **familia compatible**[@2] en $S$ es un elemento $s_p\in F(U)$ por cada $p\colon U\to X$ de $S$, tal que
+@def -,familia-compatible | Familia compatible | Sea $S$ una criba en $X$ y $F$ una pregavilla. Una **familia compatible**[@2] en $S$ es un elemento $s_p\in F(U)$ por cada $p\colon U\to X$ de $S$, tal que
 = f^*(s_p)=s_{p\circ f}
-para cada $f\colon U'\to U$. Es lo mismo que una flecha de pregavillas $S\to F$.
+para cada $f\colon U'\to U$. Es lo mismo que una flecha de pregavillas $S\to F$, y que un elemento del límite $\Lim_{(U\to X)\in S}F(U)$.
 @/
-@ Gavilla. | Una pregavilla $F$ es una **gavilla** en el sitio $(\C,J)$ si para cada criba cubriente $S\in J(X)$, cada familia compatible en $S$ viene de un único $s\in F(X)$, es decir, $s_p=p^*(s)$. Dicho con flechas, si la función
-= F(X)\cong\Hom(y(X),F)\longrightarrow\Hom(S,F)
-que restringe a $S\subseteq y(X)$ es una biyección. Las gavillas y las transformaciones entre ellas forman la categoría $\gav{\C}{J}$. Si la función solo es inyectiva, $F$ es **separada**.
+@def II.4.1 | Gavilla en un sitio | Sea $(\C,J)$ un sitio.
+- (i) | Una pregavilla $F$ en $\C$ es una **gavilla** para la topología $J$, o una $J$-gavilla, si para cada objeto $X$ y cada criba cubriente $S\in J(X)$ la función
+= F(X)\longrightarrow\Lim_{(U\to X)\in S}F(U)
+es biyectiva. Es decir, si cada familia compatible en $S$ viene de un único $s\in F(X)$, con $s_p=p^*(s)$ para toda $p\in S$. Dicho con flechas, si restringir a $S\subseteq y(X)$ es una biyección $F(X)\cong\Hom(y(X),F)\to\Hom(S,F)$.
+- (ii) | Un morfismo de gavillas es una transformación natural. Las $J$-gavillas forman una subcategoría plena $\gav{\C}{J}$ de $\pre{\C}$.
+Si esa función solo es inyectiva, $F$ es **separada**.
 @/
-Esta definición no menciona ningún producto fibrado. Pero cuando los hay, se recupera la condición conocida.
-@ Proposición. | Si $S$ está generada por una familia $p_i\colon U_i\to X$ y existen los productos fibrados $U_{ij}=U_i\times_XU_j$, entonces $\Hom(S,F)$ es el igualador de
+@prop p158,p159,comparar-topologias | Cómo cambian las gavillas con la topología | Sea $\C$ una categoría pequeña.
+- (i) | Si $J\subseteq J'$ son dos topologías en $\C$, toda $J'$-gavilla es una $J$-gavilla. Es decir, $\gav{\C}{J'}\subseteq\gav{\C}{J}$.
+- (ii) | Toda pregavilla en $\C$ es una $J$-gavilla si y solo si $J$ es la topología trivial, en la que solo cubren las cribas máximas.
+@/
+> Demostración
+La primera es la definición. Si solo cubren las cribas máximas no hay nada que pedir, porque $\Hom(y(X),F)\cong F(X)$. Al revés, supón que toda pregavilla es una gavilla y sea $S\in J(X)$. Como $S$ es una gavilla, $\id\colon S\to S$ se extiende a una flecha $r\colon y(X)\to S$. La composición $y(X)\to S\subseteq y(X)$ coincide con $\id$ en $S$, y como $y(X)$ es una gavilla, es $\id$. Entonces $S=y(X)$.
+>/
+La definición no menciona ningún producto fibrado. Pero cuando los hay, se recupera la condición conocida.
+@prop p159,gavilla-con-productos | La condición con productos fibrados | Sea $S$ la criba que genera una familia $p_i\colon U_i\to X$, y supón que existen los productos fibrados $U_{ij}=U_i\times_XU_j$. Para toda pregavilla $F$, $\Hom(S,F)$ es el igualador de
 = \prod_iF(U_i)\rightrightarrows\prod_{i,j}F(U_{ij})
+Por lo tanto, las gavillas en el sitio $(\Oc(X),J)$ de un espacio $X$ son las gavillas en $X$ de la [[I.4.3]].
 @/
 > Demostración
 + De una familia en $S$ a una en los generadores.
@@ -34,9 +45,30 @@ Una familia compatible está determinada por sus valores en los generadores, por
 | cualquier $\C$ con la topología trivial | cualquier pregavilla |
 | los abiertos de un espacio, con la de siempre | una gavilla en el sentido de la lección [2.3](#pegar) |
 | un orden finito con los indivisibles $O$ | una pregavilla en $O$, sin condiciones |
-| $\C$ con la atómica | una $F$ con $F(X)\to F(Y)$ inyectiva para toda $f\colon Y\to X$, y cuya imagen son los $t$ con $g^*t=h^*t$ siempre que $f\circ g=f\circ h$ |
-En la última fila está escondida la teoría de Galois. Si $Y\to X$ viene de una extensión de Galois con grupo $G$, la condición dice $F(X)=F(Y)^G$, los puntos fijos.
-!! La misma pregavilla puede ser o no ser gavilla | Ser gavilla depende de la topología. Mientras más cribas cubran, más condiciones hay que cumplir y quedan **menos** gavillas. Si $J\subseteq J'$, toda $J'$-gavilla es una $J$-gavilla.
+@prop -,gavillas-atomicas | Las gavillas de la topología atómica | Sea $\C$ una categoría pequeña y codirigida, con la topología atómica. Una pregavilla $F$ es una gavilla si y solo si, para cada flecha $f\colon Y\to X$, la función $f^*\colon F(X)\to F(Y)$ es inyectiva y su imagen está formada por los $t\in F(Y)$ tales que $g^*t=h^*t$ siempre que $g,h\colon Z\rightrightarrows Y$ cumplen $f\circ g=f\circ h$.
+@/
+> Demostración
++ Una sola flecha.
+La criba que genera $f$ no es vacía, así que cubre. Una familia compatible en ella está decidida por su valor $t$ en $f$, y ese valor cumple la condición. Al revés, si $t$ la cumple, $s_{f\circ g}=g^*t$ está bien definida y es compatible. Entonces la condición del enunciado es la de gavilla para esas cribas.
++ Cualquier criba cubriente.
+Sea $S$ una criba que no es vacía, $(s_p)$ una familia compatible en $S$ y $f\in S$. Hay un único $x$ con $f^*x=s_f$. Falta ver que $p^*x=s_p$ para cada $p\in S$. Como $\C$ es codirigida, hay flechas $a$ y $b$ con $p\circ a=f\circ b$. Entonces $a^*(p^*x)=b^*(f^*x)=b^*s_f=s_{f\circ b}=s_{p\circ a}=a^*s_p$. Como $a^*$ es inyectiva, $p^*x=s_p$.
+>/
+Ahí está escondida la teoría de Galois. Si $Y\to X$ viene de una extensión de Galois con grupo $G$, la condición dice $F(X)=F(Y)^G$, los puntos fijos.
+### Gavillas de funciones
+@lema II.4.4 | Las funciones continuas hacia un espacio | Sea $\C$ una subcategoría plena de $\Top$, pequeña, que con cada espacio tiene a sus abiertos, con la topología de las cubiertas abiertas. Para todo espacio $C$, la pregavilla $X\mapsto\Hom_{\Top}(X,C)$ de las funciones continuas hacia $C$ es una gavilla.
+@/
+> Demostración
+Por la [[gavilla-con-productos]], y como $U_i\times_XU_j=U_i\cap U_j$, hay que ver que funciones continuas $U_i\to C$ que coinciden de dos en dos vienen de una única función continua $X\to C$. Es la proposición de la lección [2.3](#pegar).
+>/
+Si $C$ es un conjunto con la topología en la que todo es abierto, son las funciones localmente constantes. Si $C=\{0,1\}$ y su único abierto distinto de los dos obvios es $\{1\}$, una función continua $X\to C$ es lo mismo que un abierto de $X$, y la gavilla es $X\mapsto\Oc(X)$.
+@prop II.4.5 | Los morfismos hacia un objeto de una categoría geométrica | Sea $\G$ una subcategoría geométrica de los espacios anillados y $\C$ una subcategoría plena de $\G$, pequeña, que con cada objeto tiene a sus abiertos, con la topología de las cubiertas abiertas.
+- (i) | Para todo objeto $Y$ de $\G$, la pregavilla $X\mapsto\Hom_{\G}(X,Y)$ es una gavilla en $\C$.
+- (ii) | La pregavilla de anillos $(X,\Oc_X)\mapsto\Oc_X(X)$ es una gavilla en $\C$.
+@/
+> Demostración
+Sean $f_i\colon U_i\to Y$ morfismos que coinciden en las intersecciones. Las funciones continuas se pegan en una $f\colon X\to Y$. Para cada abierto $V$ de $Y$, los homomorfismos $\Oc_Y(V)\to\Oc_X(U_i\cap f^{-1}(V))$ se pegan en uno hacia $\Oc_X(f^{-1}(V))$, porque $\Oc_X$ es una gavilla. El morfismo que resulta está en $\G$ por la parte (iii) de la [[I.5.8]]. La parte (ii) dice que cada $\Oc_X$ es una gavilla.
+>/
+En los esquemas, (ii) es un caso de (i), porque $\Oc_X(X)=\Hom(X,\Af^1)$. Lo mismo pasa con las variedades diferenciables y con las analíticas, con $\RR$ y con $\CC$.
 ?? Un límite de gavillas, calculado objeto por objeto, ¿es una gavilla? | Sí. $\Hom(y(X),\,\cdot\,)$ y $\Hom(S,\,\cdot\,)$ conservan límites. Si para cada $F_i$ la función $\Hom(y(X),F_i)\to\Hom(S,F_i)$ es biyectiva, también lo es la que resulta en el límite. // Con los colímites no pasa. La unión ajena de dos gavillas, hecha objeto por objeto, no es gavilla: en dos abiertos ajenos se puede tomar una sección de cada una, y la pareja no viene de ninguna de las dos. Por eso hace falta gavillificar.
 ? En la topología trivial, ¿cuáles pregavillas son gavillas? | ninguna | todas | solo las representables | 1 | La única criba cubriente es la máxima, que es $y(X)$, y la condición es $F(X)\cong\Hom(y(X),F)$. Es el lema de Yoneda. | ¿Qué cribas cubren en la topología trivial?
 
@@ -48,11 +80,11 @@ En la lección [6.2](#imagen-inversa) las cribas formaron una pregavilla $\Omega
 - El abierto que le toca | Una criba cerrada queda decidida por la **unión** de sus piezas. | Una criba cerrada queda decidida por su unión, así que es lo mismo que una parte del intervalo. Es la franja verde de abajo.
 - Otra criba, la misma cerradura | Esta otra cubre lo mismo. Al cerrarlas se vuelven iguales. | Esta es otra criba, distinta de la primera. Pero cubre exactamente lo mismo, y al cerrarlas quedan iguales.
 + Encuentra la criba más chica cuya cerradura es la máxima. | Los ocho pedazos del último piso, y nada más.
-@ Cerradura. | Sea $S$ una criba en $X$. Su **cerradura** es
-= \overline S=\{\,h\colon U\to X\mid h^*S\in J(U)\,\}
-$S$ es **$J$-cerrada** si $S=\overline S$, o sea si $h^*S\in J(U)$ implica $h\in S$. Las cribas cerradas en $X$ forman el conjunto $\Omega_J(X)$.
+@def II.4.2 | Criba cerrada | Sea $(\C,J)$ un sitio. Una criba $S$ en $X$ es **$J$-cerrada** si tiene a toda flecha $h\colon U\to X$ tal que $h^*S\in J(U)$. Es decir, si $h\in S$ siempre que haya una familia cubriente $q_i\colon U_i\to U$ con todas las $h\circ q_i$ en $S$. Las cribas $J$-cerradas en $X$ forman el conjunto $\Omega_J(X)\subseteq\Omega(X)$.
 @/
-@ Lema. | $\overline S$ es una criba cerrada, contiene a $S$ y cumple $h^*\overline S=\overline{h^*S}$.
+@lema p160,cerradura-criba | La cerradura de una criba | Sea $S$ una criba en $X$. Su **cerradura** es
+= \overline S=\{\,h\colon U\to X\mid h^*S\in J(U)\,\}
+Es una criba $J$-cerrada, está contenida en toda criba $J$-cerrada que contiene a $S$, y $h^*\overline S=\overline{h^*S}$ para toda flecha $h$ con destino $X$. En particular, la imagen inversa de una criba $J$-cerrada es $J$-cerrada.
 @/
 > Demostración
 + Es una criba y contiene a $S$.
@@ -60,13 +92,17 @@ Si $h^*S$ cubre, también cubre $f^*(h^*S)=(h\circ f)^*S$. Y si $h\in S$, $h^*S$
 + Conmuta con la imagen inversa.
 $g\in h^*\overline S$ quiere decir que $(h\circ g)^*S=g^*(h^*S)$ cubre, o sea que $g\in\overline{h^*S}$.
 + Es cerrada.
-Supón que $h^*\overline S$ cubre a $U$. Para cada $g\in h^*\overline S$, la criba $g^*(h^*S)$ cubre. Por la tercera regla de las topologías, $h^*S$ cubre a $U$, así que $h\in\overline S$.
+Supón que $h^*\overline S$ cubre a $U$. Para cada $g\in h^*\overline S$, la criba $g^*(h^*S)$ cubre. Por transitividad, $h^*S$ cubre a $U$, así que $h\in\overline S$.
++ Es la más chica.
+Si $S\subseteq T$ y $h^*S$ cubre, $h^*T$ también. Si $T$ es cerrada, $h\in T$.
 >/
-@ Teorema. | $\Omega_J$ es una gavilla.
+@obs p160 | Las cribas cerradas en un marco | Con la topología trivial todas las cribas son cerradas. Con la topología canónica de un marco $O$, las cribas cerradas en $u$ son las de la forma $\{v\mid v\le w\}$, con $w\le u$. A una criba cerrada $S$ le toca $w=\bigvee S$, porque $S$ cubre a $w$. En un espacio, una criba cerrada en $U$ es lo mismo que un abierto $V\subseteq U$, y $\Omega_J(U)=\{\text{abiertos }V\subseteq U\}$.
+@/
+@teo II.4.3 | La gavilla de las cribas cerradas | Sea $(\C,J)$ un sitio. La pregavilla $\Omega_J\colon\C\op\to\Conj$, con la imagen inversa de cribas, es una $J$-gavilla.
 @/
 > Demostración
 + Es una pregavilla.
-Por el lema, si $S$ es cerrada, $h^*S=h^*\overline S=\overline{h^*S}$ también lo es.
+Lo dice la última parte del lema.
 + Unicidad.
 Sean $S,S'$ cerradas en $X$ y $R\in J(X)$ tales que $h^*S=h^*S'$ para toda $h\in R$. Toma $k\in S$. Para cada $g\in k^*R$ se tiene $k\circ g\in R$, y $(k\circ g)^*S'=(k\circ g)^*S$ es máxima, porque $k\circ g\in S$. Entonces $k\circ g\in S'$. Así, $k^*S'$ contiene a $k^*R$, que cubre. Como $S'$ es cerrada, $k\in S'$. Por simetría, $S=S'$.
 + Existencia: la criba.
@@ -76,13 +112,11 @@ Si $g\in S_h$, entonces $h\circ g\in S$. Al revés, supón que $h\circ g=h'\circ
 + Existencia: cerrar.
 La criba $\overline S$ es cerrada, y $h^*\overline S=\overline{h^*S}=\overline{S_h}=S_h$ para cada $h\in R$.
 >/
-En un espacio con la topología de siempre, una criba cerrada en $U$ es lo mismo que un abierto $V\subseteq U$. A $V$ le toca la criba de los abiertos contenidos en $V$. Entonces
-= \Omega_J(U)=\{\text{abiertos }V\subseteq U\}
-Pensado como respuesta, un elemento de $\Omega_J(U)$ no dice «sí» ni «no». Dice **en qué parte de $U$ es cierto**.
+Pensado como respuesta, un elemento de $\Omega_J(U)$ no dice «sí» ni «no». En un espacio, dice **en qué parte de $U$ es cierto**.
 ?? En los abiertos no vacíos de $\RR$ con la topología densa, ¿qué abiertos corresponden a las cribas cerradas? | No todos. Los abiertos $(-\infty,0)\cup(0,\infty)$ y $\RR$ generan cribas con la misma cerradura, porque la primera ya es densa en $\RR$. // Quedan los **abiertos regulares**, los $V$ que son iguales al interior de su cerradura topológica, sin rayas ni puntos faltantes por dentro. Forman un álgebra de Boole, y ahí la lógica sí es la clásica.
 ? Con la topología **trivial**, ¿cuáles cribas son cerradas? | solo la máxima | todas | solo las generadas por una flecha | 1 | $h^*S$ cubre solo si es máxima, y eso ya quiere decir que $h\in S$. Entonces $\Omega_J=\Omega$. | ¿Qué significa que $h^*S$ cubra?
 
-## descenso | Descenso de gavillas y de módulos | Descenso | II.4 | Pegar gavillas enteras.
+## descenso | Descenso de gavillas | Descenso | II.4 | Pegar gavillas enteras.
 Hasta aquí se pegaron secciones. También se pueden pegar **gavillas**: una sobre cada pedazo, con una regla que dice cómo se ven iguales en los traslapes. Aquí sí aparece la condición de tres en tres.
 % banda | Cuatro tiras en redondo | Cada tira escogió cuál lado es «arriba». El signo dice si dos vecinas están de acuerdo. Pulsa una tira para voltear su elección. | ¿Se pueden poner todas de acuerdo?
 - Cuatro tiras | Cada una es un pedazo de banda sobre un arco del círculo. | Aquí hay cuatro tiras pegadas en redondo. Forman una banda.
@@ -90,11 +124,11 @@ Hasta aquí se pegaron secciones. También se pueden pegar **gavillas**: una sob
 - Voltear una | Cambian los dos signos de sus orillas. La banda es la misma. | Si una cambia de opinión, cambian los signos de sus dos orillas. La banda sigue siendo la misma, solo cambió cómo la describimos.
 - La de Möbius | Con media torsión queda un desacuerdo que no se puede quitar, solo mover. | Si la banda tiene media torsión siempre queda un desacuerdo. Voltear tiras lo cambia de lugar, pero no lo quita. Es la banda de Mébius.
 + En la banda de Möbius, deja un solo desacuerdo. | Uno es lo mínimo. El producto de los signos es siempre $-$.
-@ Dato de pegado. | Sea $X=\bigcup_iU_i$ un espacio con una cubierta. Un **dato de pegado** es una gavilla $F_i$ en cada $U_i$ y un isomorfismo $\T{\varphi_{ij}}\colon F_i\to F_j$ de sus restricciones a $U_i\cap U_j$, tales que en cada traslape triple
+@def -,dato-pegado | Dato de pegado | Sea $X=\bigcup_iU_i$ un espacio con una cubierta. Un **dato de pegado** es una gavilla $F_i$ en cada $U_i$ y un isomorfismo $\T{\varphi_{ij}}\colon F_i\to F_j$ de sus restricciones a $U_i\cap U_j$, tales que en cada traslape triple
 = \T{\varphi_{jk}}\circ\T{\varphi_{ij}}=\T{\varphi_{ik}}
 Esa es la **condición de cociclo**.
 @/
-@ Teorema. | Todo dato de pegado viene de una gavilla $F$ en $X$, con isomorfismos $F|_{U_i}\cong F_i$ compatibles con los $\varphi_{ij}$. $F$ es única salvo un isomorfismo único.
+@teo -,pegar-gavillas | Las gavillas se pegan | Todo dato de pegado viene de una gavilla $F$ en $X$, con isomorfismos $F|_{U_i}\cong F_i$ compatibles con los $\varphi_{ij}$. $F$ es única salvo un isomorfismo único.
 @/
 > Demostración
 + La definición de $F$.
@@ -105,20 +139,118 @@ Si $V\subseteq U_k$, la función $F(V)\to F_k(V)$, $(s_i)\mapsto s_k$, tiene inv
 Si $F'$ es otra con isomorfismos $\psi_i\colon F'|_{U_i}\to F_i$ compatibles, a una sección $s$ de $F'$ se le asocia la familia $(\psi_i(s))$. Es un morfismo $F'\to F$ que en cada $U_i$ es un isomorfismo, y entonces lo es, porque basta verlo en los tallos.
 >/
 En la figura, las $F_i$ son todas iguales y los $\varphi_{ij}$ son $+1$ o $-1$. Voltear la tira $i$ es componer con $-1$. Dos datos que solo difieren en eso dan la misma banda. Lo que no se puede quitar volteando es un elemento de un grupo, $H^1(S^1,\{\pm1\})$, que tiene dos elementos: el cilindro y Möbius.
-En geometría algebraica lo que más se pega son módulos.
-@ Gavillas de módulos. | Un **sitio anillado** es un sitio con una gavilla de anillos $\Oc$. Un **$\Oc$-módulo** es una gavilla $\mathcal M$ con una estructura de $\Oc(X)$-módulo en cada $\mathcal M(X)$, compatible con las restricciones. Es **localmente libre** de rango $n$ si cada objeto tiene una cubierta donde $\mathcal M\cong\Oc^n$.
-@/
-@ Teorema. | Sea $A$ un anillo y $M$ un $A$-módulo. La regla $\Spec B\mapsto M\otimes_AB$ es una gavilla $\widetilde M$ en los esquemas afines sobre $\Spec A$, con las cubiertas fielmente planas.
-@/
-> Demostración
-+ Es el teorema de la lección [7.3](#planos).
-Si $B\to C$ es fielmente plano, aplicado al $B$-módulo $M\otimes_AB$ dice que
-= M\otimes_AB\longrightarrow M\otimes_AC\rightrightarrows M\otimes_A(C\otimes_BC)
-es un igualador. Esa es la condición de gavilla para la cubierta $\Spec C\to\Spec B$.
-+ Una familia finita.
-Si $B\to C_1,\dots,B\to C_n$ son planos y juntos cubren, se juntan en uno solo, $B\to C_1\times\dots\times C_n$, que es fielmente plano. Como $M\otimes_A(C_1\times\dots\times C_n)$ es el producto de los $M\otimes_AC_i$, se aplica el paso anterior.
->/
-Las gavillas que localmente son de la forma $\widetilde M$ se llaman **cuasi-coherentes**. Si además $M$ es de presentación finita, el libro las llama **coherentes**. Otros textos piden un poco más, pero si el anillo es noetheriano las dos definiciones coinciden. Son los módulos de la geometría algebraica. Un haz vectorial es una localmente libre, y la banda de Möbius es la más sencilla que no es trivial.
 !! De dos en dos ya no basta | Con secciones, coincidir de dos en dos era suficiente porque la igualdad es transitiva. Con isomorfismos hay que **pedir** que $\varphi_{jk}\circ\varphi_{ij}$ sea $\varphi_{ik}$. En el círculo no se nota, porque los arcos no se enciman de tres en tres.
 ?? ¿Qué cambia si en lugar de $\{+1,-1\}$ se pega con números de $\RR$, sumando? | Es el juego del principio del curso. Cada pedazo se puede subir o bajar, y el desacuerdo total al dar la vuelta no cambia. $H^1(S^1,\RR)=\RR$, un número real por cada manera distinta de no cerrar. // La cohomología mide exactamente eso: cuánto falta para que lo que se puede hacer en cada lugar se pueda hacer en todo.
 ? Cuatro tiras en redondo tienen los signos $+,-,-,-$. ¿Qué banda forman? | un cilindro | una de Möbius | no se pueden pegar | 1 | El producto es $-$. Al voltear tiras se pueden quitar dos de los tres desacuerdos, pero queda uno. | Multiplica los signos.
+
+## gavillas-modulos | Gavillas de módulos | Módulos | II.4 | Estructuras que se restringen.
+Las funciones de un espacio se suman y se multiplican. Los campos de vectores se suman, y se pueden multiplicar por funciones. Son una gavilla de módulos sobre la gavilla de las funciones.
+% derivada | Un campo que deriva funciones | Las flechas son el campo $\X D$. Las curvas marcan dónde vale lo mismo la función $\S f$. | ¿Qué le hace un campo de vectores a una función?
+- Un campo | Una flecha en cada punto. | Un campo de vectores le pone una flecha a cada punto. Dice hacia dónde moverse, y qué tan rápido.
+- Una función | En cada curva, $\S f$ vale lo mismo. | Ahora una función. Estas curvas son los lugares donde vale lo mismo.
+- Seguir las flechas | El valor de $\S f$ cambia. Qué tan rápido lo hace en cada punto es otra función, $\X D(\S f)$. | Si un punto se mueve siguiendo las flechas, el valor de la función cambia. Qué tan rápido cambia, en cada punto, es otra función. Así el campo convierte funciones en funciones.
+- Girar | El punto no sale de su círculo, y $\X D(\S f)=0$. | Con el campo que gira, el punto se queda siempre en el mismo círculo. El valor no cambia, y la derivada de esta función es cero.
++ Encuentra un campo y una función con $D(f)=0$. | El que gira, con $x^2+y^2$.
+@def II.4.6 | Sitio anillado | Un **sitio anillado** $(\C,J,\Oc)$ es un sitio con una gavilla de anillos $\Oc$: un funtor $\Oc$ de $\C\op$ a la categoría de los anillos que, al olvidar la estructura, es una $J$-gavilla de conjuntos. Es **conmutativo** si lo es cada anillo $\Oc(X)$.
+@/
+Por la [[II.4.5]], toda subcategoría plena y pequeña de una categoría geométrica, cerrada bajo abiertos, es un sitio anillado conmutativo con $X\mapsto\Oc_X(X)$. Es el caso de las variedades diferenciables, de las analíticas y de los esquemas.
+@def II.4.7 | Gavillas de grupos abelianos y de módulos | Sea $(\C,J,\Oc)$ un sitio anillado.
+- (i) | Una **gavilla de grupos abelianos** en $(\C,J)$ es un funtor $\mathcal M\colon\C\op\to\Ab$ que, al olvidar la suma, es una gavilla de conjuntos. Sus morfismos son las transformaciones naturales. Forman la categoría $\Ab_{\C,J}$.
+- (ii) | Un **módulo** sobre $\Oc$, o un $\Oc$-módulo, es una gavilla de grupos abelianos $\mathcal M$ con una estructura de $\Oc(X)$-módulo en cada $\mathcal M(X)$, compatible con las restricciones: $h^*(am)=h^*(a)\,h^*(m)$. Un morfismo de $\Oc$-módulos es un morfismo de gavillas de grupos abelianos que en cada objeto $X$ es $\Oc(X)$-lineal. Forman la categoría $\Mod_{\Oc}$.
+@/
+@obs p166 | Submódulos, cocientes y morfismos | Sea $\mathcal M$ un $\Oc$-módulo.
+- (i) | Un **submódulo** $\mathcal N$ de $\mathcal M$ es un submódulo $\mathcal N(X)\subseteq\mathcal M(X)$ en cada objeto, estable por restricción y local: si las restricciones de $m\in\mathcal M(X)$ a una cubierta están en $\mathcal N$, entonces $m\in\mathcal N(X)$. Los submódulos de $\Oc$, si es conmutativa, se llaman **ideales**.
+- (ii) | Un **cociente** de $\mathcal M$ es un epi $\mathcal M\to\mathcal Q$. Las funciones $\mathcal M(X)\to\mathcal Q(X)$ no tienen por qué ser suprayectivas, solo lo son localmente.
+- (iii) | Para dos $\Oc$-módulos $\mathcal M$ y $\mathcal N$, la regla que a $X$ le asocia los morfismos entre sus restricciones a $\C/X$ es una gavilla de grupos abelianos, $\HOM_{\Oc}(\mathcal M,\mathcal N)$, porque los morfismos de gavillas se pegan. Si $\Oc$ es conmutativa, es un $\Oc$-módulo. $\HOM_{\Oc}(\mathcal M,\mathcal M)$ tiene además una composición, y es una gavilla de anillos.
+@/
+@def II.4.8 | Derivaciones y operadores diferenciales | Sea $X\to S$ un morfismo de espacios anillados conmutativos y $\mathcal M$ un $\Oc_X$-módulo.
+- (i) | $\Der_{X/S}(\mathcal M)$ es el $\Oc_X$-módulo que a un abierto $U$ le asocia las **derivaciones** de $U$ sobre $S$ con valores en $\mathcal M$. Son los morfismos de gavillas $D\colon\Oc_U\to\mathcal M|_U$ que respetan la suma, cumplen $D(fg)=f\,D(g)+g\,D(f)$ y son cero en las funciones que vienen de $S$.
+- (ii) | La gavilla $\mathcal D_{X/S}$ de los **operadores diferenciales** es el submódulo más chico de $\HOM_{\ZZ}(\Oc_X,\Oc_X)$ que contiene a $\Oc_X$ y a $\Der_{X/S}(\Oc_X)$ y es cerrado bajo la composición. Es una gavilla de anillos que casi nunca son conmutativos.
+@/
+@def II.4.9 | Localmente isomorfo y localmente libre | Sea $(\C,J,\Oc)$ un sitio anillado.
+- (i) | Dos $\Oc$-módulos $\mathcal M$ y $\mathcal N$ son **localmente isomorfos** si cada objeto $X$ tiene una criba cubriente $S$ tal que las restricciones de $\mathcal M$ y de $\mathcal N$ a $S$, vista como subcategoría plena de $\C/X$, son isomorfas.
+- (ii) | Un $\Oc$-módulo es **localmente libre** de rango $n$ si es localmente isomorfo a $\Oc^n$.
+@/
+@prop II.4.10 | El módulo tangente es localmente libre |
+- (i) | Sea $p\colon X\to S$ un morfismo sumersivo de variedades de clase $C^\infty$, o analíticas, de dimensión relativa $n$. El $\Oc_X$-módulo $\Der_{X/S}(\Oc_X)$, que se llama el **módulo tangente** de $X$ sobre $S$, es localmente libre de rango $n$.
+- (ii) | Sea $p\colon X\to S$ un morfismo liso de esquemas, de dimensión relativa $n$. Para todo $\Oc_X$-módulo $\mathcal M$, $\Der_{X/S}(\mathcal M)$ es localmente isomorfo a $\mathcal M^n$. En particular, el módulo tangente $\Der_{X/S}(\Oc_X)$ es localmente libre de rango $n$.
+@/
+> Demostración
++ En las variedades: el morfismo.
+Cerca de cada punto, $p$ es la proyección $W\times V\to V$, con $W$ un abierto de $\RR^n$ o de $\CC^n$, con coordenadas $z_1,\ldots,z_n$, y $V$ un abierto con coordenadas $y_1,\ldots,y_m$. El morfismo $\Der_{X/S}(\Oc_X)\to\Oc_X^n$, $D\mapsto(D(z_1),\ldots,D(z_n))$, es suprayectivo, porque a $(\varphi_1,\ldots,\varphi_n)$ le toca la derivación $f\mapsto\sum_i\varphi_i\,\tfrac{\partial f}{\partial z_i}$.
++ En las variedades: es inyectivo.
+Sea $D$ con $D(z_i)=0$ para toda $i$. También $D(y_j)=0$, porque $y_j$ viene de $S$. Sea $f$ una función en un abierto convexo $U$ y $x_0\in U$. Al integrar la derivada de $t\mapsto f(x_0+t(x-x_0))$ se obtiene
+= f(x)=f(x_0)+\sum_i(z_i-z_i(x_0))\,g_i(x)+\sum_j(y_j-y_j(x_0))\,h_j(x)
+con $g_i$ y $h_j$ de clase $C^\infty$, o analíticas. Al aplicar $D$ y evaluar en $x_0$ todo se anula, así que $D(f)(x_0)=0$.
++ En los esquemas.
+Se puede suponer que $X=\Spec B$, $S=\Spec A$ y que $df_1,\ldots,df_n$ es una base de $\Omega_{B/A}$. Para cada $g\in B$, $\Omega_{B[1/g]/A}=\Omega_{B/A}[\tfrac1g]$ es libre con la misma base, por la [[cambiar-diferenciales]]. Entonces una derivación $B[\tfrac1g]\to\mathcal M(D(g))$ es lo mismo que $n$ elementos de $\mathcal M(D(g))$, los valores en $f_1,\ldots,f_n$. Es compatible con las restricciones, y $D\mapsto(D(f_1),\ldots,D(f_n))$ es un isomorfismo $\Der_{X/S}(\mathcal M)\cong\mathcal M^n$.
+>/
+Si $S$ es un punto se dice simplemente el módulo tangente de $X$, y su rango es la dimensión. En las variedades de clase $C^k$ con $k$ finita la demostración no funciona, porque al derivar se pierde una clase: $\tfrac{\partial f}{\partial z_i}$ solo es de clase $C^{k-1}$.
+?? ¿Localmente libre quiere decir que hay $n$ campos independientes en todo $X$? | No. En la esfera $S^2$ el módulo tangente es localmente libre de rango 2, pero todo campo de vectores continuo se anula en algún punto. Es el teorema de la bola peluda. // Lo que no se puede hacer en todo $X$ de una vez es, otra vez, un dato de pegado que no se deshace. En el toro sí hay dos campos independientes en todos lados.
+? ¿Cuánto vale $D(x^2y)$ para $D=x\,\tfrac{\partial}{\partial x}+y\,\tfrac{\partial}{\partial y}$? | $2xy+x^2$ | $3x^2y$ | $x^2y$ | 1 | $x\cdot2xy+y\cdot x^2=3x^2y$. Este campo multiplica a cada polinomio homogéneo por su grado. | Deriva con respecto a cada variable y suma.
+
+## coherentes | Módulos cuasicoherentes y coherentes | Coherentes | II.4 | Un módulo sobre el anillo es una gavilla sobre el espectro.
+En la lección [3.3](#estructural) cada $A$-módulo $M$ dio una gavilla $\widetilde M$ en $\Spec A$. Falta ver cuáles gavillas de módulos se obtienen así.
+% columnas | Un módulo repartido en los primos | Encima de cada primo, la parte de $\X M$ que le toca. Lo tachado no está en el abierto $D(n)$. | ¿Qué ve de $M$ cada abierto?
+- Un módulo | $\X M=\ZZ/60$ se reparte en tres primos. | Este módulo tiene sesenta elementos. Se reparte en los primos. Cuatro le tocan al dos, tres al tres y cinco al cinco. En los demás no hay nada.
+- Quitar el 2 | En $D(2)$ ya se puede dividir entre 2, y esa parte se vuelve cero. | En el abierto que no tiene al dos ya se puede dividir entre dos. La parte del dos desaparece, y quedan quince elementos.
+- Quitar también el 3 | En $D(6)$ solo queda $\ZZ/5$. | Si también se quita el tres, solo queda la parte del cinco.
+- Un primo donde no hay nada | $D(7)$ ve el módulo completo. | Quitar un primo donde no hay nada no cambia el módulo. Este abierto lo ve completo.
++ Encuentra un abierto en el que de $\ZZ/60$ solo quede $\ZZ/4$. | $D(15)$.
+@def II.4.11 | Módulos finitos y coherentes | Sea $(\C,J,\Oc)$ un sitio anillado y $\mathcal M$ un $\Oc$-módulo. Las secciones $m_1,\ldots,m_n\in\mathcal M(U)$ **generan** a $\mathcal M$ sobre $U$ si el morfismo $\Oc_U^n\to\mathcal M|_U$ que dan, entre módulos en $\C/U$, es un epi.
+- (i) | $\mathcal M$ es **finito** si cada objeto $X$ tiene una criba cubriente formada por flechas $U\to X$ sobre las que $\mathcal M$ está generado por una cantidad finita de secciones.
+- (ii) | $\mathcal M$ es **coherente** si es finito y, para cada objeto $X$ y cada epi $\Oc_X^n\to\mathcal M|_X$, el núcleo es finito.
+@/
+Otros textos piden (ii) para todo morfismo $\Oc_X^n\to\mathcal M|_X$, aunque no sea un epi. Si los anillos son noetherianos es lo mismo.
+@teo II.4.12 | Los módulos coherentes de un esquema afín | Sea $(X,\Oc)=\Spec A$ el esquema afín de un anillo conmutativo $A$.
+- (i) | Para cada $A$-módulo $M$ hay un $\Oc$-módulo $\widetilde M$, único salvo un isomorfismo único, con $\widetilde M(D(f))=M[\tfrac1f]=A[\tfrac1f]\otimes_AM$ para todo $f\in A$.
+- (ii) | El funtor $M\mapsto\widetilde M$ es adjunto izquierdo del funtor $\mathcal M\mapsto\mathcal M(X)$ de las secciones globales. Es pleno y fiel, y conserva todos los colímites y los límites finitos.
+- (iii) | Un $\Oc$-módulo es coherente si y solo si es isomorfo a $\widetilde M$ para un $A$-módulo $M$ de presentación finita.
+@/
+> Demostración
++ La primera.
+Es la [[I.4.8]]. La existencia viene del [[pegar-modulo]], y la unicidad, de que los $D(f)$ son una base.
++ El adjunto.
+Un morfismo $\widetilde M\to\mathcal M$ da un homomorfismo $M\to\mathcal M(X)$ en las secciones globales. Al revés, un homomorfismo $M\to\mathcal M(X)$ da $M[\tfrac1f]\to\mathcal M(X)[\tfrac1f]\to\mathcal M(D(f))$ para cada $f$, compatibles con las restricciones, y son los únicos que extienden al primero. La unidad es $M\cong\widetilde M(X)$, un iso, y por el [[I.8.2]] el funtor es pleno y fiel. Conserva los colímites porque es adjunto izquierdo. Conserva los límites finitos porque $A[\tfrac1f]$ es plana.
++ Si $M$ es de presentación finita, $\widetilde M$ es coherente.
+Es finito. Sea $\Oc^m\to\widetilde M$ un epi sobre un $D(f)$. Es $\widetilde p$ para un homomorfismo $p\colon A[\tfrac1f]^m\to M[\tfrac1f]$, y el conúcleo de $p$ da la gavilla cero, así que $p$ es suprayectivo. Por el [[II.4.13]] su núcleo $N$ es finitamente generado, y el núcleo del epi es $\widetilde N$.
++ Si $\mathcal M$ es coherente, es $\widetilde M$.
+Hay una cubierta finita por abiertos $D(f_i)$ en los que $\mathcal M$ es el conúcleo de un morfismo $\Oc^{n_i}\to\Oc^{m_i}$. Entonces ahí es $\widetilde{M_i}$, con $M_i$ el conúcleo correspondiente. Sea $M=\mathcal M(X)$, que es el igualador de $\prod_iM_i\rightrightarrows\prod_{i,j}M_i[\tfrac1{f_j}]$. Como $A[\tfrac1{f_k}]$ es plana, $M[\tfrac1{f_k}]$ es el igualador de lo mismo sobre $D(f_k)$, que es $M_k$. Por lo tanto $\widetilde M\to\mathcal M$ es un iso.
++ Y $M$ es de presentación finita.
+Una cantidad finita de elementos de $M$ genera a todos los $M_i$. Dan un homomorfismo $A^m\to M$ que es suprayectivo en cada $D(f_i)$, y por lo tanto lo es. Sea $K$ su núcleo. Cada $K[\tfrac1{f_i}]$ es finitamente generado por el [[II.4.13]], y por el mismo argumento $K$ también.
+>/
+@lema II.4.13 | El núcleo de una presentación | Sea $A$ un anillo conmutativo y $M$ un $A$-módulo de presentación finita. El núcleo de todo homomorfismo suprayectivo $p\colon A^m\to M$ es finitamente generado.
+@/
+> Demostración
+Sea $q\colon A^n\to M$ suprayectivo con núcleo $L$ finitamente generado. Como $A^m$ y $A^n$ son libres, hay homomorfismos $p'\colon A^m\to A^n$ y $q'\colon A^n\to A^m$ con $q\circ p'=p$ y $p\circ q'=q$. Si $p(x)=0$, entonces $q(p'(x))=0$, y
+= x=\big(x-q'(p'(x))\big)+q'(p'(x)),\qquad p'(x)\in L
+Por lo tanto el núcleo de $p$ está generado por los elementos $e_i-q'(p'(e_i))$, con $e_i$ en la base de $A^m$, y por las imágenes con $q'$ de los generadores de $L$. Todos están en el núcleo.
+>/
+@cor II.4.14 | Los módulos coherentes de un esquema | Sea $(X,\Oc)$ un esquema. Un $\Oc$-módulo $\mathcal M$ es coherente si y solo si en cada abierto afín $\Spec A$ de $X$ es $\widetilde M$, con $M$ un $A$-módulo de presentación finita. Basta verlo en los abiertos de una cubierta afín.
+@/
+> Demostración
+Las dos condiciones de la [[II.4.11]] se revisan localmente, así que $\mathcal M$ es coherente si y solo si lo es en cada abierto de una cubierta. En los abiertos afines se aplica el teorema.
+>/
+@def p176,cuasicoherente | Módulo cuasicoherente | Un $\Oc$-módulo en un esquema $X$ es **cuasicoherente** si en cada abierto afín $\Spec A$ es $\widetilde M$, para algún $A$-módulo $M$. Por la demostración del teorema, basta que lo sea en los abiertos de una cubierta afín.
+@/
+@prop II.4.15 | El módulo de las diferenciales de un morfismo | Sea $X\to S$ un morfismo de esquemas.
+- (i) | Hay un $\Oc_X$-módulo cuasicoherente $\Omega_{X/S}$, único salvo un isomorfismo único, con $\Omega_{X/S}(\Spec B)=\Omega_{B/A}$ para cada abierto afín $\Spec B$ de $X$ que cae en un abierto afín $\Spec A$ de $S$.
+- (ii) | Si $X\to S$ es localmente de presentación finita, $\Omega_{X/S}$ es coherente.
+@/
+> Demostración
+Los abiertos afines de $X$ que caen en uno de $S$ son una base, y eso da la unicidad. Para la existencia hacen falta dos cosas, y las dos están en la [[cambiar-diferenciales]]. Si $\Spec B$ cae en $D(f)\subseteq\Spec A$, $\Omega_{B/A}=\Omega_{B/A[1/f]}$, así que no importa cuál abierto de $S$ se escoja. Y $\Omega_{B[1/g]/A}=\Omega_{B/A}[\tfrac1g]$, así que los módulos se restringen bien. La parte (ii) es la [[II.3.10]] (ii), que da una presentación finita de $\Omega_{B/A}$.
+>/
+Por la propiedad universal, $\Der_{X/S}(\mathcal M)\cong\HOM_{\Oc_X}(\Omega_{X/S},\mathcal M)$. El módulo tangente es el dual del de las diferenciales.
+@teo -,modulo-fpqc | Los módulos se pegan en las cubiertas fielmente planas | Sea $A$ un anillo conmutativo y $M$ un $A$-módulo. La regla $\Spec B\mapsto M\otimes_AB$ es una gavilla en los esquemas afines sobre $\Spec A$, con la topología fpqc.
+@/
+> Demostración
++ Una sola flecha.
+Si $B\to C$ es fielmente plano, el [[II.3.20]] aplicado al $B$-módulo $M\otimes_AB$ dice que
+= M\otimes_AB\longrightarrow M\otimes_AC\rightrightarrows M\otimes_A(C\otimes_BC)
+es un igualador. Esa es la condición de gavilla para la cubierta $\Spec C\to\Spec B$.
++ Una familia finita.
+Si $B\to C_1,\dots,B\to C_n$ son planos y juntos cubren, se juntan en uno solo, $B\to C_1\times\dots\times C_n$, que es fielmente plano. Como $M\otimes_A(C_1\times\dots\times C_n)$ es el producto de los $M\otimes_AC_i$, se aplica el paso anterior. Toda familia fpqc de esquemas afines contiene, en la criba que genera, una de estas.
+>/
+Un haz vectorial es un módulo localmente libre, y la banda de Möbius es el más sencillo que no es trivial.
+?? ¿Qué módulo en $\Spec\ZZ$ no es de la forma $\widetilde M$? | Uno que vale cero en todos los abiertos menos en el total. Por ejemplo, $\mathcal M(\Spec\ZZ)=\ZZ/2$ y $\mathcal M(U)=0$ si $U$ no es todo. ¿Es una gavilla? No, porque $D(2)$ y $D(3)$ cubren a $\Spec\ZZ$, y las secciones se tendrían que pegar. // Un ejemplo de verdad: la extensión por cero de $\Oc$ desde el abierto $D(2)$. En $D(2)$ y en sus abiertos vale lo mismo que $\Oc$, y en los abiertos que tienen al 2, solo las secciones que son cero cerca de ahí. Sus secciones globales son cero, y si fuera $\widetilde M$ sería cero.
+? Sea $M=\ZZ/12$. ¿Cuántos elementos tiene $\widetilde M(D(10))$? | 12 | 3 | 4 | 1 | Al invertir 10 se invierte el 2, y la parte $\ZZ/4$ se vuelve cero. Queda $\ZZ/3$. | ¿Qué parte de $\ZZ/12$ sobrevive cuando 2 y 5 son invertibles?

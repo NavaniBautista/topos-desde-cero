@@ -138,7 +138,7 @@ La inversa de $\tfrac a{f^n}\otimes m\mapsto\tfrac{am}{f^n}$ manda $\tfrac m{f^n
 = \tfrac1{f^n}\otimes m=\tfrac1{f^{n+l+k}}\otimes f^{k+l}m=\tfrac1{f^{n+l+k}}\otimes f^{k+n}m'=\tfrac1{f^l}\otimes m'
 >/
 De la primera parte sale algo útil. Si $D(g)\subseteq D(f)$, entonces $f$ no se anula en ningún punto de $\Spec A[\tfrac1g]$ y es invertible en ese anillo. Hay entonces una única función de restricción $A[\tfrac1f]\to A[\tfrac1g]$ que respeta a $A$, y $A[\tfrac1f]$ depende solo del abierto $D(f)$ y no de $f$.
-@teo +I.4.6 | Los elementos de un módulo se pegan | Sea $M$ un $A$-módulo. Si $\Spec A=\bigcup_iD(f_i)$, este diagrama es un igualador.
+@teo +I.4.6,pegar-modulo | Los elementos de un módulo se pegan | Sea $M$ un $A$-módulo. Si $\Spec A=\bigcup_iD(f_i)$, este diagrama es un igualador.
 = M\longrightarrow\prod_iM[\tfrac1{f_i}]\rightrightarrows\prod_{i,j}M[\tfrac1{f_if_j}]
 En particular, con $M=A$, los elementos de $A$ son las familias de fracciones $s_i\in A[\tfrac1{f_i}]$ que coinciden de dos en dos.
 @/
