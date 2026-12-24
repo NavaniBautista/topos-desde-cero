@@ -18,7 +18,7 @@ export function mapa(resuelta){
   if(ya){nota.textContent=base;return}
   const primera=paradas.find(p=>p.classList.contains('en-ruta')&&!p.classList.contains('hecha'))||paradas.find(p=>p.classList.contains('en-ruta'));
   nota.textContent=r.texto+' ';
-  const a=document.createElement('a');a.href=primera.hash;a.textContent=`Ir a ${primera.getAttribute('aria-label')}`;nota.append(a);
+  const a=document.createElement('a');a.href=primera.getAttribute('href');a.textContent=`Ir a ${primera.getAttribute('aria-label')}`;nota.append(a);
  });
  // Una parcela gana su gavilla cuando todas sus lecciones están resueltas.
  return ()=>{

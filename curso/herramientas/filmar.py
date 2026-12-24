@@ -47,7 +47,7 @@ class Servidor(http.server.SimpleHTTPRequestHandler):
 
 def relato(nombre):
     """Los pasos de la figura, tal como los cuenta la página ya construida."""
-    h = (RAIZ/'docs/index.html').read_text(encoding='utf8')
+    h = next(t for t in (f.read_text(encoding='utf8') for f in (RAIZ/'docs').glob('[0-9]*.html')) if f'id="fig-{nombre}"' in t)
     fig = h[h.index(f'id="fig-{nombre}"'):]
     fig = fig[:fig.index('</figure>')]
     return re.findall(r'<li data-voz="[^"]*"[^>]*>\s*<strong>(.*?)</strong>\s*<span>(.*?)</span></li>', fig, re.S)

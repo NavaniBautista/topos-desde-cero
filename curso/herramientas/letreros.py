@@ -7,7 +7,7 @@
 
 Recorre cada paso de cada figura y mueve cada control por separado. Necesita Playwright con Chrome.
 """
-import asyncio, http.server, os, sys, threading
+import asyncio, http.server, os, sys, threading, re
 from functools import partial
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -80,17 +80,20 @@ async def main():
         navegador = await p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
         contexto = await navegador.new_context(viewport={'width': 390, 'height': 844} if telefono else {'width': 1280, 'height': 900}, reduced_motion='reduce')
         pagina = await contexto.new_page()
-        await pagina.goto(f'http://127.0.0.1:{sitio.server_port}/')
-        await pagina.evaluate('document.fonts.ready.then(() => 0)')
-        await pagina.evaluate('() => {' + MIRA + '}')
-        figuras = await pagina.evaluate("[...document.querySelectorAll('figure.escena')].map(f => [f.dataset.numero, f.dataset.lab])")
-        figuras = [x for x in figuras if not solo or x[1] in solo]
-        for numero, nombre in figuras:
-            for que, donde in (await pagina.evaluate('n => recorre(n)', nombre)).items():
-                total += 1
-                print(f'{numero} {nombre}: {que} ({", ".join(donde[:5])}{" y más" if len(donde) > 5 else ""})')
+        vistas = 0
+        for archivo in sorted(DOCS.glob('[0-9]*.html'), key=lambda f: int(f.name.split('-')[0])):
+            figuras = [x for x in re.findall(r'<figure class="escena" data-lab="(\w+)" data-numero="([^"]+)"', archivo.read_text(encoding='utf8')) if not solo or x[0] in solo]
+            if not figuras: continue
+            await pagina.goto(f'http://127.0.0.1:{sitio.server_port}/{archivo.name}')
+            await pagina.evaluate('document.fonts.ready.then(() => 0)')
+            await pagina.evaluate('() => {' + MIRA + '}')
+            for nombre, numero in figuras:
+                vistas += 1
+                for que, donde in (await pagina.evaluate('n => recorre(n)', nombre)).items():
+                    total += 1
+                    print(f'{numero} {nombre}: {que} ({", ".join(donde[:5])}{" y más" if len(donde) > 5 else ""})')
         await navegador.close()
-    print(f'{len(figuras)} figuras, {total} letreros por mover.')
+    print(f'{vistas} figuras, {total} letreros por mover.')
     return 1 if total else 0
 
 

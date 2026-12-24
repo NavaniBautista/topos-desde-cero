@@ -1,0 +1,43 @@
+// Las secciones del libro: número, título y página donde empieza.
+I.1	Grupos y monoides	15
+I.2	La expresión de los grupos: sus acciones	19
+I.3	Espacios topológicos	22
+I.4	La expresión de los espacios: las gavillas	26
+I.5	Categorías y funtores	35
+I.6	Isomorfismos, monomorfismos y epimorfismos	51
+I.7	Funtores fieles, funtores plenos y equivalencias	56
+I.8	Funtores adjuntos	69
+I.9	Límites y colímites	75
+I.10	Categorías relativas	100
+II.1	Cribas	117
+II.2	Topologías de Grothendieck y sitios	119
+II.3	Sitios geométricos	125
+II.4	Gavillas en un sitio	158
+II.5	Gavillificación y funtores canónicos	177
+III.1	La noción de topos	199
+III.2	Completitud y cocompletitud	204
+III.3	Cocientes y relaciones de equivalencia	217
+III.4	Compatibilidad entre límites y colímites	225
+III.5	Exponenciales	231
+III.6	Clasificación de los subobjetos	243
+III.7	Familias separantes y criterios de representabilidad	253
+III.8	Caracterización de los topos por sus propiedades	267
+III.9	Representabilidad en una categoría	278
+III.10	Enriquecimientos geométricos	291
+IV.1	Morfismos de topos	301
+IV.2	Morfismos de topos y estructuras algebraicas	318
+IV.3	La equivalencia de Diaconescu	325
+IV.4	Morfismos de sitios	347
+IV.5	Comorfismos de sitios	366
+IV.6	Dualidad entre morfismos y comorfismos de sitios	378
+IV.7	Subtopos	395
+IV.8	Localización de los topos	423
+V.1	Lenguajes y sus interpretaciones	455
+V.2	Fórmulas, axiomas y sus interpretaciones	464
+V.3	La lógica de primer orden y su interpretación	482
+V.4	Tipos de teorías y categorías de modelos	502
+V.5	Demostrabilidad	519
+V.6	Categorías sintácticas	533
+V.7	Topos clasificantes	570
+V.8	Lógica geométrica y topologías de Grothendieck	583
+V.9	Teorías de tipo pregavilla	591

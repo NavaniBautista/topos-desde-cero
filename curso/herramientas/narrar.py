@@ -37,8 +37,9 @@ def modelo(nombre, grupo):
 
 # ---------- Lo que se dice y cómo se pronuncia ----------
 def guion():
-    """Los pasos de la página, en orden: [(figura-paso, texto)]."""
-    s = (DOCS / 'index.html').read_text(encoding='utf8'); v = []
+    """Los pasos de todas las páginas, en orden: [(figura-paso, texto)]."""
+    paginas = sorted(DOCS.glob('[0-9]*.html'), key=lambda f: int(f.name.split('-')[0])); v = []
+    s = ''.join(f.read_text(encoding='utf8') for f in paginas)
     for m in re.finditer(r'<figure class="escena" data-lab="(\w+)"(.*?)</figure>', s, re.S):
         v += [(f'{m[1]}-{i}', html.unescape(t)) for i, t in enumerate(re.findall(r'<li data-voz="([^"]*)"', m[2]), 1)]
     return v
