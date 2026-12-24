@@ -37,8 +37,8 @@ async def abre(nav, url, **k):
     await p.add_init_script('window.__voz=[];{const A=Audio;window.Audio=function(...x){const a=new A(...x);__voz.push(a);return a}}')
     p.on('pageerror', lambda e: fallas.append(f'error en la página: {e}'))
     p.on('console', lambda m: fallas.append(f'consola: {m.text}') if m.type == 'error' else None)
-    # Una grabación que se deja a medias, porque se pasó a otro paso, no es una falla.
-    p.on('requestfailed', lambda r: r.url.endswith('.mp3') and 'ABORTED' in (r.failure or '') or fallas.append(f'no cargó {r.url}'))
+    # Lo que el navegador deja a medias, porque se pasó a otro paso o se cerró la página, no es una falla.
+    p.on('requestfailed', lambda r: 'ABORTED' in (r.failure or '') or fallas.append(f'no cargó {r.url}: {r.failure}'))
     p.on('response', lambda r: fallas.append(f'{r.status} en {r.url}') if r.status >= 400 else None)
     await p.goto(url); await p.wait_for_function('document.querySelector("#cuenta").textContent'); return p
 

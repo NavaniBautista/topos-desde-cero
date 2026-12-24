@@ -178,3 +178,5 @@ soplar();
 tema();navegacion();ejercicios();avance();
 const llegada=location.hash;lleva();pide();
 document.fonts.ready.then(()=>{pide();if(llegada&&location.hash===llegada&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')lleva()});
+// Con la página ya abierta llegan las letras de los símbolos que salen más abajo. Así ninguna fórmula aparece a medias al bajar.
+addEventListener('load',()=>setTimeout(()=>{for(const f of ['1em KaTeX_Size1','1em KaTeX_Size2','1em KaTeX_Size3','1em KaTeX_Caligraphic','italic 1em KaTeX_Main'])document.fonts.load(f).catch(()=>{})},1200));
