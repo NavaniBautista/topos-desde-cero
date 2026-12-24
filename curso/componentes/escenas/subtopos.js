@@ -25,7 +25,7 @@ export const subGraf=escena({
  dibuja({j,m,t,s}){
   const J=cual(j),M=m.map(red),n=M.reduce((a,b)=>a+b,0),es=[true,M.every(x=>x===1),false,false][J];let c='';
   c+=op(t,mat(40,40,'F',{t:26})+rect(20,54,270,146,C.niebla,'none',0,18))+dosV([[95,127],[215,127]],m,k=>TM[k],t);
-  c+=op(t,mat(66,264,'1',{t:18})+mat(66,316,'2',{t:18})+texto(145,228,'cuántas flechas de cada una a cada una',C.grafito,14.5)+veces(4,k=>rect(92+(k%2)*56,236+(k>>1)*52,50,46,C.caja,C[TM[k]],2,9)+fuerte(117+(k%2)*56,266+(k>>1)*52,M[k],C[TM[k]+'t'],20)).join(''));
+  c+=op(t,mat(66,264,'1',{t:18})+mat(66,316,'2',{t:18})+texto(145,228,'flechas de uno a otro',C.grafito,14.5)+veces(4,k=>rect(92+(k%2)*56,236+(k>>1)*52,50,46,C.caja,C[TM[k]],2,9)+fuerte(117+(k%2)*56,266+(k>>1)*52,M[k],C[TM[k]+'t'],20)).join(''));
   c+=op(s,va([308,127],[366,127],{T:'P',ra:0,rb:0,g:4})+mat(336,108,'j^*',{t:22,color:C.Pt})+rect(384,54,278,146,C.Ps,'none',0,18)+mat(404,40,'j^*F',{t:26,color:C.Pt,ancla:'start'}));
   if(J===0)c+=dosV([[463,127],[583,127]],m,k=>TM[k],s);
   else if(J===1)c+=dosV([[463,127],[583,127]],[1,1,1,1],()=>'P',s);

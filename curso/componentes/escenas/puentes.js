@@ -41,9 +41,9 @@ export const sombra=escena({
  inicio:{u:1,w:6,h:[0,1],t:0,s:0,k:0},libre:{t:1,s:1,k:1},ajuste:{u:0,w:3,h:[1,0],t:1,s:1,k:1},
  pasos:[{ms:1700,a:{t:1}},{ms:1900,a:{s:1}},{ms:1900,a:{k:1}},{ms:1900,a:{w:3}}],
  dibuja({u,w,h,t,s,k}){
-  const H=h[1],yA=86,yB=mezcla(86,176,H),Y=296,U=[SX(u),SX(u)+LS],W=[SX(w),SX(w)+LS],com=[Math.max(U[0],W[0]),Math.min(U[1],W[1])],hay=com[1]>com[0]+1,mw=(W[0]+W[1])/2,lw=mw+(Math.min(Math.abs(mw-U[0]),Math.abs(mw-U[1]))<18?26:0);let c='';
+  const H=h[1],yA=86,yB=mezcla(86,176,H),Y=296,U=[SX(u),SX(u)+LS],W=[SX(w),SX(w)+LS],com=[Math.max(U[0],W[0]),Math.min(U[1],W[1])],hay=com[1]>com[0]+1,mw=(W[0]+W[1])/2,cerca=U.find(x=>Math.abs(mw-x)<24),lw=cerca===undefined?mw:cerca+24;let c='';
   c+=op(t,linea([[40,86],[600,86]],C.linea,3)+linea([[40,176],[600,176]],C.linea,3)+linea([[40,Y],[600,Y]],C.suave,3)+mat(626,140,'X',{t:24})+mat(626,Y+8,'Y',{t:24})+va([626,164],[626,Y-20],{T:'Z',ra:0,rb:0,g:3,n:'f',t:21}));
-  c+=op(t,linea([[U[0],yA-(H<.5&&hay?6:0)],[U[1],yA-(H<.5&&hay?6:0)]],C.X,11)+mat((U[0]+U[1])/2,yA-22,'U',{t:23,color:C.Xt})+linea([[W[0],yB+(H<.5&&hay?6:0)],[W[1],yB+(H<.5&&hay?6:0)]],C.Y,11)+mat(H<.5?lw:W[1]+20,yB+(H<.5?36:7),'W',{t:23,color:C.Yt}));
+  c+=op(t,linea([[U[0],yA-(H<.5&&hay?6:0)],[U[1],yA-(H<.5&&hay?6:0)]],C.X,11)+mat((U[0]+U[1])/2,yA-22,'U',{t:23,color:C.Xt})+linea([[W[0],yB+(H<.5&&hay?6:0)],[W[1],yB+(H<.5&&hay?6:0)]],C.Y,11)+mat(lw,yB+(H<.5?36:-20),'W',{t:23,color:C.Yt}));
   c+=op(s,[[U,yA,'X',-7],[W,yB,'Y',7]].map(([q,y,T,d])=>q.map(x=>linea([[x,y+8],[x,Y+d]],C[T],1.3,'none','stroke-dasharray="3 5"')).join('')+linea([[q[0],Y+d],[q[1],Y+d]],C[T],9)).join('')+(hay?rect(com[0],Y-17,com[1]-com[0],34,'none',C.R,3,8)+texto((com[0]+com[1])/2,Y+40,'las sombras se enciman',C.Rt,15.5,'middle','font-weight="650"'):texto(320,Y+40,'las sombras no se tocan',C.grafito,15.5)));
   // Una cubierta de la sombra de U, y cómo sube.
   const m=(U[0]+U[1])/2,P=[[U[0],m+16],[m-16,U[1]]];
@@ -73,6 +73,6 @@ export const escalonada=escena({
   c+=op(p,(tot?si:no)(64,378,11)+texto(84,383,tot?'cada renglón tiene una casilla: ρ es plano':'hay renglones sin casillas: ρ no es plano',tot?C.St:C.grafito,15.5,'start','font-weight="600"'));
   return [lamina('',c,{w:640,h:392,desc:'Una función creciente entre dos órdenes y las parejas que quedan debajo de ella'})];
  },
- lee({r}){const n=r.reduce((a,x)=>a+red(x)+1,0);return `La categoría coma tiene ${plural(n,'objeto','objetos')}, las casillas moradas. Los puntos verdes son los de la forma (ρ(${v('c')}), ${v('c')}).`},
+ lee({r}){const n=r.reduce((a,x)=>a+red(x)+1,0);return `La categoría coma tiene ${plural(n,'objeto','objetos')}, las casillas moradas. Los puntos verdes son los de la forma (${v('c')}, ρ(${v('c')})).`},
  meta:({r})=>red(r[5])===5&&r.slice(0,5).every(x=>red(x)===0)
 });

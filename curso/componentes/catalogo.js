@@ -15,6 +15,7 @@ import {examen,dividir,funtores,orbitaPar} from './escenas/giraud.js';
 import {vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar} from './escenas/morfismos.js';
 import {jalaAbierto,sombra,escalonada} from './escenas/puentes.js';
 import {subGraf,abreCierra,sobreG} from './escenas/subtopos.js';
+import {idioma,escoge,cuantos,viaja,deduce,formulasPQ} from './escenas/logica.js';
 
 const completas={
  cuadrado,collares,equivariante,
@@ -31,7 +32,9 @@ const completas={
  examen,dividir,funtores,orbitaPar,
  vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar,
  jalaAbierto,sombra,escalonada,
- subGraf,cierra,abreCierra,sobreG
+ subGraf,cierra,abreCierra,sobreG,
+ idioma,escoge,cuantos,viaja,
+ deduce,formulasPQ
 };
 // Cada figura muestra solo la parte del lienzo que usa.
 const recorta=(e,v)=>v?{...e,vista:v,dibuja:S=>e.dibuja(S).map(s=>s.replace(/viewBox="[^"]*"/,`viewBox="${v.join(' ')}"`))}:e;

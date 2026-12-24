@@ -1,0 +1,148 @@
+# cap-sitios | 17 | De un sitio a otro | Entre sitios | R | Los morfismos de topos se fabrican con funtores entre sitios. Hay dos maneras: un funtor que manda cubiertas en cubiertas y uno que las levanta. Al final las dos resultan ser la misma.
+~ Un topos es difícil de tocar. Un sitio, en cambio, puede ser una lista de abiertos. Este capítulo dice qué hay que revisar en un funtor entre dos sitios para que dé un morfismo entre sus topos.
+
+## morfismos-sitios | Mandar cubiertas en cubiertas | Morfismos de sitios | IV.4
+Una función continua $f\colon X\to Y$ da un funtor entre los abiertos, que va al revés: $V\mapsto f^{-1}(V)$. Veamos qué tiene de especial.
+% jalaAbierto | La imagen inversa de un abierto | $V$ es un pedazo del eje vertical. Muévelo y cambia su ancho. | ¿Qué respeta la imagen inversa?
+- Una función y un abierto | $V$ está en la recta de los valores. | Esta curva es la gráfica de una función. En el eje de los valores hay un abierto.
+- Su imagen inversa | Son los $x$ con $f(x)\in V$. Aquí salen 4 pedazos. | Su imagen inversa son los lugares donde la función cae en ese abierto. Aquí sale en cuatro pedazos.
+- Una cubierta va a una cubierta | Si $V=V_1\cup V_2$, también $f^{-1}(V)=f^{-1}(V_1)\cup f^{-1}(V_2)$. | Si dos abiertos cubren al primero, sus imágenes inversas cubren a la suya. Y lo que está en los dos a la vez también se respeta.
+- Más abajo | Cambia el número de pedazos, y lo demás sigue igual. | Si lo movemos cambia el número de pedazos, pero esas dos cosas se siguen cumpliendo.
++ Mueve $V$ hasta que su imagen inversa tenga exactamente 2 pedazos. | Cerca del valor más alto o del más bajo.
+@ Morfismo de sitios. | Un funtor $\rho\colon\C\to\D$ es un **morfismo de sitios** $(\C,J)\to(\D,K)$ si
+- respeta cubiertas | manda familias $J$-cubrientes en familias $K$-cubrientes,
+- es plano hacia las gavillas | el funtor $\ell\circ\rho\colon\C\to\gav{\D}{K}$ es plano.
+@/
+La segunda condición se puede revisar en $\D$, sin pasar al topos. Dice lo mismo que las condiciones (B) de la lección [16.1](#planos-funtores), porque los $\ell(Y)$ generan el topos y una flecha $\ell(Y)\to\ell(Z)$ es una sección de $j^*y(Z)$, que localmente viene de $\D$. Aquí «localmente» quiere decir «en una familia $K$-cubriente».
+* **(C1)** Todo $Y$ de $\D$ tiene una familia cubriente $Y_i\to Y$ con flechas $Y_i\to\rho(X_i)$.
+* **(C2)** Si $Y$ tiene flechas a $\rho(X)$ y a $\rho(X')$, localmente las dos pasan por un $\rho(W)$, con $W\to X$ y $W\to X'$.
+* **(C3)** Si $\rho(a)d=\rho(b)d$, localmente $d$ pasa por un $\rho(c)$ con $ac=bc$.
+Si $\C$ tiene límites finitos y $\rho$ los conserva, se cumplen las tres.
+@ Teorema. | Un morfismo de sitios $\rho\colon(\C,J)\to(\D,K)$ da un único morfismo de topos $f\colon\gav{\D}{K}\to\gav{\C}{J}$ con $f^*\circ\ell\cong\ell\circ\rho$. Además
+= f_*G=G\circ\rho\qquad\text{y}\qquad f^*F=j^*\Bigl(Y\mapsto\Colim_{Y\to\rho(X)}F(X)\Bigr)
+@/
+> Demostración
++ Existe y es único.
+Una familia $(Y_i\to Y)$ es $K$-cubriente si y solo si $(\ell(Y_i)\to\ell(Y))$ es epimorfa (lección [9.3](#canonico)). Entonces $\ell\circ\rho$ es plano y respeta cubiertas, y se aplica el teorema de Diaconescu.
++ La imagen directa.
+Por Yoneda,
+= f_*G(X)=\Hom(\ell(X),f_*G)=\Hom(f^*\ell(X),G)=\Hom(\ell(\rho(X)),G)=G(\rho(X))
++ La imagen inversa.
+$F$ es el colímite de los $\ell(X)$ sobre $\el F$. Entonces $f^*F$ es el colímite de los $\ell(\rho(X))$, que es la gavilla asociada al colímite de las pregavillas $y(\rho(X))$. Ese colímite es la extensión de Kan izquierda de $F$, y en $Y$ vale lo que dice la fórmula.
+>/
+Nota que el morfismo de topos va en sentido contrario a $\rho$, igual que con las funciones continuas.
+| El morfismo de sitios | El morfismo de topos |
+| $f^{-1}\colon\Oc(Y)\to\Oc(X)$, con $f$ continua | el de $f\colon X\to Y$ |
+| $\Oc\to\Oc'$ entre marcos, si conserva uniones e intersecciones finitas | un morfismo entre dos locales |
+| $U\mapsto U\times_YX$, de lo étale sobre $Y$ a lo étale sobre $X$ | el de $X\to Y$ entre los topos étales |
+| la identidad de $(\C,K)$ a $(\C,J)$, si $K\subseteq J$ | $\gav{\C}{J}\to\gav{\C}{K}$, ver una $J$-gavilla como $K$-gavilla |
+@ Proposición. | Todo morfismo de topos $f\colon\E'\to\E$ viene de un morfismo de sitios.
+@/
+> Demostración
++ Escoger los sitios.
+Sea $\C\subseteq\E$ una subcategoría plena y pequeña, separante y cerrada por límites finitos. Sea $\D\subseteq\E'$ otra igual que además contenga a todos los $f^*X$, con $X$ en $\C$. Sean $J$ y $K$ las topologías en las que cubren las familias epimorfas. Entonces $\E\simeq\gav{\C}{J}$ y $\E'\simeq\gav{\D}{K}$ (lección [13.2](#giraud)).
++ El funtor.
+$f^*\colon\C\to\D$ conserva límites finitos y familias epimorfas. Es un morfismo de sitios, y el morfismo de topos que da coincide con $f$ en los objetos de $\C$.
+>/
+?? ¿De dónde sale la condición (C1) con las funciones continuas? | De que $f^{-1}(Y)=X$. Sin ella, el funtor constante $V\mapsto\emptyset$ sería un morfismo de sitios. Manda cubiertas en cubiertas y conserva intersecciones de dos. // Pero nada con puntos llega a $\emptyset$, así que los abiertos de $X$ que no son vacíos no se pueden cubrir.
+? $f\colon X\to Y$ es una función que quizá no es continua, y $\rho(V)$ es el interior de $f^{-1}(V)$. ¿Qué le puede faltar a $\rho$ para ser un morfismo de sitios? | mandar cubiertas en cubiertas | conservar intersecciones finitas | mandar el total en el total | 0 | El interior de una intersección finita es la intersección de los interiores. Pero si $f$ brinca en un punto, ese punto puede quedar fuera de todos los interiores. | ¿Qué le pasa a un punto donde $f$ brinca?
+
+## comorfismos | Levantar cubiertas | Comorfismos de sitios | IV.5
+Hay funtores que no conservan intersecciones y aun así dan un morfismo de topos. Un ejemplo es la sombra que hacen dos hojas transparentes sobre la mesa.
+% sombra | Dos hojas y su sombra | $U$ y $W$ son pedazos de $X$, que tiene dos hojas. Abajo está $Y$. | ¿Qué respeta la sombra?
+- Dos pedazos de $X$ | $U$ y $W$ están en alguna de las dos hojas. | Aquí hay dos hojas, y en ellas dos pedazos.
+- Sus sombras | $f(U)$ y $f(W)$ son pedazos de $Y$. | Cada pedazo tiene una sombra abajo. La sombra de un abierto es un abierto.
+- Una cubierta se levanta | Si unos abiertos cubren a la sombra de $U$, lo que está encima de ellos dentro de $U$ cubre a $U$. | Si partimos la sombra en dos, la partición se puede subir. Los pedazos de arriba cubren al original.
+- Las intersecciones se pierden | Las sombras se enciman aunque $U$ y $W$ no se toquen. | Pero la sombra inventa encuentros. Estos dos pedazos no se tocan y sus sombras sí.
++ Pon a $W$ en la otra hoja y haz que las sombras se encimen. | $U\cap W=\emptyset$ y $f(U)\cap f(W)\neq\emptyset$.
+La sombra manda cubiertas en cubiertas, pero no es plana. Lo que importa ahora es que se puedan levantar.
+@ Comorfismo de sitios. | Un funtor $\rho\colon\C\to\D$ es un **comorfismo de sitios** $(\C,J)\to(\D,K)$ si levanta cubiertas: para cada $X$ de $\C$ y cada criba $K$-cubriente $S$ de $\rho(X)$, las flechas $u\colon U\to X$ con $\rho(u)\in S$ forman una criba $J$-cubriente de $X$.
+@/
+@ Teorema. | Para un funtor $\rho\colon\C\to\D$ son equivalentes:
+- (1) | $\rho$ es un comorfismo de sitios $(\C,J)\to(\D,K)$.
+- (2) | $\rho_*\colon\pre{\C}\to\pre{\D}$, la extensión de Kan derecha, manda $J$-gavillas en $K$-gavillas.
+- (3) | Hay un morfismo de topos $f\colon\gav{\C}{J}\to\gav{\D}{K}$ con $f^*\circ j^*\cong j^*\circ\rho^*$, donde $\rho^*G=G\circ\rho$.
+En ese caso
+= f^*G=j^*(G\circ\rho)\qquad\text{y}\qquad f_*F(Y)=\Lim_{\rho(X)\to Y}F(X)
+@/
+> Demostración
++ La condición, vista en las pregavillas.
+Sea $S$ una criba cubriente de $Y$ en $\D$. Un elemento de $\rho^*y(Y)$ en $X$ es una flecha $d\colon\rho(X)\to Y$, y está localmente en $\rho^*S$ si las $u\colon U\to X$ con $d\circ\rho(u)\in S$ cubren a $X$. Son las $u$ con $\rho(u)\in d^*S$. Entonces (1) dice exactamente que el mono $\rho^*S\to\rho^*y(Y)$ se vuelve un isomorfismo al aplicarle $j^*$, para toda $S$.
++ (1) y (2) son lo mismo.
+Sea $F$ una $J$-gavilla. $\Hom(S,\rho_*F)=\Hom(\rho^*S,F)=\Hom(j^*\rho^*S,F)$, y lo mismo con $y(Y)$ en lugar de $S$. Entonces $\rho_*F$ es una $K$-gavilla para toda $F$ si y solo si $j^*\rho^*S\to j^*\rho^*y(Y)$ da una biyección en todo $\Hom(\,\cdot\,,F)$. Por Yoneda, si y solo si es un isomorfismo.
++ (2) implica (3).
+Sea $f_*$ la restricción de $\rho_*$ a las gavillas. Su adjunto izquierdo es $f^*=j^*\rho^*j_*$, que conserva límites finitos porque los tres los conservan. Y $f^*j^*\cong j^*\rho^*$, porque los dos son adjuntos izquierdos de $F\mapsto\rho_*j_*F$.
++ (3) implica (2).
+Los adjuntos derechos de $f^*j^*$ y de $j^*\rho^*$ son isomorfos. El primero es $F\mapsto j_*f_*F$, que es una gavilla, y el segundo es $F\mapsto\rho_*j_*F$.
+>/
+| | Un morfismo $\rho$ | Un comorfismo $\rho$ |
+| con las cubiertas | las manda a cubiertas | las levanta |
+| qué más se le pide | que sea plano | nada |
+| el morfismo de topos | $\gav{\D}{K}\to\gav{\C}{J}$, al revés | $\gav{\C}{J}\to\gav{\D}{K}$, en el mismo sentido |
+| componer con $\rho$ | es la imagen directa | es la imagen inversa, antes de gavillificar |
+Hay comorfismos por todos lados.
+| El comorfismo de sitios | El morfismo de topos |
+| cualquier $\rho\colon\C\to\D$, si $\D$ tiene la topología trivial | $\gav{\C}{J}\to\pre{\D}$ |
+| la identidad de $(\C,J)$ a $(\C,K)$, si $K\subseteq J$ | $\gav{\C}{J}\to\gav{\C}{K}$ |
+| $\C\to1$ | $\gav{\C}{J}\to\Conj$ |
+| un homomorfismo de grupos $G\to H$ | $\B G\to\B H$ |
+| $\C/X\to\C$, que olvida la flecha a $X$ | la localización, en la lección [18.4](#localizacion) |
+| $U\mapsto f(U)$, si $f\colon X\to Y$ es continua y abierta | el de $f$ |
+?? ¿Cuándo un objeto $Y$ de $\D$ da un punto de $\gav{\D}{K}$? | Escoger un $Y$ es un funtor de $1$ a $\D$. Es un comorfismo si toda criba cubriente de $Y$ es la máxima. Entonces $G\mapsto G(Y)$ es un punto. // Con la topología trivial, eso pasa con todos los objetos. En un espacio pasa con un abierto que no se puede cubrir con otros más chicos.
+? $\D$ tiene la topología trivial. ¿Cuándo es $\rho\colon(\C,J)\to\D$ un comorfismo de sitios? | siempre | solo si $\rho$ es plano | solo si $J$ también es trivial | 0 | La única criba cubriente de $\rho(X)$ es la máxima, y todas las flechas $u\colon U\to X$ cumplen que $\rho(u)$ esté en ella. | ¿Cuántas cribas cubrientes tiene $\rho(X)$?
+
+## dualidad-sitios | Dos caras de lo mismo | Dualidad | IV.6
+La sombra de un abierto y la imagen inversa de un abierto son funtores que van en sentidos contrarios, y los dos dan el mismo morfismo de topos. No es una casualidad.
+@ Proposición. | Sean $\rho\colon\C\to\D$ y $\eta\colon\D\to\C$ con $\rho\dashv\eta$. Entonces $\rho$ es un comorfismo $(\C,J)\to(\D,K)$ si y solo si $\eta$ es un morfismo $(\D,K)\to(\C,J)$. En ese caso los dos dan el mismo morfismo de topos.
+@/
+> Demostración
++ $\eta$ siempre es plano.
+$\rho^*y(Y)(X)=\Hom(\rho(X),Y)\cong\Hom(X,\eta(Y))$. Es decir, $\rho^*y(Y)\cong y(\eta(Y))$. Como $\rho^*$ conserva colímites, es la extensión de $y\circ\eta$, y además conserva límites finitos. Al gavillificar los sigue conservando.
++ Las cubiertas.
+Sea $S$ la criba que genera una familia $K$-cubriente $(Y_i\to Y)$. La imagen de $j^*\rho^*S$ en $j^*\rho^*y(Y)=\ell(\eta(Y))$ es la unión de las imágenes de los $\ell(\eta(Y_i))$. Es todo si y solo si $(\eta(Y_i)\to\eta(Y))$ es $J$-cubriente. Y es todo, para toda $S$, si y solo si $\rho$ es un comorfismo.
++ Es el mismo.
+Las dos imágenes inversas mandan $\ell(Y)$ en $\ell(\eta(Y))$.
+>/
+En los abiertos, $f(U)\subseteq V$ si y solo si $U\subseteq f^{-1}(V)$. Por eso la imagen y la imagen inversa son adjuntas, cuando $f$ es abierta. Pero un morfismo de sitios no siempre tiene un adjunto izquierdo. Lo que se hace es cambiar de sitio.
+% escalonada | Todo lo que cabe debajo | $\C$ y $\D$ son dos cadenas de 6 elementos. Pulsa una casilla para cambiar a $\rho$. | ¿Cómo se fabrica un adjunto que no existe?
+- Un funtor entre cadenas | Los puntos verdes son $\rho(c)$. | Esta escalera es un funtor entre dos cadenas. A cada número de abajo le toca uno de la izquierda, y nunca baja.
+- La categoría de lo que cabe | Una casilla $(c,d)$ cuenta si $d\leq\rho(c)$. | Consideremos todas las casillas que quedan debajo de la escalera. Forman una categoría nueva, más grande que las dos.
+- Dos proyecciones | $\pi_{\C}$ olvida a $d$, y $\pi_{\D}$ olvida a $c$. | Cada casilla tiene una columna y un renglón. Son dos proyecciones, una hacia cada cadena.
+- Un renglón vacío | Si a un $d$ no lo alcanza nadie, $\rho$ no es plano. | Si la escalera no llega hasta arriba, quedan renglones vacíos. A esos números no los alcanza nadie, y el funtor no es plano.
++ Haz que $\rho$ sea plano con las menos casillas posibles. | Solo el último tiene que llegar hasta arriba.
+@ La categoría $\D\downarrow\rho$. | Sus objetos son las ternas $(X,Y,d)$ con $d\colon Y\to\rho(X)$, y sus flechas son las parejas de flechas que hacen conmutar el cuadrado. Tiene dos proyecciones:
+- $\pi_{\C}$ | manda $(X,Y,d)$ en $X$. Su adjunto derecho es $i\colon\C\to\D\downarrow\rho$, con $i(X)=(X,\rho(X),1)$.
+- $\pi_{\D}$ | manda $(X,Y,d)$ en $Y$. Se cumple $\pi_{\D}\circ i=\rho$.
+Una familia de flechas es **cubriente** para $\widetilde K$ si $\pi_{\D}$ la manda en una familia $K$-cubriente.
+@/
+@ Lema de comparación, versión general. | Sea $(\D,K)$ un sitio y $\pi\colon\A\to\D$ un funtor tal que
+- es denso | todo $Y$ de $\D$ tiene una familia cubriente de flechas $\pi(A_i)\to Y$,
+- es localmente pleno | para cada $g\colon\pi(B)\to\pi(A)$ hay $u_i\colon B_i\to B$ y $v_i\colon B_i\to A$ con $g\circ\pi(u_i)=\pi(v_i)$, y los $\pi(u_i)$ cubren a $\pi(B)$,
+- es localmente fiel | si $\pi(v)=\pi(v')$, con $v,v'\colon B\to A$, hay $u_i\colon B_i\to B$ con $vu_i=v'u_i$, y los $\pi(u_i)$ cubren a $\pi(B)$.
+Entonces las familias que $\pi$ manda en cubrientes dan una topología $\widetilde K$ en $\A$, y componer con $\pi$ es una equivalencia $\gav{\D}{K}\simeq\gav{\A}{\widetilde K}$.
+@/
+> Demostración
++ $\widetilde K$ es una topología.
+La estabilidad es lo único que no es inmediato. Sea $S$ una criba cubriente de $A$ y $v\colon B\to A$. Un $g\colon Z\to\pi(B)$ tal que $\pi(v)g$ pasa por un $\pi(s)$ con $s\in S$ se puede cubrir, por ser $\pi$ denso y localmente pleno y fiel, con flechas de la forma $g\circ z_i=\pi(w_i)$, donde $vw_i\in S$. Como esos $g$ cubren a $\pi(B)$, los $\pi(w)$ con $vw\in S$ también.
++ $\pi$ levanta cubiertas.
+Sea $S$ una criba cubriente de $\pi(A)$ y $g\colon Z\to\pi(A)$ en $S$. A $Z$ lo cubren unos $\pi(B_i)$, y las flechas $\pi(B_i)\to Z\to\pi(A)$ son localmente de la forma $\pi(v)$. Esas están en $S$, y cubren. Así que $\pi$ es un comorfismo, y $\pi_*$ manda gavillas en gavillas.
++ $\pi_*F$ extiende a $F$.
+Un elemento de $\pi_*F(\pi(A))$ es una familia compatible de $s_a\in F(B)$, una por cada $a\colon\pi(B)\to\pi(A)$. La decide $s=s_1\in F(A)$, porque si $a\circ\pi(u_i)=\pi(v_i)$, entonces $s_a|_{u_i}=s|_{v_i}$. Al revés, dada $s$, los $s|_{v_i}$ son compatibles: donde coinciden $u_i$ y $u_j$, coinciden $\pi(v_i)$ y $\pi(v_j)$, y entonces localmente $v_i$ y $v_j$. Al pegarlos se obtiene $s_a$. Entonces $\pi^*\pi_*F\cong F$.
++ Toda gavilla se recupera.
+Sea $G$ una gavilla en $\D$. Un elemento de $\pi_*\pi^*G(Y)$ es una familia de $t_a\in G(\pi(A))$, una por cada $a\colon\pi(A)\to Y$, compatible con las flechas de $\A$. Es compatible también con las de $\D$, porque localmente vienen de $\A$. Como esas $a$ cubren a $Y$, la familia se pega en un único elemento de $G(Y)$. Entonces $G\cong\pi_*\pi^*G$.
+>/
+@ Teorema (Caramello). | Sea $\rho\colon(\C,J)\to(\D,K)$ un morfismo de sitios. Entonces
+- $\pi_{\D}$ da una equivalencia | $\gav{\D}{K}\simeq\gav{(\D\downarrow\rho)}{\widetilde K}$.
+- $\pi_{\C}$ es un comorfismo de sitios | $(\D\downarrow\rho,\widetilde K)\to(\C,J)$, y da el mismo morfismo de topos que $\rho$.
+@/
+> Demostración
++ La equivalencia.
+$\pi_{\D}$ es denso por (C1). Es localmente pleno por (C2): dados $(X,Y,d)$, $(X',Y',d')$ y $g\colon Y'\to Y$, de $Y'$ salen $d'$ hacia $\rho(X')$ y $dg$ hacia $\rho(X)$, y localmente las dos pasan por un $\rho(W)$. Es localmente fiel por (C3). Se aplica el lema.
++ El comorfismo.
+$i$ respeta cubiertas, porque $\pi_{\D}\circ i=\rho$ las respeta. Como $\pi_{\C}\dashv i$, la proposición dice que $i$ es un morfismo de sitios, que $\pi_{\C}$ es un comorfismo, y que dan el mismo morfismo de topos.
++ Es el de $\rho$.
+Su imagen directa manda $G\circ\pi_{\D}$ en $G\circ\pi_{\D}\circ i=G\circ\rho$.
+>/
+Como todo morfismo de topos viene de un morfismo de sitios, también todo morfismo de topos viene de un comorfismo.
+?? ¿Qué comorfismo sale de una función continua que no es abierta? | Los objetos nuevos son las parejas $(V,U)$ con $U\subseteq f^{-1}(V)$, o sea $f(U)\subseteq V$. El comorfismo manda a $(V,U)$ en $V$. // $f(U)$ puede no ser abierto. En su lugar se usan todos los abiertos $V$ que lo contienen.
+? $\rho\dashv\eta$, y $\eta$ manda cubiertas en cubiertas. ¿Qué se puede decir de $\rho$? | que manda cubiertas en cubiertas | que levanta cubiertas | que es plano | 1 | $\eta$ es plano por tener adjunto izquierdo, así que es un morfismo de sitios. Por la proposición, $\rho$ es un comorfismo. | Un morfismo y un comorfismo son adjuntos.

@@ -40,6 +40,8 @@ for(const g of glosario)for(const f of g.de)if(!fuentes.some(x=>x.id===f))throw 
 const cita=ids=>ids.map(i=>`<a class="cita" href="#fuente-${i}" aria-label="Fuente ${i}">${i}</a>`).join('');
 const citas=s=>s.replace(/\[@([\d,]+)\]/g,(_,v)=>`<span class="citas">${cita(v.split(','))}</span>`);
 const F=s=>citas(fmt(s));
+// Un párrafo que empieza con una marca es una marca mal puesta.
+const P=s=>{if(/^[-+#@>%^=~:!?&|]/.test(s))throw Error('Esta línea quedó como párrafo: '+s.slice(0,90));return `<p>${F(s)}</p>`};
 // Cada grabación guarda cuánto dura y la huella del texto con que se hizo. Si el texto cambia, hay que volver a grabar.
 const grabado=existsSync(sitio+'/voz/indice.json')?JSON.parse(lee(sitio+'/voz/indice.json')):{},sinVoz=[],conVoz=new Set();
 const graba=(clave,texto)=>{const [dura,huella]=grabado[clave]||[],ok=huella===createHash('sha1').update(texto).digest('hex').slice(0,10)&&existsSync(`${sitio}/voz/${clave}.mp3`);conVoz.add(clave);if(!ok)sinVoz.push(clave);return ok?dura:0};
@@ -114,23 +116,24 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
    const cierra=()=>{if(tabla){html+='</dl>';tabla=false}};
    while(filas[++i]!=='@/'){const g=filas[i];if(g===undefined)throw Error('Falta @/ en '+a);if(!g.trim())continue;
     if(g.startsWith('- ')){const [d,t]=campos(g.slice(2));html+=(tabla?'':'<dl class="ficha">')+`<div><dt>${fmt(d)}</dt><dd>${t.split(' // ').map(x=>x.startsWith('= ')?ecuacion(x.slice(2)):`<p>${F(x)}</p>`).join('')}</dd></div>`;tabla=true;continue}
-    cierra();html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(...campos(g.slice(2))):g.startsWith('* ')?`<ul class="puntos"><li>${F(g.slice(2))}</li></ul>`:`<p>${F(g)}</p>`}
+    cierra();html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(...campos(g.slice(2))):g.startsWith('* ')?`<ul class="puntos"><li>${F(g.slice(2))}</li></ul>`:P(g)}
    cierra();html=html.replaceAll('</li></ul><ul class="puntos"><li>','</li><li>');html+='</div>';
   }else if(f.startsWith('> ')){
    html+=`<details class="prueba-larga"><summary>${icono('abajo','baja-icono')}<span>${fmt(s)}</span></summary><ol>`;let abierto=false;
    while(filas[++i]!=='>/'){const g=filas[i];if(g===undefined)throw Error('Falta >/ en '+s);if(!g.trim())continue;
     if(g.startsWith('+ ')){html+=(abierto?'</li>':'')+`<li><b>${fmt(g.slice(2))}</b>`;abierto=true}
-    else html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(...campos(g.slice(2))):`<p>${F(g)}</p>`}
+    else html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(...campos(g.slice(2))):P(g)}
    html+=(abierto?'</li>':'')+'</ol></details>';
   }
   else if(f.startsWith('& '))html+=`<p class="referencia">${F(s)}</p>`;
   else if(f==='<glosario>')html+=`<div class="tabla-datos glosario"><table><thead><tr><th>En inglés</th><th>En este curso</th><th>También se dice</th><th>Fuentes</th></tr></thead><tbody>${glosario.filter(g=>lecciones.some(l=>l.id===g.lec)).sort((a,b)=>a.ingles.localeCompare(b.ingles,'en')).map(g=>`<tr><td lang="en">${esc(g.ingles)}</td><td><a href="#${g.lec}">${esc(g.espanol)}</a>${g.tambien?`<small>o ${esc(g.tambien)}</small>`:''}</td><td>${esc(g.tambien)}</td><td><span class="citas">${cita(g.de)}</span></td></tr>`).join('')}</tbody></table></div>`;
   else if(f==='<fuentes>')html+=`<ol class="fuentes">${fuentes.map(x=>`<li id="fuente-${x.id}" value="${x.id}">${fmt(x.cita)}${x.url?` <a href="${x.url}" rel="noopener">Consultar</a>`:''}</li>`).join('')}</ol>`;
   else if(f.startsWith('|')){const g=hasta(/^\|/).map(x=>x.trim().slice(1,-1).split(/\s\|\s?/).map(y=>y.trim()));html+=`<div class="tabla-datos"><table><thead><tr>${g[0].map(x=>`<th>${F(x)}</th>`).join('')}</tr></thead><tbody>${g.slice(1).map(r=>`<tr>${r.map(x=>`<td>${F(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
-  else html+=`<p>${F(f)}</p>`;
+  else html+=P(f);
  }
 }
 cierraCap();
+html=html.replaceAll('</li></ul><ul class="puntos"><li>','</li><li>');
 const cursadas=lecciones.filter(l=>l.numero),numerados=capitulos.filter(c=>c.numero);
 const enObra=numerados.length<CAPITULOS.length;
 for(const g of glosario)if(!lecciones.some(l=>l.id===g.lec)&&!borrador&&!enObra)throw Error('El glosario pide la lección '+g.lec);

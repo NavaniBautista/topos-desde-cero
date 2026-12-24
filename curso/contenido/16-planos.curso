@@ -1,0 +1,113 @@
+# cap-planos | 16 | Funtores planos | Planos | R | Un morfismo hacia un topos de gavillas se conoce por lo que hace con los objetos del sitio. Un teorema de Diaconescu dice cuáles funtores aparecen así, y con él se pueden encontrar todos los puntos.
+~ ¿Cómo se describe una función continua con valores en un espacio? Basta decir, para cada pedazo del espacio, quiénes caen en él. Con un topos se hace lo mismo, y el trabajo está en decir qué respuestas son coherentes.
+
+## planos-funtores | Cuándo un funtor da un morfismo | Funtores planos | IV.3
+Sea $f\colon\E\to\pre{\C}$ un morfismo de topos. Como toda pregavilla es un colímite de objetos de $\C$, a $f^*$ lo decide el funtor $\rho(X)=f^*y(X)$, de $\C$ a $\E$. ¿Qué funtores $\rho$ aparecen así? Empecemos con un caso que se puede dibujar. $\C$ son los pedazos de un intervalo, partido en mitades una y otra vez, y $\E$ es $\Conj$.
+% filtro | Quedarse con unos pedazos | Pulsa los pedazos para escogerlos. Cada uno cabe en el que tiene arriba. | ¿Cuándo unos pedazos señalan un lugar?
+- Solo el completo | Dice que el lugar está en el intervalo, y nada más. | Escoger un pedazo es decir que ahí está lo que buscamos. Con el intervalo completo casi no hemos dicho nada.
+- Cada vez más chicos | Si está en un pedazo, está en todos los que lo contienen. | Aquí hay tres pedazos, cada uno adentro del anterior. Cuando se escoge uno, también se tienen que escoger los que lo contienen.
+- Dos mitades | No hay un pedazo escogido que quepa en las dos. | Estas dos mitades se contradicen. Lo que está en una no está en la otra, y no hay ningún pedazo escogido que quepa en las dos.
+- Faltan los de en medio | El pedazo chico está escogido y los que lo contienen no. | Y aquí falta algo. El pedazo chico está escogido, pero los que lo contienen no.
++ Escoge cuatro pedazos que sí señalen un lugar. | Uno de cada tamaño, cada uno dentro del anterior.
+Sea $\rho\colon\C\to\E$ un funtor cualquiera a un topos. Por la lección [5.4](#kan), hay una sola manera de extenderlo a las pregavillas conservando colímites:
+= \widehat\rho(P)=\Colim_{(X,p)\in\el P}\rho(X)\qquad\text{con}\qquad\widehat\rho(y(X))\cong\rho(X)
+$\widehat\rho$ siempre tiene adjunto derecho, que manda $E$ en $X\mapsto\Hom(\rho(X),E)$. Para que sea la imagen inversa de un morfismo solo falta una cosa.
+@ Funtor plano. | $\rho\colon\C\to\E$ es **plano** si $\widehat\rho\colon\pre{\C}\to\E$ conserva los límites finitos.
+@/
+Así, los morfismos $\E\to\pre{\C}$ son los funtores planos $\C\to\E$. El nombre viene de los módulos. $\widehat\rho(P)$ se construye igual que un producto tensorial, y $M$ es plano cuando $M\otimes(\,\cdot\,)$ conserva límites finitos.
+La definición no se puede comprobar pregavilla por pregavilla, porque hay demasiadas. Esta sí. En ella, un **elemento** de $\rho(X)$ es una flecha $s\colon E\to\rho(X)$, y **localmente** quiere decir después de componer con cada flecha de una familia epimorfa $E_i\to E$.
+@ Teorema. | $\rho$ es plano si y solo si cumple las tres condiciones.
+- (B1) Hay algo | Localmente, algún $\rho(X)$ tiene un elemento.
+- (B2) Dos vienen de uno | Si $s\in\rho(X)$ y $t\in\rho(Y)$, localmente hay flechas $a\colon W\to X$ y $b\colon W\to Y$ y un $w\in\rho(W)$ con $\rho(a)w=s$ y $\rho(b)w=t$.
+- (B3) Lo que se iguala, se igualó antes | Si $a,b\colon X\to Y$ y $\rho(a)s=\rho(b)s$, localmente hay $c\colon W\to X$ con $ac=bc$ y un $w\in\rho(W)$ con $\rho(c)w=s$.
+@/
+> Demostración
++ Los elementos de $\widehat\rho(P)$.
+Localmente son de la forma $p\otimes s$, con $p\in P(X)$ y $s\in\rho(X)$, y se cumple $a^*p\otimes w=p\otimes\rho(a)w$.
++ Cuándo son iguales, si se cumple (B).
+$p\otimes s=p'\otimes s'$ si y solo si localmente hay un $w\in\rho(W)$ y dos flechas $a$ y $a'$ que salen de $W$, con $\rho(a)w=s$, $\rho(a')w=s'$ y $a^*p=a'^*p'$. Eso es claramente suficiente. Para ver que es necesario basta probar que es una relación transitiva. Si $w$, $a$, $a'$ relacionan la primera pareja con la segunda, y $v$, $b$, $b'$ la segunda con la tercera, entonces $\rho(a')w=\rho(b)v$. Por (B2), $w=\rho(c)u$ y $v=\rho(d)u$. Las flechas $a'c$ y $bd$ coinciden en $u$, y por (B3) hay una $e$ con $a'ce=bde$ y $u=\rho(e)u'$. Las flechas $ace$ y $b'de$, con $u'$, relacionan la primera pareja con la tercera.
++ (B) implica plano: el terminal.
+$P=1$ tiene un solo elemento sobre cada $X$. Por (B1), localmente $\widehat\rho(1)$ tiene un elemento. Por (B2) y el paso anterior, dos elementos siempre son iguales.
++ (B) implica plano: los productos.
+Dado $(p\otimes s,q\otimes t)$, por (B2) hay un $w$ del que vienen $s$ y $t$, y la pareja viene de $(a^*p,b^*q)\otimes w$. Si $(p,q)\otimes s$ y $(p',q')\otimes s'$ dan lo mismo en los dos factores, cada igualdad trae su testigo. Con (B2) y con (B3) dos veces se obtiene un testigo que sirve para las dos, y entonces ya eran iguales.
++ (B) implica plano: los igualadores.
+Sea $K\subseteq P$ el igualador de $f,g\colon P\to Q$. $\widehat\rho(K)\to\widehat\rho(P)$ es mono, porque el testigo de una igualdad en $P$ también sirve en $K$. Si $f(p)\otimes s=g(p)\otimes s$, hay $w$, $a$ y $a'$ con $\rho(a)w=s=\rho(a')w$ y $a^*f(p)=a'^*g(p)$. Por (B3) se puede suponer $a=a'$. Entonces $a^*p\in K(W)$ y $p\otimes s=a^*p\otimes w$.
++ Plano implica (B).
+$\widehat\rho$ de una pregavilla $P$ está cubierto por los $\rho(W)$, uno por cada $p\in P(W)$. Con $P=1$, que $\widehat\rho(1)=1$ es (B1). Con $P=y(X)\times y(Y)$, que $\widehat\rho(P)=\rho(X)\times\rho(Y)$ da (B2). Con el igualador de $y(a)$ y $y(b)$ sale (B3).
+>/
+@ Corolario. | Si $\C$ tiene límites finitos, $\rho$ es plano si y solo si los conserva.
+@/
+> Demostración
++ De ida.
+$\rho=\widehat\rho\circ y$, y los dos conservan límites finitos.
++ De regreso.
+Para (B1) se toma $X=1$. Para (B2), $W=X\times Y$. Para (B3), el igualador de $a$ y $b$.
+>/
+Si $\E=\Conj$, la palabra «localmente» sobra. Y si además $\C$ es un orden, por (B2) cada $\rho(X)$ tiene a lo más un elemento. Entonces $\rho$ es una familia de pedazos no vacía, que tiene a los que contienen a uno suyo, y en la que siempre hay uno que cabe en cualesquiera dos. Se le llama **filtro**, y es lo que se arma en la figura.
+?? Si $\C$ es un orden finito, ¿cuántos filtros hay? | Uno por cada elemento. Los pedazos de un filtro finito se pueden comparar de dos en dos hasta encontrar uno que cabe en todos, y el filtro son los que lo contienen. Entonces los puntos de $\pre{\C}$ son los elementos de $\C$. // Para que haya más puntos hace falta una cadena que no termine. La lección [16.3](#puntos-pregavillas) va a buscarlos.
+? $\rho\colon\C\to\Conj$ es plano y $\C$ es un orden. ¿Por qué $\rho(X)$ no puede tener dos elementos? | por (B1) | por (B2) | por (B3) | 1 | Si $s,t\in\rho(X)$, hay un $w\in\rho(W)$ y dos flechas $a,b\colon W\to X$ con $\rho(a)w=s$ y $\rho(b)w=t$. En un orden $a=b$, y entonces $s=t$. | En un orden hay a lo más una flecha de $W$ a $X$.
+
+## diaconescu | Decir dónde cae cada quien | Diaconescu | IV.3
+Ahora el sitio tiene topología. Un morfismo hacia $\gav{\C}{J}$ también debe respetar las cubiertas: lo que cae en un pedazo tiene que caer en alguno de los que lo cubren.
+% asigna | Seis puntos y cuatro cuartos | Pulsa la tabla para decir en qué cuarto del intervalo cae cada punto. | ¿Cuándo una tabla es una función?
+- Una tabla vacía | A la izquierda, seis puntos. A la derecha, un intervalo partido en cuatro. | Aquí hay seis puntos de este lado y un intervalo partido en cuarto pedazos del otro. Queremos mandar los puntos al intervalo.
+- Una marca por punto | Cada marca dice en qué cuarto cae. | Se hace con una tabla. Cada marca dice en qué pedazo cae un punto.
+- Es una función | A cada punto le toca un cuarto y solo uno. | Si cada punto tiene exactamente una marca, la tabla es una función. No hizo falta decir más.
+- Una tabla que no sirve | Un punto cae en dos cuartos que no se tocan, y otro no cae en ninguno. | Esta tabla no sirve. Hay un punto en dos lugares a la vez y otro que no está en ninguno.
++ Arma una función que use los cuatro cuartos. | Una marca en cada columna, y al menos una en cada renglón.
+Dos marcas en una columna violan (B2), porque ningún pedazo cabe en los dos cuartos a la vez. Una columna sin marcas viola la condición nueva.
+@ Teorema (Diaconescu). | Sea $(\C,J)$ un sitio y $\E$ un topos. Asociar a $f$ el funtor $\rho=f^*\circ\ell$ es una equivalencia entre
+* la categoría $\Geom(\E,\gav{\C}{J})$ de los morfismos $\E\to\gav{\C}{J}$, y
+* la de los funtores planos $\rho\colon\C\to\E$ que **respetan cubiertas**: si $(X_i\to X)$ es cubriente, la familia $(\rho(X_i)\to\rho(X))$ es epimorfa.
+@/
+> Demostración
++ De un morfismo sale un funtor así.
+$f^*j^*$ conserva colímites y extiende a $\rho$. Entonces $\widehat\rho=f^*j^*$, que conserva límites finitos, y $\rho$ es plano. Si $(X_i\to X)$ es cubriente, $(\ell(X_i)\to\ell(X))$ es epimorfa, y $f^*$ conserva las familias epimorfas.
++ De un funtor así sale un morfismo.
+Sea $\rho_*E(X)=\Hom(\rho(X),E)$ el adjunto derecho de $\widehat\rho$. Es una gavilla: si $S$ es una criba cubriente de $X$, $\widehat\rho(S)\to\rho(X)$ es mono, porque $\rho$ es plano, y es epi, porque $\rho$ respeta cubiertas. Es un isomorfismo, y por lo tanto
+= \Hom(y(X),\rho_*E)=\Hom(\rho(X),E)\cong\Hom(\widehat\rho(S),E)=\Hom(S,\rho_*E)
+Así $\rho_*$ llega a $\gav{\C}{J}$. Su adjunto izquierdo ahí es $\widehat\rho\circ j_*$, que conserva límites finitos porque $\widehat\rho$ y $j_*$ los conservan.
++ Uno deshace al otro.
+$\Hom(f^*\ell(X),E)=\Hom(\ell(X),\rho_*E)=\Hom(\rho(X),E)$ para todo $E$, así que $f^*\ell\cong\rho$. Al revés, toda gavilla es el colímite canónico de unos $\ell(X)$, y $f^*$ lo conserva. Entonces a $f^*$, y también a las transformaciones que salen de $f^*$, las decide lo que pasa en los $\ell(X)$.
+>/
+Si $\C$ tiene límites finitos, «plano» quiere decir «conserva límites finitos». Es la versión que más se usa.
+### Un morfismo a $\B G$
+Sea $\C$ el grupo $G$, visto como categoría con un solo objeto. Sus pregavillas son $\B G$. Un funtor $\rho\colon G\to\E$ es un objeto $P$ de $\E$ en el que $G$ actúa. Hay que traducir las tres condiciones.
+* **(B1)** $P\to1$ es epi. Localmente, $P$ tiene elementos.
+* **(B2)** Dos elementos de $P$ siempre vienen de uno, así que localmente $t=g\cdot s$ para algún $g$.
+* **(B3)** Si $a\cdot s=b\cdot s$, entonces $a=b$. La acción es libre.
+Un objeto así es un **torsor** (lección [14.2](#colimites-geometricos)). Entonces los morfismos de $\E$ a $\B G$ son los $G$-torsores de $\E$. El topos $\B G$ se comporta como un espacio cuyo único trabajo es clasificar torsores.
+Por ejemplo, un torsor del círculo con el grupo de dos elementos es una cubierta de dos hojas. Hay dos: la que se separa en dos círculos y la que da dos vueltas, que es el borde de una banda de Möbius.
+?? ¿Qué funtores salen si el sitio son los abiertos de un espacio $X$? | Un funtor plano y que respeta cubiertas, de $\Oc(X)$ a $\E$, manda abiertos en subobjetos de $1$, y conserva intersecciones finitas y uniones. Si $\E$ son las gavillas en $Y$, a cada abierto de $X$ le toca uno de $Y$. // Eso es la imagen inversa de una función continua, cuando $X$ es sobrio. El teorema de la lección [15.3](#sobrios) es un caso de este.
+? $\E$ son las gavillas en el círculo y $G$ tiene dos elementos. ¿Cuántos morfismos $\E\to\B G$ hay, salvo isomorfismo? | 1 | 2 | una infinidad | 1 | Son los $G$-torsores del círculo. Al dar la vuelta, las dos hojas regresan a su lugar o se intercambian, y no hay más opciones. | Cuenta las cubiertas de dos hojas.
+
+## puntos-pregavillas | Bajar para siempre | Los puntos de $\pre{\C}$ | IV.3
+Con $\E=\Conj$, el teorema de Diaconescu da todos los puntos de un topos de gavillas. Regresemos al intervalo que se parte en mitades.
+% bajar | Un camino que baja | Pulsa un pedazo para mandar el camino hacia él. | ¿A dónde llega un camino que siempre baja a una mitad?
+- Un camino que se detiene | Es un filtro con un último pedazo. | Este camino baja de mitad en mitad y se detiene. Los pedazos por los que pasó señalan al último, y eso es un punto.
+- Otro camino | Cada pedazo es el final de un solo camino. | Este es otro. Hay un camino para cada pedazo, así que cada pedazo es un punto del topos de pregavillas.
+- Si las mitades cubren | Lo que está en un pedazo tiene que estar en una de sus mitades. | Ahora pidamos que las dos mitades cubran a cada pedazo. Entonces quien está en un pedazo tiene que estar en una de sus mitades, y el camino no se puede detener.
+- Seguir siempre | Es una sucesión infinita de ceros y unos. | Los puntos que quedan son los caminos que nunca terminan. Cada uno es una lista infinita de ceros y unos.
++ Con la segunda topología, arma el punto que se acerca a dos tercios. | Derecha, izquierda, derecha, izquierda, y así siempre: $0.101010\ldots$ en base 2.
+@ Proposición. | $\rho\colon\C\to\Conj$ es plano si y solo si es un colímite filtrante de funtores $\Hom_{\C}(X,\,\cdot\,)$.
+@/
+> Demostración
++ De ida.
+Todo $\rho$ es el colímite de los $\Hom_{\C}(X,\,\cdot\,)$ sobre las parejas $(X,s)$ con $s\in\rho(X)$. Las condiciones (B), sin la palabra «localmente», dicen que esas parejas forman un diagrama filtrante: hay al menos una, dos siempre tienen otra más adelante, y dos flechas paralelas se igualan más adelante.
++ De regreso.
+El funtor $\Hom_{\C}(X,\,\cdot\,)$ es plano, porque su extensión es $P\mapsto P(X)$. Y en los conjuntos los colímites filtrantes conmutan con los límites finitos (lección [5.2](#limites)).
+>/
+Entonces los puntos de $\pre{\C}$ son los objetos de $\C$ y los que se obtienen al agregar colímites filtrantes. A esa categoría se le llama $\mathrm{Ind}(\C\op)$, la de los **ind-objetos** de $\C\op$.
+@ Corolario. | Los puntos de $\gav{\C}{J}$ son los funtores planos $\rho\colon\C\to\Conj$ tales que, si $(X_i\to X)$ es cubriente, todo elemento de $\rho(X)$ viene de alguno de los $\rho(X_i)$.
+@/
+Con la segunda topología, los puntos de la figura son las sucesiones infinitas de ceros y unos. No son los números del intervalo: $0.0111\ldots$ y $0.1000\ldots$ valen lo mismo como números y son dos puntos distintos. El topos es el de las gavillas en el **conjunto de Cantor**.
+### Los puntos son anillos
+Sea $\C$ la categoría opuesta a la de los anillos de presentación finita, los de la forma $\ZZ[x_1,\ldots,x_n]/(f_1,\ldots,f_m)$. Tiene límites finitos, así que un funtor plano $\C\to\Conj$ es uno que los conserva. Los funtores así son los $R\mapsto\Hom(R,A)$, donde $A$ es un anillo cualquiera, porque todo anillo es un colímite filtrante de anillos de presentación finita.
+| La topología en $\C$ | Los puntos |
+| la trivial | todos los anillos |
+| la de Zariski | los anillos locales |
+| la étale | los anillos locales estrictamente henselianos |
+Para la segunda: $R\to R[\frac1{f_i}]$ es una cubierta si $f_1+\cdots+f_n=1$. La condición dice que si $a_1+\cdots+a_n=1$ en $A$, alguno de los $a_i$ es invertible, y con $n=0$, que en $A$ no se cumple $0=1$. Eso es ser un anillo local.
+Así que hay topos cuyos puntos son los anillos, y otros cuyos puntos son los anillos locales. La última parte del curso dice por qué: para cada teoría de cierto tipo, hay un topos cuyos puntos son sus modelos.
+?? ¿Cuáles son los puntos de $\pre{\NN}$, con el orden de siempre? | Un filtro de $\NN$ tiene a los que son mayores que uno suyo, y cualesquiera dos tienen uno más chico. Entonces es el de todos los mayores o iguales a un $n$, y no aparece ninguno nuevo. // Con el orden al revés sí. Los filtros son los $\{0,\ldots,n\}$ y además todo $\NN$. Hay un punto de más, $\infty$, que es el colímite filtrante de los otros.
+? Cubres cada pedazo con sus dos mitades. ¿Cuántos puntos quedan en el pedazo $[0,\frac14]$? | uno por cada pedazo chico | ninguno | tantos como sucesiones de ceros y unos | 2 | Los que pasan por ese pedazo empiezan con $00$ y siguen como quieran. Son tantos como todas las sucesiones infinitas. | Los caminos ya no se pueden detener.

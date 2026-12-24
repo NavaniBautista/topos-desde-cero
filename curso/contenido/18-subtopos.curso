@@ -1,0 +1,211 @@
+# cap-subtopos | 18 | Subtopos y localización | Subtopos | R | Un topos tiene partes, y se pueden unir, intersectar y quitar. También se le puede mirar por encima de uno de sus objetos. Las dos operaciones se leen en el sitio.
+~ Si a una red le cierras más los hilos, pasan menos peces. Con las gavillas ocurre algo así: mientras más cosas se consideren cubiertas, menos gavillas quedan. Cada manera de apretar la red es una parte del topos.
+
+## subtopos | Las partes de un topos | Subtopos | IV.7
+Una parte de un conjunto se describe diciendo qué elementos se quedan. Una parte de un topos, diciendo qué gavillas se quedan.
+% subGraf | Las cuatro partes del topos de las gráficas | Pulsa la tabla para cambiar las flechas de $F$. A la derecha está su gavilla asociada. | ¿Qué gráficas siguen siendo gavillas cuando se cubre más?
+- La topología trivial | No se pide nada. Todas las gráficas se quedan. | Esta gráfica tiene dos vértices y dos flechas. Con la topología trivial no se le pide nada, y se queda como está.
+- Las puntas cubren a la flecha | Tiene que haber exactamente una flecha por cada pareja. | Ahora digamos que una flecha está cubierta por sus dos puntas. Entonces tiene que haber exactamente una entre cada dos vértices. Lo repetido se junta y lo que falta se agrega.
+- El vacío cubre al vértice | Solo puede haber un vértice, y las flechas se vuelven lazos. | También se puede pedir que la familia vacía cubra a los vértices. Entonces todos se vuelven uno solo, y las flechas quedan como lazos.
+- El vacío cubre todo | Queda una sola gavilla. | Y si la familia vacía lo cubre todo, solo queda una gavilla. Es el topos trivial.
++ Con la segunda topología, arma una gráfica que ya sea una gavilla. | Una flecha por cada pareja, y también de cada vértice a sí mismo.
+@ Subtopos. | Un morfismo de topos $i\colon\E'\to\E$ es un **encaje** si $i_*$ es pleno y fiel. Un **subtopos** de $\E$ es un encaje $\E'\hookrightarrow\E$, y dos encajes son el mismo subtopos si hay una equivalencia entre sus topos que conmuta con ellos.
+@/
+Si $J\subseteq K$, toda $K$-gavilla es una $J$-gavilla, y $\gav{\C}{K}\to\gav{\C}{J}$ es un encaje. No hay más.
+@ Teorema. | Los subtopos de $\gav{\C}{J}$ corresponden uno a uno con las topologías $K$ en $\C$ que contienen a $J$. El orden se invierte: a más cubiertas, menos gavillas.
+@/
+> Demostración
++ De un morfismo sale una topología.
+Sea $f\colon\E'\to\gav{\C}{J}$ un morfismo cualquiera. Para una criba $S$ de $X$, $f^*j^*S\to f^*\ell(X)$ es mono. Sea $K(X)$ el conjunto de las $S$ para las que es un isomorfismo. Contiene a $J(X)$ y a la criba máxima, y es estable porque $f^*j^*$ conserva pullbacks. Falta la transitividad. Sea $S\in K(X)$ y $S'$ con $h^*S'\in K(U)$ para toda $h\in S$. Entonces cada $f^*\ell(U)\to f^*\ell(X)$, con $h\in S$, pasa por $f^*j^*S'$. Como esas flechas son una familia epimorfa, $f^*j^*S'$ es todo $f^*\ell(X)$.
++ $f$ pasa por $\gav{\C}{K}$.
+Si $S\in K(X)$, $\Hom(S,f_*E)=\Hom(f^*j^*S,E)\cong\Hom(f^*\ell(X),E)=f_*E(X)$. Es decir, $f_*E$ es una $K$-gavilla. Entonces $f$ se factoriza por un morfismo $g\colon\E'\to\gav{\C}{K}$.
++ $g^*$ detecta isomorfismos.
+Sea $A\subseteq B$ un mono de $K$-gavillas con $g^*A=g^*B$. Para $x\in B(X)$, la criba $S=\{h\mid h^*x\in A\}$ es el pullback de $A$ por $x$, así que $f^*j^*S\cong f^*\ell(X)$ y $S\in K(X)$. Como $A$ es una $K$-gavilla, $x\in A(X)$. Entonces $A=B$. Si $u\colon A\to B$ no es mono, se aplica lo mismo primero a la diagonal $A\to A\times_BA$, y resulta que sí lo era.
++ Si $f$ es un encaje, $g$ es una equivalencia.
+$g_*$ es pleno y fiel, o sea que $g^*g_*\cong\id$. Entonces $g^*$ convierte a $F\to g_*g^*F$ en un isomorfismo, y por el paso anterior ya lo era.
++ Topologías distintas dan subtopos distintos.
+$K$ se recupera de su topos: $S\in K(X)$ si y solo si $S$ e $y(X)$ tienen la misma $K$-gavilla asociada (lección [9.3](#canonico)).
+>/
+| El subtopos | Las cubiertas |
+| todo $\gav{\C}{J}$ | las de $J$ |
+| las gavillas en $Y$, si $Y\subseteq X$ | los $U_i$ cubren a $U$ si $U\cap Y\subseteq\bigcup U_i$ |
+| las gavillas para la topología densa | los $U_i$ cubren a $U$ si su unión es densa en $U$ |
+| el topos trivial | la familia vacía cubre todo |
+Con $X=\RR$, el tercero no viene de ningún $Y\subseteq\RR$, porque no es trivial y no tiene puntos (lección [15.2](#puntos)). Un espacio tiene más partes de las que se ven en él.
+De la prueba sale algo más. En los primeros tres pasos $f$ es cualquier morfismo.
+@ Corolario (la imagen de un morfismo). | Todo morfismo de topos se factoriza, de manera única, como
+= \E'\xrightarrow{\;g\;}\im f\xrightarrow{\;i\;}\E
+donde $i$ es un encaje y $g$ es una **sobreyección**, un morfismo cuyo $g^*$ detecta isomorfismos.
+@/
+> Demostración
++ Existe.
+Es la factorización por $\gav{\C}{K}$.
++ Es única.
+Si $f=i\circ g$, donde $i$ es el encaje de una topología $K'$ y $g$ es una sobreyección, entonces $S\in K(X)$ si y solo si $g^*i^*$ convierte a $j^*S\to\ell(X)$ en un isomorfismo. Como $g^*$ los detecta, eso pasa si y solo si $S\in K'(X)$.
+>/
+Por ejemplo, para un conjunto $P$ de puntos de $\E$ hay un morfismo $\Conj/P\to\E$, que mira a la vez todas las fibras. $P$ basta para detectar isomorfismos exactamente cuando ese morfismo es una sobreyección.
+?? ¿Por qué el topos de las gráficas solo tiene cuatro partes? | $V$ tiene dos cribas, la vacía y la máxima. $E$ tiene cinco: la vacía, la de una punta, la de la otra, la de las dos y la máxima. Si una sola punta cubriera a $E$, al jalar por la otra quedaría la vacía, y el vacío cubriría a $V$ y también a $E$. // Si el vacío no cubre a $V$, quedan dos opciones: que las dos puntas cubran a $E$ o que no. Si el vacío cubre a $V$, otra vez dos: que solo lo máximo cubra a $E$, o que todo lo cubra.
+? $\C$ es el orden $0\to1\to2$, con la topología trivial. ¿Cuántos subtopos tiene $\pre{\C}$? | 3 | 4 | 8 | 2 | Son tantos como topologías, y en un orden finito hay una por cada parte del conjunto de objetos, $2^3$. | La cuenta está en la lección 6.5.
+
+## cerraduras | Completar una parte | Cerraduras | IV.7
+Hay otra manera de dar un subtopos, sin hablar de sitios. Se dice, para cada parte $A$ de un objeto, qué es lo que se le debe agregar.
+% cierra | La cerradura de una parte | Pulsa vértices y flechas para escoger a $A$. | ¿Qué le agrega cada operador a una parte?
+- Una parte | $A$ tiene tres vértices y una flecha. | En verde está una parte de esta gráfica. Tiene tres vértices y una flecha.
+- Su cerradura | Se agregan las flechas que tienen las dos puntas en $A$. | Este operador agrega las flechas que tienen sus dos puntas en la parte. Aquí falta una, la dorada.
+- Tres reglas | Agranda, hacerlo dos veces no cambia nada, y respeta intersecciones. | Cumple tres reglas. Nunca quita nada, hacerlo dos veces es lo mismo que hacerlo una, y respeta las intersecciones.
+- Otro operador | Este agrega todos los vértices y ninguna flecha. | Este otro agrega todos los vértices. También cumple las reglas, y le toca otro subtopos.
++ Con $\neg\neg$, escoge una parte densa que no sea toda la gráfica. | Todos los vértices, y que falte al menos una flecha.
+@ Operador de cerradura. | En un topos $\E$, asocia a cada subobjeto $A\subseteq F$ otro subobjeto $\overline A\subseteq F$ de modo que
+= A\subseteq\overline A\qquad\overline{\overline A}=\overline A\qquad\overline{A\cap B}=\overline A\cap\overline B
+y que sea natural: $u^{-1}(\overline A)=\overline{u^{-1}(A)}$ para toda $u\colon F'\to F$.
+- $A$ es **densa** en $F$ | si $\overline A=F$.
+- $A$ es **cerrada** en $F$ | si $\overline A=A$.
+@/
+Como los subobjetos de $F$ son las flechas $F\to\Omega$, por Yoneda un operador así es lo mismo que una flecha $\Omega\to\Omega$. Por eso también se le llama **topología de Lawvere y Tierney**.
+@ Teorema. | Sea $\E=\gav{\C}{J}$. Los operadores de cerradura de $\E$ corresponden uno a uno con las topologías $K\supseteq J$, y por lo tanto con los subtopos de $\E$:
+= x\in\overline A\iff\{h\mid h^*x\in A\}\in K(X)\qquad\qquad S\in K(X)\iff\overline{j^*S}=\ell(X)
+@/
+> Demostración
++ De una topología sale un operador.
+Sea $x\in F(X)$. Decimos que $x\in\overline A$ si $x$ está en $A$ al pasar a una cubierta de $K$. La estabilidad dice que $\overline A$ es una subpregavilla. La transitividad dice que es una gavilla y que $\overline{\overline A}=\overline A$. Y una intersección de dos cribas cubre si y solo si las dos cubren. La naturalidad es inmediata.
++ De un operador sale una topología.
+$K$ contiene a $J$. Es estable, por la naturalidad. Para la transitividad, sean $S\in K(X)$ y $S'$ con $h^*S'\in K(U)$ para toda $h\in S$, y sea $B=\overline{j^*S'}$. Si $h\in S$, $\ell(h)^{-1}(B)=\overline{j^*h^*S'}$ es todo, así que $\ell(h)$ cae en $B$. Entonces $j^*S\subseteq B$, y $\ell(X)=\overline{j^*S}\subseteq\overline B=B$.
++ De $K$ al operador y de regreso.
+$\overline{j^*S}=\ell(X)$ quiere decir que las $h$ con $\ell(h)\in j^*S$ forman una criba de $K$. Esas son las $h$ con $h^*S\in J(U)$. Por transitividad, forman una criba de $K$ si y solo si $S\in K(X)$.
++ Del operador a $K$ y de regreso.
+Sea $x\colon\ell(X)\to F$ y $S=\{h\mid h^*x\in A\}$. Entonces $j^*S=x^{-1}(A)$. Se tiene $S\in K(X)$ si y solo si $\overline{x^{-1}(A)}=\ell(X)$. Por la naturalidad eso es $x^{-1}(\overline A)=\ell(X)$, o sea $x\in\overline A$.
+>/
+Las gavillas del subtopos también se reconocen sin mencionar el sitio.
+@ Proposición. | $F$ está en el subtopos si y solo si toda flecha $A\to F$ definida en una parte densa $A\subseteq B$ se extiende de manera única a $B$.
+@/
+> Demostración
++ De ida.
+Sea $u\colon A\to F$ y $x\in B(X)$. Como $A$ es densa, $S=\{h\mid h^*x\in A\}$ está en $K(X)$. Los $u(h^*x)$ forman una familia compatible, y su única amalgama es el valor que debe tener $x$. Esos valores son naturales, por unicidad.
++ De regreso.
+Si $S\in K(X)$, $j^*S$ es densa en $\ell(X)$. Que toda $j^*S\to F$ se extienda de manera única dice que $F(X)\cong\Hom(S,F)$.
+>/
+### Negar dos veces
+@ Proposición. | $\overline A=\neg\neg A$ es un operador de cerradura. $A$ es densa si y solo si toca a toda parte de $F$ que no es vacía. En ese subtopos la lógica es clásica: $A\cup\neg A=F$ siempre.
+@/
+> Demostración
++ Es un operador.
+Ya sabemos que $A\subseteq\neg\neg A$ y que $\neg\neg\neg A=\neg A$ (lección [12.2](#subobjetos)). La naturalidad sale de que $\neg$ viene de una flecha $\Omega\to\Omega$. Falta que $C=\neg\neg A\cap\neg\neg B$ esté en $\neg\neg(A\cap B)$. Sea $D=C\cap\neg(A\cap B)$. $D\cap A$ no toca a $B$ y está en $\neg\neg B$, así que es vacía. Entonces $D\subseteq\neg A$, y como está en $\neg\neg A$, $D=\emptyset$.
++ Las densas.
+$\neg\neg A=F$ si y solo si $\neg A=\emptyset$. Y $\neg A$ es la parte más grande que no toca a $A$.
++ La lógica.
+$\neg(A\cup\neg A)=\neg A\cap\neg\neg A=\emptyset$, así que $A\cup\neg A$ es densa. La unión en el subtopos es la cerradura de la unión, y es todo.
+>/
+En los abiertos de un espacio, $\neg\neg$ da la topología densa. En las gráficas da el segundo subtopos de la figura anterior.
+?? ¿Qué tiene de especial $\neg\neg$ entre los operadores que dejan cerrado al vacío? | Es el más grande. Si $\overline\emptyset=\emptyset$, entonces $\overline A\cap\overline{\neg A}=\overline{A\cap\neg A}=\emptyset$. Así $\overline A$ no toca a $\neg A$, y $\overline A\subseteq\neg\neg A$. // Un subtopos es **denso** si su operador deja cerrado al vacío. Entonces el de $\neg\neg$ es el subtopos denso más chico. En los espacios no existe algo así: los racionales y los irracionales son densos en $\RR$ y no se tocan.
+? ¿Cuál de estas reglas **no** es un operador de cerradura en las gráficas? | agregar las flechas con las dos puntas en $A$ | agregar todos los vértices | agregar los vértices a los que llega una flecha que sale de $A$ | 2 | No es natural. Sea $F'\subseteq F$ un vértice que no está en $A$ y al que llega una flecha desde $A$. En $F$ se agrega. Pero dentro de $F'$ la parte es vacía y no se le agrega nada. | ¿Cuál cambia si solo se mira un pedazo de la gráfica?
+
+## algebra-subtopos | Unir, intersectar y quitar | Álgebra | IV.7 y IV.8
+Los subtopos de un topos están ordenados, y se puede calcular con ellos casi como con las partes de un conjunto. Cuando $\C$ es un orden finito, la lección [6.5](#generar) dice que los subtopos de $\pre{\C}$ son exactamente las partes del conjunto de objetos.
+% abreCierra | Abiertos y cerrados en un orden | Pulsa los objetos para escoger un subtopos. | ¿Qué partes son abiertas y cuáles cerradas?
+- Siete objetos en orden | Todavía no hay ninguno escogido. Es el subtopos trivial. | Este orden tiene siete objetos. Cada manera de escoger algunos es un subtopos. Son ciento veintiocho.
+- Un subtopos abierto | Con cada objeto están todos los que tiene debajo. | Este es abierto. Con cada objeto están todos los que quedan debajo de él.
+- Un subtopos cerrado | Con cada objeto están todos los que tiene arriba. | Este es cerrado, que es lo contrario. Con cada objeto están los que quedan arriba.
+- Ninguna de las dos | Hay un hueco entre los dos escogidos. | Y este no es ninguna de las dos cosas. Entre los dos objetos escogidos hay uno que falta.
++ Escoge uno que no sea abierto ni cerrado, pero sí localmente cerrado. | Lo que queda al intersectar uno abierto con uno cerrado. Por ejemplo, solo el objeto 2.
+@ Proposición. | Sean $\E_i$ los subtopos de $\gav{\C}{J}$ que les tocan a las topologías $K_i\supseteq J$.
+- La unión $\bigvee\E_i$ | le toca a la intersección $\bigcap K_i$.
+- La intersección $\bigwedge\E_i$ | le toca a la topología que generan todas las $K_i$. Sus gavillas son las que están en todos los $\E_i$.
+@/
+> Demostración
++ Son el supremo y el ínfimo.
+La correspondencia entre subtopos y topologías invierte el orden, y las dos descripciones dan el ínfimo y el supremo de las topologías.
++ Las gavillas de la intersección.
+Sea $F$ una gavilla para todas las $K_i$. Hay una topología más fina para la que $F$ es gavilla (lección [9.3](#canonico)), que contiene a todas las $K_i$, y entonces también a la que generan.
+>/
+También se puede quitar un subtopos de otro.
+@ Teorema. | Dados dos subtopos $\E_1$ y $\E_2$, hay uno más chico entre los $\E'$ con $\E_2\le\E'\vee\E_1$. Se llama la **diferencia** $\E_2\setminus\E_1$.
+@/
+> Demostración
++ La topología.
+Hay que encontrar la $K$ más grande con $K\cap K_1\subseteq K_2$. Sea $K(X)$ el conjunto de las cribas $S$ tales que, para toda $h\colon U\to X$, toda $T\supseteq h^*S$ que esté en $K_1$ está también en $K_2$.
++ Es una topología.
+Tiene a las máximas y es estable. Para la transitividad, sean $S\in K(X)$ y $S'$ con $k^*S'\in K$ para toda $k\in S$. Por la estabilidad basta revisar una $T\supseteq S'$ con $T\in K_1(X)$. Sea $\overline T=\{k\mid k^*T\in K_2\}$. Contiene a $T$, así que está en $K_1$. Si $k\in S$, $k^*T$ contiene a $k^*S'$ y está en $K_1$, y entonces está en $K_2$. O sea $S\subseteq\overline T$. Como $S\in K(X)$, $\overline T\in K_2(X)$, y por transitividad $T\in K_2(X)$.
++ Es la más grande.
+Si $S\in K\cap K_1$, se toma $T=S$, y $S\in K_2$. Al revés, sea $K'$ con $K'\cap K_1\subseteq K_2$. Si $S\in K'$ y $T\supseteq h^*S$ está en $K_1$, también está en $K'$, y entonces en $K_2$. Así $K'\subseteq K$.
+>/
+@ Corolario. | $\E'\vee\bigwedge\E_i=\bigwedge(\E'\vee\E_i)$, y la intersección se distribuye sobre las uniones finitas.
+@/
+> Demostración
++ La unión con $\E'$ es un adjunto derecho.
+El teorema dice que $\E_2\setminus\E'\le\E_1\iff\E_2\le\E_1\vee\E'$. Los adjuntos derechos conservan ínfimos.
++ La otra ley.
+Es consecuencia de la primera, como en cualquier retículo: $(\E'\wedge\E_1)\vee(\E'\wedge\E_2)=\E'\wedge(\E'\vee\E_2)\wedge(\E_1\vee\E')\wedge(\E_1\vee\E_2)=\E'\wedge(\E_1\vee\E_2)$.
+>/
+### Abiertos y cerrados
+Sea $U\subseteq1$ un subobjeto del terminal de $\E$. Hay dos subtopos que le tocan.
+@ Subtopos abierto y cerrado. | Decimos que $X$ está dentro de $U$ si $U(X)\neq\emptyset$.
+- El **abierto** $\E_U$ | Su operador es $\overline A=(U\Rightarrow A)$. Agrega lo que está en $A$ al restringirlo a $U$. En el sitio, $S$ cubre a $X$ si $h^*S\in J$ para toda $h\colon Y\to X$ con $Y$ dentro de $U$.
+- El **cerrado** | Su operador es $\overline A=A\cup(F\times U)$. Agrega todo lo que está dentro de $U$. En el sitio, $S$ cubre a $X$ si $S$, junto con las $h\colon Y\to X$ con $Y$ dentro de $U$, cubre a $X$ en $J$.
+@/
+Los dos son operadores de cerradura. El primero respeta intersecciones por ser un adjunto derecho, y el segundo, porque la unión se distribuye.
+@ Proposición. | $\E_U$ y el cerrado son complementos: su unión es $\E$ y su intersección es trivial. Entonces cada uno es la diferencia de $\E$ con el otro. Las gavillas del cerrado son las $F$ con $F\times U\cong U$.
+@/
+> Demostración
++ Las gavillas del cerrado.
+En un $B$ dentro de $U$, la parte vacía es densa. Entonces una gavilla $F$ de este subtopos tiene una sola flecha $B\to F$, y $F\times U\cong U$. Al revés, si $F\times U\cong U$ y $A$ es densa en $B$, $B=A\cup(B\times U)$. Como hay una sola flecha $B\times U\to F$, toda $A\to F$ se extiende de una sola manera.
++ La unión.
+Sea $S$ cubriente para las dos topologías, y sea $R$ la criba que forman $S$ y las $h$ que salen de dentro de $U$. Por la segunda, $R\in J(X)$. Si $k\in S$, $k^*S$ es máxima, y si $k$ sale de dentro de $U$, $k^*S\in J$ por la primera. Por transitividad $S\in J(X)$.
++ La intersección.
+Para la segunda topología, si $X$ está dentro de $U$ la criba vacía lo cubre. Para la primera, a todo $X$ lo cubren las flechas que salen de dentro de $U$. Entonces, para las dos juntas, la criba vacía cubre a todo $X$.
++ Los complementos son únicos.
+Sean $\E_1\vee\E_2=\E$ y $\E_1\wedge\E_2$ trivial. Entonces $\E\setminus\E_1\le\E_2$. Y $\E_2=\E_2\wedge(\E_1\vee(\E\setminus\E_1))=\E_2\wedge(\E\setminus\E_1)$, así que son iguales.
+>/
+Para las gavillas en un espacio $X$, el abierto es el topos de $U$ y el cerrado es el topos de $X\setminus U$. A la intersección de uno abierto y uno cerrado se le dice **localmente cerrada**.
+!! Quitar dos veces puede no regresar | Sea $\E$ el topos de $\RR$ y $\E_1$ el de la topología densa. Entonces $\E\setminus\E_1=\E$: al quitar algo sin puntos no se nota ninguna diferencia. Y al quitar otra vez, $\E\setminus(\E\setminus\E_1)$ es el topos trivial, que no es $\E_1$.
+?? ¿Por qué $\E\setminus\E_1=\E$ en el recuadro anterior? | Sea $K$ una topología cuya intersección con la densa es la de siempre. Si $S\in K(U)$ y su unión $W$ no fuera $U$, sea $x\in U\setminus W$. El abierto $U\setminus\{x\}$ contiene a $W$, así que también cubre para $K$, y es denso en $U$. Pero no cubre en la topología de siempre, porque falta $x$. // Entonces $K$ es la de siempre, y el único $\E'$ con $\E\le\E'\vee\E_1$ es $\E$.
+? $X$ es un espacio, $U$ un abierto y $Z=X\setminus U$. ¿Qué gavillas de $X$ están en el subtopos cerrado de $Z$? | las que tienen un solo elemento en cada abierto contenido en $U$ | las que son vacías en $U$ | todas | 0 | Son las $F$ con $F\times U\cong U$. Fuera de $Z$ no guardan ningún dato, y un conjunto de un elemento es lo que se tiene cuando no hay nada que decir. | ¿Qué quiere decir $F\times U\cong U$?
+
+## localizacion | Mirar sobre un objeto | Localización | IV.8
+En lugar de quedarse con unas gavillas, se pueden mirar todas por encima de una. Sus objetos son las flechas que llegan a ella.
+% sobreG | Una gráfica pintada con otra | Pulsa un vértice de $H$ para cambiar a cuál de $G$ va. | ¿Qué es un objeto del topos sobre $G$?
+- Una gráfica | $H$ es un ciclo de seis flechas. | Esta gráfica es un ciclo de seis flechas.
+- La base | $G$ es un ciclo de tres. | Y esta otra, un ciclo de tres. Va a ser la base.
+- Un objeto sobre $G$ | Es una flecha $H\to G$. Pinta cada pieza de $H$ con la de $G$ que le toca. | Un objeto sobre la base es una gráfica con una flecha hacia ella. Es como pintar cada pieza con el color de la pieza a la que va.
+- Una pintura que no sirve | Hay flechas de $H$ que no van a ninguna flecha de $G$. | No cualquier pintura sirve. Aquí hay flechas que irían de un color al que no sigue, y en la base no hay ninguna así.
++ Pinta a $H$ para que las seis flechas estén bien. | Después del 1 va el 2, después el 3 y después otra vez el 1.
+@ La categoría sobre un objeto. | Si $F$ es un objeto de $\E$, los objetos de $\E/F$ son las flechas $G\to F$, y sus flechas son las $G\to G'$ que conmutan con ellas.
+@/
+@ Teorema. | $\E/F$ es un topos. Si $\E=\gav{\C}{J}$, es el de las gavillas en $\el F$, donde una familia $(X_i,s_i)\to(X,s)$ cubre si $(X_i\to X)$ cubre.
+@/
+> Demostración
++ Con las pregavillas.
+A $p\colon G\to F$ se le asocia $(X,s)\mapsto p_X^{-1}(s)$, los elementos de $G(X)$ que van a $s$. Al revés, a una pregavilla $Q$ en $\el F$ se le asocia $X\mapsto\coprod_{s\in F(X)}Q(X,s)$, con su proyección a $F$. Son inversas.
++ Con las gavillas.
+Sea $S$ una criba cubriente de $X$. Una familia compatible de $G$ en $S$ da una de $F$, que se pega en un único $s\in F(X)$. Entonces es una familia compatible de $Q$ sobre $(X,s)$. Pegar la de $G$ es lo mismo que pegar la de $Q$, y $G$ es una gavilla si y solo si $Q$ lo es.
+>/
+Al pasar de $\E$ a $\E/F$ se dice que $\E$ se **localiza** en $F$. Para las gavillas en un espacio, localizar en un abierto $U$ da las gavillas en $U$.
+@ Proposición. | Una flecha $f\colon F'\to F$ de $\E$ da un morfismo de topos $\E/F'\to\E/F$ con tres funtores
+= f_!\ \dashv\ f^*\ \dashv\ f_*
+$f^*$ es el pullback por $f$, y $f_!$ es componer con $f$.
+@/
+> Demostración
++ El de la izquierda.
+Una flecha de $G\to F'\to F$ hacia $E\to F$ es, por la propiedad universal del pullback, una flecha de $G$ hacia $E\times_FF'$ sobre $F'$.
++ El de la derecha.
+Los colímites de $\E$ son universales, así que $f^*$ los conserva. Por el corolario de la lección [13.1](#separantes) tiene adjunto derecho.
+>/
+Un morfismo cuya imagen inversa tiene también un adjunto izquierdo se llama **esencial**. Si $F=1$, el morfismo $\pi\colon\E/F'\to\E$ tiene $\pi^*E=E\times F'$, y $\pi_*(G\to F')$ es el objeto de las secciones de $G\to F'$.
+@ Proposición. | $\pi\colon\E/F\to\E$ es un encaje si y solo si $F$ es un subobjeto del terminal. En ese caso es el subtopos abierto $\E_F$.
+@/
+> Demostración
++ Cuándo es un encaje.
+En $\pi_!\dashv\pi^*\dashv\pi_*$, $\pi_*$ es pleno y fiel si y solo si lo es $\pi_!$: las flechas $\pi^*\pi_*\to\id$ y $\id\to\pi^*\pi_!$ se corresponden por adjunción, y una es un isomorfismo si y solo si la otra lo es. La segunda es $G\to G\times F$ sobre $F$. Con $G=F$ es la diagonal, que es un isomorfismo solo si $F\to1$ es mono. Y si $F\to1$ es mono, $G\times F\cong G$ para toda $G\to F$.
++ Es el abierto.
+$\pi^*$ convierte a $j^*S\to\ell(X)$ en un isomorfismo si y solo si $j^*S\times F=\ell(X)\times F$. Es decir, si toda $h\colon Y\to X$ con $F(Y)\neq\emptyset$ está localmente en $S$.
+>/
+@ Proposición. | Los puntos de $\E/F$ son las parejas $(p,x)$, donde $p$ es un punto de $\E$ y $x\in p^*F$.
+@/
+> Demostración
++ De una pareja a un punto.
+A $G\to F$ se le asocia la fibra de $p^*G\to p^*F$ sobre $x$. En los conjuntos, tomar la fibra conserva colímites y límites finitos de los objetos sobre $p^*F$.
++ De un punto a una pareja.
+Sea $q$ un punto de $\E/F$ y $p=\pi\circ q$. La diagonal $F\to F\times F$ es una flecha del terminal de $\E/F$ a $\pi^*F$. Su imagen por $q^*$ es un elemento $x$ de $q^*\pi^*F=p^*F$. Todo $G\to F$ es el pullback de $\pi^*G\to\pi^*F$ por la diagonal, y entonces $q^*(G\to F)$ es la fibra de $p^*G$ sobre $x$.
+>/
+Para una gavilla $F$ en un espacio $X$, los puntos de su topos localizado son los gérmenes de $F$. Es el topos del espacio étalé de $F$ (lección [2.5](#tallos)). Así, cada objeto de un topos es también un topos sobre él, que se extiende como las hojas de una cubierta.
+?? Sea $H$ un subgrupo de $G$. ¿Qué topos es $\B G$ sobre $G/H$? | Una flecha equivariante $X\to G/H$ queda decidida por su fibra sobre la clase de $H$, y en esa fibra actúa $H$. Se recupera a $X$ moviendo la fibra con los elementos de $G$. Entonces $\B G/(G/H)\simeq\B H$. // Con $H$ trivial, $\B G$ sobre $G$ es $\Conj$. El único punto de $\B G$ es una localización. Es como una cubierta universal que ya no tiene nada que cubrir.
+? $G$ es la gráfica de tres vértices y tres flechas de la figura. ¿Cuántos puntos tiene el topos de las gráficas sobre $G$? | 2 | 3 | 6 | 2 | Son las parejas de un punto y un elemento de su fibra. El punto que ve los vértices tiene tres, y el que ve las flechas, otros tres. | El topos de las gráficas tiene dos puntos.

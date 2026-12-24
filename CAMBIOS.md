@@ -1,5 +1,14 @@
 # Cambios
 
+## 0.4.0
+
+La cuarta parte, *La geometría de los topos*, completa.
+
+* 14 lecciones en 4 capítulos: morfismos y puntos, funtores planos, morfismos y comorfismos de sitios, y subtopos y localización.
+* Demostraciones completas del criterio de los funtores planos, de la equivalencia de Diaconescu, del lema de comparación en su versión general, de la dualidad entre morfismos y comorfismos de sitios, y de que los subtopos son topologías y operadores de cerradura.
+* Un topos sin puntos, los puntos de Spec y del conjunto de Cantor, y los cuatro subtopos de las gráficas.
+* Si una línea del contenido usa mal una marca, la construcción se detiene y dice cuál es.
+
 ## 0.3.0
 
 La tercera parte, *Topos*, completa.

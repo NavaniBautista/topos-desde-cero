@@ -1,0 +1,177 @@
+=== La geometría de los topos | Un espacio tiene puntos, tiene partes, y hay funciones que salen y llegan. Un topos también. Esta parte define las flechas entre topos, encuentra sus puntos y sus partes, y enseña a construir todo eso desde un sitio.
+
+# cap-morfismos | 15 | Morfismos y puntos | Morfismos | R | Un morfismo de topos es un par de funtores que van en sentidos contrarios. Con ellos un topos tiene puntos, y se sabe qué propiedades se pueden comprobar punto por punto.
+~ Una función continua $f\colon X\to Y$ lleva puntos de $X$ a $Y$. Con las gavillas hace dos cosas: jala las de $Y$ hasta $X$ y empuja las de $X$ hasta $Y$. Grothendieck se quedó con esas dos y olvidó los puntos. Así se define una flecha entre topos.
+
+## morfismos | Jalar y empujar | Morfismos de topos | IV.1
+Empecemos con conjuntos, sin topología. Ahí una gavilla sobre $X$ es una familia de conjuntos, uno por cada punto. A cada uno se le llama **fibra**.
+% vaiven | Fibras de ida y de regreso | Pulsa un punto de $X$ para cambiar a dónde lo manda $f$. | ¿Qué hace una función con las fibras que hay arriba y abajo?
+- Una función | $f$ manda cuatro puntos a tres. Sobre cada punto de $Y$ hay una fibra. | Arriba hay cuatro puntos y abajo hay tres, con una función entre ellos. Cada punto de abajo trae su propio conjunto, su fibra.
+- Jalar es copiar | Cada punto de $X$ recibe una copia de la fibra de su imagen. | Para subir las fibras hay que copiarlas. Cada punto de arriba recibe la fibra del lugar al que llega.
+- Empujar es multiplicar | En $y$ se escoge un elemento por cada punto que llega a $y$. | Al revés, si las fibras están arriba, abajo se multiplican. En cada punto de abajo hay que escoger un elemento por cada punto que llega ahí.
+- Donde no llega nadie | El producto vacío tiene un elemento. | Y donde no llega nadie queda un solo elemento, porque solo hay una manera de no escoger nada.
++ Empuja, y cambia a $f$ hasta que alguna fibra de $f_*F$ tenga 12 elementos. | Por ejemplo, con las fibras de 2, 2 y 3 en el mismo lugar.
+@ Morfismo de topos. | Un **morfismo de topos**, o **morfismo geométrico**[@3,4], $f\colon\E'\to\E$ es un par de funtores adjuntos
+= f^*\colon\E\to\E'\qquad f_*\colon\E'\to\E\qquad f^*\dashv f_*
+tal que $f^*$ conserva los límites finitos. $f^*$ es la **imagen inversa** y $f_*$, la **imagen directa**.
+@/
+Como $f^*$ es un adjunto izquierdo, conserva todos los colímites. Y con eso basta. Por el corolario de la lección [13.1](#separantes), un funtor $\E\to\E'$ que conserva los colímites y los límites finitos es la imagen inversa de un único morfismo de topos.
+@ Proposición. | Una función continua $f\colon X\to Y$ da un morfismo entre los topos de gavillas, con
+= (f_*F)(V)=F(f^{-1}(V))\qquad\text{y}\qquad(f^*G)_x\cong G_{f(x)}
+@/
+> Demostración
++ Empujar.
+Si $V=\bigcup V_i$, los $f^{-1}(V_i)$ cubren a $f^{-1}(V)$, y se enciman en los $f^{-1}(V_i\cap V_j)$. Por eso $f_*F$ es una gavilla.
++ Jalar.
+Sea $P(U)=\Colim G(V)$, sobre los abiertos $V$ que contienen a $f(U)$, y sea $f^*G$ la gavilla asociada a $P$. Una flecha $P\to F$ es una familia compatible de funciones $G(V)\to F(U)$, una por cada pareja con $f(U)\subseteq V$. Todas pasan por la de $U=f^{-1}(V)$, así que es lo mismo que una flecha $G\to f_*F$. Entonces $f^*\dashv f_*$.
++ Los límites finitos.
+Si $V$ y $V'$ contienen a $f(U)$, también $V\cap V'$. El colímite que define a $P$ es filtrante, y conserva límites finitos. Gavillificar también los conserva.
++ Los tallos.
+$(f^*G)_x$ es el colímite de los $G(V)$ sobre las parejas con $x\in U$ y $f(U)\subseteq V$. Como $f$ es continua, los $V$ que aparecen son los abiertos que tienen a $f(x)$.
+>/
+| Un morfismo de topos | $f^*$ | $f_*$ |
+| $\E\to\Conj$ | $S\mapsto\coprod_S1$, la gavilla constante | $F\mapsto\Hom(1,F)$, las secciones globales |
+| $\gav{\C}{J}\to\pre{\C}$ | gavillificar | ver una gavilla como pregavilla |
+| $\B G\to\B H$, si $\varphi\colon G\to H$ | actuar a través de $\varphi$ | $X\mapsto\Hom_G(H,X)$ |
+| $\pre{\C}\to\pre{\D}$, si $\rho\colon\C\to\D$ | componer con $\rho$ | la extensión de Kan derecha |
+@ Proposición. | De todo topos $\E$ sale un único morfismo hacia $\Conj$, salvo isomorfismo.
+@/
+> Demostración
++ No hay otra opción.
+Todo conjunto $S$ es la suma de $|S|$ puntos. Como $p^*$ conserva las sumas y el terminal, $p^*(S)=\coprod_S1$.
++ Sí es un morfismo.
+$\Hom(\coprod_S1,F)=\Hom(1,F)^S$, así que tiene adjunto derecho. Conserva el terminal. Conserva productos, porque las sumas se dejan jalar: $\coprod_S1\times\coprod_T1=\coprod_{S\times T}1$. Y conserva igualadores: el de dos funciones $a,b\colon S\to T$ es la suma, sobre $s\in S$, del lugar donde coinciden las inclusiones $a(s)$ y $b(s)$ de $1$. Como las sumas son ajenas, es $1$ si $a(s)=b(s)$ y $\emptyset$ si no.
+>/
+Dos morfismos se componen con $(g\circ f)^*=f^*g^*$. Además entre dos morfismos paralelos puede haber flechas.
+@ La categoría de los morfismos. | Una **transformación** $f\Rightarrow g$ entre morfismos $f,g\colon\E'\to\E$ es una transformación natural $f^*\to g^*$. Con ellas, los morfismos de $\E'$ a $\E$ forman una categoría $\Geom(\E',\E)$.
+@/
+?? ¿Por qué se pide que $f^*$ conserve los límites finitos? | Porque así lo que se escribe con ellos se puede jalar: grupos, anillos, relaciones de equivalencia. No sale gratis. El funtor que a una gráfica le asocia su conjunto de pedazos es un adjunto izquierdo, y el producto de dos flechas tiene tres pedazos en lugar de uno. // No se pide que conserve todos los límites. Con una función continua eso casi nunca pasa.
+? $f$ es la única función de un conjunto $X$ de 3 puntos a un punto. Las fibras de $F$ tienen 2, 3 y 4 elementos. ¿Cuántos tiene $f_*F$? | 9 | 24 | 4 | 1 | Hay que escoger un elemento en cada fibra, $2\times3\times4=24$. Son las secciones de $F$ en todo $X$. | Empujar es multiplicar.
+
+## puntos | Un punto es un morfismo | Puntos | IV.1
+Un punto de un espacio $X$ es una función continua de $\{*\}$ a $X$. Las gavillas en $\{*\}$ son los conjuntos. Entonces un punto de un topos tiene que ser un morfismo que sale de $\Conj$.
+% esPunto | Cuatro maneras de mirar una gráfica | Cada funtor toma una gráfica y cuenta algo de ella. Se prueba con una flecha $A$. | ¿Cuándo una manera de mirar es un punto?
+- Contar vértices y multiplicar | $A$ tiene 2 vértices y $A\times A$ tiene $2\times2$. | Un punto tiene que respetar los productos. Contar vértices los respeta. La flecha tiene dos, y el producto tiene cuatro.
+- Contar vértices y pegar | Al pegar las puntas de $A$ queda un vértice. | También tiene que respetar los pegados. Si se juntan las dos puntas de la flecha queda un vértice, que es lo mismo que juntar los dos. Contar vértices es un punto de este topos.
+- Contar flechas | También respeta las dos cosas. | Contar flechas también respeta las dos cosas. Es otro punto.
+- Contar lazos | Pegar hace aparecer un lazo que no había. | Contar lazos ya no. Antes de pegar no había ninguno, y después hay uno. No es un punto.
++ Encuentra el que respeta los pegados pero no los productos. | Los pedazos. $A$ es de un solo pedazo, y $A\times A$ tiene tres.
+@ Punto. | Un **punto**[@3] de un topos $\E$ es un morfismo $p\colon\Conj\to\E$. A $p^*F$ se le llama la **fibra** de $F$ en $p$. Los puntos y sus transformaciones forman la categoría $\pt(\E)=\Geom(\Conj,\E)$.
+@/
+Dar un punto es dar un funtor $\E\to\Conj$ que conserva colímites y límites finitos.
+| El topos | Sus puntos |
+| las gavillas en un espacio separado $X$ | los puntos de $X$, y la fibra es el tallo |
+| $\B G$ | uno solo, el que olvida la acción |
+| las gráficas | dos: ver los vértices y ver las flechas |
+| $\pre{\C}$ | al menos uno por cada objeto $X$, $F\mapsto F(X)$ |
+@ Proposición. | $\B G$ tiene un solo punto, salvo isomorfismo, y las transformaciones de ese punto en sí mismo forman el grupo $G$.
+@/
+> Demostración
++ Olvidar la acción es un punto.
+En $\B G$ los límites y los colímites se calculan en los conjuntos.
++ Lo que ve otro punto.
+Sea $p$ un punto y $P=p^*(G)$, con $G$ actuando en sí mismo por la izquierda. Multiplicar por la derecha es equivariante, así que $G$ actúa en $P$ por la derecha. La flecha $G\to1$ es epi, y entonces $P$ no es vacío. Además $\coprod_{g\in G}G\cong G\times G$, con $x\mapsto(x,xg)$ en la copia de $g$. Al aplicar $p^*$, cada pareja de $P$ es de la forma $(a,a\cdot g)$ para un único $g$.
++ Es el mismo.
+Todo $X$ de $\B G$ es el cociente de $\coprod_{x\in X}G$ que identifica $gh$, en la copia de $x$, con $g$, en la copia de $hx$. Entonces $p^*X$ es el cociente correspondiente de $P\times X$. Al escoger un $a\in P$, cada clase tiene un único representante $(a,x)$, y $p^*X\cong X$ de manera natural.
++ Las transformaciones.
+Las transformaciones naturales del funtor que olvida en sí mismo son los elementos de $G$ (lección [4.3](#recupera)).
+>/
+@ Suficientes puntos. | Un topos tiene **suficientes puntos** si una flecha $u$ es un isomorfismo siempre que $p^*u$ sea biyectiva en todos los puntos $p$.
+@/
+Los tienen las gavillas en un espacio, todas las pregavillas y $\B G$. Ahí se puede demostrar mucho mirando fibra por fibra. Pero no todos los tienen, y hay topos que no tienen ni uno.
+@ Proposición. | Las gavillas en los abiertos de $\RR$, con la topología **densa**, forman un topos que no es trivial y no tiene ningún punto.
+@/
+> Demostración
++ Lo que ve un punto.
+Sea $p$ un punto y $\mathcal F$ el conjunto de los abiertos $U$ con $p^*\ell(U)\neq\emptyset$. Entonces $\RR\in\mathcal F$, si $U,V\in\mathcal F$ también $U\cap V\in\mathcal F$, y si una familia cubre a un $U\in\mathcal F$, alguno de la familia está en $\mathcal F$. Por lo tanto $\emptyset\notin\mathcal F$, porque lo cubre la familia vacía.
++ Se encoge hacia un lugar.
+Los intervalos de longitud 1 cubren a $\RR$, y alguno está en $\mathcal F$. A ese lo cubren intervalos más cortos, y alguno está en $\mathcal F$. Así se obtienen $I_1\supseteq I_2\supseteq\cdots$ en $\mathcal F$, tan cortos como se quiera. Sus cerraduras tienen un punto $x$ en común.
++ Se contradice.
+$\RR\setminus\{x\}$ es denso, así que cubre a $\RR$ y está en $\mathcal F$. A él lo cubren los abiertos $U_m=\{y\mid|y-x|>\frac1m\}$, y alguno está en $\mathcal F$. Pero un $I_k$ más corto que $\frac1m$ no toca a $U_m$, y $I_k\cap U_m=\emptyset$ estaría en $\mathcal F$.
+>/
+: Para qué sirve. | Con topos así, de gavillas para la topología densa en un orden, Lawvere y Tierney volvieron a demostrar el teorema de Cohen, que dice que la hipótesis del continuo no se puede deducir de los axiomas de siempre.
+?? Las gráficas tienen dos puntos. ¿Hay transformaciones entre ellos? | Sí, dos, del punto que ve las flechas al que ve los vértices: a cada flecha le asocian su origen o su destino. La categoría de los puntos tiene la misma forma que el sitio, al revés. // En general, una flecha $X\to Y$ de $\C$ da $F(Y)\to F(X)$ para toda $F$, y eso es una transformación entre los puntos de $Y$ y de $X$. Así, $\C\op$ está dentro de $\pt(\pre{\C})$. La lección [16.3](#puntos-pregavillas) dice qué más hay.
+? $G$ tiene más de un elemento. ¿Cuál de estos funtores de $\B G$ a $\Conj$ es un punto? | los puntos fijos, $X\mapsto X^G$ | las órbitas, $X\mapsto G\backslash X$ | olvidar la acción | 2 | Los puntos fijos no conservan el epi $G\to1$, porque $G^G=\emptyset$. Las órbitas no conservan productos, porque $G\times G$ tiene tantas órbitas como elementos hay en $G$. | Pruébalos con $G$, con $G\times G$ y con el punto.
+
+## sobrios | Un espacio cabe en su topos | Espacios sobrios | IV.1
+De un espacio $X$ se pasa al topos de sus gavillas. ¿Se puede regresar? Los abiertos siempre se recuperan. Los puntos, casi siempre.
+@ Proposición. | Los abiertos de $X$ son los subobjetos del terminal, con el mismo orden, las mismas uniones y las mismas intersecciones.
+@/
+> Demostración
++ De un subobjeto a un abierto.
+Si $A\subseteq1$, cada $A(U)$ es vacío o tiene un elemento. Sea $W$ la unión de los $U$ donde no es vacío. Como $A$ se decide localmente, $A(W)$ no es vacío. Entonces $A(U)\neq\emptyset$ si y solo si $U\subseteq W$.
+>/
+% sobrio | Del espacio a los puntos de su topos | Una flecha va de cada punto del espacio al punto del topos que le toca. | ¿Los puntos del topos son los del espacio?
+- Un espacio | Tres puntos separados. | Empecemos con un espacio de tres puntos, todos separados.
+- Sus cerrados irreducibles | Un punto del topos es un cerrado que no se puede partir en dos cerrados más chicos. | Los puntos del topos son los cerrados irreducibles, los que no se pueden partir en dos más chicos. Aquí hay uno por cada punto, y no falta ni sobra nada.
+- Un punto pegado a otro | $\{a\}$ es cerrado, y la cerradura de $b$ es todo el espacio. | En este espacio uno de los puntos está pegado al otro. La cerradura del segundo es el espacio completo. También aquí coinciden.
+- Uno de más | Si solo los conjuntos finitos son cerrados, el total es irreducible y no es la cerradura de nadie. | Ahora una infinidad de puntos, donde solo los conjuntos finitos y el total son cerrados. El total no se puede partir, y no es la cerradura de ningún punto. El topos tiene un punto de más.
++ Encuentra un espacio en el que dos puntos distintos den el mismo punto del topos. | Cuando ningún abierto los separa.
+@ Espacio sobrio. | Un cerrado $Y$ es **irreducible** si no es vacío y no es la unión de dos cerrados más chicos. Es lo mismo que pedir que, si dos abiertos tocan a $Y$, su intersección también lo toque. Un espacio es **sobrio** si cada cerrado irreducible es la cerradura de un único punto.
+@/
+@ Teorema. | Los puntos del topos de gavillas en $X$, salvo isomorfismo, corresponden a los cerrados irreducibles $Y\subseteq X$. La fibra es
+= p_Y^*F=\Colim_{U\cap Y\neq\emptyset}F(U)
+Hay una transformación $p_Y\Rightarrow p_{Y'}$ si y solo si $Y\subseteq Y'$, y es única.
+@/
+> Demostración
++ De un cerrado a un punto.
+Los abiertos que tocan a $Y$ son cerrados al intersectar, porque $Y$ es irreducible. El colímite es filtrante y conserva límites finitos. Para los colímites, la fórmula se puede aplicar también a una pregavilla $P$, y da lo mismo en $P$ que en $j^*P$: si unos abiertos cubren a $U$ y $U$ toca a $Y$, alguno de ellos toca a $Y$. Como un colímite de gavillas es $j^*$ del colímite de pregavillas, $p_Y^*$ lo conserva.
++ De un punto a un cerrado.
+Sea $p$ un punto y $\mathcal F$ el conjunto de los abiertos $U\subseteq1$ con $p^*U\neq\emptyset$. Tiene a $X$, es cerrado al intersectar, y si tiene a una unión tiene a alguno de los uniendos. Sea $W$ la unión de todos los que no están en $\mathcal F$. Entonces $W\notin\mathcal F$, y $U\in\mathcal F$ si y solo si $U\not\subseteq W$. El cerrado $Y=X\setminus W$ es irreducible, y $U\in\mathcal F$ si y solo si $U$ toca a $Y$.
++ La fibra.
+$F$ es el colímite de los abiertos $U$ sobre las parejas $(U,s)$ con $s\in F(U)$. Entonces $p^*F$ es el colímite de los $p^*U$, que tienen un elemento si $U\in\mathcal F$ y ninguno si no. Es el conjunto de las parejas $(U,s)$ con $U\in\mathcal F$, donde $(U,s)$ y $(V,s|_V)$ son la misma. O sea $p_Y^*F$.
++ Las transformaciones.
+Si hay una, y $p_Y^*U$ tiene un elemento, $p_{Y'}^*U$ también. El abierto $X\setminus Y'$ no toca a $Y'$, así que no toca a $Y$, y $Y\subseteq Y'$. Al revés, si $Y\subseteq Y'$, todo abierto que toca a $Y$ toca a $Y'$, y de ahí sale una transformación. Es única en cada abierto, y por lo tanto en toda gavilla.
+>/
+@ Teorema. | Si $Y$ es sobrio, las funciones continuas $X\to Y$ corresponden a los morfismos entre los topos de gavillas, salvo isomorfismo.
+@/
+> Demostración
++ De un morfismo a una función.
+Sea $g$ un morfismo. Su $g^*$ manda abiertos de $Y$ en abiertos de $X$, y conserva uniones e intersecciones finitas. Para $x\in X$, los abiertos $V$ con $x\in g^*V$ cumplen lo mismo que $\mathcal F$ en la prueba anterior. Les toca un cerrado irreducible de $Y$, que es la cerradura de un único punto $f(x)$. Así, $x\in g^*V$ si y solo si $f(x)\in V$. O sea $f^{-1}(V)=g^*V$, y $f$ es continua.
++ Es el mismo morfismo.
+Toda gavilla en $Y$ es un colímite de abiertos. Como $f^*$ y $g^*$ coinciden en los abiertos y conservan colímites, son isomorfos.
+>/
+Los espacios separados son sobrios, y también los espectros de los anillos. Pero si a $\Spec\ZZ$ se le quita el ideal $(0)$, deja de serlo: quedan los primos, y los cerrados son los conjuntos finitos y el total. El [punto genérico](#zariski) no lo inventaron los geómetras. Ya estaba en el topos.
+?? ¿Hay topos que se comporten como un espacio y no vengan de ninguno? | Sí. Todo marco $O$, un orden con uniones e intersecciones finitas que se distribuyen, tiene su topos de gavillas, y no hace falta que $O$ sean los abiertos de algo. A esos «espacios sin puntos» se les llama **locales**[@9]. // El topos sin puntos de la lección anterior es uno. Su marco son los abiertos regulares de $\RR$.
+? ¿Cuál es el punto que le falta al espacio donde solo los conjuntos finitos son cerrados? | uno que no está en ningún abierto | uno cuya cerradura es todo el espacio | uno que es abierto él solo | 1 | Le toca al cerrado irreducible más grande, el total. Está en todos los abiertos que no son vacíos. Es un punto genérico. | ¿A cuál cerrado irreducible no le toca ningún punto?
+
+## estructuras | Qué viaja con un morfismo | Estructuras | IV.2
+Si jalas un grupo, sigue siendo un grupo. Si lo empujas, también. Pero hay propiedades que solo viajan en un sentido, y conviene saber cuáles.
+% localNoGlobal | Cierto en cada punto, falso en total | $f$ es una función en cuatro puntos. Pulsa un punto para cambiar su valor. | ¿Lo que pasa en cada punto pasa también en total?
+- Una función | En cada punto vale 0, ½, 1 o 2. | Esta es una función en cuatro puntos. Nos interesa dónde vale cero y dónde vale uno.
+- En cada punto | $f\neq0$ o $f\neq1$. Siempre pasa alguna de las dos. | En cada punto pasa al menos una de estas dos cosas. O la función no es cero, o no es uno.
+- En todo $X$ | $f$ es invertible si no se anula en ningún punto. | En todo el espacio a la vez es más difícil. Aquí la función no se anula en ningún lado, y por eso tiene inverso.
+- Con un cero | $f$ ya no es invertible, pero $1-f$ sí. | Si la hacemos cero en un punto deja de tener inverso. Pero ahora lo tiene uno menos la función.
++ Haz que ni $f$ ni $1-f$ sean invertibles en todo $X$. | Basta con un punto donde valga 0 y otro donde valga 1.
+@ Proposición. | Sea $f\colon\E'\to\E$ un morfismo de topos. $f^*$ y $f_*$ mandan grupos en grupos, anillos en anillos y, en general, conservan toda estructura que se escriba con productos finitos. Además siguen siendo adjuntos entre esas categorías.
+@/
+> Demostración
++ Las dos conservan productos finitos.
+$f_*$ porque es un adjunto derecho, y $f^*$ por definición. Un grupo interno son flechas entre productos que hacen conmutar unos diagramas, y los funtores conservan los diagramas que conmutan.
++ Siguen siendo adjuntos.
+Sea $u\colon f^*A\to B$ y $u'\colon A\to f_*B$ la flecha que le toca. Decir que $u$ respeta la operación es una igualdad entre flechas $f^*(A\times A)=f^*A\times f^*A\to B$. Por la adjunción es una igualdad entre flechas $A\times A\to f_*B$, y es la que dice que $u'$ respeta la operación.
+>/
+Otras propiedades usan un «o» o un «existe», y esas palabras necesitan colímites. $f^*$ los conserva y $f_*$ no.
+| Propiedad | ¿La conserva $f^*$? | ¿La conserva $f_*$? |
+| ser un grupo, un anillo, un módulo | sí | sí |
+| ser un mono | sí | sí |
+| ser un epi | sí | no siempre |
+| ser un anillo local | sí | no siempre |
+@ Anillo local. | Un anillo interno $A$ es **local** si $0=1$ es falso, y para todo $a$, $a$ es invertible o $1-a$ es invertible. En un espacio, quiere decir que cada tallo es un anillo local.
+@/
+El segundo requisito dice que $A$ es la unión de dos subobjetos, y $f^*$ conserva uniones. En la figura, las funciones a $\RR$ forman un anillo local en el topos. Sus secciones globales, $\RR^4$, no.
+Un espacio localmente anillado, como los de la lección [3.4](#esquemas), es un espacio con un anillo local en su topos.
+@ Morfismo de topos anillados. | Un morfismo $(\E',A')\to(\E,A)$ es un morfismo de topos $f$ con un homomorfismo $f^*A\to A'$, o lo que es lo mismo, $A\to f_*A'$.
+@/
+@ Proposición. | En ese caso, $f_*\colon\Mod_{A'}\to\Mod_A$ tiene adjunto izquierdo,
+= M\longmapsto A'\otimes_{f^*A}f^*M
+@/
+> Demostración
++ Dos adjunciones seguidas.
+Para un $A'$-módulo $N$,
+= \Hom_{A'}(A'\otimes_{f^*A}f^*M,N)\cong\Hom_{f^*A}(f^*M,N)\cong\Hom_A(M,f_*N)
+La primera es extender escalares. La segunda es la adjunción de $f^*$ con $f_*$, que manda flechas lineales en flechas lineales por el mismo argumento de la proposición anterior.
+>/
+Para $\Spec B\to\Spec A$ es el funtor $M\mapsto B\otimes_AM$ de siempre. Manda módulos localmente libres en localmente libres, y así es como se jala un haz vectorial.
+?? ¿Qué mide lo que $f_*$ no conserva? | La cohomología. Si $f$ es el morfismo a $\Conj$, $f_*$ son las secciones globales, y lo que le falta a $M(1)\to M''(1)$ para ser suprayectiva está en $H^1$ (lección [13.3](#inyectivos)). // Para un $f$ cualquiera se definen igual los $R^nf_*$, que son gavillas en $\E$. Con una función continua, $R^nf_*F$ es la gavilla asociada a $V\mapsto H^n(f^{-1}(V),F)$.
+? ¿Cuál propiedad de un anillo se puede perder al tomar secciones globales? | que el producto sea conmutativo | que tenga un uno | que sea local | 2 | Las dos primeras se escriben con productos y viajan siempre. Ser local usa un «o», y en la figura se pierde con cuatro puntos. | ¿Cuál usa la palabra «o»?

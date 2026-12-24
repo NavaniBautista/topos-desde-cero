@@ -26,7 +26,7 @@ El curso se publica por partes. Cada una queda completa, con su voz y sus prueba
 | Antes de los topos | 1 a 5 | Acciones de grupos, gavillas en un espacio, el espectro de un anillo, Yoneda, adjuntos, límites y Kan | lista |
 | Sitios | 6 a 9 | Cribas, topologías de Grothendieck, los sitios de la geometría, gavillas y gavillificación | lista |
 | Topos | 10 a 14 | La definición, cocientes y sumas, exponenciales, el clasificador de subobjetos, Giraud y representabilidad | lista |
-| La geometría de los topos | 15 a 18 | Morfismos, puntos, Diaconescu, subtopos y localización | en camino |
+| La geometría de los topos | 15 a 18 | Morfismos, puntos, Diaconescu, morfismos y comorfismos de sitios, subtopos y localización | lista |
 | La lógica de los topos | 19 a 22 | Teorías, modelos, categorías sintácticas, topos clasificantes y la dualidad de Caramello | en camino |
 
 Cada lección trae

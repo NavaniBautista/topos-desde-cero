@@ -126,3 +126,34 @@ representar	representability	representabilidad	-	-
 colimites-geometricos	geometric quotient	cociente geométrico	-	-
 colimites-geometricos	torsor	torsor	espacio principal homogéneo	-
 colimites-geometricos	algebraic space	espacio algebraico	-	-
+morfismos	geometric morphism	morfismo geométrico	morfismo de topos	3,4
+morfismos	inverse image	imagen inversa	-	3
+morfismos	direct image	imagen directa	-	3
+puntos	point of a topos	punto de un topos	-	3
+puntos	fibre functor	funtor de fibras	funtor fibra	8
+puntos	enough points	suficientes puntos	-	-
+sobrios	sober space	espacio sobrio	-	-
+sobrios	irreducible closed set	cerrado irreducible	-	-
+sobrios	locale	local	espacio sin puntos	9
+estructuras	morphism of ringed toposes	morfismo de topos anillados	-	-
+planos-funtores	flat functor	funtor plano	-	3
+planos-funtores	filter	filtro	-	-
+diaconescu	Diaconescu's equivalence	equivalencia de Diaconescu	-	-
+puntos-pregavillas	ind-object	ind-objeto	-	-
+puntos-pregavillas	Cantor set	conjunto de Cantor	-	-
+morfismos-sitios	morphism of sites	morfismo de sitios	-	-
+comorfismos	comorphism of sites	comorfismo de sitios	-	-
+comorfismos	covering-lifting property	levantar cubiertas	-	-
+dualidad-sitios	comma category	categoría coma	-	-
+subtopos	subtopos	subtopos	-	4
+subtopos	geometric embedding	encaje de topos	-	-
+subtopos	geometric surjection	sobreyección de topos	-	-
+cerraduras	closure operator	operador de cerradura	operador de clausura	-
+cerraduras	Lawvere–Tierney topology	topología de Lawvere y Tierney	-	-
+cerraduras	dense subobject	subobjeto denso	-	-
+algebra-subtopos	open subtopos	subtopos abierto	-	-
+algebra-subtopos	closed subtopos	subtopos cerrado	-	-
+algebra-subtopos	locally closed	localmente cerrado	-	-
+localizacion	slice topos	topos sobre un objeto	-	-
+localizacion	localization of a topos	localización de un topos	-	-
+localizacion	essential morphism	morfismo esencial	-	-
