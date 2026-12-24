@@ -1,5 +1,5 @@
 // Capítulo 5. Adjuntos, límites, la pregavilla armada con sus elementos y las extensiones de Kan.
-import {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,ovalo,op,fase,mezcla,cual,elige,barra,veces,junta,n2,uno,si,no,v,entre,cifra,lista,sale} from '../dibujo.js';
+import {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,ovalo,op,fase,mezcla,cual,elige,barra,veces,junta,n2,uno,si,no,v,entre,cifra,lista,sale,juicio} from '../dibujo.js';
 import {va,vuelve,obj,elem,hilo,bolsa,enGrados} from '../flechas.js';
 import {escena} from '../guion.js';
 import {mod,plural} from './comun.js';
@@ -109,4 +109,37 @@ export const kan=escena({
  },
  lee({f,x}){const a=Math.max(0,...SK.map((s,i)=>s<=x+1e-9?f[i]:0)),b=Math.min(10,...SK.map((s,i)=>s>=x-1e-9?f[i]:10));return a===b?`En ${cifra(x)} las dos dicen <b>${a}</b>. Ahí no hay nada que escoger.`:`En ${cifra(x)}, los datos de antes obligan a valer al menos <b>${a}</b>, y los de después, a lo más <b>${b}</b>.`},
  meta:({f})=>f[1]===f[2]&&f[0]<f[1]&&f[2]<f[3]
+});
+
+// ---------- 5.5 Una cúbica y sus niveles ----------
+const CUB=x=>x**3-3*x,XM=2.5;
+const ceros=c=>{
+ if(Math.abs(c)<=2){const a=Math.acos(c/2)/3;return veces(3,k=>2*Math.cos(a-2*Math.PI*k/3)).sort((p,q)=>p-q)}
+ let a=-3,b=3;for(let i=0;i<40;i++){const m=(a+b)/2;if(CUB(m)<c)a=m;else b=m}return [(a+b)/2];
+};
+export const transversal=escena({
+ tam:[600,462],
+ controles:[barra('c','Nivel c',-3,3,.25,'Y')],
+ inicio:{c:.5,t:0,l:0,k:0,s:0},libre:{t:1,l:1,k:1,s:1},ajuste:{c:.5,t:1,l:1,k:1,s:1},
+ pasos:[{ms:1700,a:{t:1}},{ms:2600,a:{l:1,k:1},ventana:{l:[0,.35],k:[.35,1]}},{ms:2600,a:{c:-2}},{ms:1600,a:{s:1}}],
+ dibuja({c,t,l,k,s}){
+  const X=z=>52+(z+2.35)*100,U=y=>100-y*19,W=y=>312-y*43,r=ceros(c),d=Math.abs(Math.abs(c)-2)<1e-6,p=c>0?-1:1;
+  const graf=veces(161,i=>mezcla(-2.35,XM,i/160)).filter(z=>Math.abs(CUB(z))<=4.05).map(z=>[X(z),U(CUB(z))]);
+  // Donde f queda arriba del nivel hay dos valores de y. Las orillas son las raíces.
+  const pedazos=r.length===3?[[r[0],r[1],0],[r[2],XM,1]]:[[r[0],XM,1]];
+  const orilla=([a,b,libre])=>veces(91,i=>{const q=i/90;return libre?a+(b-a)*q*q:a+(b-a)*Math.sin(q*Math.PI/2)**2});
+  const alto=z=>Math.sqrt(Math.max(0,CUB(z)-c));
+  let a=linea([[X(-2.35),W(0)],[X(XM),W(0)]],C.linea,1.7);
+  a+=op(k,pedazos.map(q=>{const v=orilla(q).filter(z=>CUB(z)<=4.05);return v.length>1?linea([...v.map(z=>[X(z),U(CUB(z))]),[X(v.at(-1)),U(c)],[X(v[0]),U(c)]],'none',0,C.Xs):''}).join('')+r.map(z=>linea([[X(z),U(c)],[X(z),W(0)]],C.suave,1.5,'none','stroke-dasharray="4 6"')).join(''));
+  a+=linea(graf.slice(0,Math.max(2,Math.round(graf.length*t))),C.X,4)+op(fase(t,.8,1),mat(X(-2.19)-10,U(CUB(-2.19))+3,'[X:f]',{t:25,ancla:'end'}));
+  a+=op(l,linea([[X(-2.35),U(c)],[X(-2.35)+(X(XM)-X(-2.35))*l,U(c)]],C.Y,3)+mat(X(XM)+16,U(c)+7,'[Y:c]',{t:25}));
+  const rama=q=>{const v=orilla(q).filter(z=>alto(z)<=2.24),n=Math.max(2,Math.round(v.length*(q[2]?k:1)));return linea(v.slice(0,n).map(z=>[X(z),W(alto(z))]),C.S,4.6)+linea(v.slice(0,n).map(z=>[X(z),W(-alto(z))]),C.S,4.6)};
+  a+=op(fase(k,0,.4),pedazos.map(rama).join('')+(r.length===3&&r[1]-r[0]<1e-6?punto(X(r[0]),W(0),5.5,C.S):''))+op(fase(k,.7,1),mat(X(XM)+18,W(0)+7,'[S:x]',{t:23})+mat(X(-2.35)-8,W(1.65),'[S:y]',{t:23}));
+  // Donde el nivel roza a la gráfica, las dos derivadas son cero.
+  if(d)a+=op(s,linea([[X(p)-46,U(c)],[X(p)+46,U(c)]],C.Q,5)+punto(X(p),U(c),7.5,C.Q,C.lamina,2.2)+punto(X(p),W(0),15,'none',C.Q,3.2));
+  a+=op(fase(k,.7,1),juicio(X(.08)-(d?100:70),438,d?0:1,d?'aquí no es una variedad':'es una variedad',{t:17}));
+  return [lamina('',a,{w:600,h:462,desc:'Arriba, la gráfica de una cúbica cortada a cierta altura. Abajo, la curva de las parejas que coinciden'})];
+ },
+ lee({c}){const u=`Con ${v('c')} = ${cifra(c)}`;return c===-2?`${u}, la curva se cruza a sí misma en (1, 0). Ahí las dos derivadas son 0 y <b>el diagrama no es transversal</b>.`:c===2?`${u} queda un punto suelto, (−1, 0), aparte de la rama. Ahí tampoco <b>es transversal</b>.`:Math.abs(c)<2?`${u} salen un óvalo y una rama. Cerca de cada punto parece una recta, así que es una variedad de dimensión 1.`:`${u} sale una sola curva, sin cruces. Es una variedad de dimensión 1.`},
+ meta:({c})=>c===2
 });

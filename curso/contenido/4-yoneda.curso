@@ -171,7 +171,7 @@ Se hace un cociente más. Para la simétrica, entre las diferencias de dos tenso
 + Las variedades.
 Una función continua $f\colon X\to\RR^n$ es un morfismo si y solo si sus coordenadas son de clase $C^k$. Hace falta porque las coordenadas de $\RR^n$ lo son, y basta por la regla de la cadena. Las otras dos variedades son abiertos de un espacio afín, el lugar donde no se anula el determinante. Con funciones holomorfas es igual.
 + Los esquemas.
-Por el teorema [[I.5.12]], una flecha $X\to\Spec\ZZ[x_1,\ldots,x_n]$ es un homomorfismo $\ZZ[x_1,\ldots,x_n]\to\Oc_X(X)$, o sea $n$ elementos de $\Oc_X(X)$. En los otros dos casos es una matriz con un elemento $y$ que es inverso de su determinante.
+Por el [[I.5.12]], una flecha $X\to\Spec\ZZ[x_1,\ldots,x_n]$ es un homomorfismo $\ZZ[x_1,\ldots,x_n]\to\Oc_X(X)$, o sea $n$ elementos de $\Oc_X(X)$. En los otros dos casos es una matriz con un elemento $y$ que es inverso de su determinante.
 >/
 @prop I.7.7 | Grupos ortogonales y simplécticos | Sea $A$ un anillo conmutativo y $P$ una matriz invertible de $n\times n$ con entradas en $A$, simétrica o alternante. Para cada $A$-álgebra conmutativa $B$, sea $G(B)$ el grupo de las matrices $g\in\mathrm{GL}_n(B)$ que conservan la forma que define $P$, es decir, con $g^{\mathsf t}Pg=P$. El funtor $B\mapsto G(B)$ está representado por el cociente de $A[x_{ij}]$ entre el ideal que generan las entradas de $X^{\mathsf t}PX-P$, donde $X=(x_{ij})$.
 @/

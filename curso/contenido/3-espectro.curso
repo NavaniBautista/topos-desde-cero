@@ -83,7 +83,7 @@ Cada abierto es unión de básicos. De los básicos se escogen finitos que cubra
 @/
 > Demostración
 + Si $I_Z$ es primo, $Z$ es irreducible.
-Por la proposición [[abiertos-basicos]], $Z=V(I_Z)$, así que $I_Z$ es un punto de $Z$. Si $D(f)\cap Z$ no es vacío, algún $p\in Z$ no tiene a $f$, y como $I_Z\subseteq p$, tampoco lo tiene $I_Z$. O sea que el punto $I_Z$ está en todos los abiertos no vacíos de $Z$.
+Por la [[abiertos-basicos]], $Z=V(I_Z)$, así que $I_Z$ es un punto de $Z$. Si $D(f)\cap Z$ no es vacío, algún $p\in Z$ no tiene a $f$, y como $I_Z\subseteq p$, tampoco lo tiene $I_Z$. O sea que el punto $I_Z$ está en todos los abiertos no vacíos de $Z$.
 + Si $Z$ es irreducible, $I_Z$ es primo.
 No tiene al 1, porque $Z\neq\emptyset$. Si $f,g\notin I_Z$, los abiertos $D(f)\cap Z$ y $D(g)\cap Z$ no son vacíos. Entonces se intersectan, hay un punto de $Z$ en $D(fg)$, y $fg\notin I_Z$.
 + El punto.
@@ -144,7 +144,7 @@ En particular, con $M=A$, los elementos de $A$ son las familias de fracciones $s
 @/
 > Demostración
 + Primero con una cubierta finita, $f_1,\dots,f_r$.
-Para cualquier $n$ se tiene $D(f_i^n)=D(f_i)$, así que las potencias $f_1^n,\dots,f_r^n$ también cubren. Por el teorema [[I.3.5]], con ellas se puede escribir el 1.
+Para cualquier $n$ se tiene $D(f_i^n)=D(f_i)$, así que las potencias $f_1^n,\dots,f_r^n$ también cubren. Por el [[I.3.5]], con ellas se puede escribir el 1.
 + Unicidad.
 Sea $m\in M$ que vale 0 en cada $M[\tfrac1{f_i}]$. Hay un $n$, el mismo para todos, con $f_i^nm=0$. Escribe $1=\sum_ib_if_i^n$. Entonces $m=\sum_ib_if_i^nm=0$.
 + Existencia: poner las fracciones en forma cómoda.
@@ -196,7 +196,7 @@ Sea $V\cong\Spec A$ un abierto afín que tiene a $f(x)$. Los abiertos afines de 
 + En los puntos.
 Sea $q\in\Spec B$. Si $a\in A$ se anula en $f(q)$, entonces $u(a)$ se anula en $q$, por ser local. Si $a$ no se anula en $f(q)$, es invertible en el tallo $A_{f(q)}$, y su imagen $u(a)$ es invertible en $B_q$, así que no se anula en $q$. Juntas dicen que $f(q)=u^{-1}(q)$.
 + En la gavilla.
-En $D(a)$, el homomorfismo $A[\tfrac1a]\to B[\tfrac1{u(a)}]$ tiene que extender a $u$, y por el lema [[I.4.6]] solo hay una manera. Los $D(a)$ son una base, así que no queda nada por decidir.
+En $D(a)$, el homomorfismo $A[\tfrac1a]\to B[\tfrac1{u(a)}]$ tiene que extender a $u$, y por el [[I.4.6]] solo hay una manera. Los $D(a)$ son una base, así que no queda nada por decidir.
 >/
 @teo I.5.12 | Morfismos hacia un esquema afín | Sea $X$ un esquema y $A$ un anillo conmutativo.
 - (i) | Dar un morfismo de esquemas $X\to\Spec A$ es lo mismo que dar un homomorfismo de anillos $A\to\Oc_X(X)$.
@@ -205,7 +205,7 @@ En $D(a)$, el homomorfismo $A[\tfrac1a]\to B[\tfrac1{u(a)}]$ tiene que extender 
 @/
 > Demostración
 + El caso afín.
-Un homomorfismo $u\colon A\to B$ da un morfismo por la definición [[I.5.11]], y en las secciones sobre $\Spec A$ se recupera $u$. Al revés, un morfismo $\Spec B\to\Spec A$ es local, y en la demostración anterior se vio que un morfismo local entre esquemas afines es el que viene de su homomorfismo $A\to B$ en las secciones globales.
+Un homomorfismo $u\colon A\to B$ da un morfismo por la [[I.5.11]], y en las secciones sobre $\Spec A$ se recupera $u$. Al revés, un morfismo $\Spec B\to\Spec A$ es local, y en la demostración anterior se vio que un morfismo local entre esquemas afines es el que viene de su homomorfismo $A\to B$ en las secciones globales.
 + De un homomorfismo a un morfismo, en general.
 Sea $\varphi\colon A\to\Oc_X(X)$. Para cada abierto afín $U$ de $X$, la composición $A\to\Oc_X(X)\to\Oc_X(U)$ da un morfismo $U\to\Spec A$. Si $W$ es un abierto afín contenido en $U\cap U'$, los dos morfismos coinciden en $W$, porque los dos vienen de $A\to\Oc_X(W)$. Entonces se pegan en un morfismo $X\to\Spec A$.
 + Es biyección.
@@ -227,7 +227,7 @@ Las variedades y los esquemas se definen con el mismo molde: espacios anillados 
 + Las tres cumplen las cuatro condiciones.
 Ser una variedad, ser un esquema y ser morfismo de cualquiera de los tres tipos se definieron pidiendo algo alrededor de cada punto. Eso da (ii), (iii) y (iv). Para (i), un abierto de una variedad está cubierto por pedazos de sus cartas, y un abierto de un esquema por los $D(a)$ que contiene.
 + El plano sin el origen no es afín.
-Sea $k$ un campo y $U=D(x)\cup D(y)$ en $\Spec k[x,y]$. Una función en $U$ es una fracción de $k[x,y]$ con potencias de $x$ abajo que también se escribe con potencias de $y$ abajo. Como $x$ y $y$ no tienen factores en común, es un polinomio, así que $\Oc(U)=k[x,y]$. Si $U$ fuera afín, por el teorema [[I.5.12]] la inclusión $U\to\Spec k[x,y]$ sería un isomorfismo, porque corresponde a la identidad de $k[x,y]$. Pero le falta un punto, el ideal $(x,y)$.
+Sea $k$ un campo y $U=D(x)\cup D(y)$ en $\Spec k[x,y]$. Una función en $U$ es una fracción de $k[x,y]$ con potencias de $x$ abajo que también se escribe con potencias de $y$ abajo. Como $x$ y $y$ no tienen factores en común, es un polinomio, así que $\Oc(U)=k[x,y]$. Si $U$ fuera afín, por el [[I.5.12]] la inclusión $U\to\Spec k[x,y]$ sería un isomorfismo, porque corresponde a la identidad de $k[x,y]$. Pero le falta un punto, el ideal $(x,y)$.
 >/
 Un esquema queda descrito por las flechas que recibe. Por ejemplo, $\Spec\ZZ[x]$ es la recta $\Af^1$, y un homomorfismo $\ZZ[x]\to B$ es lo mismo que un elemento de $B$. Las flechas hacia $\Af^1$ son las funciones. Eso es lo que estudia el siguiente capítulo.
 ?? ¿La recta con dos orígenes es un esquema? ¿Es afín? | Es un esquema, porque está cubierta por dos rectas, que son afines. No es afín. Una función en ella es una pareja de polinomios que coinciden fuera del origen, y entonces son el mismo polinomio. Sus funciones globales son $k[x]$. // Si fuera afín sería $\Spec k[x]$, que tiene un solo origen. Los dos orígenes son puntos distintos que ninguna función distingue.

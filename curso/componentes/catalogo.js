@@ -4,7 +4,7 @@ import {cuadrado,collares,equivariante} from './escenas/acciones.js';
 import {topologia,restringe,pegado,propiedades,germen} from './escenas/espacios.js';
 import {espectroZ,cubrir,fraccion,dosRectas} from './escenas/espectro.js';
 import {chicas,meter,regla,cubriente} from './escenas/yoneda.js';
-import {caras,hilos,armar,kan} from './escenas/limites.js';
+import {caras,hilos,armar,kan,transversal} from './escenas/limites.js';
 import {criba,jalar,axiomas,juzga,indivisibles} from './escenas/cribas.js';
 import {jalarCubierta,raices,saltos,tangente} from './escenas/geometria.js';
 import {parejas,cerradura,banda,vueltas,pintar4,identifica} from './escenas/gavillas.js';
@@ -23,7 +23,7 @@ const completas={
  topologia,restringe,pegado,propiedades,germen,
  espectroZ,cubrir,fraccion,dosRectas,
  chicas,meter,regla,cubriente,
- caras,hilos,armar,kan,
+ caras,hilos,armar,kan,transversal,
  criba,jalar,axiomas,juzga,indivisibles,
  jalarCubierta,raices,saltos,tangente,
  parejas,cerradura,banda,vueltas,pintar4,identifica,

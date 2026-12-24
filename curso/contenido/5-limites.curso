@@ -9,13 +9,14 @@ Sea $X$ un conjunto con acción de un grupo $G$. Hay dos maneras de quitarle el 
 - Los puntos fijos | Una función equivariante de un conjunto quieto a $X$ solo puede caer en puntos quietos. Es una función que llega a $X^G$. | Al revés, si la función viene de un conjunto quieto, solo puede caer en los puntos que no se mueven.
 - Dos respuestas distintas | Con otros anillos cambian las dos cuentas, cada una por su lado. | Las dos cuentas son distintas. Una responde por lo que sale de este conjunto y la otra por lo que llega.
 + Arma un $X$ de 7 elementos con 3 órbitas y un solo punto fijo. | Un anillo de 4, uno de 2 y un punto quieto.
-@ Adjunción. | Dos funtores $\Z L\colon\C\to\D$ y $\Z R\colon\D\to\C$ son **adjuntos**, y se escribe $\Z L\dashv\Z R$, si hay una biyección
+@def I.8.1 | Funtores adjuntos | Sean $\C$ y $\D$ dos categorías localmente pequeñas. Dos funtores $\Z L\colon\C\to\D$ y $\Z R\colon\D\to\C$ son **adjuntos**, y se escribe $\Z L\dashv\Z R$, si hay una biyección
 = \Hom_{\D}(\Z L(X),Y)\cong\Hom_{\C}(X,\Z R(Y))
 natural en $X$ y en $Y$. $\Z L$ es el **adjunto izquierdo** y $\Z R$, el **derecho**.
 - La unidad | $\eta_X\colon X\to\Z R\Z L(X)$ es la flecha que corresponde a la identidad de $\Z L(X)$.
 - La counidad | $\varepsilon_Y\colon\Z L\Z R(Y)\to Y$ es la que corresponde a la identidad de $\Z R(Y)$.
+De otra manera: $\Z R(Y)$ representa al funtor $X\mapsto\Hom(\Z L(X),Y)$, y $\Z L(X)$ representa al funtor $Y\mapsto\Hom(X,\Z R(Y))$. Por eso $\Z L$ tiene adjunto derecho si y solo si el primero de esos funtores es representable para cada $Y$.
 @/
-@ Proposición. | Sea $\mathrm{triv}\colon\Conj\to BG$ el funtor que a un conjunto le pone la acción que no mueve a nadie. Entonces
+@prop p73 | Órbitas y puntos fijos | Sea $\mathrm{triv}\colon\Conj\to BG$ el funtor que a un conjunto le pone la acción que no mueve a nadie. Entonces
 = G\backslash(\,\cdot\,)\ \dashv\ \mathrm{triv}\ \dashv\ (\,\cdot\,)^G
 @/
 > Demostración
@@ -26,8 +27,24 @@ Una función $f\colon E\to X$ es equivariante si y solo si $f(e)=g\cdot f(e)$ pa
 + Naturalidad.
 En los dos casos la biyección no cambia los valores de la función, solo su dominio o su contradominio, así que es compatible con componer de cualquiera de los dos lados.
 >/
-Un funtor puede tener adjunto de un lado, de los dos o de ninguno. Lo que no puede es tener dos distintos del mismo lado.
-@ Proposición. | Si $\Z L\dashv\Z R$ y $\Z L\dashv\Z{R'}$, entonces $\Z R\cong\Z{R'}$. Lo mismo del otro lado.
+Un funtor puede tener adjunto de un lado, de los dos o de ninguno. Lo que no puede es tener dos distintos del mismo lado. Antes de verlo conviene tener las reglas de cálculo.
+@prop p71,reglas-adjuntos | Reglas de cálculo de los adjuntos | Sean $\Z L\colon\C\to\D$ y $\Z R\colon\D\to\C$.
+- (i) | Si $\Z L\dashv\Z R$, a $g\colon\Z L(X)\to Y$ le toca $\Z R(g)\circ\eta_X$, y a $f\colon X\to\Z R(Y)$ le toca $\varepsilon_Y\circ\Z L(f)$. En particular $\varepsilon_{\Z L(X)}\circ\Z L(\eta_X)=\id$ y $\Z R(\varepsilon_Y)\circ\eta_{\Z R(Y)}=\id$. Al revés, dos transformaciones $\eta\colon\id\to\Z{RL}$ y $\varepsilon\colon\Z{LR}\to\id$ que cumplen esas dos igualdades dan una adjunción.
+- (ii) | Si $\Z L\dashv\Z R$ y $\Z{L'}\dashv\Z{R'}$ se pueden componer, $\Z{L'}\circ\Z L\dashv\Z R\circ\Z{R'}$.
+- (iii) | Si $\Z L$ es una equivalencia con inversa $\Z R$, entonces $\Z L\dashv\Z R$ y $\Z R\dashv\Z L$.
+- (iv) | Si $\Z{L_1}\dashv\Z{R_1}$ y $\Z{L_2}\dashv\Z{R_2}$ son funtores entre las mismas categorías, las transformaciones $\Z{L_1}\to\Z{L_2}$ corresponden una a una con las transformaciones $\Z{R_2}\to\Z{R_1}$.
+@/
+> Demostración
++ La primera.
+La biyección es natural en $Y$. Al seguir a $\id_{\Z L(X)}$ por $g\colon\Z L(X)\to Y$ sale que a $g$ le toca $\Z R(g)\circ\eta_X$. Del otro lado es igual. Si se aplica una fórmula y luego la otra a $\id_{\Z L(X)}$ y a $\id_{\Z R(Y)}$, salen las dos igualdades. Al revés, si se cumplen, las dos fórmulas son inversas: de $g$ se pasa a $\varepsilon_Y\circ\Z{LR}(g)\circ\Z L(\eta_X)=g\circ\varepsilon_{\Z L(X)}\circ\Z L(\eta_X)=g$, y lo mismo con $f$.
++ La segunda.
+$\Hom(\Z{L'L}(X),Y)\cong\Hom(\Z L(X),\Z{R'}(Y))\cong\Hom(X,\Z{RR'}(Y))$.
++ La tercera.
+Como $\Z L$ es pleno y fiel, $\Hom(X,\Z R(Y))\cong\Hom(\Z L(X),\Z{LR}(Y))\cong\Hom(\Z L(X),Y)$. Cambia los papeles y sale la otra.
++ La cuarta.
+Una transformación $\Z{L_1}\to\Z{L_2}$ es una familia natural de funciones $\Hom(\Z{L_2}(X),Y)\to\Hom(\Z{L_1}(X),Y)$, por Yoneda. O sea, de funciones $\Hom(X,\Z{R_2}(Y))\to\Hom(X,\Z{R_1}(Y))$, y por Yoneda eso es una transformación $\Z{R_2}\to\Z{R_1}$.
+>/
+@prop - | El adjunto es único | Si $\Z L\dashv\Z R$ y $\Z L\dashv\Z{R'}$, entonces $\Z R\cong\Z{R'}$. Lo mismo del otro lado.
 @/
 > Demostración
 + Es Yoneda.
@@ -35,10 +52,30 @@ Para cada $Y$ hay isomorfismos naturales en $X$,
 = \Hom(X,\Z R(Y))\cong\Hom(\Z L(X),Y)\cong\Hom(X,\Z{R'}(Y))
 Entonces $y(\Z R(Y))\cong y(\Z{R'}(Y))$, y por el corolario de la lección [4.2](#lema-yoneda), $\Z R(Y)\cong\Z{R'}(Y)$. Como todo es natural en $Y$, es un isomorfismo de funtores.
 >/
+@lema I.8.2 | Cuándo un adjunto es pleno y fiel | Sea $\Z L\dashv\Z R$. El funtor $\Z L$ es pleno y fiel si y solo si la unidad $\eta\colon\id\to\Z{RL}$ es un isomorfismo. El funtor $\Z R$ es pleno y fiel si y solo si la counidad $\varepsilon\colon\Z{LR}\to\id$ es un isomorfismo. Si $\Z H\dashv\Z F\dashv\Z G$, entonces $\Z H$ es pleno y fiel si y solo si $\Z G$ lo es.
+@/
+> Demostración
++ La unidad.
+La composición $\Hom(X,X')\to\Hom(\Z L(X),\Z L(X'))\cong\Hom(X,\Z{RL}(X'))$ es $f\mapsto\eta_{X'}\circ f$, por la naturalidad de $\eta$. Entonces $\Z L$ es pleno y fiel si y solo si componer con $\eta_{X'}$ es una biyección para todo $X$. Por Yoneda, eso es que $\eta_{X'}$ sea un isomorfismo. La otra afirmación es la misma en las categorías opuestas.
++ Los dos extremos.
+Si $\Z H\dashv\Z F\dashv\Z G$, entonces $\Z{FH}\dashv\Z{FG}$, y $\id\dashv\id$. Por la regla (iv), la unidad $\id\to\Z{FH}$ corresponde a la counidad $\Z{FG}\to\id$, y una es un isomorfismo si y solo si lo es la otra.
+>/
 | Izquierdo | Derecho | Qué dice |
+| $A\times(\,\cdot\,)$, en los conjuntos | $(\,\cdot\,)^A$ | una función de dos variables es una función que da funciones |
 | el monoide libre en un conjunto $S$ | olvidar la operación | un homomorfismo desde las palabras es una función desde las letras |
+| el módulo libre, o el anillo de polinomios | olvidar la estructura | se decide a dónde va cada variable, y nada más |
 | la gavilla asociada | ver a una gavilla como pregavilla | una flecha hacia una gavilla no distingue a $F$ de $\widetilde F$ |
 | $\Oc_X(X)$, con las flechas volteadas | $\Spec$ | $\Hom(X,\Spec A)\cong\Hom(A,\Oc_X(X))$ |
+@prop p75 | Las gavillas y un abierto | Sea $i\colon U\hookrightarrow X$ un abierto de un espacio y $i^*\colon\E_X\to\E_U$ el funtor que restringe a $U$. Tiene adjuntos de los dos lados, $i_!\dashv i^*\dashv i_*$. El derecho es la imagen directa, $i_*F(V)=F(U\cap V)$. El izquierdo es la **extensión por el vacío**: $i_!F(V)=F(V)$ si $V\subseteq U$, y $i_!F(V)=\emptyset$ si no.
+@/
+> Demostración
++ $i_!F$ es una gavilla.
+Sea $(V_k)$ una cubierta de $V$. Si $V\subseteq U$, la condición es la de $F$. Si no, algún $V_k$ no está en $U$, y ahí no hay secciones, así que no hay familias compatibles que pegar.
++ A la izquierda.
+Un morfismo $i_!F\to G$ solo tiene algo que decidir en los abiertos contenidos en $U$. Es lo mismo que un morfismo $F\to G|_U$.
++ A la derecha.
+De $\alpha\colon G|_U\to F$ se obtiene $G(V)\to G(U\cap V)\to F(U\cap V)$. Al revés, un morfismo $G\to i_*F$ se restringe a los $V\subseteq U$, donde $i_*F(V)=F(V)$. Una construcción deshace a la otra por la naturalidad.
+>/
 ?? Una función $f\colon X\to Y$ entre conjuntos da $f^{-1}$, de las partes de $Y$ a las de $X$. Vistas como órdenes, ¿tiene adjuntos? | Los dos. A la izquierda está la imagen, $\exists_f(A)=\{y\mid\text{algún }x\in A\text{ cumple }f(x)=y\}$, porque $\exists_f(A)\subseteq B$ equivale a $A\subseteq f^{-1}(B)$. // A la derecha está $\forall_f(A)=\{y\mid\text{todo }x\text{ con }f(x)=y\text{ está en }A\}$, porque $f^{-1}(B)\subseteq A$ equivale a $B\subseteq\forall_f(A)$. Los cuantificadores son adjuntos. Es la puerta de entrada a la última parte del curso.
 ? $X$ tiene 10 elementos y 4 órbitas. ¿Cuántas funciones equivariantes hay de $X$ a un conjunto quieto de 3 elementos? | $3^{10}$ | $3^4=81$ | $4^3=64$ | 1 | Son las funciones de $G\backslash X$, que tiene 4 elementos, a uno de 3. | Usa la adjunción de la izquierda.
 
@@ -50,16 +87,33 @@ Un **límite** es una familia de datos que se ponen de acuerdo. Un **colímite**
 - Lo que hay más abajo | Con más pisos, $\ZZ/32$, $\ZZ/64$ y así, los hilos son los **enteros 2-ádicos**, $\ZZ_2$. | El árbol puede seguir hacia abajo sin terminar. Los hilos que nunca se acaban son un anillo nuevo, el de los enteros dos ádicos.
 - El hilo del menos uno | Pasa por 1, 3, 7 y 15. En cada piso le falta uno para dar la vuelta. | Este hilo pasa por el uno, el tres, el siete y el quince. En cada piso falta uno para completar. Es el menos uno.
 + Encuentra el hilo del $-1$. | $15$, $7$, $3$ y $1$ son $-1$ entre 16, 8, 4 y 2.
-@ Límite. | Sea $\Z D\colon I\to\C$ un funtor desde una categoría pequeña, un **diagrama**. Un **cono** sobre $\Z D$ es un objeto $X$ con flechas $p_i\colon X\to\Z D(i)$ tales que $\Z D(u)\circ p_i=p_j$ para cada $u\colon i\to j$. El **límite** es un cono por el que todos los demás pasan de manera única.
+@def I.9.1 | Diagrama | Un **carcaj** $I$ tiene un conjunto de objetos y, por cada pareja de objetos $i,j$, un conjunto de flechas de $i$ a $j$, sin composición. Un **diagrama** de forma $I$ en una categoría $\C$ es un objeto $\Z D(i)$ por cada objeto de $I$ y una flecha $\Z D(u)\colon\Z D(i)\to\Z D(j)$ por cada $u\colon i\to j$. Un **morfismo** de diagramas es una flecha $\Z D(i)\to\Z{D'}(i)$ por cada $i$ que hace conmutar los cuadrados de las $u$.
+@/
+Las sucesiones finitas de flechas de un carcaj que se pueden recorrer una tras otra forman una categoría, la **categoría libre** en $I$, y un diagrama de forma $I$ es lo mismo que un funtor que sale de ella. Por eso aquí escribiremos siempre $\Z D\colon I\to\C$ como un funtor desde una categoría pequeña. Los límites no cambian.
+@def I.9.2 | Límite y colímite | Sea $\Z D\colon I\to\C$ un diagrama en una categoría localmente pequeña. Un **cono** sobre $\Z D$ es un objeto $X$ con flechas $p_i\colon X\to\Z D(i)$ tales que $\Z D(u)\circ p_i=p_j$ para cada $u\colon i\to j$. El **límite** es un objeto que representa a los conos, es decir, un cono por el que todos los demás pasan de manera única.
 = \Hom(T,\Lim_{i\in I}\Z D(i))\cong\{\text{conos sobre }\Z D\text{ que salen de }T\}
 El **colímite** es lo mismo en $\C\op$. Las flechas salen de los $\Z D(i)$.
 = \Hom(\Colim_{i\in I}\Z D(i),T)\cong\{\text{conos bajo }\Z D\text{ que llegan a }T\}
 @/
-En los conjuntos se pueden escribir. El límite es una parte de un producto y el colímite, un cociente de una unión ajena.
+Como todo lo que representa a un funtor, son únicos salvo un único isomorfismo, y un morfismo de diagramas $\Z D\to\Z{D'}$ da flechas $\Lim\Z D\to\Lim\Z{D'}$ y $\Colim\Z D\to\Colim\Z{D'}$.
+@def I.9.3 | Categorías completas | $\C$ **tiene límites** de forma $I$ si el funtor $\C\to[I,\C]$ que manda $X$ al diagrama constante en $X$ tiene adjunto derecho, que es $\Lim$. Tiene colímites de forma $I$ si tiene adjunto izquierdo, que es $\Colim$. $\C$ es **completa** si tiene todos los límites pequeños, y **cocompleta** si tiene todos los colímites pequeños. **Tiene límites finitos** si los tiene para toda forma $I$ con un número finito de objetos y de flechas.
+@/
+@lema I.9.11 | Límites y colímites de conjuntos | $\Conj$ es completa y cocompleta. El límite de $\Z D\colon I\to\Conj$ es una parte del producto, y el colímite, un cociente de la unión ajena.
 = \Lim\Z D=\Big\{(x_i)\in\prod_i\Z D(i)\ \Big|\ \Z D(u)(x_i)=x_j\text{ para todo }u\colon i\to j\Big\}
 = \Colim\Z D=\Big(\bigsqcup_i\Z D(i)\Big)\Big/\big(x_i\sim\Z D(u)(x_i)\big)
+En el colímite se divide entre la relación de equivalencia más chica que contiene a esas parejas. Dos elementos son equivalentes si se puede ir de uno a otro con una cantidad finita de pasos de esa forma, en cualquiera de los dos sentidos.
+@/
+> Demostración
+Un cono sobre $\Z D$ que sale de $T$ es una familia de funciones $t_i\colon T\to\Z D(i)$ con $\Z D(u)\circ t_i=t_j$. Es lo mismo que una función $T\to\prod_i\Z D(i)$ que cae en la parte descrita. Un cono que llega a $T$ es una función $\bigsqcup_i\Z D(i)\to T$ que vale lo mismo en $x_i$ y en $\Z D(u)(x_i)$, y eso es una función desde el cociente.
+>/
 Según la forma de $I$ aparecen el **producto**, el **igualador**, el **producto fibrado** y el objeto **terminal**, y del otro lado el coproducto, el coigualador, la suma amalgamada y el objeto inicial. El tallo de una gavilla es un colímite, y la condición de gavilla dice que $F(U)$ es un límite.
-@ Teorema. | Si $\C$ tiene productos e igualadores, tiene todos los límites. Si tiene coproductos y coigualadores, tiene todos los colímites.
+@def I.9.5 | Cuadrados cartesianos | Un cuadrado conmutativo $Z\to X\to S$, $Z\to Y\to S$ es **cartesiano** si $Z\to X\times_SY$ es un isomorfismo. Es **cocartesiano** si lo es en $\C\op$, es decir, si $S$ es la suma amalgamada $X\sqcup_ZY$. Una flecha $X\to S$ es **cuadrable** si el producto fibrado $X\times_SY$ existe para toda flecha $Y\to S$.
+@/
+@lema I.9.4 | Límites con productos e igualadores | Sea $\C$ una categoría localmente pequeña.
+- (i) | El límite de $\Z D\colon I\to\C$ es el igualador de dos flechas entre productos, siempre que esos productos existan,
+= \prod_i\Z D(i)\rightrightarrows\prod_{u\colon i\to j}\Z D(j)
+- (ii) | $\C$ es completa si y solo si tiene productos e igualadores. Es cocompleta si y solo si tiene coproductos y coigualadores.
+- (iii) | $\C$ tiene límites finitos si y solo si tiene productos finitos e igualadores, y también si y solo si tiene un objeto terminal y productos fibrados.
 @/
 > Demostración
 + Dos flechas entre dos productos.
@@ -68,9 +122,29 @@ Sea $P=\prod_i\Z D(i)$ y sea $Q=\prod_{u\colon i\to j}\Z D(j)$, con un factor po
 Una flecha $T\to P$ es una familia $t_i\colon T\to\Z D(i)$. Que $a$ y $b$ den lo mismo al componer con ella quiere decir que $\Z D(u)\circ t_i=t_j$ para toda $u$. Eso es un cono. Entonces las flechas de $T$ al igualador son los conos que salen de $T$.
 + El otro caso.
 Es el mismo argumento en $\C\op$.
++ Con el terminal y los productos fibrados.
+$X\times Y$ es el producto fibrado de $X\to1\leftarrow Y$. El igualador de $f,g\colon X\rightrightarrows Y$ es el producto fibrado de $(f,g)\colon X\to Y\times Y$ con la diagonal $Y\to Y\times Y$.
 >/
-En una categoría de pregavillas todo se calcula **objeto por objeto**, $(\Lim F_i)(X)=\Lim F_i(X)$, y lo mismo los colímites. La razón es que las restricciones de cada $F_i$ inducen las del límite, y la propiedad universal se revisa en cada $X$.
-@ Teorema. | Un funtor que tiene adjunto izquierdo conserva los límites. Uno que tiene adjunto derecho conserva los colímites.
+@prop I.9.12 | Límites y colímites de pregavillas | Sea $\C$ una categoría pequeña. $\pre{\C}$ es completa y cocompleta, y todo se calcula **objeto por objeto**: $(\Lim F_i)(X)=\Lim F_i(X)$ y $(\Colim F_i)(X)=\Colim F_i(X)$. En otras palabras, para cada $X$ el funtor $F\mapsto F(X)$ conserva los límites y los colímites.
+@/
+> Demostración
+Las restricciones de los $F_i$ inducen funciones entre los límites, y con ellas $X\mapsto\Lim F_i(X)$ es una pregavilla. Un cono de pregavillas sobre los $F_i$ es, en cada objeto $X$, un cono de conjuntos, y las flechas que da la propiedad universal en cada $X$ son naturales por su unicidad. Con los colímites es igual.
+>/
+@cor I.9.13 | Los límites se ven desde Yoneda | Sea $\Z D\colon I\to\C$ un diagrama. Un objeto $X$ de $\C$ es el límite de $\Z D$ si y solo si $y(X)$ es el límite de $y\circ\Z D$ en $\pre{\C}$. En particular, $y$ conserva todos los límites que existen en $\C$. Los colímites casi nunca los conserva.
+@/
+> Demostración
+$(\Lim y(\Z D(i)))(T)=\Lim\Hom(T,\Z D(i))$ es el conjunto de los conos que salen de $T$. Que $X$ sea el límite de $\Z D$ quiere decir que $y(X)$ es isomorfo a esa pregavilla.
+>/
+### Funtores y límites
+@def I.9.7,I.9.6 | Conservar un límite | Sea $\Z F\colon\C\to\D$ un funtor y $\Z D\colon I\to\C$ un diagrama con límite. Al aplicar $\Z F$ a su cono se obtiene un cono sobre $\Z F\circ\Z D$, y si este también tiene límite hay una única flecha de comparación $\Z F(\Lim\Z D)\to\Lim\Z F\circ\Z D$. El funtor **conserva** el límite si $\Z F(\Lim\Z D)$, con ese cono, es el límite de $\Z F\circ\Z D$, es decir, si la comparación es un isomorfismo. Con los colímites, la comparación va al revés, $\Colim\Z F\circ\Z D\to\Z F(\Colim\Z D)$.
+@/
+@def I.9.8 | Funtores exactos | Sea $\Z F\colon\C\to\D$ un funtor.
+- Cartesiano | si $\C$ tiene productos finitos y $\Z F$ los conserva. **Cocartesiano**, si lo mismo pasa con los coproductos finitos.
+- Exacto por la izquierda | si $\C$ tiene límites finitos y $\Z F$ los conserva. Por el [[I.9.4]], basta con que sea cartesiano y conserve igualadores.
+- Exacto por la derecha | si $\C$ tiene colímites finitos y $\Z F$ los conserva.
+- Exacto | si lo es por los dos lados.
+@/
+@prop I.9.9 | Los adjuntos conservan límites o colímites | Un funtor que tiene adjunto izquierdo conserva los límites. Uno que tiene adjunto derecho conserva los colímites.
 @/
 > Demostración
 + Sea $\Z L\dashv\Z R$ y $\Z D\colon I\to\D$ con límite.
@@ -79,15 +153,27 @@ Para todo $T$ en $\C$, con isomorfismos naturales,
 + Lo último son los conos sobre $\Z{RD}$ que salen de $T$.
 Así que $\Z R(\Lim\Z D)$ tiene la propiedad universal del límite de $\Z{RD}$. El otro enunciado es el dual.
 >/
+@cor I.9.10 | Los límites conmutan entre sí | Si $\C$ tiene límites de forma $I$, el funtor $\Lim\colon[I,\C]\to\C$ conserva todos los límites. Es decir, para $\Z D\colon I\times J\to\C$
+= \Lim_{i}\Lim_{j}\Z D(i,j)\cong\Lim_{j}\Lim_{i}\Z D(i,j)
+Lo mismo pasa con los colímites entre sí.
+@/
+> Demostración
+$\Lim\colon[I,\C]\to\C$ es un adjunto derecho por la [[I.9.3]], y los límites en $[I,\C]$ se calculan objeto por objeto.
+>/
 Es una regla para usarse muchas veces: **los derechos conservan límites, los izquierdos conservan colímites**. Los puntos fijos de un producto son el producto de los puntos fijos. Las órbitas de una unión ajena son la unión de las órbitas. Al revés no funciona.
 !! Las órbitas de un producto no son el producto de las órbitas | $G$ actuando en $G\times G$ tiene $|G|$ órbitas, y $G\backslash G$ tiene una sola. El adjunto izquierdo no tiene por qué conservar productos. Cuando sí lo hace, es noticia. Los morfismos de topos serán justamente eso.
-@ Colímite filtrante. | Una categoría $I$ es **filtrante** si no es vacía, si dos objetos $i,j$ siempre tienen flechas hacia un mismo $k$, y si dos flechas $u,v\colon i\rightrightarrows j$ siempre se igualan después de alguna $w\colon j\to k$. Los colímites en $\Conj$ con forma filtrante **conmutan con los límites finitos**.
+@def - | Categoría filtrante | Una categoría $I$ es **filtrante** si
+- (F1) | no es vacía,
+- (F2) | para dos objetos $i,j$ siempre hay un objeto $k$ con flechas $i\to k$ y $j\to k$, y
+- (F3) | para dos flechas $u,v\colon i\rightrightarrows j$ siempre hay una flecha $w\colon j\to k$ con $w\circ u=w\circ v$.
+@/
+@lema II.5.4 | Los colímites filtrantes conmutan con los límites finitos | Sea $I$ una categoría pequeña filtrante. El funtor $\Colim\colon[I,\Conj]\to\Conj$ conserva los límites finitos.
 @/
 > Demostración
 + Cómo son los elementos.
-Si $I$ es filtrante, todo elemento de $\Colim\Z D$ viene de algún $x\in\Z D(i)$. Y $x\in\Z D(i)$, $y\in\Z D(j)$ dan el mismo elemento si y solo si se vuelven iguales en algún $\Z D(k)$. Esa relación es transitiva gracias a las dos últimas condiciones.
+Todo elemento de $\Colim\Z D$ viene de algún $x\in\Z D(i)$. Y $x\in\Z D(i)$, $y\in\Z D(j)$ dan el mismo elemento si y solo si se vuelven iguales en algún $\Z D(k)$. Esa relación es transitiva gracias a (F2) y (F3).
 + Basta con el terminal, los productos de dos y los igualadores.
-Con ellos se arma todo límite finito, por el teorema de arriba.
+Con ellos se arma todo límite finito, por el [[I.9.4]].
 + El terminal.
 El colímite del diagrama constante en un punto es un punto, porque $I$ no es vacía y dos objetos se conectan.
 + Los productos.
@@ -107,12 +193,25 @@ En la lección [4.2](#lema-yoneda) metimos piezas en una figura. Ahora al revés
 - Pegar | Se identifica cada pieza con su lugar en la otra. Sale exactamente $F$. | Al pegar cada pieza donde dicen las instrucciones, aparece la figura completa. Ni sobra ni falta nada.
 - Si se olvida una pieza | Sin el lado compartido, los triángulos solo se tocan en dos vértices y queda un hueco. | Si olvidamos el lado que comparten los triángulos, nadie dice que deban juntarse ahí. Queda un hueco.
 + Olvida una pieza de modo que, al pegar todo, quede un hueco entre los triángulos. | Cada elemento cuenta. Un lado compartido es una instrucción de pegado.
-@ Categoría de los elementos. | Sea $F$ una pregavilla en $\C$. Su **categoría de elementos** $\el F$ tiene
+@def I.10.1 | Categoría rebanada | Sea $S$ un objeto de $\C$. La **categoría rebanada**[@2] $\C/S$ tiene como objetos las flechas $p\colon X\to S$ de $\C$. Una flecha de $(X_1,p_1)$ a $(X_2,p_2)$ es una $u\colon X_1\to X_2$ con $p_2\circ u=p_1$. Tiene un objeto terminal, $\id_S$. Del otro lado, $S\backslash\C$ tiene como objetos las flechas que salen de $S$, y $\id_S$ es su objeto inicial.
+@/
+@prop p101 | Cambiar de base | Una flecha $s\colon S\to S'$ da el funtor $\C/S\to\C/S'$ que compone con $s$. Si $s$ es cuadrable, ese funtor tiene adjunto derecho, $(X\to S')\mapsto(X\times_{S'}S\to S)$, el **cambio de base**.
+@/
+> Demostración
+Sean $p\colon Y\to S$ y $q\colon X\to S'$. Una flecha de $(Y,s\circ p)$ a $(X,q)$ en $\C/S'$ es una $u\colon Y\to X$ con $q\circ u=s\circ p$. Por la propiedad universal del producto fibrado, es lo mismo que una flecha $Y\to X\times_{S'}S$ cuya segunda coordenada es $p$.
+>/
+@def I.10.2 | Categorías de flechas | Sea $\Z F\colon\C\to\D$ un funtor y $Y$ un objeto de $\D$. La categoría $\Z F\downarrow Y$, que también se escribe $\C/Y$, tiene como objetos las parejas $(X,v)$ con $X$ en $\C$ y $v\colon\Z F(X)\to Y$. Una flecha de $(X_1,v_1)$ a $(X_2,v_2)$ es una $u\colon X_1\to X_2$ con $v_2\circ\Z F(u)=v_1$. La categoría $Y\downarrow\Z F$, o $Y\backslash\C$, se define igual con las flechas $Y\to\Z F(X)$.
+@/
+@obs p102 | Los adjuntos y los objetos terminales | Si $\Z F\dashv\Z G$, la categoría $\Z F\downarrow Y$ es isomorfa a $\C/\Z G(Y)$, porque una flecha $\Z F(X)\to Y$ es una flecha $X\to\Z G(Y)$. Entonces tiene un objeto terminal, la pareja $(\Z G(Y),\varepsilon_Y)$. Al revés, si cada $\Z F\downarrow Y$ tiene un objeto terminal, $\Z F$ tiene adjunto derecho.
+@/
+@ej p103 | Categorías rebanadas conocidas | Las álgebras conmutativas sobre un anillo $A$ son la categoría $A\backslash\Ani$, si $\Ani$ es la de los anillos conmutativos. Las extensiones de un campo $K$ son $K\backslash\C$, si $\C$ es la categoría de los campos. Los **esquemas sobre $S$** son $\Esq/S$. Si $S=\Spec K$ y se piden de presentación finita, son las **variedades algebraicas** sobre $K$.
+@/
+@def I.10.3 | Categoría de los elementos | Sea $\C$ localmente pequeña y $F$ una pregavilla en $\C$. Su **categoría de elementos** $\el F$ es la de las flechas $y\downarrow F$. O sea, tiene
 - como objetos | las parejas $(X,s)$ con $X$ en $\C$ y $s\in F(X)$.
 - como flechas | de $(Y,t)$ a $(X,s)$, las $\X f\colon Y\to X$ de $\C$ con $\X f^*(s)=t$.
-Por Yoneda, $(X,s)$ es lo mismo que una flecha $s\colon y(X)\to F$. En el libro se escribe $\C/F$.
+Por Yoneda, $(X,s)$ es lo mismo que una flecha $s\colon y(X)\to F$. También se escribe $\C/F$. Si $F$ está representada por $S$, es la rebanada $\C/S$. Un morfismo $\alpha\colon F\to G$ da un funtor $\el F\to\el G$, $(X,s)\mapsto(X,\alpha_X(s))$.
 @/
-@ Teorema. | Toda pregavilla es el colímite de las piezas que tiene,
+@teo I.10.4 | Toda pregavilla es un colímite de representables | Sea $\C$ una categoría pequeña. Toda pregavilla $F$ en $\C$ es el colímite de las piezas que tiene,
 = F\cong\Colim_{(X,s)\in\el F}y(X)
 @/
 > Demostración
@@ -131,7 +230,7 @@ El teorema se puede leer como una descripción de $\pre{\C}$: es lo que se obtie
 | un conjunto con acción de $G$ | copias de $G$, una por elemento | todo $X$ es un cociente de una unión ajena de copias de $G$ |
 | una pregavilla en un espacio | abiertos, uno por cada sección | $F$ se arma pegando los dominios de sus secciones |
 La última fila es el espacio étalé de la lección [2.5](#tallos), visto de otro modo.
-?? ¿Qué es $\el F$ cuando $F=y(X)$? | Sus objetos son las flechas $a\colon U\to X$, y una flecha de $(V,b)$ a $(U,a)$ es una $f\colon V\to U$ con $a\circ f=b$. Se escribe $\C/X$ y se llama **categoría rebanada**[@2]. // Tiene un objeto terminal, $\id_X$. El colímite de un diagrama cuya forma tiene objeto terminal es el valor en ese objeto, así que el teorema dice $y(X)\cong y(X)$. Todo en orden.
+?? ¿Qué dice el teorema cuando $F=y(X)$? | Sus elementos son las flechas $a\colon U\to X$, y $\el F$ es la rebanada $\C/X$. Tiene un objeto terminal, $\id_X$. // El colímite de un diagrama cuya forma tiene objeto terminal es el valor en ese objeto, así que el teorema dice $y(X)\cong y(X)$. Todo en orden.
 ? Una gráfica tiene 5 vértices y 8 aristas. ¿Cuántos objetos tiene su categoría de elementos? | 8 | 13 | 40 | 1 | Un objeto es un vértice o una arista, es decir, una pareja $(X,s)$ con $X$ cualquiera de los dos objetos de la categoría. $5+8=13$. | Suma los elementos de $F$ en cada objeto de $\C$.
 
 ## kan | Extensiones de Kan | Kan | I.10
@@ -144,13 +243,31 @@ Cuatro personas de una fila dijeron su estatura, y la fila va de menor a mayor. 
 + Arrastra los datos para que las dos extensiones coincidan entre el 3 y el 6, y ahí nada más. | Si $f(3)=f(6)$, entre ellos no hay nada que decidir.
 En la figura, los datos son un funtor entre órdenes. Con categorías cualesquiera, «el valor más grande de los que ya pasaron» se cambia por un colímite, y «el más chico de los que faltan», por un límite.
 Sea $\Z\rho\colon\C\to\D$ un funtor entre categorías pequeñas. Una pregavilla $G$ en $\D$ se puede **leer** en $\C$, con $\Z\rho^*G=G\circ\Z\rho$. La pregunta es cómo llevar las pregavillas de $\C$ a $\D$.
-@ Teorema (extensiones de Kan). | El funtor $\Z\rho^*\colon\pre{\D}\to\pre{\C}$ tiene adjuntos de los dos lados.
+@def I.10.5 | Extensiones de Kan | Sea $\Z\rho\colon\C\to\D$ un funtor entre categorías pequeñas y $\E$ una categoría localmente pequeña. Componer con $\Z\rho$ da un funtor $\Z\rho^*\colon[\D,\E]\to[\C,\E]$. Las **extensiones de Kan** a lo largo de $\Z\rho$ son sus adjuntos: por la **izquierda** $\Z\rho_!\dashv\Z\rho^*$, y por la **derecha** $\Z\rho^*\dashv\Z\rho_*$. También se dice que un funtor $\Z G\colon\D\to\E$ es la extensión por la izquierda de un solo $\Z H\colon\C\to\E$ si $\Hom(\Z G,\Z{G'})\cong\Hom(\Z H,\Z{G'}\circ\Z\rho)$ de manera natural en $\Z{G'}$.
+@/
+@prop I.10.6 | La fórmula | Sea $\Z H\colon\C\to\E$. Si para cada objeto $Y$ de $\D$ existen los colímites o los límites que se indican, entonces existen las extensiones de Kan de $\Z H$, y son
+= \Z\rho_!\Z H(Y)=\Colim_{(X,\,\rho(X)\to Y)}\Z H(X)\qquad\Z\rho_*\Z H(Y)=\Lim_{(X,\,Y\to\rho(X))}\Z H(X)
+El colímite se toma en la categoría $\Z\rho\downarrow Y$ y el límite en $Y\downarrow\Z\rho$, de la [[I.10.2]].
+@/
+> Demostración
++ La izquierda es un funtor.
+Una flecha $w\colon Y_1\to Y_2$ da un funtor $\rho\downarrow Y_1\to\rho\downarrow Y_2$, que compone con $w$, y por lo tanto una flecha entre los colímites.
++ Y es el adjunto.
+Una transformación $\rho_!H\to G$ es, para cada $Y$, un cono: una flecha $H(X)\to G(Y)$ por cada $v\colon\rho(X)\to Y$, compatibles en $X$ y en $Y$. La compatibilidad en $Y$ dice que la flecha que le toca a $v$ es $G(v)$ compuesta con la que le toca a $\id_{\rho(X)}$. Entonces todo está decidido por una flecha $H(X)\to G(\rho(X))$ por cada $X$, y la compatibilidad en $X$ dice que es natural. Eso es una transformación $H\to\rho^*G$.
++ La derecha.
+Es el mismo argumento en $\E\op$ y con los funtores $\C\op\to\D\op$.
+>/
+@cor I.10.8 | Existencia | Sea $\Z\rho\colon\C\to\D$ un funtor entre categorías pequeñas. Si $\E$ es cocompleta existe $\Z\rho_!\colon[\C,\E]\to[\D,\E]$, y si es completa existe $\Z\rho_*$. Los dos se calculan con las fórmulas de la [[I.10.6]].
+@/
+Con $\E=\Conj$ y las categorías opuestas se obtiene el caso de las pregavillas, que es el que más se usa.
+@teo +I.10.8 | Extensiones de Kan de pregavillas | El funtor $\Z\rho^*\colon\pre{\D}\to\pre{\C}$ tiene adjuntos de los dos lados.
 = \Z\rho_!\ \dashv\ \Z\rho^*\ \dashv\ \Z\rho_*
 - La izquierda | $\displaystyle\Z\rho_!F\cong\Colim_{(X,s)\in\el F}y(\Z\rho(X))$. En particular $\Z\rho_!(y(X))\cong y(\Z\rho(X))$.
 - La derecha | $\Z\rho_*F(Y)=\Hom_{\pre{\C}}(\Z\rho^*y(Y),F)$.
 Si $\Z\rho$ es pleno y fiel, $\Z\rho^*\Z\rho_!F\cong F\cong\Z\rho^*\Z\rho_*F$. Entonces sí son extensiones.
 @/
 > Demostración
+Son un caso particular del corolario, pero se pueden construir otra vez con lo que ya sabemos de las pregavillas.
 + La derecha está forzada.
 Si existe un adjunto derecho, por Yoneda y la adjunción tiene que ser $\rho_*F(Y)\cong\Hom(y(Y),\rho_*F)\cong\Hom(\rho^*y(Y),F)$. Tomemos eso como definición. Es una pregavilla en $\D$.
 + Y cumple.
@@ -163,7 +280,7 @@ La última igualdad es el teorema de la lección anterior. Si $F=y(X)$, entonces
 $\rho^*y(\rho X)=\Hom(\rho(\cdot),\rho X)\cong y(X)$, así que $\rho^*\rho_!y(X)\cong y(X)$. Los dos funtores conservan colímites, y entonces $\rho^*\rho_!F\cong F$ para toda $F$. Del otro lado, $\rho^*\rho_*F(X)=\Hom(\rho^*y(\rho X),F)\cong\Hom(y(X),F)\cong F(X)$.
 >/
 El mismo argumento, sin $\D$, da la propiedad universal de las pregavillas.
-@ Teorema. | Sea $\E$ una categoría con todos los colímites y $\Z A\colon\C\to\E$ un funtor. Existe, salvo isomorfismo, un único funtor $\Z A_!\colon\pre{\C}\to\E$ que conserva colímites y cumple $\Z A_!\circ y\cong\Z A$. Tiene adjunto derecho, $E\mapsto\Hom(\Z A(\,\cdot\,),E)$.
+@teo - | La propiedad universal de las pregavillas | Sea $\C$ una categoría pequeña, $\E$ una categoría cocompleta y localmente pequeña, y $\Z A\colon\C\to\E$ un funtor. Existe, salvo isomorfismo, un único funtor $\Z A_!\colon\pre{\C}\to\E$ que conserva colímites y cumple $\Z A_!\circ y\cong\Z A$. Tiene adjunto derecho, $E\mapsto\Hom(\Z A(\,\cdot\,),E)$.
 @/
 > Demostración
 + Unicidad.
@@ -171,10 +288,144 @@ Si conserva colímites, tiene que mandar $F\cong\Colim y(X)$ a $\Colim_{\el F}\Z
 + Existencia.
 Se define así, y la cuenta de antes da $\Hom(\Z A_!F,E)\cong\Lim_{\el F}\Hom(\Z A(X),E)\cong\Hom(F,\Hom(\Z A(\cdot),E))$. Es un adjunto izquierdo, y por eso conserva colímites.
 >/
-Cuando $\Z\rho$ es la inclusión de un subgrupo $H$ en $G$, los tres funtores son conocidos. $\Z\rho^*$ olvida la acción de lo que no está en $H$.
+@cor I.10.7 | Los adjuntos son extensiones de Kan | Sea $\Z\rho\colon\C\to\D$ un funtor entre categorías pequeñas.
+- (i) | Si $\Z\rho$ tiene adjunto derecho $\Z G\colon\D\to\C$, componer con $\Z G$ es la extensión de Kan por la izquierda: $\Z\rho_!\Z H\cong\Z H\circ\Z G$ para todo $\Z H\colon\C\to\E$. En particular, $\Z G$ es la extensión por la izquierda de $\id_{\C}$ a lo largo de $\Z\rho$.
+- (ii) | Al revés, sea $\Z G\colon\D\to\C$ la extensión por la izquierda de $\id_{\C}$ a lo largo de $\Z\rho$, con su transformación $\alpha\colon\id_{\C}\to\Z G\circ\Z\rho$. Es un adjunto derecho de $\Z\rho$ si y solo si $g\mapsto\Z G(g)\circ\alpha_X$ es una biyección $\Hom(\Z\rho(X),Y)\to\Hom(X,\Z G(Y))$ para todos los $X$ y $Y$.
+Lo mismo vale con los lados cambiados.
+@/
+> Demostración
++ La primera.
+Si $\rho\dashv G$, la categoría $\rho\downarrow Y$ tiene un objeto terminal, $(G(Y),\varepsilon_Y)$, y el colímite de $H$ ahí es su valor en el terminal, $H(G(Y))$. No hace falta suponer nada de $\E$.
++ La segunda.
+Si las funciones son biyecciones, son naturales en $X$ y en $Y$, y dan la adjunción. Si $G$ es adjunto derecho de $\rho$, por la primera parte su unidad es $\alpha$, y las biyecciones de la adjunción son esas, por las reglas de cálculo [[reglas-adjuntos]].
+>/
+### Inducir una acción
+@cor I.10.9 | Restricción, inducción y coinducción | Sea $\Z\rho\colon M\to M'$ un homomorfismo de monoides y $\E$ una categoría localmente pequeña. Un objeto de $[M,\E]$ es un objeto de $\E$ con una acción de $M$. El funtor $\Z\rho^*=\Res$ restringe una acción de $M'$ a $M$. Si $\E$ es completa tiene adjunto derecho $\Z\rho_*=\Ind$, y si es cocompleta, adjunto izquierdo $\Z\rho_!$, que es la **coinducción**. Cuando $M'$ es trivial, el derecho da los invariantes $V^M$, y el izquierdo, los coinvariantes $M\backslash V$.
+@/
+Cuando $\Z\rho$ es la inclusión de un subgrupo $H$ en $G$ y $\E=\Conj$, los tres funtores son conocidos. $\Z\rho^*$ olvida la acción de lo que no está en $H$.
 | | fórmula | cómo se piensa |
 | $\Z\rho_!X$ | $G\times_HX$, las parejas $(g,x)$ con $(gh,x)$ pegado a $(g,h\cdot x)$ | copias de $X$, una por cada clase de $G/H$, sin más relaciones |
 | $\Z\rho_*X$ | las funciones $u\colon G\to X$ con $u(hg)=h\cdot u(g)$ | elecciones de un elemento de $X$ por cada clase, compatibles con $H$ |
 : Cuidado con los nombres. | Al segundo unos autores le dicen *inducida* y otros, *coinducida*. El libro que sigue este curso escribe $\Ind$ para el adjunto derecho.
+Con módulos y un poco de finitud, las dos construcciones dan lo mismo.
+@prop I.10.10 | Cuando inducir y coinducir coinciden | Sea $\Z\rho\colon G\to G'$ un homomorfismo de grupos y $A$ un anillo. Supón que la imagen de $\Z\rho$ tiene índice finito en $G'$ y que su núcleo $H$ es finito, con $|H|$ invertible en $A$. Entonces los funtores $\Z\rho_!,\Z\rho_*\colon[G,\Mod_A]\to[G',\Mod_A]$ son isomorfos. Por lo tanto $\Z\rho_*$ es adjunto de $\Res$ por los dos lados, y conserva límites y colímites.
+@/
+@lema I.10.11 | Promediar | Sea $V$ un módulo sobre $A$ con acción lineal de $G$, y $H$ un subgrupo normal finito con $|H|$ invertible en $A$. La función
+= p(v)=\frac1{|H|}\sum_{h\in H}h\cdot v
+conmuta con la acción de $G$, cumple $p\circ p=p$ y su imagen es el módulo $V^H$ de los elementos fijos. Entonces $V=V^H\oplus\nuc p$, y $V^H$ es también el cociente más grande de $V$ donde $H$ actúa de manera trivial.
+@/
+> Demostración del lema
+Como $H$ es normal, $\sum_hg\cdot(h\cdot v)=\sum_h(ghg^{-1})\cdot(g\cdot v)=\sum_hh\cdot(g\cdot v)$, así que $p$ conmuta con $g$. Para $k\in H$, multiplicar por $k$ solo cambia el orden de los sumandos, de modo que $k\cdot p(v)=p(v)=p(k\cdot v)$. La imagen cae en $V^H$, y si $v\in V^H$, entonces $p(v)=v$. De ahí $p\circ p=p$. Además $\nuc p$ es el submódulo que generan los $v-h\cdot v$: están en $\nuc p$, y si $p(v)=0$, entonces $v=v-p(v)=\frac1{|H|}\sum_h(v-h\cdot v)$. Por eso $V/\nuc p\cong V^H$ es el módulo de los coinvariantes.
+>/
+> Demostración de la proposición
+Todo homomorfismo es uno suprayectivo seguido de la inclusión de un subgrupo, y las extensiones de Kan se componen. Basta con ver los dos casos.
++ Un subgrupo de índice finito.
+Sea $G\subseteq G'$ y sean $g_1,\ldots,g_n$ representantes de las clases $Gg'$. Un elemento de $\rho_*V$ es una función $u\colon G'\to V$ con $u(gg')=g\cdot u(g')$. Un elemento de $\rho_!V$ es una suma de símbolos $[g',v]$, con $[g'g,v]=[g',g\cdot v]$. La función $u\mapsto\sum_i[g_i^{-1},u(g_i)]$ no depende de los representantes, porque $[(gg_i)^{-1},u(gg_i)]=[g_i^{-1}g^{-1},g\cdot u(g_i)]=[g_i^{-1},u(g_i)]$. Por eso respeta la acción de $G'$. Es biyectiva, porque los dos lados son $n$ copias de $V$, una por cada clase.
++ Un cociente entre un núcleo finito.
+Si $\rho\colon G\to G'$ es suprayectivo con núcleo $H$, entonces $\rho_*V=V^H$ y $\rho_!V$ es el módulo de los coinvariantes de $H$. Por el lema son el mismo.
+>/
 ?? Si $H=\{e\}$, ¿qué tamaño tienen $\Z\rho_!X$ y $\Z\rho_*X$? | $\Z\rho_!X=G\times X$, con $|G|\cdot|X|$ elementos. $\Z\rho_*X$ son todas las funciones de $G$ a $X$, y tiene $|X|^{|G|}$. // El primero suma y el segundo multiplica. Con espacios vectoriales y un grupo finito, la suma y el producto finitos son lo mismo, y las dos coinciden. Con conjuntos, no.
 ? Los datos son $f(1)=2$, $f(3)=4$, $f(6)=5$ y $f(8)=8$. ¿Cuánto vale la extensión izquierda en 7? | 5 | 6.5 | 8 | 0 | Es el mayor de los valores en los lugares que no pasan del 7. | Mira los datos que están antes del 7.
+
+## limites-geometricos | Límites en la geometría | Límites geométricos | I.9 | Cuándo el cruce de dos variedades es una variedad.
+En los conjuntos y en las pregavillas existen todos los límites. En la geometría no siempre. El producto fibrado de $f\colon X\to S$ y $g\colon Y\to S$ es el conjunto de las parejas $(x,y)$ con $f(x)=g(y)$, y ese conjunto puede no ser una variedad. Falta ver qué hay que pedir.
+En la figura, $X$, $Y$ y $S$ son la recta, $f(x)=x^3-3x$ y $g(y)=y^2+c$. Arriba está la gráfica de $f$ y abajo, el producto fibrado.
+% transversal | Los niveles de una cúbica | Las parejas con $f(x)=y^2+c$ forman una curva. Donde $f(x)$ es mayor que $c$ hay dos valores de $y$. | ¿Siempre sale una curva lisa?
+- Una función | $\X f(x)=x^3-3x$ sube, baja y vuelve a subir. | Esta es la gráfica de una función. Sube hasta una cresta, baja a un valle y vuelve a subir.
+- Las parejas que coinciden | Donde la gráfica queda arriba del nivel $\Y c$ hay dos valores de $y$, y en las orillas uno. | Ahora la cortamos a cierta altura. Donde la gráfica queda arriba del corte hay dos valores de la otra variable, uno positivo y uno negativo. Juntos forman la curva de abajo, que son las parejas que coinciden.
+- Se baja el nivel | El óvalo y la rama se acercan hasta tocarse. | Vamos bajando el corte. El óvalo crece, se acerca a la rama y al final se tocan en un punto.
+- Donde se rozan | El nivel es tangente a la gráfica, $f'(1)=0$, y también $g'(0)=0$. Ahí la curva se cruza. | El corte apenas toca el fondo del valle. En ese punto las dos derivadas son cero, y la curva de abajo se cruza a sí misma. Ahí ya no parece una recta, y por eso no es una variedad.
++ Encuentra el otro nivel en el que no sale una variedad. | Es el de la cresta. En $c=2$ el óvalo se redujo a un punto suelto.
+@prop I.9.14 | Límites y colímites de espacios | $\Top$ es completa y cocompleta, y el funtor que olvida la topología conserva los límites y los colímites. Sea $\Z D\colon I\to\Top$ un diagrama.
+- (i) | $\Lim\Z D$ es el límite de los conjuntos con la topología menos fina que hace continuas a las proyecciones. Es un subespacio del producto.
+- (ii) | $\Colim\Z D$ es el colímite de los conjuntos con la topología más fina que hace continuas a las funciones $\Z D(i)\to\Colim\Z D$. Una parte es abierta si y solo si su imagen inversa en cada $\Z D(i)$ lo es.
+@/
+> Demostración
+Con esas topologías, una función $T\to\Lim\Z D$ es continua si y solo si lo son todas las $T\to\Z D(i)$, y una función $\Colim\Z D\to T$ es continua si y solo si lo son todas las $\Z D(i)\to T$. Es la propiedad universal. Que olvidar la topología conserve las dos cosas también se sigue de que tiene adjuntos de los dos lados: ponerle a un conjunto la topología en la que todo es abierto, y ponerle la que solo tiene al vacío y al total.
+>/
+### Variedades
+En esta parte $\V$ es la categoría de las variedades diferenciables de clase $C^k$, con $K=\RR$, o la de las variedades analíticas, con $K=\CC$. Todas las variedades son espacios separados.
+@lema I.9.15 | Productos y sumas de variedades | $\V$ tiene productos finitos y sumas arbitrarias, y el funtor $\V\to\Top$ los conserva. Las cartas de $X\times Y$ son los productos de una carta de $X$ con una de $Y$. Las de $\bigsqcup_iX_i$ son las de cada $X_i$.
+@/
+> Demostración
+Una función $T\to K^n\times K^m$ es un morfismo si y solo si lo son sus dos componentes, porque ser de clase $C^k$, o ser holomorfa, se revisa en cada coordenada. Entonces los productos de cartas hacen de $X\times Y$ una variedad con la propiedad universal del producto. En una suma, cada $X_i$ es un abierto, y un morfismo que sale de ella se da en cada pedazo por separado.
+>/
+@def I.9.16 | Sumersiones y diagramas transversales | Sean $X$ y $Y$ variedades.
+- (i) | Un morfismo $f\colon X\to Y$ es **sumersivo** si en cada punto, escrito en cartas, su derivada es suprayectiva.
+- (ii) | Dos morfismos $f,g\colon X\rightrightarrows Y$ son **transversales** si en cada $x$ con $f(x)=g(x)$, en las mismas cartas, la diferencia de sus derivadas es suprayectiva.
+- (iii) | Un diagrama finito $\Z D\colon I\to\V$ es **transversal** si lo son las dos flechas $\prod_i\Z D(i)\rightrightarrows\prod_{i\to j}\Z D(j)$ del [[I.9.4]].
+Para un producto fibrado $X\to S\leftarrow Y$ quiere decir que, en cada pareja con $f(x)=g(y)$, las imágenes de las dos derivadas generan el espacio tangente de $S$. Basta con que una de las dos flechas sea sumersiva.
+@/
+@def I.9.17 | Cerrado regular | Un cerrado $Y$ de una variedad $X$ es **regular** si $X$ está cubierta por abiertos $U$ isomorfos a abiertos $U'$ de $K^n$ en los que $Y\cap U$ es la intersección de $U'$ con un subespacio afín.
+@/
+@lema I.9.18 | Un cerrado regular es una variedad | Un cerrado regular $Y$ de $X$ tiene una única estructura de variedad para la que la inclusión es un morfismo y todo morfismo $Y'\to X$ con imagen en $Y$ se factoriza, de una sola manera, por un morfismo $Y'\to Y$.
+@/
+> Demostración
+Se toma como $\Oc_Y$ la gavilla de las funciones que cerca de cada punto son la restricción de una función de $\Oc_X$. En una carta donde $Y$ es un subespacio afín $E$, son las funciones de clase $C^k$ en $E$, porque cada una se extiende al componer con una proyección lineal $K^n\to E$. Así $Y$ es una variedad y la inclusión es un morfismo. Si $h\colon Y'\to X$ tiene su imagen en $Y$ y $g$ es una función de $Y$, cerca de cada punto $g$ es la restricción de una $\bar g$ en $\Oc_X$, y $g\circ h=\bar g\circ h$ es una función de $Y'$. La unicidad es la de los objetos que representan al mismo funtor.
+>/
+@teo I.9.19 | Límites y cocientes de variedades | Sea $\Z D\colon I\to\V$ un diagrama.
+- (i) | Si $I$ es finita y $\Z D$ es transversal, el límite de los conjuntos es un cerrado regular de $\prod_i\Z D(i)$, y con su estructura de variedad es el límite de $\Z D$ en $\V$.
+- (ii) | Sea $X=\bigsqcup_i\Z D(i)$ y sea $R\subseteq X\times X$ la relación de equivalencia cerrada más chica que junta a cada $x\in\Z D(i)$ con $\Z D(u)(x)$. Si $R$ es un cerrado regular y la proyección $R\to X$ es sumersiva, el espacio $X/R$ es una variedad, $X\to X/R$ es sumersivo, $R=X\times_{X/R}X$ y $X/R$ es el colímite de $\Z D$ en $\V$.
+@/
+> Demostración de (i)
+Por el [[I.9.4]] y el [[I.9.18]] basta ver que, si $f,g\colon P\rightrightarrows Q$ son transversales, $Y=\{f=g\}$ es un cerrado regular. Es cerrado porque $Q$ es separado. Cerca de un punto de $Y$, en cartas, $Y$ es el lugar donde se anula $f-g$, cuya derivada es suprayectiva. Por el teorema de la función implícita hay coordenadas en las que $f-g$ es una proyección lineal, y ahí $Y$ es un subespacio afín.
+>/
+> Demostración de (ii), siguiendo a Godement
+Se escribe $x\sim y$ cuando $(x,y)\in R$. Por simetría las dos proyecciones de $R$ son sumersivas, y por lo tanto abiertas. La proyección $\pi\colon X\to X/R$ también es abierta: si $U$ es abierto, el conjunto de los puntos equivalentes a alguno de $U$ es $p_1(p_2^{-1}(U))$.
++ Cerca de cada punto hay una rebanada.
+Sea $x_0\in X$ y sea $N$ el espacio de los vectores tangentes $\xi$ en $x_0$ con $(\xi,0)$ tangente a $R$ en $(x_0,x_0)$. Escoge una subvariedad $W'$ que pase por $x_0$ y cuyo espacio tangente sea un complemento de $N$. Como $p_2$ es sumersiva, $\Sigma=R\cap(X\times W')$ es una subvariedad de $R$.
++ $p_1\colon\Sigma\to X$ es un isomorfismo cerca de $(x_0,x_0)$.
+Su derivada es inyectiva: si $(0,\eta)$ es tangente a $\Sigma$, entonces $\eta\in N$ por simetría, y también es tangente a $W'$, así que $\eta=0$. Es suprayectiva: dado $\xi$, hay un $\eta$ con $(\xi,\eta)$ tangente a $R$. Se escribe $\eta=\alpha+\beta$ con $\alpha\in N$ y $\beta$ tangente a $W'$, y entonces $(\xi,\beta)=(\xi,\eta)-(0,\alpha)$ es tangente a $\Sigma$.
++ La función $r$.
+Por el teorema de la función inversa hay un abierto $V\ni x_0$ y un morfismo $r\colon V\to W'$ tales que, para $u\in V$ y $w\in W'\cap V$, si $u\sim w$ entonces $w=r(u)$, y siempre $u\sim r(u)$. Sea $U=\{u\in V\mid r(u)\in V\}$ y $W=W'\cap U$. Si $u\in U$, $r(u)\sim r(u)$ da $r(r(u))=r(u)$, y $r(u)\in W$. Así $r\colon U\to W$ manda a cada punto de $U$ al único punto de $W$ equivalente a él. Es sumersiva, porque es la composición del isomorfismo $U\to\Sigma$ con la proyección $\Sigma\to W'$.
++ Las cartas del cociente.
+$\pi(U)$ es abierto y $W\to\pi(U)$ es un homeomorfismo. Si $w_1\in W_1$ y $w_2\in W_2$ son equivalentes, como $p_1\colon R\to X$ es sumersiva hay un morfismo $\tau$, definido cerca de $w_1$, con $\tau(w_1)=w_2$ y $w\sim\tau(w)$. El cambio de carta es $r_2\circ\tau$, que es un morfismo. Entonces $X/R$ es una variedad y $\pi$ es sumersiva, porque en cada $U$ es $r$. Es separada, porque $R$ es cerrada y $\pi$ es abierta.
++ Es el colímite.
+Sea $h\colon X\to T$ un morfismo que respeta el diagrama. El conjunto de las parejas con $h(x)=h(y)$ es una relación de equivalencia cerrada, así que contiene a $R$, y $h$ se factoriza por $X/R$. El factor es un morfismo, porque $\pi$ tiene secciones cerca de cada punto. Por último, $X\times_{X/R}X$ es el conjunto de las parejas equivalentes, que es $R$.
+>/
+!! Por qué se pide que $R\to X$ sea sumersiva | Pega dos rectas por el origen. La relación $R$ en $\RR\sqcup\RR$ es la diagonal con dos puntos más, un cerrado regular con pedazos de dimensión 1 y de dimensión 0. En esos dos puntos la proyección no es sumersiva, y el cociente es una cruz, que no es una variedad.
+@obs p95 | Cambiar de base y dividir entre un grupo | Si $f\colon X\to S$ es sumersivo, el producto fibrado $X\times_SY$ existe para todo $Y\to S$, y $X\times_SY\to Y$ también es sumersivo. O sea que los morfismos sumersivos son cuadrables y **estables por cambio de base**. La parte (ii) se aplica cuando un grupo discreto $G$ actúa en $X$ de manera que $G\times X\to X\times X$, $(g,x)\mapsto(g\cdot x,x)$, es inyectiva, con imagen cerrada y una topología igual a la de su imagen. Entonces $G\backslash X$ es una variedad.
+@/
+### Esquemas
+@prop I.9.20 | Límites y colímites de esquemas afines | Los esquemas afines tienen todos los límites y todos los colímites.
+- (i) | El colímite de un diagrama de esquemas $\Spec A_i$ es $\Spec A$, donde $A\subseteq\prod_iA_i$ es el anillo de las familias $(a_i)$ compatibles con los homomorfismos del diagrama.
+- (ii) | El producto fibrado de $\Spec B$ y $\Spec C$ sobre $\Spec A$ es $\Spec(B\otimes_AC)$.
+@/
+> Demostración
+Por el [[I.5.12]] los esquemas afines son la categoría opuesta a la de los anillos conmutativos. Un colímite de esquemas afines es un límite de anillos, que se calcula como el de los conjuntos. Un producto fibrado es una suma amalgamada de anillos: un homomorfismo $B\otimes_AC\to T$ es una pareja de homomorfismos $B\to T$ y $C\to T$ que coinciden en $A$. Los demás límites se hacen con coproductos y coigualadores de anillos.
+>/
+Por ejemplo, $\Spec A[x_1,\ldots,x_n]\times_{\Spec A}\Spec C=\Spec C[x_1,\ldots,x_n]$, y el producto de dos espacios afines es el espacio afín cuya dimensión es la suma.
+@lema I.9.21 | Sumas en una categoría geométrica | En una subcategoría geométrica $\G$ de los espacios anillados toda familia $(X_i)$ tiene suma. Es la unión ajena de los espacios, con la gavilla que en cada $X_i$ es $\Oc_{X_i}$.
+@/
+> Demostración
+La unión ajena está cubierta por los abiertos $X_i$, que están en $\G$, y por eso está en $\G$. Un morfismo que sale de ella está en $\G$ si y solo si lo están sus restricciones a cada $X_i$, y esas restricciones son arbitrarias. Son las condiciones (ii) y (iii) de la [[I.5.8]].
+>/
+@cor I.9.22 | Sumas de esquemas | La categoría de los esquemas tiene sumas arbitrarias. La inclusión de los esquemas afines conserva las sumas finitas, y no las infinitas.
+@/
+> Demostración
+Lo primero es el lema. Para dos esquemas afines, $\Spec(A\times B)$ está cubierto por los abiertos ajenos $D(1,0)=\Spec A$ y $D(0,1)=\Spec B$, así que es la suma $\Spec A\sqcup\Spec B$. Si hay una infinidad de $\Spec A_i$ que no son vacíos, su suma no es cuasicompacta y no puede ser afín, por el [[I.3.5]].
+>/
+@teo I.9.23 | Límites finitos de esquemas | La categoría de los esquemas tiene límites finitos, y la inclusión de los esquemas afines los conserva.
+@/
+> Demostración
+Por el [[I.9.4]] basta con el terminal y los productos fibrados. El terminal es $\Spec\ZZ$, porque de $\ZZ$ sale un único homomorfismo a cada anillo.
++ El caso afín.
+Sean $X=\Spec B$, $Y=\Spec C$ y $S=\Spec A$. Para cualquier esquema $T$, por el [[I.5.12]], una flecha $T\to\Spec(B\otimes_AC)$ es una pareja de homomorfismos $B\to\Oc(T)$, $C\to\Oc(T)$ que coinciden en $A$, o sea una pareja de flechas $T\to X$, $T\to Y$ que coinciden en $S$.
++ Achicar.
+Si $X\times_SY$ existe y $U$ es un abierto de $X$, la imagen inversa de $U$ en $X\times_SY$ es $U\times_SY$. Si $V$ es un abierto de $S$ que contiene a las imágenes de $X$ y de $Y$, $X\times_VY=X\times_SY$.
++ Pegar.
+Si $X=\bigcup_iX_i$ y cada $P_i=X_i\times_SY$ existe, existe $X\times_SY$. Por el paso anterior, los abiertos de $P_i$ y de $P_j$ que quedan sobre $X_i\cap X_j$ son el mismo producto fibrado, así que hay un único isomorfismo entre ellos y todos son compatibles. Al pegar los $P_i$ resulta un esquema $P$. Una pareja de flechas $T\to X$, $T\to Y$ da una única flecha a $P_i$ sobre la imagen inversa de $X_i$, y esas flechas se pegan.
++ Conclusión.
+Con $S$ afín, se pega en $X$ y luego en $Y$ a partir de pedazos afines. Con $S$ cualquiera, se cubre con abiertos afines $S_k$. Si $X_k$ y $Y_k$ son sus imágenes inversas, $X_k\times_SY=X_k\times_{S_k}Y_k$ existe, y los $X_k$ cubren a $X$.
+>/
+En particular, si $V\hookrightarrow Y$ es una inmersión abierta y $f\colon X\to Y$ un morfismo, $V\times_YX$ es el abierto $f^{-1}(V)$. Las inmersiones abiertas son estables por cambio de base.
+@lema I.9.24 | Un esquema es un funtor | Sea $X$ un esquema. Para cada anillo conmutativo $A$, los elementos de $X(A)=\Hom(\Spec A,X)$ son los **puntos de $X$ con valores en $A$**.
+- (i) | $\Spec A\mapsto X(A)$ es una pregavilla en la categoría $\Afin$ de los esquemas afines.
+- (ii) | El funtor que manda $X$ a esa pregavilla es pleno y fiel. Dar un morfismo $X\to Y$ es lo mismo que dar una función $X(A)\to Y(A)$ por cada $A$, compatibles con los homomorfismos $A\to B$.
+- (iii) | Una pregavilla $P$ en $\Afin$ viene de un esquema si y solo si es una gavilla para las cubiertas de Zariski y está cubierta por abiertos representables. La lección [14.1](#representar) lo dice con precisión y lo demuestra.
+@/
+> Demostración de (i) y (ii)
+La primera es componer con $\Spec B\to\Spec A$. Para la segunda, sea $\tau_A\colon X(A)\to Y(A)$ una familia compatible, y cubre a $X$ con abiertos afines $U_i=\Spec A_i$. La inclusión $U_i\to X$ es un elemento de $X(A_i)$, y su imagen es una flecha $U_i\to Y$. En un abierto afín de $U_i\cap U_j$ las dos flechas coinciden, por la compatibilidad, y se pegan en $f\colon X\to Y$. Cada punto $\Spec A\to X$ se puede ver en una cubierta de $\Spec A$ donde cae en algún $U_i$, y ahí $\tau$ es componer con $f$. No hay otra opción para $f$, porque está decidida en cada $U_i$.
+>/
+?? ¿Por qué $\CC$ con sus puntos no alcanza para conocer un esquema, y sí alcanzan todos los anillos? | Los puntos con valores en $\CC$ no distinguen $\Spec\CC$ de $\Spec\CC[\varepsilon]/(\varepsilon^2)$: los dos tienen uno solo sobre $\CC$. Los puntos con valores en $\CC[\varepsilon]/(\varepsilon^2)$ sí los distinguen. // Con todos los anillos conmutativos no se pierde nada, y eso es el lema. Es Yoneda, con un sitio de pedazos en lugar de todos los esquemas.
+? Sean $f(x)=x^2$ y $g(y)=y^2$, de $\RR$ a $\RR$. ¿Qué es su producto fibrado en los conjuntos? | un punto | una recta | dos rectas que se cruzan | 2 | $x^2=y^2$ quiere decir $y=x$ o $y=-x$. En $(0,0)$ las dos derivadas son cero, el diagrama no es transversal y el resultado no es una variedad. | Factoriza $x^2-y^2$.

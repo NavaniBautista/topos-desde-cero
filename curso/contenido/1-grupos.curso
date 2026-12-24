@@ -106,7 +106,7 @@ Cada clase $gG_x$ tiene tantos elementos como $G_x$, porque multiplicar por $g$ 
 @/
 > Demostración
 + Cada órbita es un $G/H$.
-Las órbitas parten a $X$ por el lema [[I.2.2]], y cada una es cerrada bajo la acción.
+Las órbitas parten a $X$ por el [[I.2.2]], y cada una es cerrada bajo la acción.
 Es el teorema, con $H=G_x$ para cualquier $x$ de la órbita.
 + El subgrupo depende de quién se escoja, pero poco.
 $G_{g\cdot x}=g\,G_x\,g^{-1}$, porque $h\cdot(g\cdot x)=g\cdot x$ equivale a $g^{-1}hg\in G_x$. A cada órbita le toca un subgrupo **salvo conjugación**.
