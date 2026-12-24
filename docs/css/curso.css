@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 body,h1,h2,h3,h4,p,ol,ul,figure,fieldset,legend,pre{margin:0;padding:0}
 body{overflow-wrap:break-word;background:var(--papel)}
-body:has(dialog[open]){overflow:hidden}
+body:has(>dialog[open]){overflow:hidden}
 ::selection{background:#ffd84d;color:#1f1838}
 a{color:var(--enlace);text-decoration-thickness:1px;text-underline-offset:3px}
 button,input,textarea{color:inherit;font:inherit}

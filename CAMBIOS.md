@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.1.1
+
+* Las figuras se mueven más parejo, sobre todo en teléfonos. Chrome ya no revisa la página entera en cada cuadro de la animación.
+* La prueba que recorre la página espera a que la figura se dibuje en lugar de contar milisegundos, y en GitHub cada falla se lee desde la página de la corrida.
+
 ## 1.1.0
 
 Resultados del libro que faltaban, con su demostración.

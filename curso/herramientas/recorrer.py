@@ -19,6 +19,16 @@ def revisa(ok, que):
     if not ok: fallas.append(que)
     return ok
 
+def avisa(que):
+    """En GitHub cada falla queda como aviso en la página de la corrida, para leerla sin abrir el registro."""
+    en_github = os.environ.get('GITHUB_ACTIONS')
+    for x in que: print('::error::' + str(x).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A') if en_github else x)
+
+async def llega(p, sel):
+    """El título queda arriba de la pantalla. En una máquina lenta las lecciones tardan en tomar su altura."""
+    try: await p.wait_for_function('s=>Math.abs(document.querySelector(s).getBoundingClientRect().top)<160', arg=sel, timeout=6000); return True
+    except Exception: return False
+
 class Callado(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
@@ -89,11 +99,11 @@ async def narracion(p):
 async def figuras(p):
     """Avanza cada figura hasta el final con el botón, y luego cambia todos sus controles."""
     return await p.evaluate('''async () => {
-      const mal = [], pausa = ms => new Promise(r => setTimeout(r, ms)), figs = [...document.querySelectorAll('[data-lab]')]; let pasos = 0;
+      const mal = [], pausa = ms => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, ms)))), figs = [...document.querySelectorAll('[data-lab]')]; let pasos = 0;
       for (const f of figs) {
         const n = f.querySelectorAll('.tramo').length, sigue = f.querySelector('.despues'), arte = f.querySelector('.arte'); let antes = arte.innerHTML, quietos = 0;
         for (let i = 0; i < n; i++) {
-          sigue.click(); await pausa(45); pasos++;
+          sigue.click(); await pausa(15); pasos++;
           const activo = [...f.querySelectorAll('.relato li')].findIndex(x => x.classList.contains('activo'));
           if (activo !== i + 1) { mal.push(`${f.dataset.lab}: en el paso ${i + 1} se lee el ${activo}`); break }
           if (arte.innerHTML === antes) quietos++; antes = arte.innerHTML;
@@ -102,7 +112,7 @@ async def figuras(p):
         for (const b of f.querySelectorAll('.elige button')) b.click();
         for (const b of f.querySelectorAll('.barra input')) for (const v of [b.max, b.min, Math.round(b.max / 2)]) { b.value = v; b.dispatchEvent(new Event('input', {bubbles: true})) }
         for (const z of [...f.querySelectorAll('.zona')].slice(0, 6)) z.click();
-        await pausa(40);
+        await pausa(15);
         if (/NaN|undefined/.test(arte.innerHTML + f.querySelector('.lee').textContent)) mal.push(f.dataset.lab + ': aparece NaN o undefined');
       }
       return [figs.length, pasos, mal]
@@ -149,9 +159,9 @@ async def main():
         await p.click('#temaBtn'); revisa(await p.evaluate("document.documentElement.dataset.tema") == 'noche', 'no cambia a modo noche')
         await p.reload(); revisa(await p.evaluate("document.documentElement.dataset.tema") == 'noche', 'no recuerda el modo noche')
         await p.evaluate("scrollTo(0,0)"); await p.locator('.parcela').nth(20).dispatch_event('click'); await p.wait_for_timeout(500)
-        destino = await p.evaluate("location.hash"); revisa(len(destino) > 1 and abs(await p.evaluate("h=>document.querySelector(h).getBoundingClientRect().top", destino)) < 160, f'la parcela de la portada no lleva a su capítulo: {destino}')
+        destino = await p.evaluate("location.hash"); revisa(len(destino) > 1 and await llega(p, destino), f'la parcela de la portada no lleva a su capítulo: {destino}')
         await p.click('#menuBtn'); await p.click('#indice a[href="#yoneda"]'); await p.wait_for_timeout(500)
-        revisa(abs(await p.evaluate("document.querySelector('#yoneda').getBoundingClientRect().top")) < 160, 'el índice no lleva al capítulo')
+        revisa(await llega(p, '#yoneda'), 'el índice no lleva al capítulo')
         rotos = await p.evaluate("[...document.querySelectorAll('a[href^=\"#\"]')].map(a=>a.getAttribute('href')).filter(h=>!document.getElementById(h.slice(1)))")
         revisa(not rotos, f'enlaces sin destino: {rotos}')
         repetidos = await p.evaluate("(()=>{const v=[...document.querySelectorAll('[id]')].map(x=>x.id);return v.filter((x,i)=>v.indexOf(x)!==i)})()")
@@ -159,7 +169,8 @@ async def main():
         mudos = await p.evaluate("[...document.querySelectorAll('button,a[href],input')].filter(b=>!b.hidden&&!b.closest('[aria-hidden=true]')&&!(b.getAttribute('aria-label')||b.textContent.trim()||b.labels?.length||b.title)).map(b=>b.outerHTML.slice(0,80))")
         revisa(not mudos, f'botones sin nombre: {mudos[:3]}')
         await anchos(nav, url); await nav.close()
-    if fallas: print('\n'.join(dict.fromkeys(fallas))); sys.exit(1)
+    if fallas: avisa(dict.fromkeys(fallas)); sys.exit(1)
     print(f'Todo responde: el juego, {n} ejercicios, {f} figuras con {pasos} pasos, la voz, búsqueda, rutas, teclado, modo noche y seis anchos de pantalla.')
 
-asyncio.run(main())
+try: asyncio.run(main())
+except Exception as e: avisa([*dict.fromkeys(fallas), f'{type(e).__name__}: {e}']); raise
