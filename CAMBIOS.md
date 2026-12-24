@@ -4,6 +4,7 @@
 
 * Las figuras se mueven más parejo, sobre todo en teléfonos. Chrome ya no revisa la página entera en cada cuadro de la animación.
 * Las letras de los símbolos que salen más abajo se traen apenas abre la página, para que ninguna fórmula aparezca a medias al bajar.
+* La teoría de los campos ya dice también el axioma que deja fuera al anillo de un solo elemento (19.1). La demostración de 22.3 lo necesita.
 * La prueba que recorre la página espera a que la figura se dibuje en lugar de contar milisegundos, y ya no confunde con una falla lo que el navegador deja a medias al cerrar una página. En GitHub cada falla se lee desde la página de la corrida.
 
 ## 1.1.0

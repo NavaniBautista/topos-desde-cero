@@ -30,6 +30,7 @@ Una variable está **libre** en $\varphi$ si ningún cuantificador la alcanza. E
 | de los campos | $+$, $\cdot$, $-$, $0$, $1$ | $\top\ent{x}x=0\vee\exists y\,(xy=1)$ |
 | de las gráficas | dos tipos, $V$ y $E$, y $s,t\colon E\to V$ | no tiene |
 | de los torsores de $G$ | $g\cdot(\,)$ para cada $g\in G$ | $\top\ent{x,y}\bigvee_{g\in G}g\cdot x=y$ |
+Los campos también cumplen ${0=1\vdash\bot}$. Sin ese axioma, el anillo de un solo elemento contaría como campo.
 El último axioma es una disyunción que puede ser infinita. Se permite, y va a ser importante. En cambio, los cuantificadores solo recorren elementos, no partes. Por eso «ser un espacio topológico» no se puede decir en un lenguaje de estos.
 !! Un tipo puede estar vacío | El contexto importa. De $\top\ent{x}\varphi$ no se sigue que exista un $x$ que cumpla $\varphi$, porque puede que no haya ningún $x$. Si se quiere que haya, hay que pedirlo con el axioma $\top\vdash\exists x\,\top$.
 ?? ¿Para qué escribir $\varphi\vdash\psi$, si ya existe la fórmula $\varphi\Rightarrow\psi$? | Porque el símbolo $\vdash$ se usa una sola vez y no forma parte de ninguna fórmula. Así una regla puede decir «para todo» y «si…, entonces…» aunque sus dos fórmulas no usen ni $\forall$ ni $\Rightarrow$. // Casi todo el álgebra se escribe de esa manera. En la lección [19.4](#geometricas) se verá qué se gana.
