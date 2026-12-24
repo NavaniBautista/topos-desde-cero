@@ -1,5 +1,5 @@
 // Capítulos 19 y 20. Lenguajes, fórmulas, cuantificadores y demostraciones.
-import {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,op,fase,mezcla,cual,elige,veces,uno,si,no,v,lista,juicio,xml} from '../dibujo.js';
+import {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,op,fase,mezcla,cual,elige,veces,uno,si,no,v,lista,juicio} from '../dibujo.js';
 import {va,vuelve} from '../flechas.js';
 import {escena} from '../guion.js';
 import {plural} from './comun.js';
@@ -11,7 +11,7 @@ const P4=[[132,68],[214,154],[132,240],[50,154]],AN4=[90,0,270,180],TX=y=>300+y*
 const rel=(...ps)=>veces(16,n=>ps.includes((Math.floor(n/4)+1)*10+n%4+1)?1:0); // 12 quiere decir R(1, 2)
 const hay=(R,x,y)=>R[4*x+y]>.5,busca=(R,f)=>{for(let x=0;x<4;x++)for(let y=0;y<4;y++)for(let z=0;z<4;z++){const q=f(x,y,z);if(q)return q}return null};
 const AXIO=[
- {n:'refleja',s:'⊤ ⊢ R(x, x)',f:R=>busca(R,x=>!hay(R,x,x)&&[x,x])},
+ {n:'reflexiva',s:'⊤ ⊢ R(x, x)',f:R=>busca(R,x=>!hay(R,x,x)&&[x,x])},
  {n:'transitiva',s:'R(x, y) ∧ R(y, z) ⊢ R(x, z)',f:R=>busca(R,(x,y,z)=>hay(R,x,y)&&hay(R,y,z)&&!hay(R,x,z)&&[x,z])},
  {n:'simétrica',s:'R(x, y) ⊢ R(y, x)',f:R=>busca(R,(x,y)=>hay(R,x,y)&&!hay(R,y,x)&&[y,x])},
  {n:'antisimétrica',s:'R(x, y) ∧ R(y, x) ⊢ x = y',f:R=>busca(R,(x,y)=>x<y&&hay(R,x,y)&&hay(R,y,x)&&[x,y])}];
@@ -33,7 +33,7 @@ export const idioma=escena({
   c+=op(j,pil(466,112,'es un orden',!mal[0]&&!mal[1]&&!mal[3])+pil(586,110,'equivalencia',!mal[0]&&!mal[1]&&!mal[2]));
   return [lamina('',c,{w:700,h:336,desc:'Una relación entre cuatro elementos, dibujada con flechas y con una tabla, y los axiomas que cumple'})];
  },
- lee({R}){const m=AXIO.map(a=>a.f(R)),k=AXIO.filter((a,i)=>!m[i]).map(a=>a.n);return R.every(x=>x<.5)?'Nadie está relacionado con nadie. Esa también es una <b>estructura</b>.':m[1]&&m[1][0]!==m[1][1]?`No es transitiva: falta R(${m[1].map(x=>x+1).join(', ')}), la flecha roja.`:k.length===4?'Cumple los cuatro axiomas. La relación es la <b>igualdad</b>.':!m[0]&&!m[1]&&!m[3]?'Es un <b>modelo</b> de la teoría de los órdenes.':!m[0]&&!m[1]&&!m[2]?'Es un <b>modelo</b> de la teoría de las relaciones de equivalencia.':k.length?`Es ${lista(k)}.`:'No cumple ninguno de los cuatro axiomas.'},
+ lee({R,j}){const m=AXIO.map(a=>a.f(R)),k=AXIO.filter((a,i)=>!m[i]).map(a=>a.n);return R.every(x=>x<.5)?'Nadie está relacionado con nadie. Esa también es una <b>estructura</b>.':j<.5?`Se cumple en ${plural(R.filter(x=>x>.5).length,'caso','casos')} de los 16 posibles.`:m[1]&&m[1][0]!==m[1][1]?`No es transitiva: falta R(${m[1].map(x=>x+1).join(', ')}), la flecha roja.`:k.length===4?'Cumple los cuatro axiomas. La relación es la <b>igualdad</b>.':!m[0]&&!m[1]&&!m[3]?'Es un <b>modelo</b> de la teoría de los órdenes.':!m[0]&&!m[1]&&!m[2]?'Es un <b>modelo</b> de la teoría de las relaciones de equivalencia.':k.length?`Es ${lista(k)}.`:'No cumple ninguno de los cuatro axiomas.'},
  meta:({R})=>AXIO.every(a=>!a.f(R))
 });
 
@@ -61,7 +61,7 @@ export const escoge=escena({
   c+=op(r,rect(398,206,290,92,C.Ss,'none',0,14)+texto(416,234,cual(k)===0?'las dos cosas':'al menos una',C.St,16.5,'start','font-weight="650"')+mat(672,235,cual(k)===0?'∧':'∨',{t:24,ancla:'end',color:C.St})+fuerte(416,274,conjunto(nums(D)),C.tinta,22,'start'));
   return [lamina('',c,{w:700,h:336,desc:'Una gráfica y los vértices que cumplen dos fórmulas'})];
  },
- lee({a,k,b}){const [A,B,D]=partes(a,k,b);return `${cual(k)===0?'La <b>y</b> es la intersección':'La <b>o</b> es la unión'} de ${conjunto(nums(A))} con ${conjunto(nums(B))}. Queda ${conjunto(nums(D))}.`},
+ lee({a,k,b,p,r}){const [A,B,D]=partes(a,k,b);return p<.5?`${v('M')} tiene ${P6.length} vértices y ${a6.length} flechas.`:r<.5?`La primera la cumplen ${conjunto(nums(A))}.`:`${cual(k)===0?'La <b>y</b> es la intersección':'La <b>o</b> es la unión'} de ${conjunto(nums(A))} con ${conjunto(nums(B))}. Queda ${conjunto(nums(D))}.`},
  meta:({a,k,b})=>nums(partes(a,k,b)[2]).join()==='2,3,4,5'
 });
 
@@ -85,7 +85,7 @@ export const cuantos=escena({
   c+=op(s,par(86,'S','∃y R ⊆ S',sub(E,dS),'R ⊆ p^{-1}(S)',sub(en,pS))+par(208,'R','S ⊆ ∀y R',sub(dS,A),'p^{-1}(S) ⊆ R',sub(pS,en)));
   return [lamina('',c,{w:700,h:372,desc:'Una parte de un producto, la sombra que deja abajo y las columnas que están llenas'})];
  },
- lee({R,S}){const E=seisC(c=>algo(R,c)?c+1:0).filter(Boolean),A=seisC(c=>lleno(R,c)?c+1:0).filter(Boolean);return `${v('x')} cumple ∃${v('y')} R si su columna tiene <b>algo</b>: ${conjunto(E)}. Cumple ∀${v('y')} R si está <b>llena</b>: ${conjunto(A)}.`},
+ lee({R,e,a}){const E=seisC(c=>algo(R,c)?c+1:0).filter(Boolean),A=seisC(c=>lleno(R,c)?c+1:0).filter(Boolean);return e<.5?`${v('R')} tiene ${plural(R.filter(x=>x>.5).length,'pareja','parejas')}.`:`${v('x')} cumple ∃${v('y')} ${v('R')} si su columna tiene <b>algo</b>: ${conjunto(E)}.${a<.5?'':` Cumple ∀${v('y')} ${v('R')} si está <b>llena</b>: ${conjunto(A)}.`}`},
  meta:({R})=>seisC(c=>algo(R,c)&&!lleno(R,c)).every(Boolean)&&R.filter(x=>x>.5).length===6
 });
 
@@ -115,7 +115,7 @@ export const viaja=escena({
   c+=op(t,juicio(34,308,es?1:0,es?'respeta las flechas':'rompe una flecha'))+op(f,mat(334,40,K.s,{t:18,color:C.St})+juicio(400,308,va1?1:0,va1?'lo que cumple la fórmula la sigue cumpliendo':'alguien deja de cumplirla',{t:15.5}));
   return [lamina('',c,{w:680,h:336,desc:'Dos gráficas, una función entre sus vértices y los que cumplen una fórmula en cada una'})];
  },
- lee({k,u}){const U=u.map(red),K=VIA[cual(k)],A=veces(4,i=>K.f(i,enM,4)),B=veces(3,i=>K.f(i,enN,3)),m=veces(4,i=>i).filter(i=>A[i]&&!B[U[i]]);return FM.some(([a,b])=>!enN(U[a],U[b]))?'Una flecha de M no cae en ninguna flecha de N, así que esto no es un homomorfismo.':m.length?`${m.length===1?'El vértice':'Los vértices'} ${lista(m.map(i=>i+1))} ${m.length===1?'cumple':'cumplen'} la fórmula en M, pero su imagen no la cumple en N. La <b>negación no viaja</b>.`:'Todo el que cumple la fórmula en M llega a alguien que la cumple en N.'},
+ lee({k,u,f}){const U=u.map(red),K=VIA[cual(k)],A=veces(4,i=>K.f(i,enM,4)),B=veces(3,i=>K.f(i,enN,3)),m=veces(4,i=>i).filter(i=>A[i]&&!B[U[i]]);return FM.some(([a,b])=>!enN(U[a],U[b]))?`Una flecha de ${v('M')} no cae en ninguna flecha de ${v('N')}, así que esto no es un homomorfismo.`:f<.5?`Cada flecha de ${v('M')} cae en una flecha de ${v('N')}. Es un <b>homomorfismo</b>.`:m.length?`${m.length===1?'El vértice':'Los vértices'} ${lista(m.map(i=>i+1))} ${m.length===1?'cumple':'cumplen'} la fórmula en ${v('M')}, pero su imagen no la cumple en ${v('N')}. La <b>negación no viaja</b>.`:`Todo el que cumple la fórmula en ${v('M')} llega a alguien que la cumple en ${v('N')}.`},
  meta:({u})=>u.every(x=>red(x)===2)
 });
 
@@ -155,7 +155,7 @@ export const formulasPQ=escena({
   c+=g.map(k=>{const s=k.map(i=>FPQ[i].s).join(' = '),[x,y]=P[k[0]],w=Math.max(46,s.length*9.6+24);return op(t,rect(x-w/2,y-19,w,38,k.length>1?C.Ps:C.Xs,k.length>1?C.P:C.X,2.2,19)+mat(x,y+7,s,{t:20,color:k.length>1?C.Pt:C.Xt}))}).join('');
   c+=op(t,AXPQ.map((x,i)=>{const on=a[i]>.5,y=26+i*46;return rect(392,y,274,38,on?C.Rs:C.caja,on?C.R:C.linea,on?2.4:1.6,11)+rect(406,y+10,18,18,on?C.R:C.caja,on?C.R:C.suave,2,5)+(on?trazo(`M410 ${y+19}l4 4 7 -8`,C.sobre,2.4):'')+mat(442,y+26,x.s,{t:20,ancla:'start',color:on?C.Rt:C.tinta})}).join('')+texto(392,244,'Modelos que quedan',C.grafito,15.5,'start'));
   const M=quedan(a);
-  c+=op(m,MOD.map((q,i)=>{const on=M.includes(q),x=392+i*69,s=q[0]&&q[1]?'p, q':q[0]?'p':q[1]?'q':'nada';return rect(x,256,62,46,on?C.Ss:C.niebla,on?C.S:'none',2.2,10)+(s==='nada'?texto(x+31,285,s,on?C.St:C.suave,15.5):mat(x+31,286,s,{t:20,color:on?C.St:C.suave}))+(on?'':linea([[x+10,292],[x+52,266]],C.Q,2.4))}).join(''));
+  c+=op(m,MOD.map((q,i)=>{const on=M.includes(q),x=392+i*69,s=q[0]&&q[1]?'p, q':q[0]?'p':q[1]?'q':'nada';return rect(x,256,62,46,on?C.Ss:C.niebla,on?C.S:'none',2.2,10)+(s==='nada'?texto(x+31,285,s,on?C.St:C.suave,15.5):mat(x+31,286,s,{t:20,color:on?C.St:C.suave}))+(on?'':no(x+55,297,8))}).join(''));
   return [lamina('',c,{w:680,h:344,desc:'Las fórmulas que se escriben con p y q, ordenadas por implicación, y los axiomas que las identifican'})];
  },
  lee({a}){const n=clases(a).length,m=quedan(a).length;return m?`Quedan ${plural(n,'fórmula distinta','fórmulas distintas')} y ${plural(m,'modelo','modelos')}. ${n===2?'Cada fórmula es verdadera o falsa.':'Las que se demuestran equivalentes son la misma.'}`:'No queda ningún modelo. La teoría es <b>contradictoria</b>: demuestra que ⊤ ⊢ ⊥, y todas las fórmulas son la misma.'},

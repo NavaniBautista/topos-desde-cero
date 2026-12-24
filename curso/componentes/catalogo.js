@@ -16,6 +16,7 @@ import {vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar} from './escenas
 import {jalaAbierto,sombra,escalonada} from './escenas/puentes.js';
 import {subGraf,abreCierra,sobreG} from './escenas/subtopos.js';
 import {idioma,escoge,cuantos,viaja,deduce,formulasPQ} from './escenas/logica.js';
+import {cortadura,reindexa,ordenes,cubo,arbolPrueba,patron,puente} from './escenas/clasifica.js';
 
 const completas={
  cuadrado,collares,equivariante,
@@ -34,7 +35,9 @@ const completas={
  jalaAbierto,sombra,escalonada,
  subGraf,cierra,abreCierra,sobreG,
  idioma,escoge,cuantos,viaja,
- deduce,formulasPQ
+ deduce,formulasPQ,
+ cortadura,reindexa,ordenes,
+ cubo,arbolPrueba,patron,puente
 };
 // Cada figura muestra solo la parte del lienzo que usa.
 const recorta=(e,v)=>v?{...e,vista:v,dibuja:S=>e.dibuja(S).map(s=>s.replace(/viewBox="[^"]*"/,`viewBox="${v.join(' ')}"`))}:e;

@@ -32,7 +32,7 @@ Para $Y=\ell(X)$ es la definición. Toda gavilla $Y$ es un colímite de gavillas
 Así, una sección de $H^F$ en $X$ es un morfismo de $F$ a $H$ que **solo está definido sobre $X$**. Las secciones globales son los morfismos de siempre, $\Hom(1,H^F)=\Hom(F,H)$.
 | El topos | $Z^X$ es |
 | $\Conj$ | el conjunto de las funciones de $X$ a $Z$ |
-| $\B G$ | todas las funciones de $X$ a $Z$, y $G$ actúa con $(g\cdot f)(x)=g\cdot f(g^{-1}\cdot x)$ |
+| $BG$ | todas las funciones de $X$ a $Z$, y $G$ actúa con $(g\cdot f)(x)=g\cdot f(g^{-1}\cdot x)$ |
 | las gráficas | tiene por vértices todas las funciones entre los vértices de $X$ y los de $Z$ |
 | las gavillas en un espacio | en $U$, los morfismos de $X|_U$ a $Z|_U$ |
 El segundo renglón ya lo usamos. Los collares de la lección [1.2](#orbitas) son la exponencial de colores a la rueda, con $G$ girándolos.
@@ -48,7 +48,7 @@ Es la parte de $N^M$ formada por las flechas lineales. Ser lineal es una igualda
 Una flecha lineal $L\to\HOM_A(M,N)$ es una familia de funciones $M(U)\times L(U)\to N(U)$, bilineales y compatibles con las restricciones. Por la propiedad del producto tensorial son flechas lineales $M(U)\otimes_{A(U)}L(U)\to N(U)$, compatibles. Como $N$ es una gavilla, son las flechas desde la gavilla asociada.
 >/
 ?? ¿Por qué no todos los espacios topológicos tienen exponencial? | Si $X$ la tuviera, $X\times(\,\cdot\,)$ sería un adjunto izquierdo y conservaría los cocientes. Con $X=\QQ$ eso falla: hay cocientes que dejan de serlo al multiplicar por $\QQ$. // Una salida es meter los espacios en un topos, el de las gavillas en un sitio de espacios. Ahí el espacio de las funciones siempre existe, aunque a veces no sea un espacio sino una gavilla.
-? En $\B G$, ¿cuándo una función $f\in Z^X$ es un punto fijo de la acción? | cuando es constante | cuando es equivariante | cuando es biyectiva | 1 | $g\cdot f=f$ dice $g\cdot f(g^{-1}\cdot x)=f(x)$, o sea $g\cdot f(y)=f(g\cdot y)$. Es el caso particular $\Hom(1,Z^X)=\Hom(X,Z)$. | Escribe $g\cdot f=f$ con la fórmula de la tabla.
+? En $BG$, ¿cuándo una función $f\in Z^X$ es un punto fijo de la acción? | cuando es constante | cuando es equivariante | cuando es biyectiva | 1 | $g\cdot f=f$ dice $g\cdot f(g^{-1}\cdot x)=f(x)$, o sea $g\cdot f(y)=f(g\cdot y)$. Es el caso particular $\Hom(1,Z^X)=\Hom(X,Z)$. | Escribe $g\cdot f=f$ con la fórmula de la tabla.
 
 ## subobjetos | Las partes de un objeto | Subobjetos | III.6
 Las partes de un conjunto se pueden unir, intersectar y complementar. En un topos también, con un cuidado. El complemento de una parte es **lo más grande que no la toca**, y puede ser que entre las dos no llenen el total.
@@ -88,10 +88,10 @@ La parte más grande existe gracias a la ley distributiva. Es la unión de todas
 | $A\wedge\neg A=\emptyset$ | $A\vee\neg A=F$ |
 | $A\subseteq\neg\neg A$ | $\neg\neg A\subseteq A$ |
 | $\neg(A\vee B)=\neg A\wedge\neg B$ | $\neg(A\wedge B)=\neg A\vee\neg B$ |
-@ Topos booleano. | Un topos es **booleano** si $A\vee\neg A=F$ para todo subobjeto. $\Conj$ y $\B G$ lo son. Las gráficas no.
+@ Topos booleano. | Un topos es **booleano** si $A\vee\neg A=F$ para todo subobjeto. $\Conj$ y $BG$ lo son. Las gráficas no.
 @/
 ?? Negar dos veces puede agrandar. ¿Y negar tres? | Da lo mismo que negar una. Negar invierte el orden, y siempre $A\subseteq\neg\neg A$. Si se niega esa contención, $\neg\neg\neg A\subseteq\neg A$. Y si se aplica a $\neg A$ en lugar de $A$, $\neg A\subseteq\neg\neg\neg A$. // Las partes con $\neg\neg A=A$ forman un álgebra de Boole. En los abiertos de un espacio son los abiertos regulares de la lección [8.2](#cribas-cerradas).
-? En $\B G$, ¿por qué siempre $A\vee\neg A=X$? | porque $G$ es finito | porque una parte que $G$ respeta es una unión de órbitas, y lo que queda también | porque todo punto es fijo | 1 | Si $x\notin A$, ningún $g\cdot x$ está en $A$, porque al deshacer $g$ se regresaría a $A$. El complemento de siempre ya es un subobjeto. Con un monoide que no es grupo esto falla. | ¿Qué partes de $X$ son subobjetos cuando actúa un grupo?
+? En $BG$, ¿por qué siempre $A\vee\neg A=X$? | porque $G$ es finito | porque una parte que $G$ respeta es una unión de órbitas, y lo que queda también | porque todo punto es fijo | 1 | Si $x\notin A$, ningún $g\cdot x$ está en $A$, porque al deshacer $g$ se regresaría a $A$. El complemento de siempre ya es un subobjeto. Con un monoide que no es grupo esto falla. | ¿Qué partes de $X$ son subobjetos cuando actúa un grupo?
 
 ## clasificador | Los valores de verdad | Clasificador | III.6
 Una parte $A$ de un conjunto $X$ es lo mismo que una función de $X$ a $\{\text{no},\text{sí}\}$. En un topos también hay un objeto que contesta, y se llama $\Omega$. En las gráficas tiene dos respuestas para los vértices y cinco para las flechas.
@@ -118,7 +118,7 @@ Sea $\varphi\colon F\to\Omega_J$ con $A=\varphi^{-1}(\top)$. Una $u$ está en la
 Un valor de verdad no es una palabra, es una criba. Dice **dónde** es cierto.
 | El topos | $\Omega$ es |
 | $\Conj$ | $\{\text{no},\text{sí}\}$ |
-| $\B G$, con $G$ un grupo | $\{\text{no},\text{sí}\}$, sin que $G$ mueva nada |
+| $BG$, con $G$ un grupo | $\{\text{no},\text{sí}\}$, sin que $G$ mueva nada |
 | los conjuntos con acción de un monoide $M$ | los ideales izquierdos de $M$ |
 | las gráficas | dos vértices y cinco flechas, los de la figura |
 | los conjuntos que cambian una vez, $A\to B$ | tres respuestas al principio: «sí», «después» y «nunca», y dos al final |

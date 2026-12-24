@@ -79,7 +79,7 @@ La criba $\overline S$ es cerrada, y $h^*\overline S=\overline{h^*S}=\overline{S
 En un espacio con la topología de siempre, una criba cerrada en $U$ es lo mismo que un abierto $V\subseteq U$. A $V$ le toca la criba de los abiertos contenidos en $V$. Entonces
 = \Omega_J(U)=\{\text{abiertos }V\subseteq U\}
 Pensado como respuesta, un elemento de $\Omega_J(U)$ no dice «sí» ni «no». Dice **en qué parte de $U$ es cierto**.
-?? En los abiertos de $\RR$ con la topología densa, ¿qué abiertos corresponden a las cribas cerradas? | No todos. Los abiertos $(-\infty,0)\cup(0,\infty)$ y $\RR$ generan cribas con la misma cerradura, porque la primera ya es densa en $\RR$. // Quedan los **abiertos regulares**, los $V$ que son iguales al interior de su cerradura topológica, sin rayas ni puntos faltantes por dentro. Forman un álgebra de Boole, y ahí la lógica sí es la clásica.
+?? En los abiertos no vacíos de $\RR$ con la topología densa, ¿qué abiertos corresponden a las cribas cerradas? | No todos. Los abiertos $(-\infty,0)\cup(0,\infty)$ y $\RR$ generan cribas con la misma cerradura, porque la primera ya es densa en $\RR$. // Quedan los **abiertos regulares**, los $V$ que son iguales al interior de su cerradura topológica, sin rayas ni puntos faltantes por dentro. Forman un álgebra de Boole, y ahí la lógica sí es la clásica.
 ? Con la topología **trivial**, ¿cuáles cribas son cerradas? | solo la máxima | todas | solo las generadas por una flecha | 1 | $h^*S$ cubre solo si es máxima, y eso ya quiere decir que $h\in S$. Entonces $\Omega_J=\Omega$. | ¿Qué significa que $h^*S$ cubra?
 
 ## descenso | Pegar gavillas enteras | Descenso | II.4

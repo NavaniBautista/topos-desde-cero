@@ -157,3 +157,34 @@ algebra-subtopos	locally closed	localmente cerrado	-	-
 localizacion	slice topos	topos sobre un objeto	-	-
 localizacion	localization of a topos	localización de un topos	-	-
 localizacion	essential morphism	morfismo esencial	-	-
+teorias	signature	signatura	lenguaje	4
+teorias	sort	tipo	-	4
+teorias	sequent	secuente	-	4
+teorias	context	contexto	-	-
+interpretar	interpretation	interpretación	-	3
+interpretar	model	modelo	-	4
+cuantificadores	quantifier	cuantificador	-	-
+cuantificadores	Beck–Chevalley condition	condición de Beck y Chevalley	-	-
+cuantificadores	Frobenius reciprocity	ley de Frobenius	-	-
+geometricas	geometric formula	fórmula geométrica	-	4
+geometricas	geometric theory	teoría geométrica	-	3,4
+geometricas	coherent theory	teoría coherente	-	3
+geometricas	Horn formula	fórmula de Horn	-	-
+reglas	provable	demostrable	-	-
+reglas	soundness	corrección	-	-
+reglas	law of excluded middle	tercero excluido	-	-
+sintactica	syntactic category	categoría sintáctica	-	3
+sintactica	provably functional formula	fórmula funcional	-	-
+clasificante	classifying topos	topos clasificante	-	3
+clasificante	universal model	modelo universal	modelo genérico	4
+clasificante	completeness	completud	-	4
+ejemplos-clasificantes	finitely presented model	modelo de presentación finita	-	-
+ejemplos-clasificantes	simplicial set	conjunto simplicial	-	-
+morita	Morita equivalence	equivalencia de Morita	-	-
+morita	decidable object	objeto decidible	-	-
+dualidad	quotient theory	cociente de una teoría	-	4
+dualidad	complete theory	teoría completa	-	-
+demostrar-topologias	generated topology	topología generada	-	-
+tipo-pregavilla	theory of presheaf type	teoría de tipo pregavilla	-	-
+tipo-pregavilla	retract	retracto	-	-
+cierre	toposes as bridges	los topos como puentes	-	-

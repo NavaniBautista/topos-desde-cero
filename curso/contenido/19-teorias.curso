@@ -1,0 +1,145 @@
+=== La lógica de los topos | Una teoría dice qué símbolos hay y qué reglas cumplen. A cada teoría le toca un topos, y a cada topos, muchas teorías. Al final, demostrar un teorema y comprobar que algo cubre resultan ser el mismo trabajo.
+
+# cap-teorias | 19 | Teorías y modelos | Teorías | X | Un lenguaje tiene símbolos, una estructura dice qué significan y una teoría dice qué deben cumplir. Todo eso se puede interpretar en cualquier topos.
+~ «Un grupo» es una receta: una operación, un neutro, inversos y tres reglas. En los conjuntos salen los grupos de siempre. En las gavillas de un espacio, gavillas de grupos. Este capítulo trata de las recetas y de las cocinas.
+
+## teorias | Un lenguaje y sus reglas | Teorías | V.1 y V.2
+Para describir una estructura hacen falta dos cosas. Primero, decir de qué se va a hablar. Después, decir qué debe ser cierto.
+% idioma | Una relación y cuatro axiomas | Pulsa una casilla para decidir si $R(x,y)$ se cumple. | ¿Qué reglas cumple una relación?
+- Un lenguaje | Hay un tipo, con cuatro elementos, y un símbolo de relación $R$. | Este lenguaje tiene un solo símbolo, una relación entre dos cosas. Aquí hay cuatro cosas, y todavía nadie está relacionado con nadie.
+- Una estructura | Se decide quién está relacionado con quién. | Una estructura decide en qué casos se cumple. Aquí se cumple en tres.
+- Cuatro axiomas | Para que sea transitiva hace falta la flecha roja. | A una estructura se le pueden exigir reglas. Esta no es transitiva, porque le falta la flecha roja.
+- Un modelo | Cumple los axiomas de los órdenes. Es «$x$ divide a $y$». | Esta sí cumple las reglas de un orden. Es la relación de dividir. El uno divide a todos, y el dos divide al cuatro.
++ Arma una relación que cumpla los cuatro axiomas a la vez. | Cada quien relacionado consigo mismo y con nadie más.
+@ Signatura. | Una **signatura**[@4] $\Sigma$ es el vocabulario. Tiene
+- tipos | $A,B,C,\ldots$, uno por cada clase de cosas de las que se habla,
+- símbolos de función | $f\colon A_1\cdots A_n\to B$. Si $n=0$, es una **constante**,
+- símbolos de relación | $R\subseteq A_1\cdots A_n$. Si $n=0$, es una **afirmación**.
+@/
+@ Términos y fórmulas. | Un **término** se arma con variables y símbolos de función. Una **fórmula** se arma así:
+- atómicas | $s=t$ y $R(t_1,\ldots,t_n)$, donde $s$, $t$ y los $t_i$ son términos,
+- conectivos | $\top$, $\varphi\wedge\psi$, $\bot$, $\varphi\vee\psi$, $\varphi\Rightarrow\psi$ y $\neg\varphi$,
+- cuantificadores | $\exists y\,\varphi$ y $\forall y\,\varphi$.
+Una variable está **libre** en $\varphi$ si ningún cuantificador la alcanza. El **contexto** de una fórmula es una lista finita $\vec x$ que incluye a todas sus variables libres.
+@/
+@ Teoría. | Un **secuente**[@4] $\varphi\ent{\vec x}\psi$ dice: para cualesquiera $\vec x$, si se cumple $\varphi$, se cumple $\psi$. Una **teoría** $\TT$ es una signatura con un conjunto de secuentes, que son sus **axiomas**.
+@/
+| La teoría | Su vocabulario | Uno de sus axiomas |
+| de los grupos | $\cdot$, $1$, $(\,)^{-1}$ | $\top\ent{x}x\cdot x^{-1}=1$ |
+| de los órdenes | $\le$ | $x\le y\wedge y\le x\ent{x,y}x=y$ |
+| de los campos | $+$, $\cdot$, $-$, $0$, $1$ | $\top\ent{x}x=0\vee\exists y\,(xy=1)$ |
+| de las gráficas | dos tipos, $V$ y $E$, y $s,t\colon E\to V$ | no tiene |
+| de los torsores de $G$ | $g\cdot(\,)$ para cada $g\in G$ | $\top\ent{x,y}\bigvee_{g\in G}g\cdot x=y$ |
+El último axioma es una disyunción que puede ser infinita. Se permite, y va a ser importante. En cambio, los cuantificadores solo recorren elementos, no partes. Por eso «ser un espacio topológico» no se puede decir en un lenguaje de estos.
+!! Un tipo puede estar vacío | El contexto importa. De $\top\ent{x}\varphi$ no se sigue que exista un $x$ que cumpla $\varphi$, porque puede que no haya ningún $x$. Si se quiere que haya, hay que pedirlo con el axioma $\top\vdash\exists x\,\top$.
+?? ¿Para qué escribir $\varphi\vdash\psi$, si ya existe la fórmula $\varphi\Rightarrow\psi$? | Porque el símbolo $\vdash$ se usa una sola vez y no forma parte de ninguna fórmula. Así una regla puede decir «para todo» y «si…, entonces…» aunque sus dos fórmulas no usen ni $\forall$ ni $\Rightarrow$. // Casi todo el álgebra se escribe de esa manera. En la lección [19.4](#geometricas) se verá qué se gana.
+? ¿Cuál secuente dice que $f$ es inyectiva? | $f(x)=f(y)\ent{x,y}x=y$ | $x=y\ent{x,y}f(x)=f(y)$ | $\top\ent{y}\exists x\,(f(x)=y)$ | 0 | El segundo lo cumple cualquier función. El tercero dice que $f$ es suprayectiva. | Si dos elementos van al mismo lugar, ¿qué debe pasar?
+
+## interpretar | Una fórmula escoge una parte | Interpretar | V.1 y V.2
+En los conjuntos, una fórmula $\varphi(x)$ escoge a los elementos que la cumplen. Es decir, a una parte. Eso sí tiene sentido en cualquier topos.
+% escoge | Dos fórmulas sobre una gráfica | En azul, quienes cumplen la primera. En rosa, la segunda. En verde, el resultado. | ¿Qué escoge una fórmula compuesta?
+- Una estructura | Seis vértices y sus flechas. | Esta estructura es una gráfica de seis vértices. Las fórmulas solo pueden hablar de sus flechas.
+- Una fórmula | «De $x$ sale alguna flecha». La cumplen cinco vértices. | La primera fórmula dice que del vértice sale alguna flecha. La cumplen los que tienen aro azul.
+- Las dos cosas | $\wedge$ es la intersección. | La segunda dice que llega alguna. Si se piden las dos cosas, quedan los que tienen los dos aros.
+- Al menos una | $\vee$ es la unión. | Si basta con una de las dos, las partes se juntan. Aquí entran todos.
++ Escoge una fórmula que deje fuera solo a los vértices 1 y 6. | Que salga alguna y que llegue alguna.
+@ Estructura. | Sea $\E$ un topos. Una **estructura** $M$ en $\E$ para la signatura $\Sigma$ asocia
+- a cada tipo $A$ | un objeto $MA$,
+- a cada $f\colon A_1\cdots A_n\to B$ | una flecha $Mf\colon MA_1\times\cdots\times MA_n\to MB$,
+- a cada $R\subseteq A_1\cdots A_n$ | un subobjeto $MR\subseteq MA_1\times\cdots\times MA_n$.
+@/
+Los términos dan flechas, al componer. Las fórmulas dan subobjetos.
+@ Interpretación. | Sea $\varphi$ una fórmula con contexto $\vec x$, de tipos $A_1,\ldots,A_n$. Su **interpretación** es un subobjeto $M\varphi\subseteq MA_1\times\cdots\times MA_n$:
+- $s=t$ | el igualador de $Ms$ y $Mt$,
+- $R(t_1,\ldots,t_k)$ | la imagen inversa de $MR$ por la flecha $(Mt_1,\ldots,Mt_k)$,
+- $\top$, $\varphi\wedge\psi$ | todo, y la intersección,
+- $\bot$, $\bigvee\varphi_i$ | el vacío, y la unión,
+- $\varphi\Rightarrow\psi$, $\neg\varphi$ | la implicación y la negación de la lección [12.2](#subobjetos),
+- $\exists y\,\varphi$, $\forall y\,\varphi$ | los de la lección [12.4](#logica-interna), a lo largo de la proyección que olvida a $y$.
+@/
+Dicho en el sitio, esto es la semántica de Kripke y Joyal.
+@ Modelo. | $M$ **cumple** el secuente $\varphi\ent{\vec x}\psi$ si $M\varphi\subseteq M\psi$. $M$ es un **modelo**[@4] de $\TT$ si cumple todos sus axiomas.
+Un **homomorfismo** $u\colon M\to N$ es una flecha $u_A\colon MA\to NA$ por cada tipo, compatible con las funciones, que manda cada $MR$ dentro de $NR$. Los modelos de $\TT$ en $\E$ y sus homomorfismos forman la categoría $\mods{\TT}{\E}$.
+@/
+| La teoría | Un modelo en $\Conj$ | Un modelo en las gavillas de un espacio $X$ |
+| de los grupos | un grupo | una gavilla de grupos |
+| de los anillos locales | un anillo local | una gavilla de anillos con tallos locales |
+| de los torsores de $G$ | una copia de $G$ que olvidó cuál era su neutro | una cubierta de $X$ con grupo $G$ |
+Los grupos internos de la lección [10.3](#limites-topos) son los modelos de la teoría de los grupos. Ahora también se puede hablar de campos internos, de órdenes internos o de torsores internos, sin una definición nueva para cada caso.
+?? ¿Qué es un modelo en $\pre{\C}$ de una teoría que solo tiene ecuaciones? | Un funtor de $\C\op$ a la categoría de los modelos en los conjuntos. En $\pre{\C}$ los productos se calculan objeto por objeto, así que cada $MA(X)$ tiene las operaciones, y las restricciones las respetan. // Por eso en la lección 3.3 se podía hablar de pregavillas de anillos sin más. Con una disyunción infinita o un «existe» también se calcula objeto por objeto, pero en las gavillas ya no: ahí aparece la palabra «localmente».
+? ¿Qué subobjeto de $MA\times MA$ es la interpretación de $x=x'$? | todo $MA\times MA$ | la diagonal | el vacío | 1 | Es el igualador de las dos proyecciones, y ese es la diagonal. | ¿Dónde coinciden las dos proyecciones?
+
+## cuantificadores | La sombra y la columna llena | Cuantificadores | V.3
+Una fórmula $\varphi(x,y)$ es una parte de $X\times Y$. Al cuantificar $y$ debe quedar una parte de $X$. Hay dos maneras de bajar.
+% cuantos | Dos maneras de bajar | Pulsa las casillas de $R$ y las de $S$. | ¿Qué queda abajo cuando se cuantifica?
+- Una relación | $R\subseteq X\times Y$. Cada columna es un $x$. | Esta es una relación entre dos conjuntos. Cada columna es un elemento del primero, y cada renglón, uno del segundo.
+- Existe | $x$ cumple $\exists y\,R$ si su columna tiene algo. | El existe es la sombra. Una columna se ilumina si tiene al menos una casilla.
+- Para todo | $x$ cumple $\forall y\,R$ si su columna está llena. | El para todo es más exigente. La columna tiene que estar completa.
+- Comparar abajo o arriba | Con cualquier $S$, las dos comparaciones dan la misma respuesta. | Escojamos una parte de abajo y subámosla por columnas enteras. Da lo mismo comparar abajo que comparar arriba.
++ Haz que $\exists y\,R$ sea todo y que $\forall y\,R$ sea vacío, con las menos casillas posibles. | Seis casillas, una por columna.
+Ya vimos que son los dos adjuntos de jalar partes: $\exists_p\dashv p^{-1}\dashv\forall_p$. Lawvere se dio cuenta de esto en los años sesenta, y con eso la lógica entró a la teoría de categorías. Lo que falta es saber cómo se llevan con las demás operaciones.
+@ Proposición. | Considera un cuadrado cartesiano en un topos, con $p\colon E\to F$ y $g\colon F'\to F$.
+^ El pullback de p a lo largo de g | A:E' 0 0, B:E 1.4 0, D:F' 0 1, F 1.4 1 | A>B h X, A>D p' . o, B>F p ., D>F g X o, esquina A 1 1
+- Beck y Chevalley | $g^{-1}(\exists_pA)=\exists_{p'}(h^{-1}A)$ y $g^{-1}(\forall_pA)=\forall_{p'}(h^{-1}A)$.
+- Frobenius | $\exists_p(A\cap p^{-1}S)=\exists_pA\cap S$.
+@/
+> Demostración
++ Beck y Chevalley, para $\exists$.
+$\exists_pA$ es la imagen de $A\to F$. Jalarla por $g$ da la imagen de $h^{-1}A\to F'$, porque en un topos los epis y los monos son estables por pullback.
++ Beck y Chevalley, para $\forall$.
+Los adjuntos izquierdos de $g^{-1}\forall_p$ y de $\forall_{p'}h^{-1}$ son $p^{-1}\exists_g$ y $\exists_hp'^{-1}$. Son iguales por el paso anterior, con el cuadrado volteado. Entonces los adjuntos derechos también.
++ Frobenius.
+$A\cap p^{-1}S$ es el pullback de $A\to F$ por $S\subseteq F$. Su imagen es la de $A$, jalada a $S$.
+>/
+@ Corolario (sustituir es jalar). | Sea $t$ un término con contexto $\vec x$. La interpretación de $\varphi[t/y]$ es la imagen inversa de $M\varphi$ por la flecha $(\vec x,Mt)$.
+@/
+> Demostración
++ Se revisa cada manera de armar fórmulas.
+Para las atómicas es la definición. La imagen inversa conserva uniones, intersecciones, $\Rightarrow$ y $\neg$ (lección [12.2](#subobjetos)). Y conserva $\exists$ y $\forall$ por Beck y Chevalley, porque agregar una variable es hacer un producto, y el cuadrado que resulta es cartesiano.
+>/
+Esto permite escribir fórmulas sin preocuparse por el orden en que se sustituye y se interpreta.
+: Por qué no basta un adjunto. | La regla de Frobenius dice que una condición que no menciona a $y$ se puede sacar del «existe». Es la que se usa cada vez que uno escribe «sea $y$ uno de esos» y sigue trabajando con lo que ya sabía de $x$.
+?? ¿Es lo mismo $\forall y\,\neg\varphi$ que $\neg\exists y\,\varphi$? | Sí, en todo topos. $S\subseteq\forall_p(\neg A)$ quiere decir que $p^{-1}S\cap A=\emptyset$. Por Frobenius, eso es $S\cap\exists_pA=\emptyset$, o sea $S\subseteq\neg\exists_pA$. // Pero $\exists y\,\neg\varphi$ puede ser más chico que $\neg\forall y\,\varphi$. Puede ser imposible que todos cumplan $\varphi$ sin que se pueda señalar, ni siquiera localmente, a uno que no la cumpla.
+? $Y$ no tiene elementos y $R\subseteq X\times Y$. ¿Qué es $\forall y\,R$? | el vacío | todo $X$ | no está definido | 1 | Una columna sin renglones está llena. Y $S\subseteq\forall_pR$ equivale a $p^{-1}S\subseteq R$, que con $Y=\emptyset$ siempre es cierto. | ¿Está llena una columna que no tiene casillas?
+
+## geometricas | Qué fórmulas viajan | Geométricas | V.3 y V.4
+Un homomorfismo lleva a cada elemento de $M$ a uno de $N$. Si $x$ cumple una fórmula en $M$, ¿la cumple su imagen en $N$?
+% viaja | Llevar una fórmula de una gráfica a otra | En verde, quienes cumplen la fórmula en cada gráfica. Pulsa un vértice de $M$ para cambiar a dónde va. | ¿Qué fórmulas sobreviven al viaje?
+- Un homomorfismo | Cada flecha de $M$ cae en una flecha de $N$. | Aquí hay dos gráficas y una función entre sus vértices. Cada flecha de la primera cae en una flecha de la segunda.
+- Una fórmula que viaja | Si de $x$ sale una flecha, de su imagen también. | Si de un vértice sale una flecha, de su imagen también sale una. Esta fórmula viaja bien.
+- Otra que viaja | Con las flechas que llegan pasa lo mismo. | Con las flechas que llegan pasa lo mismo.
+- Una que no | El vértice 3 no tiene lazo, y su imagen sí. | La negación no viaja. Este vértice no tiene lazo, y el lugar al que llega sí tiene.
++ Manda a toda $M$ a un solo vértice de $N$, sin romper ninguna flecha. | Al que tiene un lazo.
+@ Fórmulas geométricas. | Una fórmula es **geométrica**[@4] si se arma solo con fórmulas atómicas, $\top$, $\wedge$, $\bot$, $\bigvee$ de cualquier tamaño y $\exists$. Una **teoría geométrica**[@3,4] es una cuyos axiomas son secuentes entre fórmulas geométricas.
+@/
+@ Teorema. | Sea $f\colon\E'\to\E$ un morfismo de topos y $M$ una estructura en $\E$. Si $\varphi$ es geométrica, $f^*(M\varphi)=(f^*M)\varphi$. Entonces, si $\TT$ es geométrica, $f^*$ manda modelos en modelos.
+@/
+> Demostración
++ La estructura.
+$f^*$ conserva productos finitos y monos, así que $f^*M$ es una estructura.
++ Las fórmulas.
+$f^*$ conserva límites finitos. Con ellos se interpretan $=$, $R(t_1,\ldots,t_k)$, $\top$ y $\wedge$. También conserva colímites, así que conserva el vacío, los epis y las uniones. Como conserva epis y monos, conserva imágenes. Con eso se interpretan $\bot$, $\bigvee$ y $\exists$.
++ Los axiomas.
+Si $M\varphi\subseteq M\psi$, entonces $f^*(M\varphi)\subseteq f^*(M\psi)$.
+>/
+Por esto se llaman geométricas: son las que sobreviven a la imagen inversa de un morfismo geométrico. Es la explicación de la tabla de la lección [15.4](#estructuras). Ser un anillo local se dice con $\vee$ y con $\exists$, y por eso $f^*$ lo conserva. $f_*$ no conserva uniones ni imágenes, y lo puede perder.
+@ Proposición. | Si $u\colon M\to N$ es un homomorfismo y $\varphi$ es geométrica, $u$ manda $M\varphi$ dentro de $N\varphi$.
+@/
+> Demostración
++ Se revisa cada manera de armar fórmulas.
+Para las atómicas es la definición de homomorfismo. Si vale para $\varphi$ y $\psi$, vale para su intersección y su unión. Y si $u$ manda $M\varphi$ en $N\varphi$, también manda la imagen de uno en la imagen del otro.
+>/
+| Las fórmulas | Se arman con | Una teoría de ese tipo |
+| de Horn | $\top$ y $\wedge$ | los grupos, los órdenes |
+| regulares | además $\exists$ | los grupos divisibles |
+| coherentes | además $\bot$ y $\vee$ | los campos, los anillos locales |
+| geométricas | además $\bigvee$ infinitas | los torsores de un grupo infinito |
+| de primer orden | además $\Rightarrow$, $\neg$ y $\forall$ | la aritmética de Peano |
+@ Corolario. | Los modelos de una teoría geométrica en los conjuntos son cerrados por colímites filtrantes.
+@/
+> Demostración
++ Un colímite filtrante es un punto.
+Sea $I$ un diagrama filtrante. El funtor $\Colim\colon\Conj^I\to\Conj$ conserva colímites y límites finitos (lección [5.2](#limites)). Entonces es la imagen inversa de un punto del topos $\Conj^I$, y manda modelos en modelos.
+>/
+?? Un campo se puede definir pidiendo $x=0\vee\exists y\,(xy=1)$, o pidiendo que todo $x$ que no tenga inverso sea cero. ¿Es lo mismo? | En los conjuntos sí, por el tercero excluido. En las gavillas no. La gavilla de las funciones continuas a $\RR$ cumple la segunda: si $x$ no es invertible en ningún abierto, es cero. // Pero no cumple la primera. La función $x(t)=t$ no es cero ni invertible en ninguna vecindad del $0$. La primera es geométrica, y la segunda no: dice $\neg\exists y\,(xy=1)\vdash x=0$.
+? ¿Cuál de estas propiedades de un grupo se puede pedir con un axioma geométrico? | que todo elemento tenga orden finito | que algún elemento tenga orden infinito | que ningún elemento distinto del neutro conmute con todos | 0 | Es $\top\ent{x}\bigvee_{n\ge1}x^n=1$. Las otras dos se pueden perder en un colímite filtrante, y eso no le pasa a una teoría geométrica. | ¿Cuál se dice con «alguno de estos, que son una infinidad»?

@@ -71,15 +71,15 @@ Así $\rho_*$ llega a $\gav{\C}{J}$. Su adjunto izquierdo ahí es $\widehat\rho\
 $\Hom(f^*\ell(X),E)=\Hom(\ell(X),\rho_*E)=\Hom(\rho(X),E)$ para todo $E$, así que $f^*\ell\cong\rho$. Al revés, toda gavilla es el colímite canónico de unos $\ell(X)$, y $f^*$ lo conserva. Entonces a $f^*$, y también a las transformaciones que salen de $f^*$, las decide lo que pasa en los $\ell(X)$.
 >/
 Si $\C$ tiene límites finitos, «plano» quiere decir «conserva límites finitos». Es la versión que más se usa.
-### Un morfismo a $\B G$
-Sea $\C$ el grupo $G$, visto como categoría con un solo objeto. Sus pregavillas son $\B G$. Un funtor $\rho\colon G\to\E$ es un objeto $P$ de $\E$ en el que $G$ actúa. Hay que traducir las tres condiciones.
+### Un morfismo a $BG$
+Sea $\C$ el grupo $G$, visto como categoría con un solo objeto. Sus pregavillas son $BG$. Un funtor $\rho\colon G\to\E$ es un objeto $P$ de $\E$ en el que $G$ actúa. Hay que traducir las tres condiciones.
 * **(B1)** $P\to1$ es epi. Localmente, $P$ tiene elementos.
 * **(B2)** Dos elementos de $P$ siempre vienen de uno, así que localmente $t=g\cdot s$ para algún $g$.
 * **(B3)** Si $a\cdot s=b\cdot s$, entonces $a=b$. La acción es libre.
-Un objeto así es un **torsor** (lección [14.2](#colimites-geometricos)). Entonces los morfismos de $\E$ a $\B G$ son los $G$-torsores de $\E$. El topos $\B G$ se comporta como un espacio cuyo único trabajo es clasificar torsores.
+Un objeto así es un **torsor** (lección [14.2](#colimites-geometricos)). Entonces los morfismos de $\E$ a $BG$ son los $G$-torsores de $\E$. El topos $BG$ se comporta como un espacio cuyo único trabajo es clasificar torsores.
 Por ejemplo, un torsor del círculo con el grupo de dos elementos es una cubierta de dos hojas. Hay dos: la que se separa en dos círculos y la que da dos vueltas, que es el borde de una banda de Möbius.
 ?? ¿Qué funtores salen si el sitio son los abiertos de un espacio $X$? | Un funtor plano y que respeta cubiertas, de $\Oc(X)$ a $\E$, manda abiertos en subobjetos de $1$, y conserva intersecciones finitas y uniones. Si $\E$ son las gavillas en $Y$, a cada abierto de $X$ le toca uno de $Y$. // Eso es la imagen inversa de una función continua, cuando $X$ es sobrio. El teorema de la lección [15.3](#sobrios) es un caso de este.
-? $\E$ son las gavillas en el círculo y $G$ tiene dos elementos. ¿Cuántos morfismos $\E\to\B G$ hay, salvo isomorfismo? | 1 | 2 | una infinidad | 1 | Son los $G$-torsores del círculo. Al dar la vuelta, las dos hojas regresan a su lugar o se intercambian, y no hay más opciones. | Cuenta las cubiertas de dos hojas.
+? $\E$ son las gavillas en el círculo y $G$ tiene dos elementos. ¿Cuántos morfismos $\E\to BG$ hay, salvo isomorfismo? | 1 | 2 | una infinidad | 1 | Son los $G$-torsores del círculo. Al dar la vuelta, las dos hojas regresan a su lugar o se intercambian, y no hay más opciones. | Cuenta las cubiertas de dos hojas.
 
 ## puntos-pregavillas | Bajar para siempre | Los puntos de $\pre{\C}$ | IV.3
 Con $\E=\Conj$, el teorema de Diaconescu da todos los puntos de un topos de gavillas. Regresemos al intervalo que se parte en mitades.
@@ -100,6 +100,10 @@ El funtor $\Hom_{\C}(X,\,\cdot\,)$ es plano, porque su extensión es $P\mapsto P
 Entonces los puntos de $\pre{\C}$ son los objetos de $\C$ y los que se obtienen al agregar colímites filtrantes. A esa categoría se le llama $\mathrm{Ind}(\C\op)$, la de los **ind-objetos** de $\C\op$.
 @ Corolario. | Los puntos de $\gav{\C}{J}$ son los funtores planos $\rho\colon\C\to\Conj$ tales que, si $(X_i\to X)$ es cubriente, todo elemento de $\rho(X)$ viene de alguno de los $\rho(X_i)$.
 @/
+> Demostración
++ Es el teorema de Diaconescu con $\E=\Conj$.
+En los conjuntos, una familia de funciones es epimorfa cuando entre todas llegan a todos los elementos.
+>/
 Con la segunda topología, los puntos de la figura son las sucesiones infinitas de ceros y unos. No son los números del intervalo: $0.0111\ldots$ y $0.1000\ldots$ valen lo mismo como números y son dos puntos distintos. El topos es el de las gavillas en el **conjunto de Cantor**.
 ### Los puntos son anillos
 Sea $\C$ la categoría opuesta a la de los anillos de presentación finita, los de la forma $\ZZ[x_1,\ldots,x_n]/(f_1,\ldots,f_m)$. Tiene límites finitos, así que un funtor plano $\C\to\Conj$ es uno que los conserva. Los funtores así son los $R\mapsto\Hom(R,A)$, donde $A$ es un anillo cualquiera, porque todo anillo es un colímite filtrante de anillos de presentación finita.

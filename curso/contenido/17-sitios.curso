@@ -85,7 +85,7 @@ Hay comorfismos por todos lados.
 | cualquier $\rho\colon\C\to\D$, si $\D$ tiene la topología trivial | $\gav{\C}{J}\to\pre{\D}$ |
 | la identidad de $(\C,J)$ a $(\C,K)$, si $K\subseteq J$ | $\gav{\C}{J}\to\gav{\C}{K}$ |
 | $\C\to1$ | $\gav{\C}{J}\to\Conj$ |
-| un homomorfismo de grupos $G\to H$ | $\B G\to\B H$ |
+| un homomorfismo de grupos $G\to H$ | $BG\to BH$ |
 | $\C/X\to\C$, que olvida la flecha a $X$ | la localización, en la lección [18.4](#localizacion) |
 | $U\mapsto f(U)$, si $f\colon X\to Y$ es continua y abierta | el de $f$ |
 ?? ¿Cuándo un objeto $Y$ de $\D$ da un punto de $\gav{\D}{K}$? | Escoger un $Y$ es un funtor de $1$ a $\D$. Es un comorfismo si toda criba cubriente de $Y$ es la máxima. Entonces $G\mapsto G(Y)$ es un punto. // Con la topología trivial, eso pasa con todos los objetos. En un espacio pasa con un abierto que no se puede cubrir con otros más chicos.

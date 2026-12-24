@@ -17,7 +17,7 @@ Las flechas de un topos son las transformaciones naturales. En las gráficas son
 Ya conocemos varios topos.
 | El topos | Un sitio que lo da | Un objeto es |
 | $\Conj$ | un objeto y su identidad | un conjunto |
-| $\B G$ | un grupo $G$ visto como categoría | un conjunto donde actúa $G$ |
+| $BG$ | un grupo $G$ visto como categoría | un conjunto donde actúa $G$ |
 | las gavillas en un espacio $X$ | los abiertos de $X$, con la topología de siempre | una gavilla en $X$ |
 | las gráficas dirigidas | $V\rightrightarrows E$ | una gráfica |
 | los conjuntos que cambian una vez | dos objetos y una flecha entre ellos | una función $A\to B$ |
@@ -121,7 +121,7 @@ Los productos se calculan objeto por objeto. Una flecha $m\colon G\times G\to G$
 >/
 | El topos | Un grupo interno es |
 | $\Conj$ | un grupo |
-| $\B G$ | un grupo $H$ donde $G$ actúa por automorfismos |
+| $BG$ | un grupo $H$ donde $G$ actúa por automorfismos |
 | las gavillas en un espacio | una gavilla de grupos, como la de las funciones continuas con la suma |
 | las gráficas | dos grupos, uno de vértices y otro de flechas, con dos homomorfismos |
 !! El «punto» de las gráficas es un lazo | El objeto terminal tiene un vértice y una flecha de ese vértice a sí mismo. Entonces una flecha $1\to F$ no escoge un vértice de $F$. Escoge un lazo, y puede no haber ninguno. Un objeto de un topos puede no tener puntos y no ser vacío.

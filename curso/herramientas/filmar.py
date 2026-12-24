@@ -17,7 +17,7 @@ from playwright.async_api import async_playwright
 RAIZ = Path(__file__).resolve().parents[2]
 FPS = 12.5
 # figura: pasos que se filman, contados desde 0
-FIGURAS = {'germen': None, 'cubriente': None, 'axiomas': None, 'raices': None}
+FIGURAS = {'germen': None, 'cubriente': None, 'omegaGraf': None, 'arbolPrueba': None}
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 
 PAGINA = '''<!doctype html><html lang="es"><meta charset="utf-8">

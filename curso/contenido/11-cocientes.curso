@@ -33,13 +33,13 @@ Sea $R=X\times_YX$ y $\im u$ su cociente, que es la gavilla asociada a $U\mapsto
 En las gavillas, $\im u$ se puede describir sin hacer cocientes. Una sección $y\in Y(U)$ está en la imagen si **viene de $X$ al pasar a una cubierta** de $U$.
 | El topos | Un cociente de $X$ es |
 | $\Conj$ | una partición de $X$ |
-| $\B G$ | una partición que $G$ respeta: si $x\sim y$, entonces $gx\sim gy$ |
+| $BG$ | una partición que $G$ respeta: si $x\sim y$, entonces $gx\sim gy$ |
 | las gráficas | juntar vértices y juntar flechas, y al juntar dos flechas juntar también sus puntas |
 | las gavillas en un espacio | juntar secciones que cerca de cada punto se identifican |
 Pegar espacios también es esto. En la lección [3.4](#esquemas), un esquema $X$ con una cubierta de abiertos $U_i$ es el cociente de la suma $\coprod U_i$ entre la relación $\coprod U_{ij}$, la que dice qué puntos son el mismo.
-!! Un epi puede no tener sección | En los conjuntos, de cada clase se puede escoger un elemento. En un topos no siempre. En $\B G$, la flecha de $G$ al punto es epi, y una sección sería un elemento de $G$ que todos los demás dejan fijo. Si $G$ tiene más de un elemento, no hay. Aquí **falla el axioma de elección**.
+!! Un epi puede no tener sección | En los conjuntos, de cada clase se puede escoger un elemento. En un topos no siempre. En $BG$, la flecha de $G$ al punto es epi, y una sección sería un elemento de $G$ que todos los demás dejan fijo. Si $G$ tiene más de un elemento, no hay. Aquí **falla el axioma de elección**.
 ?? El círculo es la recta enrollada. ¿Quién es la relación? | $x\sim y$ cuando $x-y$ es un entero. Dar una pareja así es dar $x$ y un entero $n$, con $y=x+n$. Entonces $R\cong\ZZ\times\RR$, una infinidad de copias de la recta, que al meterlas en $\RR\times\RR$ se ven como rectas paralelas. // Las relaciones de esta forma, $R\cong G\times X$, son las de los grupos que actúan libremente. Vuelven a aparecer en la lección [14.2](#colimites-geometricos).
-? En $\B G$, ¿cuáles son los cocientes de $G$, con la acción de multiplicar por la izquierda? | solo $G$ y el punto | los $G/H$, uno por cada subgrupo $H$ | uno por cada subconjunto de $G$ | 1 | Una partición de $G$ que se respeta al multiplicar por la izquierda queda decidida por la clase de $e$, que tiene que ser un subgrupo $H$. Las demás clases son las $gH$. | ¿Qué clase puede tener al neutro?
+? En $BG$, ¿cuáles son los cocientes de $G$, con la acción de multiplicar por la izquierda? | solo $G$ y el punto | los $G/H$, uno por cada subgrupo $H$ | uno por cada subconjunto de $G$ | 1 | Una partición de $G$ que se respeta al multiplicar por la izquierda queda decidida por la clase de $e$, que tiene que ser un subgrupo $H$. Las demás clases son las $gH$. | ¿Qué clase puede tener al neutro?
 
 ## sumas | Sumas que se dejan jalar | Sumas | III.4
 La suma de dos conjuntos no los encima. Y si tomas una parte $D$ de la suma, es lo mismo tomar la parte y luego separarla que separar primero. Suena obvio, y en los espacios vectoriales es falso.

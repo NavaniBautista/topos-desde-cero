@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://navanibautista.github.io/topos-desde-cero/"><img src="docs/assets/portada.png" width="100%" alt="Cinco laderas sembradas con veintidós parcelas numeradas, una por capítulo, y el título Topos desde cero."></a>
+  <a href="https://navanibautista.github.io/topos-desde-cero/"><img src="imagenes/campo.gif" width="100%" alt="Cinco laderas sembradas con veintidós parcelas numeradas, una por capítulo. El viento pasa por cada una, se lee su refrán y al final todas tienen su gavilla."></a>
 </p>
 
 # Topos desde cero
@@ -15,27 +15,33 @@ Las palabras de este tema vienen del campo: germen, tallo, gavilla y criba. Por 
     <td width="50%"><a href="https://navanibautista.github.io/topos-desde-cero/#tallos"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/germen-noche.gif"><img src="imagenes/germen-dia.gif" alt="Lección 2.5. Dos funciones que coinciden hasta cierto punto y luego se separan. Una lupa se acerca y decide si tienen el mismo germen."></picture></a></td>
     <td width="50%"><a href="https://navanibautista.github.io/topos-desde-cero/#cubrientes"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/cubriente-noche.gif"><img src="imagenes/cubriente-dia.gif" alt="Lección 4.4. Cinco hojas sobre un círculo. Dos se cruzan, y un punto que da una vuelta abajo termina en otra hoja."></picture></a></td>
   </tr>
+  <tr>
+    <td><a href="https://navanibautista.github.io/topos-desde-cero/#clasificador"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/omegaGraf-noche.gif"><img src="imagenes/omegaGraf-dia.gif" alt="Lección 12.3. Una parte de una gráfica. Para cada flecha hay cinco respuestas a la pregunta de si está en la parte, y son las cinco flechas del clasificador."></picture></a></td>
+    <td><a href="https://navanibautista.github.io/topos-desde-cero/#demostrar-topologias"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/arbolPrueba-noche.gif"><img src="imagenes/arbolPrueba-dia.gif" alt="Lección 22.2. Los axiomas abren un árbol de casos. Cuando todas las ramas llegan a la meta, el árbol es una demostración."></picture></a></td>
+  </tr>
 </table>
 
-## Cómo va
+## Qué hay en el curso
 
-El curso se publica por partes. Cada una queda completa, con su voz y sus pruebas, antes de pasar a la siguiente.
-
-| Parte | Capítulos | De qué trata | |
-| --- | --- | --- | --- |
-| Antes de los topos | 1 a 5 | Acciones de grupos, gavillas en un espacio, el espectro de un anillo, Yoneda, adjuntos, límites y Kan | lista |
-| Sitios | 6 a 9 | Cribas, topologías de Grothendieck, los sitios de la geometría, gavillas y gavillificación | lista |
-| Topos | 10 a 14 | La definición, cocientes y sumas, exponenciales, el clasificador de subobjetos, Giraud y representabilidad | lista |
-| La geometría de los topos | 15 a 18 | Morfismos, puntos, Diaconescu, morfismos y comorfismos de sitios, subtopos y localización | lista |
-| La lógica de los topos | 19 a 22 | Teorías, modelos, categorías sintácticas, topos clasificantes y la dualidad de Caramello | en camino |
-
-Cada lección trae
+Son 77 lecciones en 22 capítulos. Cada lección trae
 
 * una figura que se explica por pasos, con voz, y que se puede tocar,
 * un reto que se comprueba solo,
 * las definiciones completas y las demostraciones, sin saltos,
 * una pregunta para pensar y un ejercicio con pista y solución,
 * las palabras nuevas en inglés y en español, y la sección del libro que trata el mismo tema.
+
+| Parte | Capítulos | De qué trata |
+| --- | --- | --- |
+| Antes de los topos | 1 a 5 | Acciones de grupos, gavillas en un espacio, el espectro de un anillo, Yoneda, adjuntos, límites y Kan |
+| Sitios | 6 a 9 | Cribas, topologías de Grothendieck, los sitios de la geometría, gavillas y gavillificación |
+| Topos | 10 a 14 | La definición, cocientes y sumas, exponenciales, el clasificador de subobjetos, Giraud y representabilidad |
+| La geometría de los topos | 15 a 18 | Morfismos, puntos, Diaconescu, morfismos y comorfismos de sitios, subtopos y localización |
+| La lógica de los topos | 19 a 22 | Teorías, modelos, demostraciones, topos clasificantes, equivalencia de Morita y la dualidad de Caramello |
+
+De sus 124 teoremas, proposiciones, lemas y corolarios, 123 llevan demostración. Entre ellos están el lema de Yoneda, el descenso fielmente plano, la gavillificación, el teorema de Giraud, la equivalencia de Diaconescu, la existencia de los topos clasificantes, la completud y la dualidad entre subtopos y teorías. El que falta es uno de Grothendieck sobre la topología étale de un campo, y la lección lo dice.
+
+Quien no quiera leerlo completo puede escoger una de las cinco rutas del [mapa](https://navanibautista.github.io/topos-desde-cero/#mapa). La más corta tiene 11 lecciones.
 
 La página se adapta al teléfono, tiene modo noche, se maneja con el teclado y se puede imprimir. Lo que cada quien avanza se guarda en su navegador. No hay cuentas ni rastreo.
 
@@ -45,11 +51,11 @@ El orden de los temas y casi toda la notación siguen [*Sites et topos de Grothe
 
 Las explicaciones, los ejemplos, las figuras, los refranes y los ejercicios se hicieron para este curso. No es una traducción del libro ni lo sustituye.
 
-Las traducciones del [glosario](https://navanibautista.github.io/topos-desde-cero/#glosario) se buscaron en tesis de la UNAM, y cada una lleva el número de aquella donde se encontró. Por eso aquí se dice *criba*, *tallo*, *gavillificación* o *secuente*.
+Las traducciones del [glosario](https://navanibautista.github.io/topos-desde-cero/#glosario) se buscaron en tesis de la UNAM. El número que lleva una palabra es el de la tesis donde se encontró, y las que no tienen número son de uso común o se escogieron para este curso. Por eso aquí se dice *criba*, *tallo*, *gavillificación* o *secuente*.
 
 ## La narración
 
-Una voz explica cada paso y el dibujo se mueve a su ritmo. Empieza a 1.5× y la velocidad se elige de 0.6× a 3×. Es una voz sintética. De cada paso se hicieron varias tomas, se transcribieron para comprobar que dicen lo que deben y se conservó la mejor. También se puede callar, porque todo lo necesario está escrito.
+Una voz explica los 308 pasos de las figuras y el dibujo se mueve a su ritmo. Son 36 minutos a velocidad normal. Empieza a 1.5× y se elige de 0.6× a 3×. Es una voz sintética. De cada paso se hicieron varias tomas, se transcribieron para comprobar que dicen lo que deben y se conservó la mejor. También se puede callar, porque todo lo necesario está escrito.
 
 ## Correrlo en tu computadora
 
@@ -68,7 +74,7 @@ npm test              # revisa las figuras y los retos
 | [`curso/contenido`](curso/contenido) | El texto de las lecciones, el glosario y las fuentes |
 | [`curso/componentes`](curso/componentes) | Las figuras, la portada y el comportamiento de la página |
 | [`docs`](docs) | La página ya construida |
-| [`imagenes`](imagenes) | Las animaciones de este archivo |
+| [`imagenes`](imagenes) | Las animaciones de esta página |
 
 La [guía de la página](curso/LEEME.md) explica cómo escribir una lección y cómo hacer una figura. Para corregir algo, lee [cómo contribuir](CONTRIBUIR.md). Lo que ha cambiado está en [CAMBIOS.md](CAMBIOS.md).
 

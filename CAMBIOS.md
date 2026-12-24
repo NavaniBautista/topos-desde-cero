@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.0.0
+
+La quinta parte, *La lógica de los topos*, completa. Con ella el curso cubre los cinco capítulos del libro.
+
+* 13 lecciones en 4 capítulos: teorías y modelos, demostrar, topos clasificantes, y subtopos y teorías.
+* Demostraciones completas del teorema de corrección, de la existencia del topos clasificante, de la completud, de la dualidad de Caramello entre subtopos y teorías, de la topología que genera una lista de cubiertas, y de que la teoría de los campos no es de tipo pregavilla.
+* Los conjuntos con *n* elementos y los torsores de *Sₙ* como dos teorías con el mismo topos.
+* Las rutas del mapa llegan hasta el final del curso.
+* Se releyó todo el texto. Se precisó la topología densa en un espacio, donde no se cuenta al abierto vacío, y se corrigió la categoría que da el topos de Schanuel.
+* La coma o el punto que sigue a una fórmula ya no se va solo al siguiente renglón.
+
 ## 0.4.0
 
 La cuarta parte, *La geometría de los topos*, completa.

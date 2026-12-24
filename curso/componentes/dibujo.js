@@ -55,7 +55,7 @@ export const codigo=(x,y,s,color=C.tinta,t=15,ancla='middle',extra='')=>`<text c
 // Fórmulas cortas dentro del dibujo, con la notación del curso.
 //   [Y:g]∘[X:f]   un tramo con el color de una letra      a_x, a_{xy}, C^{op}   subíndices y exponentes
 //   𝒞 𝒟 ℬ         categorías, en la letra de \mathscr        𝕀 ℕ ℤ                  letras de pizarrón
-//   <Conj>        nombres en negritas      {abc}  letra derecha      ⦃a, b⦄      llaves de conjunto
+//   <Conj>        nombres en negritas (con un espacio después, < es menor que)      {abc}  letra derecha      ⦃a, b⦄      llaves de conjunto
 //   𝒞̂                                                       un acento circunflejo combinado pone el gorro de \widehat
 const letras=(a,b)=>Object.fromEntries([...a].map((c,i)=>[c,b[i]]));
 const CAL=letras('𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵','ABCDEFGHIJKLMNOPQRSTUVWXYZ'),PIZ=letras('𝔸𝔹ℂ𝔽𝔾𝕀𝕁ℕℙℚℝ𝕋ℤ','ABCFGIJNPQRTZ');
@@ -81,7 +81,7 @@ function tramos(s){
   const c=a[i];
   if(c==='['&&a[i+2]===':'){color=a[i+1];i+=3;continue}
   if(c===']'&&color){color='';i++;continue}
-  if(c==='<'){let t='';i++;while(a[i]!=='>'){t+=a[i++]}i++;pon(t,'mn');continue}
+  if(c==='<'&&/[A-Za-z]/.test(a[i+1])){let t='';i++;while(a[i]!=='>'){t+=a[i++]}i++;pon(t,'mn');continue}
   if(c==='{'){let t='';i++;while(a[i]!=='}'){t+=a[i++]}i++;pon(t,'mr');continue}
   if(c==='_'||c==='^'){const niv=c==='_'?-1:1;i++;if(a[i]==='{'){let t='';i++;while(a[i]!=='}')t+=a[i++];i++;if(t==='op')pon(t,'mr',niv);else for(const l of t)letra(l,niv)}else letra(a[i++],niv);continue}
   letra(c,0);i++;

@@ -32,7 +32,7 @@ $(f^*G)_x$ es el colímite de los $G(V)$ sobre las parejas con $x\in U$ y $f(U)\
 | Un morfismo de topos | $f^*$ | $f_*$ |
 | $\E\to\Conj$ | $S\mapsto\coprod_S1$, la gavilla constante | $F\mapsto\Hom(1,F)$, las secciones globales |
 | $\gav{\C}{J}\to\pre{\C}$ | gavillificar | ver una gavilla como pregavilla |
-| $\B G\to\B H$, si $\varphi\colon G\to H$ | actuar a través de $\varphi$ | $X\mapsto\Hom_G(H,X)$ |
+| $BG\to BH$, si $\varphi\colon G\to H$ | actuar a través de $\varphi$ | $X\mapsto\Hom_G(H,X)$ |
 | $\pre{\C}\to\pre{\D}$, si $\rho\colon\C\to\D$ | componer con $\rho$ | la extensión de Kan derecha |
 @ Proposición. | De todo topos $\E$ sale un único morfismo hacia $\Conj$, salvo isomorfismo.
 @/
@@ -61,27 +61,29 @@ Un punto de un espacio $X$ es una función continua de $\{*\}$ a $X$. Las gavill
 Dar un punto es dar un funtor $\E\to\Conj$ que conserva colímites y límites finitos.
 | El topos | Sus puntos |
 | las gavillas en un espacio separado $X$ | los puntos de $X$, y la fibra es el tallo |
-| $\B G$ | uno solo, el que olvida la acción |
+| $BG$ | uno solo, el que olvida la acción |
 | las gráficas | dos: ver los vértices y ver las flechas |
 | $\pre{\C}$ | al menos uno por cada objeto $X$, $F\mapsto F(X)$ |
-@ Proposición. | $\B G$ tiene un solo punto, salvo isomorfismo, y las transformaciones de ese punto en sí mismo forman el grupo $G$.
+@ Proposición. | $BG$ tiene un solo punto, salvo isomorfismo, y las transformaciones de ese punto en sí mismo forman el grupo $G$.
 @/
 > Demostración
 + Olvidar la acción es un punto.
-En $\B G$ los límites y los colímites se calculan en los conjuntos.
+En $BG$ los límites y los colímites se calculan en los conjuntos.
 + Lo que ve otro punto.
 Sea $p$ un punto y $P=p^*(G)$, con $G$ actuando en sí mismo por la izquierda. Multiplicar por la derecha es equivariante, así que $G$ actúa en $P$ por la derecha. La flecha $G\to1$ es epi, y entonces $P$ no es vacío. Además $\coprod_{g\in G}G\cong G\times G$, con $x\mapsto(x,xg)$ en la copia de $g$. Al aplicar $p^*$, cada pareja de $P$ es de la forma $(a,a\cdot g)$ para un único $g$.
 + Es el mismo.
-Todo $X$ de $\B G$ es el cociente de $\coprod_{x\in X}G$ que identifica $gh$, en la copia de $x$, con $g$, en la copia de $hx$. Entonces $p^*X$ es el cociente correspondiente de $P\times X$. Al escoger un $a\in P$, cada clase tiene un único representante $(a,x)$, y $p^*X\cong X$ de manera natural.
+Todo $X$ de $BG$ es el cociente de $\coprod_{x\in X}G$ que identifica $gh$, en la copia de $x$, con $g$, en la copia de $hx$. Entonces $p^*X$ es el cociente correspondiente de $P\times X$. Al escoger un $a\in P$, cada clase tiene un único representante $(a,x)$, y $p^*X\cong X$ de manera natural.
 + Las transformaciones.
 Las transformaciones naturales del funtor que olvida en sí mismo son los elementos de $G$ (lección [4.3](#recupera)).
 >/
 @ Suficientes puntos. | Un topos tiene **suficientes puntos** si una flecha $u$ es un isomorfismo siempre que $p^*u$ sea biyectiva en todos los puntos $p$.
 @/
-Los tienen las gavillas en un espacio, todas las pregavillas y $\B G$. Ahí se puede demostrar mucho mirando fibra por fibra. Pero no todos los tienen, y hay topos que no tienen ni uno.
-@ Proposición. | Las gavillas en los abiertos de $\RR$, con la topología **densa**, forman un topos que no es trivial y no tiene ningún punto.
+Los tienen las gavillas en un espacio, todas las pregavillas y $BG$. Ahí se puede demostrar mucho mirando fibra por fibra. Pero no todos los tienen, y hay topos que no tienen ni uno.
+@ Proposición. | En los abiertos de $\RR$, di que una familia cubre a $U$ cuando su unión es un conjunto **denso** en $U$. Las gavillas para esa topología forman un topos que no es trivial y no tiene ningún punto.
 @/
 > Demostración
++ No es trivial.
+La familia vacía no cubre a $\RR$, así que $\ell(\RR)\neq0$, por la lección [9.3](#canonico).
 + Lo que ve un punto.
 Sea $p$ un punto y $\mathcal F$ el conjunto de los abiertos $U$ con $p^*\ell(U)\neq\emptyset$. Entonces $\RR\in\mathcal F$, si $U,V\in\mathcal F$ también $U\cap V\in\mathcal F$, y si una familia cubre a un $U\in\mathcal F$, alguno de la familia está en $\mathcal F$. Por lo tanto $\emptyset\notin\mathcal F$, porque lo cubre la familia vacía.
 + Se encoge hacia un lugar.
@@ -91,7 +93,7 @@ $\RR\setminus\{x\}$ es denso, así que cubre a $\RR$ y está en $\mathcal F$. A 
 >/
 : Para qué sirve. | Con topos así, de gavillas para la topología densa en un orden, Lawvere y Tierney volvieron a demostrar el teorema de Cohen, que dice que la hipótesis del continuo no se puede deducir de los axiomas de siempre.
 ?? Las gráficas tienen dos puntos. ¿Hay transformaciones entre ellos? | Sí, dos, del punto que ve las flechas al que ve los vértices: a cada flecha le asocian su origen o su destino. La categoría de los puntos tiene la misma forma que el sitio, al revés. // En general, una flecha $X\to Y$ de $\C$ da $F(Y)\to F(X)$ para toda $F$, y eso es una transformación entre los puntos de $Y$ y de $X$. Así, $\C\op$ está dentro de $\pt(\pre{\C})$. La lección [16.3](#puntos-pregavillas) dice qué más hay.
-? $G$ tiene más de un elemento. ¿Cuál de estos funtores de $\B G$ a $\Conj$ es un punto? | los puntos fijos, $X\mapsto X^G$ | las órbitas, $X\mapsto G\backslash X$ | olvidar la acción | 2 | Los puntos fijos no conservan el epi $G\to1$, porque $G^G=\emptyset$. Las órbitas no conservan productos, porque $G\times G$ tiene tantas órbitas como elementos hay en $G$. | Pruébalos con $G$, con $G\times G$ y con el punto.
+? $G$ tiene más de un elemento. ¿Cuál de estos funtores de $BG$ a $\Conj$ es un punto? | los puntos fijos, $X\mapsto X^G$ | las órbitas, $X\mapsto G\backslash X$ | olvidar la acción | 2 | Los puntos fijos no conservan el epi $G\to1$, porque $G^G=\emptyset$. Las órbitas no conservan productos, porque $G\times G$ tiene tantas órbitas como elementos hay en $G$. | Pruébalos con $G$, con $G\times G$ y con el punto.
 
 ## sobrios | Un espacio cabe en su topos | Espacios sobrios | IV.1
 De un espacio $X$ se pasa al topos de sus gavillas. ¿Se puede regresar? Los abiertos siempre se recuperan. Los puntos, casi siempre.

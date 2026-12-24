@@ -1,0 +1,136 @@
+# cap-clasificantes | 21 | Topos clasificantes | Clasificantes | X | Para cada teoría geométrica hay un topos cuyos morfismos de llegada son los modelos. Adentro vive un modelo universal, y todos los demás son copias suyas.
+~ De una fotografía se pueden sacar muchas copias, en cualquier papel y de cualquier tamaño. Basta con guardar bien el negativo. Una teoría geométrica también tiene su negativo: un solo modelo, en un solo topos, del que salen todos los demás.
+
+## clasificante | El topos de una teoría | Topos clasificante | V.7
+Un número real es un modelo de una teoría. Tiene una afirmación «$p<x$» y otra «$x<q$» por cada par de racionales. ¿Qué es un modelo de esa teoría en las gavillas de un espacio $X$?
+% cortadura | Un número que cambia con el lugar | Mueve $p$ y $q$. Las barras son los abiertos donde vale cada afirmación. | ¿Qué es un número real, visto desde un espacio?
+- Una función continua | En cada punto de $X$ hay un número. | Esta curva le asocia un número a cada punto. Pensemos que es un solo número, y que su valor depende de dónde lo mires.
+- ¿Es mayor que $p$? | La respuesta es un abierto de $X$. | Si preguntas si ese número pasa de cierto valor, la respuesta no es sí o no. Es el pedazo azul, los lugares donde es cierto.
+- ¿Es menor que $q$? | Si $p<q$, los dos abiertos cubren a $X$. | La otra pregunta es si queda abajo de un valor más alto. Es el pedazo rosa. Entre los dos cubren todo, porque ningún número puede fallar las dos.
+- Con los valores al revés | Si $q\le p$, los abiertos no se tocan. | Si los valores se voltean, los dos pedazos ya no se tocan. Ningún número puede cumplir las dos cosas.
++ Haz que $p=q$ y que a los dos abiertos juntos les falten exactamente 2 puntos. | A una altura por la que la curva pase dos veces.
+Los axiomas de esa teoría dicen lo que se ve en la figura:
+* $\top\vdash\bigvee_p(p<x)$ y $\top\vdash\bigvee_q(x<q)$,
+* $p<x$ equivale a $\bigvee_{p'>p}(p'<x)$, y $x<q$ equivale a $\bigvee_{q'<q}(x<q')$,
+* $p<x\wedge x<q\vdash\bot$, si $q\le p$,
+* $\top\vdash p<x\vee x<q$, si $p<q$.
+Un modelo en las gavillas de $X$ es una familia de abiertos que cumple todo eso, y es lo mismo que una función continua $X\to\RR$. Por la lección [15.3](#sobrios), es lo mismo que un morfismo de topos del de $X$ al de $\RR$. Se dice que el topos de las gavillas en $\RR$ **clasifica** los números reales.
+@ Topos clasificante. | Sea $\TT$ una teoría geométrica. Un **topos clasificante**[@3] de $\TT$ es un topos $\E_{\TT}$ con un modelo $U_{\TT}$, su **modelo universal**[@4], tal que para todo topos $\E$ el funtor
+= \Geom(\E,\E_{\TT})\to\mods{\TT}{\E},\qquad f\mapsto f^*U_{\TT}
+es una equivalencia.
+@/
+@ Teorema (Makkai y Reyes). | Toda teoría geométrica tiene un topos clasificante, único salvo equivalencia. Es $\E_{\TT}=\gav{(\C_{\TT})}{J_{\TT}}$, donde una familia de flechas $\theta_i\colon\{\vec x_i\mid\varphi_i\}\to\{\vec x\mid\varphi\}$ cubre si $\TT$ demuestra
+= \varphi\ent{\vec x}\bigvee_i\exists\vec x_i\,\theta_i
+@/
+> Demostración
++ Es único.
+Sean $(\E_{\TT},U)$ y $(\E',U')$ dos topos clasificantes. Hay $f\colon\E'\to\E_{\TT}$ con $f^*U\cong U'$, y $g\colon\E_{\TT}\to\E'$ con $g^*U'\cong U$. Entonces $(f\circ g)^*U\cong U$, y $f\circ g\cong\id$. Lo mismo al revés.
++ $J_{\TT}$ es una topología.
+Cubrir es que la unión de las imágenes sea todo. La estabilidad es que en $\C_{\TT}$ las imágenes y las uniones son estables. La transitividad es la regla del corte.
++ De un modelo sale un funtor.
+Sea $M$ un modelo en $\E$. A $\{\vec x\mid\varphi\}$ se le asocia $M\varphi$. Si $\theta$ es funcional, $M$ cumple los tres secuentes que lo dicen, y entonces $M\theta\subseteq M\varphi\times M\psi$ es la gráfica de una flecha $M\varphi\to M\psi$. Este funtor $F_M\colon\C_{\TT}\to\E$ conserva límites finitos y respeta cubiertas, porque unos y otras se describen con fórmulas geométricas.
++ De un funtor sale un modelo.
+Sea $F\colon\C_{\TT}\to\E$ un funtor que conserva límites finitos y respeta cubiertas. Conserva monos, y también imágenes y uniones, porque una flecha sobre su imagen es una cubierta. Entonces $F(M_{\TT})$ es un modelo, y $F\{\vec x\mid\varphi\}=F(M_{\TT})\varphi$.
++ Son inversas.
+Lo dice esa última igualdad. Un homomorfismo $M\to N$ da flechas $M\varphi\to N\varphi$, por la lección [19.4](#geometricas), y son naturales. Al revés, una transformación $F_M\to F_N$ se restringe a los tipos.
++ Diaconescu.
+Como $\C_{\TT}$ tiene límites finitos, los funtores así son los planos que respetan cubiertas. Por la lección [16.2](#diaconescu), son los morfismos de $\E$ a $\gav{(\C_{\TT})}{J_{\TT}}$. El modelo universal es $\ell(M_{\TT})$.
+>/
+@ Teorema (de completud[@4]). | El modelo universal $U_{\TT}$ cumple un secuente geométrico si y solo si $\TT$ lo demuestra. Entonces lo que se cumple en todos los modelos de $\TT$, en todos los topos, es demostrable.
+@/
+> Demostración
++ Cumplir es cubrir.
+$U_{\TT}$ cumple $\varphi\vdash\psi$ si y solo si $\ell\{\vec x\mid\varphi\wedge\psi\}\to\ell\{\vec x\mid\varphi\}$ es un isomorfismo. Por la lección [9.3](#canonico), si y solo si $\{\vec x\mid\varphi\wedge\psi\}\to\{\vec x\mid\varphi\}$ cubre. Eso quiere decir que $\TT$ demuestra $\varphi\vdash\varphi\wedge\psi$.
+>/
+@ Proposición. | Los subobjetos de $\ell\{\vec x\mid\varphi\}$ en $\E_{\TT}$ son los $\ell\{\vec x\mid\psi\}$, donde $\psi$ es geométrica e implica a $\varphi$. Por lo tanto, las flechas $\ell\{\vec x\mid\varphi\}\to\ell\{\vec y\mid\psi\}$ son las fórmulas funcionales.
+@/
+> Demostración
++ Los subobjetos.
+Un subobjeto $A$ es la unión de las imágenes de las flechas $\ell\{\vec z\mid\chi\}\to A$. Localmente esas flechas vienen de unas $\theta_i$ de $\C_{\TT}$ (lección [9.2](#gavillificar)). Entonces $A$ es la unión de las imágenes de las $\ell(\theta_i)$, que es $\ell\{\vec x\mid\bigvee_i\exists\vec z_i\,\theta_i\}$.
++ Las flechas.
+La gráfica de una flecha es un subobjeto de $\ell\{\vec x,\vec y\mid\varphi\wedge\psi\}$, o sea una fórmula $\theta(\vec x,\vec y)$. El modelo universal cumple los tres secuentes que dicen que es funcional, y por el teorema de completud $\TT$ los demuestra.
+>/
+Es decir, en $\E_{\TT}$ lo único que se puede definir es lo que se puede escribir con una fórmula geométrica.
+!! Los conjuntos no bastan | Hay una teoría de «una función suprayectiva de $\NN$ a $\RR$». Tiene una afirmación $f(n)=r$ para cada $n$ y cada $r$, y axiomas que dicen que cada $n$ va a uno y solo un lugar, y que a cada $r$ le llega alguno. No tiene modelos en los conjuntos, porque $\RR$ no es numerable. Pero tampoco se contradice: una lista finita de valores siempre se puede alargar para que le llegue a otro $r$. Tiene modelos en otros topos, y su topos clasificante no tiene puntos.
+?? ¿Cuáles son los puntos de $\E_{\TT}$? | Los modelos de $\TT$ en los conjuntos, porque $\pt(\E_{\TT})=\Geom(\Conj,\E_{\TT})\simeq\mods{\TT}{\Conj}$. Las transformaciones entre puntos son los homomorfismos. // Por eso en la lección [16.3](#puntos-pregavillas) aparecieron los anillos y los anillos locales. Un topos clasificante es como un espacio cuyos puntos son todos los modelos de una teoría.
+? $\TT$ no tiene ni símbolos ni axiomas. ¿Cuál es su topos clasificante? | el topos trivial | $\Conj$ | no tiene | 1 | En cada topos hay un solo modelo, porque no hay nada que decidir. Y de cada topos sale un solo morfismo hacia $\Conj$ (lección 15.1). | ¿Cuántos modelos tiene en cada topos?
+
+## ejemplos-clasificantes | Un catálogo de topos clasificantes | Ejemplos | V.7 y V.9
+La teoría más sencilla con un tipo es la que no pide nada. Sus modelos en $\E$ son los objetos de $\E$. ¿Qué hay que saber de un objeto $X$ para tener su funtor plano? Sus potencias $X^n$, y las flechas entre ellas que existen siempre.
+% reindexa | Escoger coordenadas | Pulsa un lugar de abajo para cambiar qué coordenada recibe. | ¿Qué flechas hay siempre entre las potencias de un objeto?
+- Una terna | Un elemento de $X^3$. | Aquí hay tres elementos de un conjunto, en orden.
+- Escoger coordenadas | $s$ dice qué coordenada va en cada lugar. Aquí la tercera se usa dos veces. | Con una función entre los lugares se arma otra lista. Aquí la tercera coordenada se usa dos veces.
+- Cambiar el orden | Con otra $s$ sale otra cuarteta. | Con otra función las dos primeras se intercambian.
+- Una diagonal | Si $s$ es constante, se repite siempre la misma. | Y si todos los lugares piden la misma, se repite cuatro veces.
++ Haz que salga $(c,a,a,b)$. | $s$ manda el 1 en el 3, el 2 y el 3 en el 1, y el 4 en el 2.
+Cada función $s\colon\{1,\ldots,m\}\to\{1,\ldots,n\}$ da una flecha $X^n\to X^m$. Sea $\mathbf{Fin}$ la categoría de los conjuntos finitos.
+@ Proposición. | El topos que clasifica los objetos es $[\mathbf{Fin},\Conj]$, el de los funtores de los conjuntos finitos a los conjuntos. El objeto universal es la inclusión.
+@/
+> Demostración
++ Qué funtores hay.
+$[\mathbf{Fin},\Conj]$ es $\pre{\C}$ con $\C=\mathbf{Fin}\op$. En $\mathbf{Fin}$ hay colímites finitos, así que en $\C$ hay límites finitos, y un funtor plano $\rho\colon\C\to\E$ es uno que los conserva. Como $\{1,\ldots,n\}$ es una suma de puntos, $\rho(n)=X^n$, con $X=\rho(1)$.
++ Todos los objetos sirven.
+Dado $X$, el funtor $n\mapsto X^n$ convierte sumas en productos. También convierte coigualadores en igualadores: si $q$ es el coigualador de $s,t\colon m\to n$, dar un elemento de $X^q$ es dar uno de $X^n$ del que sale lo mismo con $s$ que con $t$.
++ El universal.
+Es $y(1)=\Hom_{\mathbf{Fin}}(1,\,\cdot\,)$, que a cada conjunto finito le asocia sus elementos.
+>/
+Lo mismo funciona con cualquier teoría que solo tenga ecuaciones. En lugar de los conjuntos finitos van los modelos que se pueden dar con una lista finita de generadores y de ecuaciones, los de **presentación finita**.
+@ Teorema. | Sea $\TT$ una teoría que solo tiene ecuaciones, y sea $\K$ la categoría de sus modelos de presentación finita en los conjuntos. Entonces $\E_{\TT}\simeq[\K,\Conj]$, y el modelo universal es la inclusión, que manda cada $K$ en $K$.
+@/
+> Demostración
++ De un funtor a un modelo.
+$\K$ tiene colímites finitos. Sea $\rho\colon\K\op\to\E$ un funtor que los convierte en límites, y sea $L_n$ el modelo libre con $n$ generadores. Es la suma de $n$ copias de $L_1$, así que $\rho(L_n)=X^n$, con $X=\rho(L_1)$. Una operación de $n$ variables es un elemento de $L_n$, o sea una flecha $L_1\to L_n$, y da una flecha $X^n\to X$. Las ecuaciones se cumplen en $L_n$, y entonces en $X$.
++ De un modelo a un funtor.
+Sea $X$ un modelo en $\E$. Si $K$ tiene $n$ generadores y $m$ ecuaciones, es el coigualador de dos flechas $L_m\to L_n$. Sea $\rho(K)$ el igualador de las dos flechas $X^n\to X^m$ que les tocan, el objeto de las soluciones de esas ecuaciones en $X$. Una flecha $U\to\rho(K)$ es lo mismo que un homomorfismo de $K$ al modelo $\Hom(U,X)$. Por eso $\rho(K)$ no depende de la presentación, y $\rho$ convierte colímites en límites.
++ Son inversas.
+$\rho$ queda decidido por los $\rho(L_n)$, porque todo $K$ es un coigualador de modelos libres.
+>/
+Aquí hay una lista de topos que ya habían aparecido, con lo que clasifican.
+| Lo que clasifica | El topos |
+| nada | $\Conj$ |
+| una afirmación | las gavillas en $\{a,b\}$ con $b$ abierto, que son las funciones entre conjuntos |
+| un objeto | $[\mathbf{Fin},\Conj]$ |
+| un grupo | $[\K,\Conj]$, con $\K$ los grupos de presentación finita |
+| un anillo conmutativo | $[\K,\Conj]$, con $\K$ los anillos de presentación finita |
+| un anillo local | el topos de Zariski, una parte del anterior |
+| un torsor de $G$ | $BG$ |
+| un ideal primo del anillo $A$ | las gavillas en $\Spec A$ |
+| un número real | las gavillas en $\RR$ |
+| un orden total con extremos distintos | los conjuntos simpliciales |
+Para los ideales primos, la teoría tiene una afirmación $D(f)$ por cada $f\in A$, y estos axiomas: $\top\vdash D(1)$, $D(0)\vdash\bot$, $D(fg)$ equivale a $D(f)\wedge D(g)$, y $D(f+g)\vdash D(f)\vee D(g)$. Un modelo en los conjuntos escoge los $f$ que no están en el ideal.
+!! El espectro no salió de la nada | En la lección [3.2](#zariski) la topología de Zariski se definió porque funcionaba. Aquí se ve de dónde viene: es el topos de la teoría de los ideales primos. Cada vez que hay una teoría hay un «espacio de sus modelos», y a veces resulta ser un espacio de verdad.
+?? ¿Qué topos clasifica los objetos con un elemento escogido? | La teoría tiene un tipo y una constante. Su topos es $[\mathbf{Fin}_*,\Conj]$, los funtores que salen de los conjuntos finitos con un punto marcado. // Es también el topos de los objetos, localizado en su objeto universal $U$. Por la lección [18.4](#localizacion), sus puntos son las parejas de un punto, es decir, un conjunto $X$, y un elemento de la fibra de $U$ en él, es decir, un elemento de $X$.
+? ¿Qué es un morfismo del topos de las gavillas en $X$ al topos que clasifica los grupos? | un grupo | una gavilla de grupos en $X$ | un homomorfismo de grupos | 1 | Es un modelo de la teoría de los grupos en ese topos. | Un morfismo hacia $\E_{\TT}$ es un modelo.
+
+## morita | Dos teorías, un topos | Equivalencia de Morita | V.7
+Una teoría habla de conjuntos con tres elementos. Otra habla de torsores de un grupo de seis. No tienen ni un símbolo en común.
+% ordenes | Las tres cosas y sus seis órdenes | Pulsa un orden para empezar ahí y escoge una permutación. | ¿Qué relación hay entre tres cosas y sus órdenes?
+- Tres cosas | Un conjunto con exactamente tres elementos. | Un conjunto con tres cosas. Ninguna es la primera ni la última.
+- Sus órdenes | Hay seis maneras de formarlas. | Hay seis maneras de ponerlas en fila.
+- Una permutación | Lleva de un orden a otro. | Si se permutan los lugares, una fila se convierte en otra. Esta permutación cambia las dos primeras.
+- De uno a todos | A cada orden se llega con exactamente una permutación. | Desde una fila se llega a cualquier otra, y siempre con una sola permutación. Los órdenes forman un torsor.
++ Llega al orden $cba$ con una permutación, empezando en otro orden. | Para cada orden en que empieces hay una sola que sirve.
+@ Equivalencia de Morita. | Dos teorías geométricas son **equivalentes en el sentido de Morita** si sus topos clasificantes son equivalentes. Es lo mismo que pedir equivalencias $\mods{\TT}{\E}\simeq\mods{\TT'}{\E}$ para todo topos $\E$, compatibles con las imágenes inversas.
+@/
+La primera teoría tiene un tipo y una relación $x\mathrel{\#}y$, que se lee «son distintos». Sus axiomas son $\top\vdash x=y\vee x\mathrel{\#}y$ y $x\mathrel{\#}x\vdash\bot$, uno que dice que hay $x_1,\ldots,x_n$ distintos entre sí, y otro que dice que entre cualesquiera $n+1$ hay dos iguales.
+@ Proposición. | La teoría de los conjuntos con exactamente $n$ elementos y la de los torsores del grupo $S_n$ son equivalentes en el sentido de Morita. El topos clasificante de las dos es $BS_n$.
+@/
+> Demostración
++ De un conjunto a un torsor.
+Sea $S$ un modelo de la primera teoría en un topos $\E$, y sea $P\subseteq S^n$ el subobjeto de las listas de $n$ elementos distintos. $S_n$ actúa en $P$ al permutar los lugares. Por los axiomas, $P\to1$ es epi, la acción es libre, y entre dos listas siempre hay localmente una permutación. Es un torsor.
++ De un torsor a un conjunto.
+Dado un torsor $P$, sea $S=(P\times\{1,\ldots,n\})/S_n$, donde $(p\cdot g,i)$ y $(p,g(i))$ se identifican. Localmente $P$ tiene un elemento, y al escogerlo $S\cong\{1,\ldots,n\}$. Entonces $S$ cumple los axiomas, que solo hay que revisar localmente.
++ Son inversos.
+Si $P$ son las listas de $S$, $[(x_1,\ldots,x_n),i]\mapsto x_i$ va del conjunto que sale de $P$ a $S$. Y si $S$ sale de un torsor $P$, $p\mapsto([p,1],\ldots,[p,n])$ va de $P$ a las listas de $S$. Las dos son isomorfismos, porque localmente lo son.
++ Son compatibles con $f^*$.
+Todo se hizo con límites finitos y colímites, y $f^*$ los conserva. Los torsores de $S_n$ los clasifica $BS_n$ (lección [16.2](#diaconescu)).
+>/
+Ninguna de las dos se obtiene de la otra cambiando de nombre los símbolos. Lo que comparten es el topos. Y lo que se averigüe del topos se puede leer en las dos teorías. A esto Caramello le llama usar los topos como **puentes**.
+| Las dos teorías | Qué tienen de distinto |
+| álgebras de Boole y anillos con $x^2=x$ | las operaciones, que se traducen unas a otras |
+| conjuntos con $n$ elementos y torsores de $S_n$ | los tipos y los símbolos |
+| MV-álgebras y grupos abelianos reticulados con unidad fuerte | una solo tiene ecuaciones y la otra necesita una disyunción infinita |
+El último ejemplo es un teorema de Caramello y Anna Carla Russo, de 2015.
+!! No basta con comparar los modelos en los conjuntos | La teoría de la función suprayectiva de $\NN$ a $\RR$ no tiene ninguno. Una teoría contradictoria tampoco. Sus categorías de modelos en los conjuntos son iguales, y sus topos no: uno es trivial y el otro no.
+?? ¿Por qué la primera teoría necesita un símbolo para «distintos»? | Porque $\neg(x=y)$ no es una fórmula geométrica. Se agrega el símbolo con dos axiomas que lo obligan a ser el complemento de la diagonal. // En un topos no todo objeto tiene un complemento para su diagonal. Los que lo tienen se llaman **decidibles**. En las gavillas de un espacio quiere decir que, si dos secciones tienen gérmenes distintos en un punto, también los tienen distintos cerca de ahí.
+? Dos teorías tienen el mismo topos clasificante. ¿Qué es seguro? | que tienen los mismos símbolos | que en cada topos tienen categorías de modelos equivalentes | que una sale de la otra al cambiar de nombre los símbolos | 1 | Los modelos en $\E$ son los morfismos de $\E$ al topos clasificante, y es el mismo para las dos. | ¿Qué cuenta el topos clasificante?

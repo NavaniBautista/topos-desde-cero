@@ -115,6 +115,7 @@ En una misma categoría puede haber muchas topologías, y cada una tiene su prop
 | **atómica** | no es vacía |
 | la que ve un subespacio $Y$ | sus abiertos cubren a $U\cap Y$, aunque dejen huecos fuera de $Y$ |
 | la de una medida | unas cuantas piezas, a lo más numerables, dejan fuera un conjunto de medida cero |
+: La densa en un espacio. | Se pone en los abiertos que **no son vacíos**. Si $\emptyset$ fuera un objeto, cualquier criba no vacía lo tendría, y todas cubrirían. Sin él, $S$ cubre a $U$ justo cuando la unión de sus abiertos es un conjunto denso en $U$.
 La penúltima fila tiene su chiste. Se puede hablar de un subespacio $Y$ sin cambiar de categoría, solo con cambiar de topología. En la lección [18.1](#subtopos) eso se volverá un teorema.
 La atómica es la más sencilla de escribir, pero no siempre existe.
 @ Proposición. | Las cribas que no son vacías forman una topología en $\C$ si y solo si dos flechas con el mismo destino siempre se pueden completar a un cuadrado que conmuta. Esa es la **condición de Ore**.
@@ -126,7 +127,7 @@ La máxima no es vacía, porque tiene a la identidad. Para la estabilidad, sea $
 + La condición es necesaria.
 Dadas $f$ y $h$, la criba que genera $f$ no es vacía. Si las no vacías son una topología, tampoco lo es su imagen inversa por $h$. Hay entonces una $W\to X$ que, compuesta con $h$, se factoriza por $f$. Ese es el cuadrado.
 >/
-Con la condición de Ore, la densa y la atómica son la misma. La categoría de los conjuntos finitos con las funciones suprayectivas, volteada, cumple una condición parecida y da el **topos de Schanuel**, que en computación modela los nombres de variables.
+Con la condición de Ore, la densa y la atómica son la misma. La categoría de los conjuntos finitos con las funciones inyectivas, volteada, la cumple. Las gavillas que salen de ahí forman el **topos de Schanuel**, que en computación modela los nombres de variables.
 !! Cubrir no es acercarse | Una topología de Grothendieck no dice qué puntos están cerca. Dice qué familias de flechas se van a considerar suficientes para reconstruir un objeto. Hay ejemplos, como el de la medida, donde no hay ningún punto que valga la pena.
 ?? ¿Qué topologías tiene un grupo $G$, visto como categoría con un solo objeto? | Por la lección [6.1](#cribas) solo hay dos cribas, la vacía y la máxima. La máxima siempre cubre. Entonces hay dos topologías: la trivial, en la que la vacía no cubre, y la otra, en la que sí. // Las gavillas de la primera son todos los conjuntos con acción de $G$. La segunda tiene una sola gavilla. Un grupo no admite más que esas dos opciones.
 ? En la recta con la topología **densa**, ¿cubren a $\RR$ los abiertos $(-\infty,0)$ y $(0,\infty)$? | sí | no, falta el 0 | no, porque son dos | 0 | Cualquier abierto que no sea vacío se encuentra con alguno de los dos. Para la densa eso basta. En la de siempre no cubren. | ¿Hay algún abierto no vacío que no toque a ninguno de los dos?

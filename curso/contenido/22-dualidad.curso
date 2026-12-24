@@ -1,0 +1,159 @@
+# cap-dualidad | 22 | Subtopos y teorías | Dualidad | X | Agregarle axiomas a una teoría es quedarse con una parte de su topos clasificante. Por eso demostrar un teorema es lo mismo que comprobar que algo cubre.
+~ En un terreno se puede cercar un pedazo. Con los axiomas pasa algo parecido: cada uno que se agrega deja afuera a los modelos que no lo cumplen. Este capítulo dice que todas las partes del terreno se obtienen así, y saca la cuenta de lo que eso significa para la palabra «demostrar».
+
+## dualidad | Cada axioma quita modelos | Dualidad | V.8
+Regresemos a las teorías que solo tienen afirmaciones. Con tres, y sin axiomas, un modelo es una parte de $\{p,q,r\}$.
+% cubo | Ocho modelos y cinco axiomas | Pulsa un axioma para ponerlo o quitarlo. | ¿Qué le hace un axioma al conjunto de los modelos?
+- Sin axiomas | Ocho modelos, y veinte fórmulas distintas. | Con tres afirmaciones y ningún axioma, cada una puede ser cierta o falsa. Son ocho modelos.
+- Un axioma | $p\vdash q$ quita a los que tienen a $p$ y no a $q$. | Un axioma que dice que la primera implica a la segunda quita dos modelos.
+- Otro más | Los que quedan están en fila. | Con otro axioma se van dos más. Los que quedan forman una fila.
+- Y otro | Hay menos modelos, y menos fórmulas distintas. | Cada axioma deja una parte más chica. Y al haber menos modelos, más fórmulas se vuelven la misma.
++ Escoge axiomas que dejen un solo modelo. | Por ejemplo, todos menos $q\vdash r$.
+@ Teoría cociente. | Un **cociente**[@4] de $\TT$ es una teoría geométrica con la misma signatura que demuestra todo lo que demuestra $\TT$. Dos cocientes que demuestran lo mismo cuentan como uno.
+@/
+@ Teorema (Caramello). | Los cocientes de $\TT$ corresponden uno a uno con los subtopos de $\E_{\TT}$. A $\TT'$ le toca su topos clasificante, $\E_{\TT'}\hookrightarrow\E_{\TT}$. Mientras más demuestra $\TT'$, más chico es su subtopos.
+@/
+> Demostración
++ Basta con topologías.
+Los subtopos de $\E_{\TT}=\gav{(\C_{\TT})}{J_{\TT}}$ son las topologías $K\supseteq J_{\TT}$ en $\C_{\TT}$ (lección [18.1](#subtopos)). Hay que comparar cocientes con topologías.
++ De un cociente a una topología.
+Dado $\TT'$, sea $K_{\TT'}$ la topología en la que las $\theta_i\colon\{\vec x_i\mid\varphi_i\}\to\{\vec x\mid\varphi\}$ cubren si $\TT'$ demuestra $\varphi\vdash\bigvee_i\exists\vec x_i\,\theta_i$. Es una topología por lo mismo que $J_{\TT}$, y contiene a $J_{\TT}$. Un funtor que conserva límites finitos y respeta esas cubiertas es un modelo de $\TT$ que cumple los axiomas de $\TT'$. Por Diaconescu, $\gav{(\C_{\TT})}{K_{\TT'}}$ clasifica a $\TT'$.
++ De una topología a un cociente.
+Dada $K$, sea $\TT_K$ la teoría que se obtiene al agregarle a $\TT$ el axioma $\varphi\vdash\bigvee_i\exists\vec x_i\,\theta_i$ por cada familia $K$-cubriente.
++ De $\TT'$ se regresa a $\TT'$.
+Los axiomas que se agregan con $K_{\TT'}$ se demuestran en $\TT'$. Al revés, si $\TT'$ demuestra $\varphi\vdash\psi$, la flecha $\{\vec x\mid\varphi\wedge\psi\}\to\{\vec x\mid\varphi\}$ cubre en $K_{\TT'}$, y su axioma dice $\varphi\vdash\varphi\wedge\psi$.
++ De $K$ se regresa a $K$.
+Sea $\ell_K(M_{\TT})$ el modelo de $\TT$ que hay en $\gav{(\C_{\TT})}{K}$. Cumple $\varphi\vdash\psi$ si y solo si $\{\vec x\mid\varphi\wedge\psi\}\to\{\vec x\mid\varphi\}$ es $K$-cubriente (lección [9.3](#canonico)). Entonces cumple los axiomas de $\TT_K$, y por el teorema de corrección, todo lo que $\TT_K$ demuestra. Así, si $\TT_K$ demuestra $\varphi\vdash\bigvee_i\exists\vec x_i\,\theta_i$, la unión de las imágenes de las $\theta_i$ cubre a $\{\vec x\mid\varphi\}$ en $K$. Y las $\theta_i$ cubren a esa unión en $J_{\TT}\subseteq K$.
+>/
+El teorema es un diccionario. Se puede traducir en los dos sentidos.
+| En las teorías | En los subtopos |
+| $\TT'$ se contradice | $\E_{\TT'}$ es trivial |
+| juntar los axiomas de $\TT_1$ y de $\TT_2$ | $\E_{\TT_1}\wedge\E_{\TT_2}$ |
+| lo que demuestran las dos, $\TT_1$ y $\TT_2$ | $\E_{\TT_1}\vee\E_{\TT_2}$ |
+| agregar $\top\vdash\varphi$, si $\varphi$ no tiene variables libres | el subtopos abierto de $\varphi$ |
+| agregar $\varphi\vdash\bot$ | el subtopos cerrado, su complemento |
+El topos de Zariski es una parte del topos de los anillos porque ser local es un axioma más. Y al revés, si alguien describe una parte de $\E_{\TT}$ por razones geométricas, sin pensar en la lógica, hay unos axiomas que la definen.
+?? ¿Qué dice de $\TT$ que $\E_{\TT}$ solo tenga dos partes, él mismo y el trivial? | Que es **completa**: al agregarle cualquier axioma geométrico, o ya se demostraba o la teoría se contradice. // Eso le pasa a $BG$. La categoría con un solo objeto y flechas $G$ solo tiene dos cribas, la vacía y la máxima, y por lo tanto dos topologías. Entonces la teoría de los torsores de $G$ es completa. También la de los conjuntos con exactamente $n$ elementos, porque su topos es $BS_n$. Es un ejemplo de puente.
+? ¿Cuántos cocientes distintos tiene la teoría con dos afirmaciones, $p$ y $q$, y sin axiomas? | 4 | 8 | 16 | 2 | Su topos son las pregavillas en un orden de 4 elementos, los 4 modelos. Los subtopos son las partes de ese conjunto, $2^4$. | ¿Cuántos subtopos hay si el sitio es un orden finito?
+
+## demostrar-topologias | Demostrar es cubrir | Demostrar | V.8
+Queremos llegar de $p$ a $s$. Un axioma parte a $p$ en casos. Otros axiomas parten esos casos. Si todas las ramas llegan a $s$, ya está.
+% arbolPrueba | El árbol de una demostración | Pulsa un axioma para ponerlo o quitarlo. Los círculos punteados son casos sin resolver. | ¿Cuándo queda demostrado que $p\vdash s$?
+- La meta | Todavía no hay axiomas. | Queremos demostrar que de pe se sigue ese. Todavía no hay ningún axioma, así que no se puede.
+- Separar en casos | $p\vdash q\vee r$. | El primer axioma dice que pe se parte en dos casos. Hay que resolver los dos.
+- Seguir cada rama | $q\vdash s$ cierra una. $r\vdash s\vee t$ abre otras dos. | El primer caso ya llegó. El segundo se volvió a partir, y a una de sus partes todavía le falta.
+- Todas llegaron | Con $t\vdash s$ se cierra la última. | Con un axioma más se cierra la última rama. Ahora todos los casos terminan en ese, y el árbol completo es una demostración.
++ Demuestra $p\vdash s$ sin usar $q\vdash s$. | Pasa de $q$ a $r$.
+El dibujo se puede leer de otra manera, sin mencionar la lógica. Cada axioma dice que una cosa está cubierta por otras. La pregunta es si $s$ cubre a $p$ en la topología que generan los axiomas.
+@ Proposición (la topología generada). | Sea $\C$ una categoría pequeña y $D$ una colección de cribas estable por pullback, que serán las cubiertas dadas. En la topología que genera $D$, una criba $S$ cubre a $X$ si y solo si se obtiene con estas dos reglas:
+- hojas | la criba máxima cubre a $X$,
+- ramas | si $R\in D(X)$ y $h^*S$ cubre a $U$ para cada $h\colon U\to X$ en $R$, entonces $S$ cubre a $X$.
+@/
+> Demostración
++ Toda topología que contiene a $D$ cumple las dos reglas.
+La primera es el axioma de la criba máxima, y la segunda es la transitividad. Entonces contiene a la colección $K$ de las cribas que se obtienen con ellas. Falta ver que $K$ es una topología y que contiene a $D$.
++ $K$ contiene a $D$.
+Si $R\in D(X)$, para $h\in R$ la criba $h^*R$ es máxima. Por la segunda regla, $R\in K(X)$.
++ $K$ es estable.
+Sea $S\in K(X)$ por la segunda regla, con $R$, y sea $g\colon V\to X$. Entonces $g^*R\in D(V)$. Si $h\in g^*R$, $gh\in R$ y $h^*(g^*S)=(gh)^*S\in K$. Por la segunda regla, $g^*S\in K(V)$.
++ $K$ es transitiva.
+Sea $S\in K(X)$ y $S'$ con $h^*S'\in K$ para toda $h\in S$. Se prueba por inducción en cómo se obtuvo $S$. Si $S$ es la máxima, $S'=1^*S'\in K(X)$. Si $S$ se obtuvo con $R$, para $k\in R$ la criba $k^*S$ se obtuvo antes, y $h^*(k^*S')=(kh)^*S'\in K$ para toda $h\in k^*S$. Por inducción, $k^*S'\in K$. Entonces $S'\in K(X)$ por la segunda regla.
+>/
+Dicho con un dibujo, $S$ cubre a $X$ si y solo si hay un árbol que empieza en $X$, en el que cada nodo se abre con una de las cubiertas dadas y todas las hojas caen en $S$. Es el árbol de la figura.
+@ Corolario. | Sea $\TT'$ la teoría que se obtiene al agregarle a $\TT$ unos axiomas $\varphi_i\vdash\psi_i$, y sea $K$ la topología en $\C_{\TT}$ que generan $J_{\TT}$ y las flechas $\{\vec x\mid\varphi_i\wedge\psi_i\}\to\{\vec x\mid\varphi_i\}$. Entonces
+- demostrar es cubrir | $\TT'$ demuestra $\varphi\vdash\psi$ si y solo si $\{\vec x\mid\varphi\wedge\psi\}\to\{\vec x\mid\varphi\}$ es $K$-cubriente,
+- contradecirse es que el vacío cubra | $\TT'$ se contradice si y solo si la criba vacía es $K$-cubriente en todos los objetos.
+@/
+> Demostración
++ $K$ es la topología de $\TT'$.
+Por el teorema de la lección anterior, a las topologías $K'\supseteq J_{\TT}$ les tocan los cocientes de $\TT$. $K'$ contiene a esas flechas si y solo si su teoría demuestra los axiomas $\varphi_i\vdash\psi_i$. La más chica es $K$, y su teoría es la que demuestra menos entre las que los demuestran, o sea $\TT'$.
+>/
+No hace falta trabajar con $\C_{\TT}$. Si $\E_{\TT}\simeq\gav{\C}{J}$ para otro sitio más cómodo, cada axioma se traduce ahí en unas cubiertas nuevas, y la pregunta es la misma. Con los anillos, el sitio son los anillos de presentación finita. Los axiomas de los anillos locales se vuelven «$R[\frac1{a}]$ y $R[\frac1{1-a}]$ cubren a $R$» y «la familia vacía cubre al anillo $0$».
+Por ejemplo, en un anillo local, si $x+y$ es invertible, $x$ o $y$ lo es. Sea $z$ el inverso de $x+y$. Se parte en dos casos con $a=xz$. En el primero $xz$ es invertible, y entonces $x$. En el segundo lo es $1-xz=yz$, y entonces $y$. El árbol tiene dos ramas, y juntas son una cubierta de Zariski.
+!! No hay un método que siempre responda | En un orden finito se pueden calcular todas las cribas que cubren. En general no. Hay grupos dados con una lista finita de ecuaciones en los que ningún programa puede decidir si una palabra es igual a $1$. Eso es una pregunta de demostrabilidad, y por lo tanto una pregunta de topologías generadas.
+?? ¿Qué cambia si se agrega el axioma $t\vdash\bot$? | $t$ queda cubierto por la familia vacía. En el árbol, el nodo $t$ se abre con cero ramas, y no hay nada más que revisar ahí. // Es la prueba por contradicción que sí vale en todos los topos: si un caso es imposible, no hay que resolverlo.
+? $\TT'$ demuestra $\top\vdash\bot$. ¿Cómo es su topología? | todas las cribas cubren | solo cubren las máximas | es igual a $J_{\TT}$ | 0 | De $\bot$ se sigue todo, así que la criba vacía cubre a todos los objetos, y cualquier otra que la contenga también. | ¿Qué cubre la criba vacía?
+
+## tipo-pregavilla | Cuando los modelos chicos bastan | Tipo pregavilla | V.9
+Toma la teoría de una relación $x\to y$, sin axiomas. Una fórmula que solo usa $\wedge$ se puede dibujar: sus variables son puntos, y lo que pide de ellas son flechas.
+% patron | Una fórmula es una gráfica chica | Pulsa una condición para pedirla o quitarla, y el botón verde para ver otra solución. | ¿Qué es una solución de una fórmula?
+- Una fórmula, un dibujo | $x\to y\wedge y\to z$ es un camino de dos flechas, $M_\varphi$. | Esta fórmula pide dos flechas seguidas. Se puede dibujar como una gráfica de tres vértices.
+- Una solución | Tres vértices de $N$ que la cumplen. | Una solución es una manera de poner ese dibujo dentro de la otra gráfica. Cada flecha cae en una flecha.
+- Otra solución | Hay cinco. Son los homomorfismos $M_\varphi\to N$. | Hay cinco maneras de ponerlo. Cada una es un homomorfismo distinto.
+- Otra fórmula | Al pedir también $z\to x$ queda un triángulo. | Si además se pide que se cierre, queda un triángulo. Cabe de tres maneras, según por dónde se empiece.
++ Escribe una fórmula que no se cumpla nunca en $N$. | Por ejemplo, una que pida $z\to x$ y $x\to z$.
+@ Modelo presentado por una fórmula. | Un modelo $K$ en los conjuntos está **presentado** por $\varphi(\vec x)$ si $\Hom(K,N)\cong N\varphi$, de manera natural, para todo modelo $N$. $K$ es **de presentación finita** si $\Hom(K,\,\cdot\,)$ conserva colímites filtrantes.
+@/
+En la teoría de los grupos, $\top$ en el contexto $x_1,\ldots,x_n$ presenta al grupo libre con $n$ generadores, y $x^2=1$ presenta al grupo de dos elementos.
+@ Teoría de tipo pregavilla. | $\TT$ es de **tipo pregavilla** si $\E_{\TT}\simeq\pre{\C}$ para alguna categoría pequeña $\C$.
+@/
+Ya vimos que son así las teorías que solo tienen ecuaciones, y también la de los objetos. Lo mismo pasa con todas las teorías de Horn, como la de los órdenes.
+@ Teorema. | Sea $\TT$ de tipo pregavilla, y $\K$ la categoría de sus modelos de presentación finita en los conjuntos. Entonces
+- el topos | $\E_{\TT}\simeq[\K,\Conj]$, y el modelo universal manda cada $K$ en $K$,
+- los modelos | todo modelo en los conjuntos es un colímite filtrante de modelos de $\K$,
+- lo demostrable | $\TT$ demuestra un secuente geométrico si y solo si lo cumplen todos los modelos de $\K$,
+- las fórmulas | cada $K$ de $\K$ está presentado por una fórmula geométrica.
+@/
+> Demostración
++ Los modelos.
+Los modelos en los conjuntos son los puntos de $\pre{\C}$. Por la lección [16.3](#puntos-pregavillas), son los colímites filtrantes de los puntos $P\mapsto P(X)$, con $X$ en $\C$, y forman $\mathrm{Ind}(\C\op)$.
++ Quién es $\K$.
+$\Hom(X,\,\cdot\,)$ conserva colímites filtrantes si $X$ es de $\C\op$. Al revés, si $K$ es de presentación finita y es colímite filtrante de objetos $X_i$ de $\C\op$, su identidad pasa por algún $X_i$, y $K$ es un retracto de $X_i$. Agregarle a $\C$ sus retractos no cambia las pregavillas, porque un retracto es el igualador de dos flechas que todo funtor conserva. Entonces $\pre{\C}\simeq[\K,\Conj]$.
++ Lo demostrable.
+En $[\K,\Conj]$ las fórmulas geométricas se interpretan modelo por modelo, porque evaluar en $K$ es la imagen inversa de un punto. El modelo universal cumple un secuente si y solo si lo cumplen todos los $K$. Por el teorema de completud, eso es que $\TT$ lo demuestre.
++ Las fórmulas.
+El objeto $\Hom(K,\,\cdot\,)$ de $\E_{\TT}$ está cubierto por objetos $\ell\{\vec x\mid\varphi_i\}$. Por Yoneda, su elemento $1_K$ viene de alguno, y entonces $\Hom(K,\,\cdot\,)$ es un retracto de $\ell\{\vec x\mid\varphi_i\}$. La flecha idempotente que lo define es una fórmula $\theta(\vec x,\vec x\,')$, y el retracto es el lugar donde $\theta(\vec x,\vec x)$ se cumple. Así $\Hom(K,N)\cong N\varphi$, con $\varphi=\varphi_i\wedge\theta(\vec x,\vec x)$, para $N$ en $\K$. Para los demás $N$ se sigue por colímites filtrantes.
+>/
+En estas teorías basta con los modelos chicos para saber qué se demuestra. No todas son así.
+@ Proposición. | La teoría de los campos no es de tipo pregavilla.
+@/
+> Demostración
++ $\QQ$ sería de presentación finita.
+Los homomorfismos de campos conservan la característica. En un colímite filtrante de campos, $\QQ$ tiene un homomorfismo si y solo si lo tiene en cualquiera de ellos, y es único. Entonces $\Hom(\QQ,\,\cdot\,)$ conserva colímites filtrantes.
++ Habría una fórmula que dice «característica cero».
+Si la teoría fuera de tipo pregavilla, $\QQ$ estaría presentado por una fórmula geométrica $\varphi(\vec x)$. La fórmula $\exists\vec x\,\varphi$ se cumpliría en los campos de característica cero y en ningún otro.
++ No la hay.
+Toda fórmula geométrica es una disyunción de fórmulas $\exists\vec y\,\psi$, donde $\psi$ es una conjunción finita de ecuaciones con coeficientes enteros. Alguna se cumple en $\QQ$. Sus soluciones tienen un número finito de denominadores, así que si $p$ es un primo que no divide a ninguno, se pueden reducir módulo $p$. Entonces la fórmula también se cumple en $\ZZ/p$, que no tiene característica cero.
+>/
+Aun así, toda teoría geométrica es un cociente de una de tipo pregavilla, por ejemplo de la que tiene su misma signatura y ningún axioma. Por la dualidad, todo topos clasificante es un subtopos de uno de pregavillas. Eso es, otra vez, que todo topos tiene un sitio.
+?? ¿Qué anillo presenta la fórmula $\exists y\,(xy=1)$? | $\ZZ[x,\frac1x]$. Un homomorfismo de ahí a $N$ es un elemento invertible de $N$. Como el inverso es único, el «existe» no agrega nada. // En la categoría sintáctica, $\{x\mid\exists y\,(xy=1)\}$ y $\{x,y\mid xy=1\}$ son isomorfos.
+? En la teoría de una relación $x\to y$, ¿cuál fórmula presenta a un ciclo de dos flechas? | $x\to y$ | $x\to y\wedge y\to x$ | $x\to x$ | 1 | Un homomorfismo de ese ciclo a $N$ escoge dos vértices con una flecha de ida y otra de regreso. | Las variables son los vértices.
+
+## cierre | El topos en medio | El puente | V.7, V.8 y V.9
+Un mismo topos se puede presentar de muchas maneras. Cada una lo ve desde un lado.
+% puente | Una pregunta desde las dos orillas | Escoge un topos y una pregunta. | ¿Cómo se pasa información de un lado al otro?
+- Un sitio | De un lado, una categoría con cubiertas. | De este lado hay un sitio. Es el grupo de las permutaciones de tres cosas.
+- Su topos | Las gavillas en ese sitio. | Las gavillas en ese sitio forman un topos.
+- Una teoría | Del otro lado, una teoría que ese topos clasifica. | Del otro lado hay una teoría, la de los conjuntos con tres elementos. El mismo topos la clasifica.
+- Una pregunta | Cada propiedad del topos se lee en las dos orillas. | Cualquier pregunta sobre el topos se puede contestar desde cualquiera de los dos lados. La respuesta tiene que ser la misma.
++ Encuentra un topos que diga que su teoría tiene exactamente dos modelos en los conjuntos. | El de las funciones. Una afirmación puede ser cierta o falsa.
+| Se pregunta por | En un sitio $(\C,J)$ | En una teoría $\TT$ |
+| los puntos | los funtores planos $\C\to\Conj$ que respetan cubiertas | los modelos en los conjuntos |
+| las partes | las topologías que contienen a $J$ | los cocientes de $\TT$ |
+| si es trivial | si la criba vacía cubre todo | si se contradice |
+| si su lógica es clásica | si cada criba cerrada tiene complemento | si cada fórmula geométrica tiene una negación geométrica |
+| los objetos sobre $F$ | las gavillas en $\el F$ | $\TT$ con un elemento escogido en $F$ |
+Falta cerrar el círculo. Toda teoría geométrica tiene un topos. Y todo topos viene de una teoría.
+@ Teorema. | Todo topos es el topos clasificante de alguna teoría geométrica.
+@/
+> Demostración
++ El lenguaje.
+Sea $\E=\gav{\C}{J}$. La signatura tiene un tipo por cada objeto $X$ de $\C$ y un símbolo $f\colon X\to Y$ por cada flecha.
++ Ser un funtor.
+Los primeros axiomas dicen que $1_X(x)=x$ y que $(g\circ f)(x)=g(f(x))$.
++ Ser plano.
+Son las condiciones (B) de la lección [16.1](#planos-funtores), escritas como secuentes. (B1) es $\top\vdash\bigvee_X\exists x\,\top$. (B2) es $\top\ent{x,y}\bigvee\exists w\,(a(w)=x\wedge b(w)=y)$, sobre todas las parejas $a\colon W\to X$, $b\colon W\to Y$. (B3) es $a(x)=b(x)\ent{x}\bigvee\exists w\,(c(w)=x)$, sobre las $c$ con $ac=bc$.
++ Respetar cubiertas.
+Para cada familia cubriente $(f_i\colon X_i\to X)$ se pide $\top\ent{x}\bigvee_i\exists x_i\,(f_i(x_i)=x)$.
++ Diaconescu.
+Un modelo en $\E'$ es un funtor plano $\C\to\E'$ que respeta cubiertas, o sea un morfismo $\E'\to\gav{\C}{J}$. Entonces $\E$ clasifica a esta teoría.
+>/
+Un topos es, a la vez, tres cosas. Es un espacio, con sus puntos y sus partes. Es un universo, donde se puede sumar, cocientar y razonar. Y es una teoría, vista desde todos sus modelos al mismo tiempo. Este curso empezó por los espacios, pasó por los universos y terminó en las teorías. Se podía haber hecho en cualquier otro orden.
+### Hacia dónde seguir
+* **El libro.** El de Caramello y Lafforgue[@1] tiene las demostraciones con todos sus detalles y muchos más ejemplos. Es la mejor manera de continuar.
+* **Cohomología.** Los topos se inventaron para la cohomología étale, con la que Grothendieck, Artin, Deligne y otros demostraron las conjeturas de Weil. El punto de partida es la lección [13.3](#inyectivos).
+* **El grupo fundamental.** Los topos en los que todo se vuelve constante al pasar a una cubierta están gobernados por un grupo, y la teoría de Galois es un caso. El punto de partida es la lección [4.4](#cubrientes).
+* **Los puentes.** El programa de Caramello estudia teorías distintas con el mismo topos clasificante, y calcula invariantes de los dos lados.
+* **En español.** Las tesis de la lista de [fuentes](#fuentes) desarrollan varios de estos temas con calma.
+?? En la segunda ronda del rompecabezas del principio, los cuatro tramos de la rampa nunca terminaban de embonar. ¿Qué era eso? | Los tramos son secciones de una gavilla en una cubierta del círculo. En los traslapes difieren en un número entero, y al subir o bajar un tramo el desacuerdo solo cambia de lugar. // Lo que no se puede quitar es una clase de cohomología. También es un torsor de $\ZZ$ que no es trivial, la hélice sobre el círculo. Y por la lección [16.2](#diaconescu), es un morfismo del topos del círculo al topos $B\ZZ$. Son tres nombres para lo mismo.
+? ¿Qué hace falta para usar un topos como puente entre dos teorías? | que las teorías tengan los mismos símbolos | que las dos tengan el mismo topos clasificante | que las dos tengan un solo modelo | 1 | Entonces cada invariante del topos se puede calcular con cualquiera de las dos, y comparar los resultados. | ¿Qué hay en medio del puente?

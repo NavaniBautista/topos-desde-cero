@@ -1,0 +1,83 @@
+# cap-demostrar | 20 | Demostrar | Demostrar | X | Unas cuantas reglas bastan para deducir. Con ellas se arma una categoría cuyos objetos son las fórmulas, y en ella vive un modelo que cumple exactamente lo que se puede demostrar.
+~ Una demostración es un camino con pasos muy cortos. Cada paso es tan sencillo que nadie lo discute, y lo difícil es escogerlos. Este capítulo dice cuáles pasos están permitidos, y por qué lo que se demuestra una vez sirve en todos los topos.
+
+## reglas | Las reglas para deducir | Reglas | V.5
+En un monoide, si $y\cdot x=1$ y $x\cdot z=1$, entonces $y=z$. Aquí está la prueba, renglón por renglón.
+% deduce | Llegar de $y$ a $z$ | Pulsa a la derecha la regla que sirve para el siguiente renglón. | ¿Qué regla se usa en cada paso?
+- Lo que se puede usar | Dos axiomas de los monoides y las dos hipótesis. | Queremos convertir el primer renglón en una zeta. A la derecha está todo lo que se puede usar, dos axiomas y dos hipótesis.
+- Meter un uno | $y=y\cdot1$, y ese $1$ es $x\cdot z$. | Primero multiplicamos por uno, que no cambia nada. Y ese uno se cambia por la segunda hipótesis.
+- Mover los paréntesis | Son los mismos factores, agrupados de otra manera. | Luego movemos los paréntesis. El producto es el mismo.
+- Llegar | $y\cdot x=1$, y queda $1\cdot z=z$. | Lo que quedó adentro vale uno, por la primera hipótesis. Se borra, y ya llegamos.
++ Haz la demostración, escogiendo cada vez la regla que sigue. | El neutro, la segunda hipótesis, asociar, la primera hipótesis y otra vez el neutro.
+Todas las demostraciones se pueden escribir con pasos así. Estas son las reglas de la **lógica geométrica**.
+| La regla | Lo que permite |
+| identidad y corte | $\varphi\vdash\varphi$. De $\varphi\vdash\psi$ y $\psi\vdash\chi$ se pasa a $\varphi\vdash\chi$. |
+| sustitución | De $\varphi\ent{y}\psi$ se pasa a $\varphi[t/y]\ent{\vec x}\psi[t/y]$, si $t$ tiene contexto $\vec x$. |
+| igualdad | $\top\ent{x}x=x$, y $x=y\wedge\varphi\vdash\varphi[y/x]$. |
+| $\top$ y $\wedge$ | $\varphi\vdash\top$. Tener $\chi\vdash\varphi\wedge\psi$ es tener $\chi\vdash\varphi$ y $\chi\vdash\psi$. |
+| $\bot$ y $\bigvee$ | $\bot\vdash\varphi$. Tener $\bigvee\varphi_i\vdash\chi$ es tener $\varphi_i\vdash\chi$ para cada $i$. |
+| $\exists$ | Tener $\exists y\,\varphi\ent{\vec x}\psi$ es tener $\varphi\ent{\vec x,y}\psi$, si $y$ no aparece en $\psi$. |
+| repartir | $\varphi\wedge\bigvee\psi_i\vdash\bigvee(\varphi\wedge\psi_i)$, y $\varphi\wedge\exists y\,\psi\vdash\exists y\,(\varphi\wedge\psi)$. |
+Para la lógica de primer orden se agregan dos: tener $\varphi\wedge\psi\vdash\chi$ es tener $\varphi\vdash(\psi\Rightarrow\chi)$, y tener $\varphi\ent{\vec x,y}\psi$ es tener $\varphi\ent{\vec x}\forall y\,\psi$, si $y$ no aparece en $\varphi$. Casi todas las reglas son adjunciones, dichas con otras palabras.
+@ Demostrable. | Un secuente es **demostrable** en $\TT$ si se obtiene de los axiomas de $\TT$ con estas reglas. Es la colección más chica de secuentes que tiene a los axiomas y es cerrada por las reglas.
+@/
+@ Teorema (de corrección). | Si un secuente es demostrable en $\TT$, lo cumplen todos los modelos de $\TT$ en todos los topos.
+@/
+> Demostración
++ Hay que revisar cada regla.
+Sea $M$ un modelo de $\TT$ en un topos. Los secuentes que $M$ cumple incluyen a los axiomas. Si son cerrados por las reglas, incluyen a todos los demostrables.
++ Las que solo hablan del orden.
+Que $M$ cumpla $\varphi\vdash\psi$ quiere decir $M\varphi\subseteq M\psi$. La contención es transitiva. Las reglas de $\wedge$ y de $\bigvee$ dicen que son el ínfimo y el supremo.
++ La sustitución.
+Sustituir es jalar, y jalar conserva contenciones (lección [19.3](#cuantificadores)).
++ La igualdad.
+$M(x=y)$ es la diagonal, y en ella las dos imágenes inversas de $M\varphi$ son la misma.
++ Los cuantificadores.
+Las reglas de $\exists$ y de $\forall$ son las adjunciones $\exists_p\dashv p^{-1}\dashv\forall_p$. La de $\Rightarrow$ es la adjunción que la define.
++ Repartir.
+La primera es que las uniones de subobjetos son estables por pullback. La segunda es la de Frobenius.
+>/
+De aquí sale una economía enorme. El argumento de la figura es de unos cuantos renglones, y dice algo de los monoides, de las gavillas de monoides en un espacio, de los conjuntos con acción que tienen un producto compatible y de cualquier monoide en cualquier topos.
+!! Lo que no está en la lista | No está $\top\vdash\varphi\vee\neg\varphi$, el tercero excluido. Una demostración que lo use sigue valiendo en los topos donde la lógica es clásica, pero en los demás puede fallar.
+?? ¿Se puede demostrar $\top\vdash\exists x\,\top$ en la teoría que no tiene axiomas? | No. Si se pudiera, por el teorema de corrección lo cumplirían todos los conjuntos, y el vacío no lo cumple. // En cambio $\top\ent{x}\exists y\,\top$ sí se demuestra: se toma $y=x$. El contexto dice que ya hay un $x$. Por eso se escribe junto al símbolo $\vdash$.
+? ¿Cuál de estos secuentes **no** se demuestra con las reglas de esta lección? | $\varphi\wedge(\psi\vee\chi)\vdash(\varphi\wedge\psi)\vee(\varphi\wedge\chi)$ | $\neg\neg\varphi\vdash\varphi$ | $\exists y\,(\varphi\wedge\psi)\vdash\exists y\,\varphi$ | 1 | Si se demostrara, valdría en todos los topos. En las gráficas, $\neg\neg A$ puede ser más grande que $A$ (lección 12.2). | ¿Cuál falla en alguno de los topos que ya conoces?
+
+## sintactica | La categoría de las fórmulas | Categoría sintáctica | V.6
+Si una teoría solo tiene afirmaciones, sus fórmulas forman un orden: $\varphi\le\psi$ cuando se demuestra $\varphi\vdash\psi$. Dos fórmulas que se demuestran una a la otra cuentan como la misma.
+% formulasPQ | Las fórmulas de dos afirmaciones | Pulsa un axioma para ponerlo o quitarlo. | ¿Cuántas fórmulas distintas quedan?
+- Sin axiomas | Con $p$ y $q$ se escriben seis fórmulas distintas. | Con dos afirmaciones y ningún axioma se pueden escribir seis fórmulas distintas. Las líneas dicen cuál implica a cuál.
+- Un axioma las junta | Si $p\vdash q$, entonces $p\wedge q$ es $p$, y $p\vee q$ es $q$. | Al pedir que la primera implique a la segunda, unas fórmulas se vuelven equivalentes. Quedan cuatro, una detrás de otra.
+- Otros axiomas | $p\vee q$ siempre y $p\wedge q$ nunca. Cada una es la negación de la otra. | Con otros dos axiomas se juntan de otra manera. Ahora cada afirmación es justo lo contrario de la otra.
+- Una contradicción | Se demuestra $\top\vdash\bot$, y con eso, todo. | Y si los axiomas se contradicen, se puede demostrar cualquier cosa. Todas las fórmulas son la misma.
++ Escoge axiomas que dejen solo dos fórmulas distintas. | Tres cualesquiera de los cuatro. Queda un solo modelo.
+Cuando hay tipos, las fórmulas tienen variables, y entre dos puede haber muchas flechas. ¿Qué es una flecha? Lo mismo que en los conjuntos: una relación que a cada quien le asocia uno y solo uno.
+@ Fórmula funcional. | Sean $\varphi(\vec x)$ y $\psi(\vec y)$ fórmulas geométricas. Una fórmula geométrica $\theta(\vec x,\vec y)$ es **funcional** de $\varphi$ a $\psi$ si $\TT$ demuestra
+- sale y llega a donde debe | $\theta\vdash\varphi\wedge\psi$,
+- siempre da algo | $\varphi\ent{\vec x}\exists\vec y\,\theta$,
+- da una sola cosa | $\theta(\vec x,\vec y)\wedge\theta(\vec x,\vec y\,')\vdash\vec y=\vec y\,'$.
+@/
+@ Categoría sintáctica. | La **categoría sintáctica**[@3] $\C_{\TT}$ de una teoría geométrica tiene
+- objetos | las fórmulas geométricas en su contexto, $\{\vec x\mid\varphi\}$, sin importar cómo se llamen las variables,
+- flechas | las fórmulas funcionales $\theta$, donde dos son la misma si $\TT$ demuestra que son equivalentes,
+- composición | la de $\theta(\vec x,\vec y)$ con $\theta'(\vec y,\vec z)$ es $\exists\vec y\,(\theta\wedge\theta')$.
+Su **modelo canónico** $M_{\TT}$ asocia a cada tipo $A$ el objeto $\{x\mid\top\}$, a cada $f$ la flecha $f(\vec x)=y$, y a cada $R$ el objeto $\{\vec x\mid R(\vec x)\}$.
+@/
+En la teoría de los anillos, $\{x\mid\exists y\,(xy=1)\}$ es «el objeto de las unidades». La fórmula $xy=1$ es una flecha de ese objeto en sí mismo, la que toma el inverso. No se define elemento por elemento. Es una sola flecha, y en cada modelo se vuelve una función.
+@ Teorema. | $\C_{\TT}$ tiene límites finitos, imágenes y uniones de subobjetos, estables por pullback. Los subobjetos de $\{\vec x\mid\varphi\}$ son los $\{\vec x\mid\psi\}$ con $\psi\vdash\varphi$ demostrable. Y $M_{\TT}$ cumple un secuente geométrico si y solo si $\TT$ lo demuestra.
+@/
+> Demostración
++ Es una categoría.
+La identidad de $\{\vec x\mid\varphi\}$ es $\varphi(\vec x)\wedge\vec x=\vec x\,'$. Que la composición de fórmulas funcionales es funcional, y que es asociativa, se demuestra con las reglas de $\exists$ y la de repartir.
++ Límites finitos.
+El terminal es $\{\,\mid\top\}$, sin variables. El producto de $\{\vec x\mid\varphi\}$ y $\{\vec y\mid\psi\}$ es $\{\vec x,\vec y\mid\varphi\wedge\psi\}$. El igualador de $\theta$ y $\theta'$ es $\{\vec x\mid\exists\vec y\,(\theta\wedge\theta')\}$.
++ Subobjetos.
+$\theta$ es mono si y solo si $\TT$ demuestra $\theta(\vec x,\vec y)\wedge\theta(\vec x\,',\vec y)\vdash\vec x=\vec x\,'$. En ese caso $\theta$ también es funcional de regreso, desde $\{\vec y\mid\exists\vec x\,\theta\}$, y es un isomorfismo entre los dos. Así, todo subobjeto de $\{\vec y\mid\psi\}$ es una fórmula que implica a $\psi$, y la contención es la implicación.
++ Imágenes y uniones.
+La imagen de $\theta$ es $\{\vec y\mid\exists\vec x\,\theta\}$, y la unión de unas fórmulas es $\bigvee\varphi_i$. Son estables por pullback, por la regla de repartir.
++ El modelo canónico.
+Con esas descripciones, la interpretación de $\varphi$ en $M_{\TT}$ es $\{\vec x\mid\varphi\}$. Entonces $M_{\TT}$ cumple $\varphi\vdash\psi$ si y solo si $\{\vec x\mid\varphi\}\subseteq\{\vec x\mid\psi\}$, y eso es que $\TT$ lo demuestre.
+>/
+$M_{\TT}$ es un modelo que no sabe nada de más. No vive en un topos sino en una categoría más chica, pero en el capítulo que sigue se le dará uno.
+: ¿Cuántas fórmulas hay? | Con disyunciones infinitas las fórmulas no forman un conjunto. Pero toda fórmula geométrica es equivalente a una de la forma $\bigvee_i\exists\vec y\,\psi_i$, donde cada $\psi_i$ es una conjunción finita de atómicas, y esas sí forman un conjunto. Por eso $\C_{\TT}$ es, salvo equivalencia, pequeña.
+?? En la teoría de los grupos, ¿cuántas flechas hay del terminal a $\{x\mid\top\}$? | Una sola, la fórmula $x=1$. Una flecha así es una fórmula geométrica $\theta(x)$ que en cada grupo escoge a un elemento. // Por ser geométrica, los homomorfismos llevan al elemento escogido en el escogido. El grupo de un elemento tiene un homomorfismo hacia cualquier otro, y manda su único elemento en el neutro. Así que siempre se escoge al neutro.
+? En la teoría de los anillos conmutativos, ¿cuál de estas fórmulas es una flecha de $\{x\mid\exists z\,(xz=1)\}$ a $\{y\mid\top\}$? | $xy=1$ | $y^2=x$ | $y=x\vee y=1$ | 0 | Un elemento invertible tiene un inverso y solo uno. La segunda puede no dar nada, o dar varias cosas. La tercera casi siempre da dos. | ¿Cuál da exactamente una $y$ para cada $x$?
