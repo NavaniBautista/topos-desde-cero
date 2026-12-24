@@ -168,5 +168,6 @@ Con otra base cambia el grupo. En lugar de $\ZZ$ aparece el **grupo fundamental*
 | las hojas sobre un punto | los homomorfismos a una cerradura separable $k_s$ |
 | el grupo fundamental de $B$ | el grupo de Galois de $k_s$ sobre $k$ |
 | cubrientes $\simeq$ conjuntos con acción de $\pi_1$ | álgebras (opuestas) $\simeq$ conjuntos finitos con acción continua de Galois |
+Ninguna de las dos equivalencias se demuestra aquí. La de los cubrientes pide además que $B$ sea localmente contraíble. Las dos están enunciadas con sus hipótesis en la sección I.7 del libro.
 ?? ¿Por qué en la columna del álgebra dice «opuestas»? | Porque un homomorfismo de álgebras $A\to B$ da una función de $\Hom(B,k_s)$ a $\Hom(A,k_s)$, al revés. Es el mismo volteo que hay entre los anillos y sus espectros. Con $\Spec$ de cada lado, las flechas ya van en el mismo sentido. // El campo $k$ se comporta como un espacio $\Spec k$ de un solo punto que, sin embargo, tiene cubrientes. En la topología de Zariski eso no se ve. Con la topología étale sí (lección [7.2](#etale)).
 ? Salvo isomorfismo, ¿cuántos cubrientes **conexos** de 6 hojas tiene el círculo? | 1 | 3 | 6 | 0 | Corresponden a los conjuntos con acción transitiva de $\ZZ$ y 6 elementos. Por el teorema de la órbita son $\ZZ/H$ con $H$ de índice 6, y solo hay uno, $6\ZZ$. | Un cubriente conexo es una acción transitiva.

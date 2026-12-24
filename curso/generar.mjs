@@ -78,7 +78,9 @@ function ejercicio(s,num){
 }
 // Las palabras nuevas de una lección, con las fuentes mexicanas de donde sale cada traducción.
 const palabras=id=>{const v=glosario.filter(g=>g.lec===id);return v.length?`<dl class="palabras" aria-label="Palabras de esta lección">${v.map(g=>`<div><dt lang="en">${esc(g.ingles)}</dt><dd>${esc(g.espanol)}${g.tambien?` <small>o ${esc(g.tambien)}</small>`:''}${g.de.length?`<span class="citas">${cita(g.de)}</span>`:''}</dd></div>`).join('')}</dl>`:''};
-const cierraLec=()=>{if(lec){html=html.replace(`<!--pal-${lec.id}-->`,palabras(lec.id));html+=`<!--fin-${lec.id}--></section>`;lec=null}};
+// Lo que va entre la figura y el ejercicio se guarda en un cuerpo sin botones, para que el navegador lo acomode hasta que se acerca.
+const cierraCuerpo=()=>{if(lec?.cuerpo){html+='</div>';lec.cuerpo=false}};
+const cierraLec=()=>{cierraCuerpo();if(lec){html=html.replace(`<!--pal-${lec.id}-->`,palabras(lec.id));html+=`<!--fin-${lec.id}--></section>`;lec=null}};
 const cierraCap=()=>{cierraLec();if(cap){html+='</section>';cap=null}};
 const usa=/^(?:-|\+) /;
 for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).sort((a,b)=>parseInt(a)-parseInt(b))){
@@ -103,8 +105,8 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
   }else if(f.startsWith('### '))html+=`<h4>${fmt(s)}</h4>`;
   else if(f.startsWith('~ '))html+=`<p class="entrada">${F(s)}</p>`;
   else if(f.startsWith('* '))html+=`<ul class="puntos">${hasta(/^\* /).map(x=>`<li>${F(x.slice(2))}</li>`).join('')}</ul>`;
-  else if(f.startsWith('% '))html+=figura(hasta(usa),num);
-  else if(f.startsWith('? ')){if(!lec.nej)html+=`<!--pal-${lec.id}-->`;html+=ejercicio(s,num)}
+  else if(f.startsWith('% ')){cierraCuerpo();html+=figura(hasta(usa),num)+'<div class="cuerpo">';lec.cuerpo=true}
+  else if(f.startsWith('? ')){if(!lec.nej)html+=`<!--pal-${lec.id}-->`;cierraCuerpo();html+=ejercicio(s,num)}
   else if(f.startsWith('= '))html+=ecuacion(s);
   else if(f.startsWith('^ '))html+=diagrama(...campos(s));
   else if(f.startsWith('!! ')||f.startsWith('! ')){const [a,b]=campos(s);html+=`<p class="caja${f[1]==='!'?' ojo':''}"><b>${fmt(a)}</b> ${F(b)}</p>`}

@@ -112,6 +112,7 @@ Sea $(x_p)_{p\in S'}$ compatible. Para cada $h\in S$, la familia $(x_{h\circ q})
 + La canónica.
 $J_F$ es la topología más fina para la que $F$ es gavilla. La intersección de las $J_{y(Y)}$, con $Y$ en $\C$, es una topología. Es la más fina para la que todas las $y(Y)$ son gavillas.
 >/
+La canónica también se puede describir sin salir de $\C$. Una criba $S$ de $X$ cubre si, para toda $h\colon U\to X$, el objeto $U$ es el colímite en $\C$ del diagrama que forman las flechas de $h^*S$. Es lo mismo, porque una flecha $h^*S\to y(Y)$ es un cono de ese diagrama hacia $Y$.
 Casi todas las topologías que se usan en geometría son subcanónicas. Para los espacios con las cubiertas abiertas, es que las funciones continuas se pegan. Para la fpqc de los esquemas, el corazón de la prueba es el corolario de la lección [7.3](#planos).
 !! Con una topología que no es subcanónica se pierde información | Un objeto del sitio puede volverse irreconocible en el topos. A veces es justo lo que se busca. En la lógica, dos fórmulas que la teoría demuestra equivalentes se confunden al entrar al topos clasificante.
 ?? Toda gavilla $F$ es un colímite de las $\ell(X)$. ¿Por qué? | Como pregavilla, $F\cong\Colim_{\el F}y(X)$ (lección [5.3](#elementos)). El funtor $j^*$ es adjunto izquierdo, así que conserva ese colímite, y $j^*F=F$. Entonces $F\cong\Colim_{\el F}\ell(X)$. // En particular, si dos flechas $F\rightrightarrows G$ son distintas, alguna $\ell(X)\to F$ las distingue. Los objetos del sitio alcanzan para probarlo todo.

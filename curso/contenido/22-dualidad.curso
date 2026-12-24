@@ -32,6 +32,7 @@ El teorema es un diccionario. Se puede traducir en los dos sentidos.
 | lo que demuestran las dos, $\TT_1$ y $\TT_2$ | $\E_{\TT_1}\vee\E_{\TT_2}$ |
 | agregar $\top\vdash\varphi$, si $\varphi$ no tiene variables libres | el subtopos abierto de $\varphi$ |
 | agregar $\varphi\vdash\bot$ | el subtopos cerrado, su complemento |
+También se puede jalar. Sea $M$ un modelo de $\TT$ en un topos $\E$ y $f\colon\E\to\E_{\TT}$ su morfismo. Un subtopos de $\E$ está dentro de $f^{-1}\E_{\TT'}$ si y solo si ahí $M$ cumple los axiomas de $\TT'$ (lección [18.3](#algebra-subtopos)). Es decir, $f^{-1}\E_{\TT'}$ es **la parte más grande de $\E$ donde $M$ es un modelo de $\TT'$**. Por ejemplo, las funciones continuas a $\RR$ forman un anillo en las gavillas de $\RR$, y no es un campo (lección [19.4](#geometricas)). Pero lo es en el subtopos de la topología densa: el lugar donde una función es invertible, junto con el interior del lugar donde es cero, siempre es un abierto denso.
 El topos de Zariski es una parte del topos de los anillos porque ser local es un axioma más. Y al revés, si alguien describe una parte de $\E_{\TT}$ por razones geométricas, sin pensar en la lógica, hay unos axiomas que la definen.
 ?? ¿Qué dice de $\TT$ que $\E_{\TT}$ solo tenga dos partes, él mismo y el trivial? | Que es **completa**: al agregarle cualquier axioma geométrico, o ya se demostraba o la teoría se contradice. // Eso le pasa a $BG$. La categoría con un solo objeto y flechas $G$ solo tiene dos cribas, la vacía y la máxima, y por lo tanto dos topologías. Entonces la teoría de los torsores de $G$ es completa. También la de los conjuntos con exactamente $n$ elementos, porque su topos es $BS_n$. Es un ejemplo de puente.
 ? ¿Cuántos cocientes distintos tiene la teoría con dos afirmaciones, $p$ y $q$, y sin axiomas? | 4 | 8 | 16 | 2 | Su topos son las pregavillas en un orden de 4 elementos, los 4 modelos. Los subtopos son las partes de ese conjunto, $2^4$. | ¿Cuántos subtopos hay si el sitio es un orden finito?
@@ -87,7 +88,7 @@ Toma la teoría de una relación $x\to y$, sin axiomas. Una fórmula que solo us
 En la teoría de los grupos, $\top$ en el contexto $x_1,\ldots,x_n$ presenta al grupo libre con $n$ generadores, y $x^2=1$ presenta al grupo de dos elementos.
 @ Teoría de tipo pregavilla. | $\TT$ es de **tipo pregavilla** si $\E_{\TT}\simeq\pre{\C}$ para alguna categoría pequeña $\C$.
 @/
-Ya vimos que son así las teorías que solo tienen ecuaciones, y también la de los objetos. Lo mismo pasa con todas las teorías de Horn, como la de los órdenes.
+Ya vimos que son así las teorías que solo tienen ecuaciones, y también la de los objetos. Lo mismo pasa con todas las teorías de Horn, como la de los órdenes, y con las **cartesianas**, donde se permite un «existe» cuando lo que existe es único. La teoría de las categorías es una de esas. La prueba se parece a la que ya hicimos, y está en la sección V.9 del libro.
 @ Teorema. | Sea $\TT$ de tipo pregavilla, y $\K$ la categoría de sus modelos de presentación finita en los conjuntos. Entonces
 - el topos | $\E_{\TT}\simeq[\K,\Conj]$, y el modelo universal manda cada $K$ en $K$,
 - los modelos | todo modelo en los conjuntos es un colímite filtrante de modelos de $\K$,
@@ -104,7 +105,21 @@ En $[\K,\Conj]$ las fórmulas geométricas se interpretan modelo por modelo, por
 + Las fórmulas.
 El objeto $\Hom(K,\,\cdot\,)$ de $\E_{\TT}$ está cubierto por objetos $\ell\{\vec x\mid\varphi_i\}$. Por Yoneda, su elemento $1_K$ viene de alguno, y entonces $\Hom(K,\,\cdot\,)$ es un retracto de $\ell\{\vec x\mid\varphi_i\}$. La flecha idempotente que lo define es una fórmula $\theta(\vec x,\vec x\,')$, y el retracto es el lugar donde $\theta(\vec x,\vec x)$ se cumple. Así $\Hom(K,N)\cong N\varphi$, con $\varphi=\varphi_i\wedge\theta(\vec x,\vec x)$, para $N$ en $\K$. Para los demás $N$ se sigue por colímites filtrantes.
 >/
-En estas teorías basta con los modelos chicos para saber qué se demuestra. No todas son así.
+En estas teorías basta con los modelos chicos para saber qué se demuestra. Y al revés, basta con mirar los modelos chicos para saber si una teoría es de este tipo.
+@ Teorema (Caramello). | Sea $\TT$ una teoría geométrica y $\K$ la categoría de sus modelos de presentación finita en los conjuntos. $\TT$ es de tipo pregavilla si y solo si
+- lo demostrable | $\TT$ demuestra todo secuente geométrico que cumplen todos los modelos de $\K$,
+- las fórmulas | cada $K$ de $\K$ está presentado por una fórmula geométrica,
+- lo definible | si por cada $K$ se escoge una parte $P_K\subseteq KA_1\times\cdots\times KA_n$ y los homomorfismos mandan unas dentro de otras, hay una fórmula geométrica $\varphi$ con $P_K=K\varphi$ para todo $K$.
+@/
+> Demostración
++ Hacen falta.
+Las dos primeras son parte del teorema anterior. Para la tercera, las $P_K$ forman un subobjeto de $U_{\TT}A_1\times\cdots\times U_{\TT}A_n$ en $[\K,\Conj]\simeq\E_{\TT}$, y ahí los subobjetos son fórmulas (lección [21.1](#clasificante)).
++ Bastan: $\C_{\TT}$ es una parte de $[\K,\Conj]$.
+Por la segunda condición, $\K$ equivale a una categoría pequeña. A cada $\{\vec x\mid\varphi\}$ se le asocia el funtor $K\mapsto K\varphi$. Si dos fórmulas funcionales dan lo mismo en todos los $K$, por la primera condición $\TT$ demuestra que son equivalentes. Y si $K\varphi\to K\psi$ es una transformación natural, sus gráficas son unas $P_K$. Por la tercera condición vienen de una fórmula $\theta$, y por la primera $\theta$ es funcional. Entonces $\C_{\TT}$ es una subcategoría plena.
++ Bastan: es un sitio para ese topos.
+Por la segunda condición, entre los objetos de $\C_{\TT}$ están los representables $\Hom(K,\,\cdot\,)$, que forman una familia separante. Una familia de flechas cubre en $J_{\TT}$ si $\TT$ demuestra cierto secuente. Por la primera condición, eso es que en cada $K$ llegue a todos los elementos, o sea que sea epi en conjunto. Por el teorema de Giraud (lección [13.2](#giraud)), $[\K,\Conj]\simeq\gav{(\C_{\TT})}{J_{\TT}}=\E_{\TT}$.
+>/
+No todas las teorías son así.
 @ Proposición. | La teoría de los campos no es de tipo pregavilla.
 @/
 > Demostración

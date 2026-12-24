@@ -85,7 +85,7 @@ Sea $X$ un modelo en $\E$. Si $K$ tiene $n$ generadores y $m$ ecuaciones, es el 
 + Son inversas.
 $\rho$ queda decidido por los $\rho(L_n)$, porque todo $K$ es un coigualador de modelos libres.
 >/
-Aquí hay una lista de topos que ya habían aparecido, con lo que clasifican.
+Aquí hay una lista de topos con lo que clasifican. Casi todos ya habían aparecido. El último renglón es un teorema de Joyal, y no lo demostraremos.
 | Lo que clasifica | El topos |
 | nada | $\Conj$ |
 | una afirmación | las gavillas en $\{a,b\}$ con $b$ abierto, que son las funciones entre conjuntos |

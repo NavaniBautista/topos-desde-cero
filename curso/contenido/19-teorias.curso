@@ -135,6 +135,7 @@ Para las atómicas es la definición de homomorfismo. Si vale para $\varphi$ y $
 | coherentes | además $\bot$ y $\vee$ | los campos, los anillos locales |
 | geométricas | además $\bigvee$ infinitas | los torsores de un grupo infinito |
 | de primer orden | además $\Rightarrow$, $\neg$ y $\forall$ | la aritmética de Peano |
+! Una teoría de primer orden se puede volver geométrica | Por cada fórmula $\varphi$ se agregan dos símbolos de relación, uno que hace el papel de $\varphi$ y otro el de $\neg\varphi$, con axiomas geométricos que dicen cómo se relacionan. En un topos booleano los modelos son los mismos. Lo que cambia son los homomorfismos: quedan menos, porque ahora también tienen que respetar las negaciones. A esto se le llama **morleyización**. No lo demostraremos, y está en la sección V.4 del libro.
 @ Corolario. | Los modelos de una teoría geométrica en los conjuntos son cerrados por colímites filtrantes.
 @/
 > Demostración

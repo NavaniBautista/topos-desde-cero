@@ -88,6 +88,21 @@ Hay comorfismos por todos lados.
 | un homomorfismo de grupos $G\to H$ | $BG\to BH$ |
 | $\C/X\to\C$, que olvida la flecha a $X$ | la localización, en la lección [18.4](#localizacion) |
 | $U\mapsto f(U)$, si $f\colon X\to Y$ es continua y abierta | el de $f$ |
+### El sitio chico y el grande
+Un mismo objeto $X$ tiene dos sitios (lección [7.1](#sitio-geometrico)). La inclusión de uno en el otro es un morfismo y también un comorfismo.
+@ Proposición. | Sea $X$ un espacio, con la clase de las inclusiones de abiertos, o un esquema, con la de los morfismos étale. Sean $\E_c$ y $\E_g$ los topos de su sitio chico y de su sitio grande. La inclusión $i$ del sitio chico en el grande da dos morfismos
+= \E_c\xrightarrow{\ g\ }\E_g\xrightarrow{\ f\ }\E_c\qquad\text{con}\qquad g^*=f_*\quad\text{y}\quad f\circ g\cong\id
+Se dice que el topos chico es un **retracto** del grande.
+@/
+> Demostración
++ $i$ es un morfismo de sitios.
+Manda cubiertas en cubiertas. En el sitio chico hay un terminal, que es $X$, y productos fibrados, que son los del grande, porque una flecha sobre $X$ entre dos objetos del chico también es de la clase. Con eso se arma todo límite finito, así que $i$ los conserva. De ahí sale $f$, con $f_*G=G\circ i$.
++ $i$ es un comorfismo de sitios.
+Una criba que cubre a $U$ en el sitio grande contiene a una familia cubriente de flechas $U_j\to U$ de la clase. Si $U$ está en el chico, los $U_j$ también. De ahí sale $g$, con $g^*G=j^*(G\circ i)$. Pero $G\circ i$ ya es una gavilla, y entonces $g^*G=G\circ i=f_*G$.
++ La composición.
+$f_*g_*F$ vale en $U$ lo mismo que $g_*F$ en $i(U)$, el límite de los $F(V)$ sobre todas las flechas $i(V)\to i(U)$. Como $i$ es pleno y fiel, esas son las flechas $V\to U$, y todas pasan de una única manera por la identidad de $U$. El límite es $F(U)$.
+>/
+Por eso la cohomología de $X$ se puede calcular en cualquiera de los dos sitios. $f_*$ es exacto, porque también es una imagen inversa, y conserva los inyectivos, porque su adjunto $f^*$ es exacto.
 ?? ¿Cuándo un objeto $Y$ de $\D$ da un punto de $\gav{\D}{K}$? | Escoger un $Y$ es un funtor de $1$ a $\D$. Es un comorfismo si toda criba cubriente de $Y$ es la máxima. Entonces $G\mapsto G(Y)$ es un punto. // Con la topología trivial, eso pasa con todos los objetos. En un espacio pasa con un abierto que no se puede cubrir con otros más chicos.
 ? $\D$ tiene la topología trivial. ¿Cuándo es $\rho\colon(\C,J)\to\D$ un comorfismo de sitios? | siempre | solo si $\rho$ es plano | solo si $J$ también es trivial | 0 | La única criba cubriente de $\rho(X)$ es la máxima, y todas las flechas $u\colon U\to X$ cumplen que $\rho(u)$ esté en ella. | ¿Cuántas cribas cubrientes tiene $\rho(X)$?
 

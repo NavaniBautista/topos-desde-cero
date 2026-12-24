@@ -1,5 +1,14 @@
 # Cambios
 
+## 1.1.0
+
+Resultados del libro que faltaban, con su demostración.
+
+* El topos chico es un retracto del grande (17.2), cómo se jala un subtopos (18.3), el objeto que representa a los subtopos (18.4) y el criterio de Caramello para las teorías de tipo pregavilla (22.3).
+* La topología canónica dicha sin salir de la categoría (9.3), la topología coinducida (18.1) y la parte más grande de un topos donde un modelo cumple más axiomas (22.1).
+* Cuando una lección usa un hecho sin demostrarlo, ahora lo dice ahí mismo.
+* La página responde antes al abrirla en un teléfono. Chrome ya no tiene que acomodar todas las lecciones de un jalón.
+
 ## 1.0.0
 
 La quinta parte, *La lógica de los topos*, completa. Con ella el curso cubre los cinco capítulos del libro.

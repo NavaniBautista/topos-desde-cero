@@ -39,7 +39,7 @@ Son 77 lecciones en 22 capítulos. Cada lección trae
 | La geometría de los topos | 15 a 18 | Morfismos, puntos, Diaconescu, morfismos y comorfismos de sitios, subtopos y localización |
 | La lógica de los topos | 19 a 22 | Teorías, modelos, demostraciones, topos clasificantes, equivalencia de Morita y la dualidad de Caramello |
 
-De sus 124 teoremas, proposiciones, lemas y corolarios, 123 llevan demostración. Entre ellos están el lema de Yoneda, el descenso fielmente plano, la gavillificación, el teorema de Giraud, la equivalencia de Diaconescu, la existencia de los topos clasificantes, la completud y la dualidad entre subtopos y teorías. El que falta es uno de Grothendieck sobre la topología étale de un campo, y la lección lo dice.
+De sus 128 teoremas, proposiciones, lemas y corolarios, 127 llevan demostración. Entre ellos están el lema de Yoneda, el descenso fielmente plano, la gavillificación, el teorema de Giraud, la equivalencia de Diaconescu, la existencia de los topos clasificantes, la completud, la dualidad entre subtopos y teorías y el criterio de Caramello para las teorías de tipo pregavilla. El que falta es uno de Grothendieck sobre la topología étale de un campo. Cuando una lección usa un hecho sin demostrarlo, lo dice ahí mismo.
 
 Quien no quiera leerlo completo puede escoger una de las cinco rutas del [mapa](https://navanibautista.github.io/topos-desde-cero/#mapa). La más corta tiene 11 lecciones.
 
@@ -47,7 +47,7 @@ La página se adapta al teléfono, tiene modo noche, se maneja con el teclado y 
 
 ## Qué es propio y qué no
 
-El orden de los temas y casi toda la notación siguen [*Sites et topos de Grothendieck: une introduction*](https://arxiv.org/abs/2508.21609), de Olivia Caramello y Laurent Lafforgue. Cada lección dice qué sección conviene leer.
+El orden de los temas y casi toda la notación siguen [*Sites et topos de Grothendieck: une introduction*](https://arxiv.org/abs/2508.21609), de Olivia Caramello y Laurent Lafforgue. Cada lección dice qué sección conviene leer, y entre todas pasan por las 42 secciones del libro.
 
 Las explicaciones, los ejemplos, las figuras, los refranes y los ejercicios se hicieron para este curso. No es una traducción del libro ni lo sustituye.
 

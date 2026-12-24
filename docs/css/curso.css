@@ -146,8 +146,9 @@ section :is(h2,h3):focus{outline:none}
 h2{font-size:clamp(1.9rem,4vw,2.85rem);letter-spacing:-.028em;line-height:1.08}
 .capitulo>header p{color:var(--texto);font-size:1.08rem;line-height:1.45;margin:.55rem 0 0}
 .capitulo>header .verso{font:italic 1.24rem/1.35 var(--rm);color:var(--capt);margin-top:.5rem}
-/* Una lección que no se ve no se acomoda ni se pinta, así la página completa abre rápido. El margen extra evita recortar las figuras anchas. */
-.leccion{margin:5.2rem -12rem 0;padding-inline:12rem;display:flow-root;content-visibility:auto;contain-intrinsic-size:auto 4200px}
+.leccion{margin:5.2rem -12rem 0;padding-inline:12rem;display:flow-root}
+/* Lo que no se ve no se acomoda ni se pinta, y así la página completa abre rápido. Los botones y los ejercicios quedan fuera del cuerpo, porque Chrome revisa todos los controles al abrir y para eso tendría que acomodar cada lección. */
+.cuerpo{content-visibility:auto;contain-intrinsic-size:auto clamp(1400px,calc(2450px - 90vw),2100px);margin-inline:-1.5rem;padding-inline:1.5rem}
 main{overflow-x:clip}
 .capitulo>.leccion:first-of-type{margin-top:3.4rem}
 h3{font-size:clamp(1.65rem,3.2vw,2.2rem);line-height:1.2;letter-spacing:-.02em;position:relative;padding-bottom:.55rem;margin-bottom:1.25rem}
@@ -507,7 +508,7 @@ dialog::backdrop{background:#10131f73}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{
- .tinta,.leccion{content-visibility:visible}
+ .tinta,.cuerpo{content-visibility:visible}
  .alta,.salta,.ejercicio-botones,.mapa-nota,.retoma,.herramientas,.mando,.tramos,.pregunta,.explora .barra,.explora .elige,.lanzar,.sigue,.rutas,.viento,.pie,.juego{display:none!important}
  .relato ol{gap:.6rem}.relato li:not(.pregunta){grid-area:auto;visibility:visible;opacity:1}
  .escena,.plano,.parte{width:100%;left:0;transform:none}

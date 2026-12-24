@@ -115,7 +115,7 @@ $\chi_A(x)$ es la criba máxima si y solo si tiene a $\id_X$, o sea si $x\in A(X
 + No hay otra.
 Sea $\varphi\colon F\to\Omega_J$ con $A=\varphi^{-1}(\top)$. Una $u$ está en la criba $\varphi(x)$ si y solo si $u^*\varphi(x)=\varphi(u^*x)$ es la máxima, si y solo si $u^*x\in A(U)$. Entonces $\varphi=\chi_A$.
 >/
-Un valor de verdad no es una palabra, es una criba. Dice **dónde** es cierto.
+Un valor de verdad no es una palabra, es una criba. Dice **dónde** es cierto. Con $F=\ell(X)$, el teorema dice que las partes de $\ell(X)$ son las cribas cerradas en $X$.
 | El topos | $\Omega$ es |
 | $\Conj$ | $\{\text{no},\text{sí}\}$ |
 | $BG$, con $G$ un grupo | $\{\text{no},\text{sí}\}$, sin que $G$ mueva nada |

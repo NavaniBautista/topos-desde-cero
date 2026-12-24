@@ -44,6 +44,7 @@ Es la factorización por $\gav{\C}{K}$.
 Si $f=i\circ g$, donde $i$ es el encaje de una topología $K'$ y $g$ es una sobreyección, entonces $S\in K(X)$ si y solo si $g^*i^*$ convierte a $j^*S\to\ell(X)$ en un isomorfismo. Como $g^*$ los detecta, eso pasa si y solo si $S\in K'(X)$.
 >/
 Por ejemplo, para un conjunto $P$ de puntos de $\E$ hay un morfismo $\Conj/P\to\E$, que mira a la vez todas las fibras. $P$ basta para detectar isomorfismos exactamente cuando ese morfismo es una sobreyección.
+Otro ejemplo sale de un funtor $\rho\colon\C\to\D$ y una topología $J$ en $\C$. Dan un morfismo $\gav{\C}{J}\to\pre{\D}$ (lección [17.2](#comorfismos)). Su imagen es $\gav{\D}{K}$, donde $S$ cubre a $Y$ si, para toda $d\colon\rho(X)\to Y$, las $u\colon U\to X$ con $d\circ\rho(u)\in S$ cubren a $X$. A esa $K$ se le llama topología **coinducida**. Es la más fina de $\D$ con la que $\rho$ es un comorfismo de sitios.
 ?? ¿Por qué el topos de las gráficas solo tiene cuatro partes? | $V$ tiene dos cribas, la vacía y la máxima. $E$ tiene cinco: la vacía, la de una punta, la de la otra, la de las dos y la máxima. Si una sola punta cubriera a $E$, al jalar por la otra quedaría la vacía, y el vacío cubriría a $V$ y también a $E$. // Si el vacío no cubre a $V$, quedan dos opciones: que las dos puntas cubran a $E$ o que no. Si el vacío cubre a $V$, otra vez dos: que solo lo máximo cubra a $E$, o que todo lo cubra.
 ? $\C$ es el orden $0\to1\to2$, con la topología trivial. ¿Cuántos subtopos tiene $\pre{\C}$? | 3 | 4 | 8 | 2 | Son tantos como topologías, y en un orden finito hay una por cada parte del conjunto de objetos, $2^3$. | La cuenta está en la lección 6.5.
 
@@ -156,6 +157,21 @@ Para la segunda topología, si $X$ está dentro de $U$ la criba vacía lo cubre.
 Sean $\E_1\vee\E_2=\E$ y $\E_1\wedge\E_2$ trivial. Entonces $\E\setminus\E_1\le\E_2$. Y $\E_2=\E_2\wedge(\E_1\vee(\E\setminus\E_1))=\E_2\wedge(\E\setminus\E_1)$, así que son iguales.
 >/
 Para las gavillas en un espacio $X$, el abierto es el topos de $U$ y el cerrado es el topos de $X\setminus U$. A la intersección de uno abierto y uno cerrado se le dice **localmente cerrada**.
+### Jalar un subtopos
+Una función jala cada parte de su destino. Un morfismo de topos hace lo mismo con los subtopos.
+@ Proposición. | Sea $f\colon\E'\to\E$ un morfismo de topos y $\E_1$ un subtopos de $\E$. Hay un único subtopos $f^{-1}\E_1$ de $\E'$ tal que un morfismo $g\colon\E''\to\E'$ pasa por $f^{-1}\E_1$ si y solo si $f\circ g$ pasa por $\E_1$.
+@/
+> Demostración
++ Cuándo se pasa por un subtopos.
+Sea $\E=\gav{\C}{J}$ y sea $K$ la topología de $\E_1$. Por la prueba de la lección [18.1](#subtopos), un morfismo $h\colon\E''\to\E$ pasa por $\E_1$ si y solo si $h^*$ convierte en isomorfismos a los monos $j^*S\to\ell(X)$ con $S\in K(X)$.
++ La topología que se necesita.
+Sea $\E'=\gav{\D}{L}$. Cada $S\in K(X)$ da un mono de $\E'$, el de $A=f^*(j^*S)$ en $B=f^*\ell(X)$. A cada $x\in B(Y)$ le toca la criba $S_x=\{h\mid h^*x\in A\}$. Sea $L_1$ la topología que generan $L$ y todas esas cribas. El subtopos que se busca es $\gav{\D}{L_1}$.
++ Cumple.
+$f\circ g$ pasa por $\E_1$ si y solo si $g^*A=g^*B$ para todos esos monos. Como $j^*S_x$ es el pullback de $A$ por $x\colon\ell(Y)\to B$, y entre todas las $x$ cubren a $B$, eso quiere decir que $g^*$ convierte en isomorfismo a cada $j^*S_x\to\ell(Y)$. Las cribas a las que eso les pasa forman una topología que contiene a $L$. Entonces lo que se pide es que contenga a $L_1$, o sea que $g$ pase por $\gav{\D}{L_1}$.
++ Es único.
+Si dos subtopos cumplen la condición, cada uno pasa por el otro, y son iguales.
+>/
+De la condición salen dos reglas sin hacer cuentas: $f^{-1}(\E_1\wedge\E_2)=f^{-1}\E_1\wedge f^{-1}\E_2$, y $(f\circ g)^{-1}=g^{-1}f^{-1}$. Con los abiertos y los cerrados pasa lo que uno espera. Un morfismo $h$ pasa por el abierto de $U$ si $h^*U=1$, y por el cerrado si $h^*U=\emptyset$. Entonces $f^{-1}$ manda el abierto de $U$ en el de $f^*U$, y el cerrado en el cerrado.
 !! Quitar dos veces puede no regresar | Sea $\E$ el topos de $\RR$ y $\E_1$ el de la topología densa. Entonces $\E\setminus\E_1=\E$: al quitar algo sin puntos no se nota ninguna diferencia. Y al quitar otra vez, $\E\setminus(\E\setminus\E_1)$ es el topos trivial, que no es $\E_1$.
 ?? ¿Por qué $\E\setminus\E_1=\E$ en el recuadro anterior? | Sea $K$ una topología cuya intersección con la densa es la de siempre. Si $S\in K(U)$ y su unión $W$ no fuera $U$, sea $x\in U\setminus W$. El abierto $U\setminus\{x\}$ contiene a $W$, así que también cubre para $K$, y es denso en $U$. Pero no cubre en la topología de siempre, porque falta $x$. // Entonces $K$ es la de siempre, y el único $\E'$ con $\E\le\E'\vee\E_1$ es $\E$.
 ? $X$ es un espacio, $U$ un abierto y $Z=X\setminus U$. ¿Qué gavillas de $X$ están en el subtopos cerrado de $Z$? | las que tienen un solo elemento en cada abierto contenido en $U$ | las que son vacías en $U$ | todas | 0 | Son las $F$ con $F\times U\cong U$. Fuera de $Z$ no guardan ningún dato, y un conjunto de un elemento es lo que se tiene cuando no hay nada que decir. | ¿Qué quiere decir $F\times U\cong U$?
@@ -207,5 +223,20 @@ A $G\to F$ se le asocia la fibra de $p^*G\to p^*F$ sobre $x$. En los conjuntos, 
 Sea $q$ un punto de $\E/F$ y $p=\pi\circ q$. La diagonal $F\to F\times F$ es una flecha del terminal de $\E/F$ a $\pi^*F$. Su imagen por $q^*$ es un elemento $x$ de $q^*\pi^*F=p^*F$. Todo $G\to F$ es el pullback de $\pi^*G\to\pi^*F$ por la diagonal, y entonces $q^*(G\to F)$ es la fibra de $p^*G$ sobre $x$.
 >/
 Para una gavilla $F$ en un espacio $X$, los puntos de su topos localizado son los gérmenes de $F$. Es el topos del espacio étalé de $F$ (lección [2.5](#tallos)). Así, cada objeto de un topos es también un topos sobre él, que se extiende como las hojas de una cubierta.
+### El objeto de los subtopos
+Las partes de $F$ son las flechas $F\to\Omega$ (lección [12.3](#clasificador)). Los subtopos de $\E/F$ también son las flechas hacia un objeto.
+@ Proposición. | En todo topos $\E$ hay un objeto $\Theta$ tal que los subtopos de $\E/F$ corresponden, de manera natural en $F$, a las flechas $F\to\Theta$.
+@/
+> Demostración
++ El objeto.
+Sea $\E=\gav{\C}{J}$. En la categoría $\C/X$, una criba en $u\colon U\to X$ es lo mismo que una criba en $U$. Sea $\Theta(X)$ el conjunto de las topologías de $\C/X$ que contienen a $J$. Para restringir $K\in\Theta(X)$ por $h\colon X'\to X$ se pone $K|_h(u)=K(h\circ u)$.
++ Es una gavilla: unicidad.
+Sea $S\in J(X)$ y $K\in\Theta(X)$. Como $u^*S$ cubre, por estabilidad y transitividad una criba $R$ está en $K(u)$ si y solo si $v^*R\in K(u\circ v)$ para toda $v\in u^*S$. Entonces a $K$ la deciden las $K|_h$ con $h\in S$.
++ Es una gavilla: existencia.
+Sean $K_h$ compatibles, una por cada $h\in S$. Se define $K(u)$ con las $R$ tales que $v^*R\in K_{u\circ v}(\id)$ para toda $v\in u^*S$. Tiene a la criba máxima y a las de $J$, y es estable. Para la transitividad, sean $R\in K(u)$ y $R'$ con $r^*R'\in K(u\circ r)$ para toda $r\in R$. Si $v\in u^*S$, la criba $v^*R$ está en $K_{u\circ v}(\id)$. Y para cada $t\in v^*R$, la criba $t^*v^*R'$ está en $K_{u\circ v\circ t}(\id)=K_{u\circ v}(t)$. Por la transitividad de $K_{u\circ v}$, también $v^*R'$ está, y $R'\in K(u)$. Además $K|_h=K_h$ si $h\in S$, porque todo lo que sigue de $h$ también está en $S$.
++ Las flechas hacia $\Theta$.
+Los subtopos de $\E/F$ son las topologías de $\el F$ que contienen a la de $J$. Como $(\el F)/(X,s)=\C/X$, una de esas topologías da un elemento $K_s\in\Theta(X)$ por cada $s\in F(X)$, de manera natural. Al revés, de una flecha $s\mapsto K_s$ sale la topología en la que $R$ cubre a $(X,s)$ si $R\in K_s(\id)$. Componer con una flecha $F'\to F$ es jalar el subtopos a $\E/F'$ (lección [18.3](#algebra-subtopos)), porque en $(X,s')$ se agregan las mismas cribas que en la imagen de $s'$.
+>/
+$\Omega$ está dentro de $\Theta$ de dos maneras. A cada parte de $F$ se le puede asociar el subtopos abierto de $\E/F$ que le toca, o el cerrado. El libro escribe $\Omega_T$ en lugar de $\Theta$.
 ?? Sea $H$ un subgrupo de $G$. ¿Qué topos es $BG$ sobre $G/H$? | Una flecha equivariante $X\to G/H$ queda decidida por su fibra sobre la clase de $H$, y en esa fibra actúa $H$. Se recupera a $X$ moviendo la fibra con los elementos de $G$. Entonces $BG/(G/H)\simeq BH$. // Con $H$ trivial, $BG$ sobre $G$ es $\Conj$. El único punto de $BG$ es una localización. Es como una cubierta universal que ya no tiene nada que cubrir.
 ? $G$ es la gráfica de tres vértices y tres flechas de la figura. ¿Cuántos puntos tiene el topos de las gráficas sobre $G$? | 2 | 3 | 6 | 2 | Son las parejas de un punto y un elemento de su fibra. El punto que ve los vértices tiene tres, y el que ve las flechas, otros tres. | El topos de las gráficas tiene dos puntos.

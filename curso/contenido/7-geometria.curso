@@ -76,7 +76,7 @@ No lo demostraremos, pero ya conoces los dos ingredientes. La correspondencia de
 + Encuentra una torsión con la que salte en 2, en 5 y en ningún otro lado. | $m=10$ o $m=20$.
 @ Plano y fielmente plano. | Un módulo $M$ sobre $A$ es **plano** si $M\otimes_A(\,\cdot\,)$ conserva las sucesiones exactas. Es **fielmente plano** si además $M\otimes_AN=0$ solo cuando $N=0$. Un homomorfismo $A\to B$ es plano, o fielmente plano, si $B$ lo es como módulo.
 @/
-Si $A\to B$ es plano, ser fielmente plano equivale a que $\Spec B\to\Spec A$ sea suprayectiva. Los morfismos étale son planos. Para los $\ZZ$-módulos finitamente generados, plano quiere decir sin torsión, y es lo que muestra la figura.
+Si $A\to B$ es plano, ser fielmente plano equivale a que $\Spec B\to\Spec A$ sea suprayectiva. Los morfismos étale son planos. Estos dos hechos de álgebra conmutativa los usaremos sin demostrarlos. Para los $\ZZ$-módulos finitamente generados, plano quiere decir sin torsión, y es lo que muestra la figura.
 La razón por la que esto importa es el siguiente teorema. Dice que lo que se sabe después de pasar a $B$, y que coincide consigo mismo en el «traslape» $B\otimes_AB$, viene de $A$.
 @ Teorema (descenso fielmente plano). | Si $A\to B$ es fielmente plano y $M$ es un $A$-módulo, este diagrama es un igualador.
 = M\longrightarrow M\otimes_AB\rightrightarrows M\otimes_AB\otimes_AB

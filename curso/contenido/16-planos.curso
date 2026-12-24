@@ -111,7 +111,7 @@ Sea $\C$ la categoría opuesta a la de los anillos de presentación finita, los 
 | la trivial | todos los anillos |
 | la de Zariski | los anillos locales |
 | la étale | los anillos locales estrictamente henselianos |
-Para la segunda: $R\to R[\frac1{f_i}]$ es una cubierta si $f_1+\cdots+f_n=1$. La condición dice que si $a_1+\cdots+a_n=1$ en $A$, alguno de los $a_i$ es invertible, y con $n=0$, que en $A$ no se cumple $0=1$. Eso es ser un anillo local.
+Para la segunda: $R\to R[\frac1{f_i}]$ es una cubierta si $f_1+\cdots+f_n=1$. La condición dice que si $a_1+\cdots+a_n=1$ en $A$, alguno de los $a_i$ es invertible, y con $n=0$, que en $A$ no se cumple $0=1$. Eso es ser un anillo local. La tercera fila también es cierta, pero pide más álgebra y no la demostraremos.
 Así que hay topos cuyos puntos son los anillos, y otros cuyos puntos son los anillos locales. La última parte del curso dice por qué: para cada teoría de cierto tipo, hay un topos cuyos puntos son sus modelos.
 ?? ¿Cuáles son los puntos de $\pre{\NN}$, con el orden de siempre? | Un filtro de $\NN$ tiene a los que son mayores que uno suyo, y cualesquiera dos tienen uno más chico. Entonces es el de todos los mayores o iguales a un $n$, y no aparece ninguno nuevo. // Con el orden al revés sí. Los filtros son los $\{0,\ldots,n\}$ y además todo $\NN$. Hay un punto de más, $\infty$, que es el colímite filtrante de los otros.
 ? Cubres cada pedazo con sus dos mitades. ¿Cuántos puntos quedan en el pedazo $[0,\frac14]$? | uno por cada pedazo chico | ninguno | tantos como sucesiones de ceros y unos | 2 | Los que pasan por ese pedazo empiezan con $00$ y siguen como quieran. Son tantos como todas las sucesiones infinitas. | Los caminos ya no se pueden detener.

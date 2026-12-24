@@ -92,7 +92,7 @@ Donde $f$ no se anula debería poderse dividir entre $f$. Entonces las funciones
 = \frac{a}{f^n}=\frac{b}{f^m}\iff f^k(f^ma-f^nb)=0\text{ para algún }k
 Para un primo $p$, el anillo $A_p$ se hace igual, y abajo se permite cualquier elemento que no esté en $p$. $A_p$ es un **anillo local**[@6], es decir, tiene un solo ideal máximo, el de las fracciones que se anulan en $p$.
 @/
-Los primos de $A[\tfrac1f]$ son los primos de $A$ que no tienen a $f$, o sea que $\Spec A[\tfrac1f]=D(f)$. De ahí sale algo útil. Si $D(g)\subseteq D(f)$, entonces $f$ no se anula en ningún punto de $\Spec A[\tfrac1g]$ y es invertible en ese anillo. Hay entonces una función de restricción $A[\tfrac1f]\to A[\tfrac1g]$, y $A[\tfrac1f]$ depende solo del abierto $D(f)$ y no de $f$.
+Los primos de $A[\tfrac1f]$ son los primos $p$ de $A$ que no tienen a $f$. A cada $p$ le toca el ideal de las fracciones con numerador en $p$. O sea que $\Spec A[\tfrac1f]=D(f)$. De ahí sale algo útil. Si $D(g)\subseteq D(f)$, entonces $f$ no se anula en ningún punto de $\Spec A[\tfrac1g]$ y es invertible en ese anillo. Hay entonces una función de restricción $A[\tfrac1f]\to A[\tfrac1g]$, y $A[\tfrac1f]$ depende solo del abierto $D(f)$ y no de $f$.
 @ Teorema. | Si $\Spec A=\bigcup_iD(f_i)$, este diagrama es un igualador.
 = A\longrightarrow\prod_iA[\tfrac1{f_i}]\rightrightarrows\prod_{i,j}A[\tfrac1{f_if_j}]
 @/
