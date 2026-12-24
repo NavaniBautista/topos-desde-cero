@@ -215,7 +215,7 @@ const recortes={
  cuadrado:[30,0,615,353],
  collares:[14,26,625,320],
  equivariante:[0,29,635,331],
- topologia:[24,25,666,346],
+ topologia:[24,25,665,346],
  restringe:[16,19,697,341],
  pegado:[24,0,565,366],
  propiedades:[20,0,635,348],
@@ -242,13 +242,19 @@ const recortes={
  raices:[37,37,589,308],
  saltos:[7,0,607,334],
  tangente:[5,0,645,363],
+ diagonal:[62,3,416,437],
+ infinito:[1,8,635,417],
+ escalera:[28,11,662,385],
  parejas:[23,1,638,360],
  cerradura:[30,6,580,344],
  banda:[50,6,519,369],
+ derivada:[0,0,639,402],
+ columnas:[13,4,613,313],
  vueltas:[55,0,528,349],
  pintar4:[22,41,596,242],
  identifica:[5,21,660,284],
- graficas:[5,0,683,354],
+ desciende:[51,2,559,393],
+ graficas:[5,0,682,354],
  productoGraf:[67,14,563,358],
  subgrafica:[36,29,611,274],
  omegaGraf:[36,15,651,340],
@@ -263,7 +269,7 @@ const recortes={
  dividir:[38,24,620,311],
  funtores:[21,6,622,351],
  orbitaPar:[4,24,665,314],
- vaiven:[14,74,663,313],
+ vaiven:[11,74,666,313],
  esPunto:[5,13,672,328],
  sobrio:[29,0,601,342],
  localNoGlobal:[1,24,674,306],
@@ -280,7 +286,7 @@ const recortes={
  idioma:[0,5,717,307],
  escoge:[6,0,691,307],
  cuantos:[9,30,688,328],
- viaja:[5,7,776,321],
+ viaja:[5,7,776,322],
  deduce:[26,12,651,308],
  formulasPQ:[14,6,662,331],
  cortadura:[30,18,668,320],
@@ -2156,6 +2162,187 @@ const bajar=escena({
 
 return {vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar};
 })();
+const m_escenas_esquemas_js=(()=>{
+// Capítulo 7, segunda parte. La diagonal de dos rectas pegadas, la recta que se enrolla y las topologías de los esquemas.
+const {C,lamina,texto,fuerte,mat,rect,punto,linea,op,fase,mezcla,cual,elige,barra,veces,uno,v,entre,cifra,juicio}=m_dibujo_js;
+const {va}=m_flechas_js;
+const {escena}=m_guion_js;
+
+// ---------- 7.5 La diagonal de dos rectas pegadas ----------
+const DX=x=>260+x*78,DY=y=>192-y*78,TOPE=2.25;
+const raya=(a,b,f,n=61)=>veces(n,i=>{const x=mezcla(a,b,i/(n-1));return [DX(x),DY(f(x))]});
+const diagonal=escena({
+ tam:[520,440],
+ controles:[barra('x','Punto x',-2,2,.25,'X'),elige('r','Se pega con',['y = x','y = 1/x'],'R')],
+ inicio:{x:1.5,r:uno(0,2),t:0,d:0},libre:{t:1,d:1},ajuste:{x:1.5,r:uno(0,2),t:1,d:1},
+ pasos:[{ms:1700,a:{t:1}},{ms:1900,a:{d:1}},{ms:2400,a:{x:0}},{ms:3000,a:{r:()=>uno(1,2),x:u=>.75*u},ventana:{r:[0,.4],x:[.35,1]}}],
+ dibuja({x,r,t,d}){
+  const [a,b]=r,K=cual(r),y=K?(Math.abs(x)<1e-6?null:1/x):x,ve=y!==null&&Math.abs(y)<=TOPE+.02,hoyo=!K&&Math.abs(x)<1e-6;
+  let c=op(t,rect(DX(-TOPE),DY(TOPE),2*TOPE*78,2*TOPE*78,C.papel,C.linea,1.6,10));
+  c+=op(t,linea([[DX(-TOPE*t),DY(0)],[DX(TOPE*t),DY(0)]],C.X,3.2)+linea([[DX(0),DY(-TOPE*t)],[DX(0),DY(TOPE*t)]],C.Y,3.2)+mat(DX(TOPE)+16,DY(0)+7,'[X:x]',{t:25})+mat(DX(0)-16,DY(TOPE)+22,'[Y:y]',{t:25}));
+  c+=op(d*a,linea(raya(-TOPE,mezcla(-TOPE,TOPE,d),z=>z),C.R,5.4)+punto(DX(0),DY(0),9.5,C.lamina,C.Q,3));
+  c+=op(d*b,linea(raya(1/TOPE,TOPE,z=>1/z),C.R,5.4)+linea(raya(-TOPE,-1/TOPE,z=>1/z),C.R,5.4));
+  if(ve)c+=op(d,linea([[DX(x),DY(0)],[DX(x),DY(y)],[DX(0),DY(y)]],C.suave,1.8,'none','stroke-dasharray="4 6"')+punto(DX(x),DY(0),7,C.X,C.lamina,2)+punto(DX(0),DY(y),7,C.Y,C.lamina,2)+(hoyo?punto(DX(0),DY(0),16,'none',C.Q,3):'')+punto(DX(x),DY(y),hoyo?6:9.5,hoyo?C.Q:C.R,C.lamina,2.4));
+  c+=op(fase(d,.7,1),juicio(DX(0)-(K?92:104),420,K?1:0,K?'la diagonal es cerrada':'la diagonal no es cerrada',{t:18}));
+  return [lamina('',c,{w:520,h:440,desc:'El producto de dos rectas, con las parejas que se pegan'})];
+ },
+ lee({x,r}){const q=cifra(x);return cual(r)?(x===0?`El 0 de la primera recta no está en la segunda. Es su punto del infinito, así que a la diagonal <b>no le falta nada</b>.`:`El punto ${v('x')} = ${q} de la primera recta es el punto ${v('y')} = ${cifra(1/x)} de la segunda. La pareja está en la diagonal.`)
+  :x===0?`Los dos ceros son puntos distintos, así que (0, 0) no está en la diagonal. Pero hay parejas de la diagonal tan cerca como se quiera: <b>no es cerrada</b>.`:`El punto ${v('x')} = ${q} de la primera recta es el punto ${v('y')} = ${q} de la segunda. La pareja está en la diagonal.`},
+ meta:({x,r})=>cual(r)===0&&x===0
+});
+
+// ---------- 7.6 La recta se enrolla ----------
+const RO=44.6,TX=t=>354+t*118;
+// La altura φ va de −π a π, y x = tan(φ/2). Al enrollar, los dos infinitos llegan al mismo lugar, enfrente.
+const lugar=(t,f,u)=>{const e=1+.95*u;if(u<.003)return [TX(t),182-f*RO,0];const r=RO/u,z=r*(1-Math.cos(f*u));return [TX(t)-z*e*.42,182-r*Math.sin(f*u)*e+z*e*.13,(1-Math.cos(f*u))/2]};
+// Lo que queda detrás se ve más claro. Lo de enfrente se dibuja encima.
+const cinta=(ps,color,g,u)=>{const plano=v=>v.map(p=>[p[0],p[1]]);let s=op(mezcla(1,.4,entre(u*1.6)),linea(plano(ps),color,g)),v=[];
+ if(u>.02)for(const p of [...ps,null]){if(p&&p[2]>=.5)v.push(p);else{s+=linea(plano(v),color,g);v=[]}}
+ return s};
+const fi=t=>Math.abs(t)<1e-9?Math.PI:2*Math.atan(1/t);
+const infinito=escena({
+ tam:[660,430],
+ controles:[barra('t','Número t',-2,2,.25,'P'),barra('u','Enrollar',0,1,.05,'Z',x=>Math.round(x*100)+' %')],
+ inicio:{t:1.25,u:0,a:0,c:0},libre:{a:1,c:1},ajuste:{t:.5,u:1,a:1,c:1},
+ pasos:[{ms:2300,a:{a:1,c:.8},ventana:{a:[0,.35],c:[.35,1]}},{ms:2000,a:{c:1}},{ms:3200,a:{u:1}},{ms:2600,a:{t:0}}],
+ dibuja({t,u,a,c}){
+  const PI=Math.PI,falta=2-2*c,cerca=Math.abs(t)<1e-6,ya=u>.995;
+  // La superficie, en tiras, de atrás hacia adelante.
+  let s=op(a,veces(28,i=>{const f=mezcla(-PI,PI,i/28),h=mezcla(-PI,PI,(i+1)/28),p=lugar(-2,f,u),q=lugar(2,f,u),r=lugar(2,h,u),w=lugar(-2,h,u);return {z:(p[2]+w[2])/2,d:linea([p,q,r,w].map(k=>[k[0],k[1]]),'none',0,C.Zs)}}).sort((x,y)=>x.z-y.z).map(x=>op(mezcla(.85,.42+.3*x.z,u),x.d)).join(''));
+  const anillo=(z,color,g)=>cinta(veces(61,i=>lugar(z,mezcla(-PI,PI,i/60),u)),color,g,u);
+  s+=op(a,[-2,-1,0,1,2].map(z=>anillo(z,C.linea,z%2?1.6:2)).join('')+cinta(veces(2,i=>lugar(i?2:-2,0,u)),C.suave,1.6,u));
+  const orilla=f=>linea([lugar(-2,f,u),lugar(2,f,u)].map(k=>[k[0],k[1]]),C.P,3.4,'none',ya?'':'stroke-dasharray="9 7"');
+  s+=op(a,orilla(PI)+orilla(-PI));
+  const e=lugar(-2,PI,u),h=lugar(-2,-PI,u),o=lugar(2,0,u);
+  s+=op(a,mat(e[0]-20,e[1]+7,'[P:∞]',{t:25})+op(1-fase(u,.6,1),mat(h[0]-20,h[1]+7,'[P:∞]',{t:25}))+op(1-fase(u,.1,.5),mat(o[0]+20,o[1]+7,'0',{t:21,color:C.grafito})));
+  s+=op(a,anillo(t,C.X,3.4));
+  // La curva x = 1/t, de cada lado hasta donde se ha dibujado.
+  const rama=k=>cinta(veces(70,i=>{const z=mezcla(2,Math.max(falta,1e-7),(i/69)**.8);return lugar(k*z,k*fi(z),u)}),C.S,5,u);
+  s+=op(entre(c*3),rama(1)+rama(-1));
+  // La sombra en la recta de las t.
+  const Y=404;s+=op(a,linea([[TX(-2)-14,Y],[TX(2)+14,Y]],C.linea,2)+mat(TX(2)+32,Y+7,'[P:t]',{t:24}));
+  s+=op(entre(c*3),linea([[TX(-2),Y],[TX(-falta),Y]],C.S,6)+linea([[TX(falta),Y],[TX(2),Y]],C.S,6));
+  if(c>.99)s+=punto(TX(0),Y,ya?6.5:7.5,ya?C.S:C.lamina,ya?C.lamina:C.Q,ya?2:3);
+  if(Math.abs(t)>=falta-1e-6&&(!cerca||ya)){const p=lugar(t,fi(t),u);s+=op(entre(c*1.4-.1),linea([[p[0],p[1]],[TX(t),Y]],C.suave,1.6,'none','stroke-dasharray="4 6"')+punto(p[0],p[1],10,cerca?C.P:C.S,C.lamina,2.6)+punto(TX(t),Y,7.5,C.P,C.lamina,2.2))}
+  else s+=op(a,punto(TX(t),Y,7.5,C.P,C.lamina,2.2));
+  return [lamina('',s,{w:660,h:430,desc:'Una franja que se enrolla en un cilindro, con la curva de las soluciones'})];
+ },
+ lee({t,u}){return t===0?(u>.995?`Con ${v('t')} = 0 la solución es <b>el punto del infinito</b>. Con dos coordenadas, 0·${v('x')} = ${v('y')} tiene la solución [1 : 0].`:`Con ${v('t')} = 0 no hay solución, porque 0·${v('x')} nunca es 1. A la sombra <b>le falta un punto</b>.`):`Con ${v('t')} = ${cifra(t)} la solución es ${v('x')} = ${cifra(1/t)}.${u>.995?' La recta de arriba ya es un círculo.':''}`},
+ meta:({t,u})=>t===0&&u>.995
+});
+
+// ---------- 7.7 ¿Desde qué topología cubre? ----------
+const ZX=z=>40+(z+.6)*84,FAM=['dos abiertos','raíces de z','raíces de z − 1','vecindad y resto','punto y resto'],NIV=['fpqc','fppf','étale','Zariski'];
+const nido=i=>[388+i*22,22+i*54,292-44*i,306-68*i];
+const SITIO=[[590,252],[606,158],[628,104],[650,50],[556,366]];
+const tira=(y,color,hoyos)=>{const ps=[-.6,...hoyos,3.1];return veces(ps.length-1,i=>linea([[ZX(ps[i]),y],[ZX(ps[i+1]),y]],color,5)).join('')+hoyos.map(z=>punto(ZX(z),y,6.5,C.lamina,color,2.6)).join('')};
+const hoja=(f,k)=>{const de=(a,b)=>veces(41,i=>{const z=mezcla(a,b,i/40);return [ZX(z),165-k*f(z)]});return linea(de(-.6,0),C.S,5)+linea(de(0,3.1),C.S,5)+punto(ZX(0),165-k*f(0),6.5,C.lamina,C.S,2.6)};
+const escalera=escena({
+ tam:[700,396],
+ controles:[elige('f','Familia',FAM,'S')],
+ inicio:{f:uno(0,5),t:0,n:0},libre:{t:1,n:1},ajuste:{f:uno(1,5),t:1,n:1},
+ pasos:[{ms:2300,a:{t:1,n:1},ventana:{t:[0,.5],n:[.45,1]}},{ms:2200,a:{f:uno(1,5)}},{ms:2200,a:{f:uno(2,5)}},{ms:2200,a:{f:uno(3,5)}}],
+ dibuja({f,t,n}){
+  const K=cual(f),nivel=3-K;
+  let c=op(t,linea([[ZX(-.6),330],[ZX(3.1),330]],C.tinta,4)+punto(ZX(0),330,6.5,C.lamina,C.tinta,2.6)+[0,1,2,3].map(z=>texto(ZX(z),358,String(z),C.grafito,17)).join('')+mat(ZX(3.1)+4,316,'z',{t:23})+va([ZX(1.25),238],[ZX(1.25),306],{T:'N',color:C.suave,ra:0,rb:4,g:2.8,cabeza:12}));
+  c+=op(t*f[0],tira(126,C.X,[0,1])+tira(192,C.Y,[0,2]));
+  c+=op(t*f[1],hoja(()=>36,1)+hoja(()=>36,-1));
+  c+=op(t*f[2],hoja(z=>50*Math.sqrt(Math.abs(z-1)),1)+hoja(z=>50*Math.sqrt(Math.abs(z-1)),-1)+punto(ZX(1),165,9,C.Q,C.lamina,2.4));
+  c+=op(t*f[3],tira(192,C.Y,[0,1])+veces(13,i=>{const q=(i-6)/6;return punto(ZX(1+q*.3),118,6.6*(1-Math.abs(q))**.7+.8,C.T)}).join(''));
+  c+=op(t*f[4],tira(192,C.Y,[0,1])+punto(ZX(1),118,8.5,C.Q,C.lamina,2.4));
+  c+=op(n,NIV.map((s,i)=>{const [x,y,w,h]=nido(i),si=i<=nivel;return rect(x,y,w,h,si?C.Ss:C.papel,si?C.S:C.suave,si?3:1.8,16)+fuerte(x+18,y+33,s,si?C.St:C.grafito,19,'start')}).join('')+rect(388,344,292,42,K===4?C.Qs:C.papel,K===4?C.Q:C.suave,K===4?3:1.8,14)+fuerte(406,371,'no cubre',K===4?C.Qt:C.grafito,18,'start'));
+  const p=f.reduce((q,w,k)=>[q[0]+w*SITIO[k][0],q[1]+w*SITIO[k][1]],[0,0]);
+  c+=op(n,punto(p[0],p[1],15,C.Ps,C.P,2)+punto(p[0],p[1],7.5,C.P));
+  return [lamina('',c,{w:700,h:396,desc:'Una familia de morfismos sobre la recta sin el cero y las topologías que la aceptan'})];
+ },
+ lee({f}){return ['Dos inmersiones abiertas que juntas llegan a todos los puntos. Cubren en <b>las cuatro</b>.',`${v('w')}² = ${v('z')}. Siempre hay dos raíces y la derivada 2${v('w')} nunca es 0. Cubre en la <b>étale</b> y en las más finas.`,`${v('w')}² = ${v('z')} − 1. En ${v('z')} = 1 la derivada se anula, y no es étale. Es plana y de presentación finita: cubre en la <b>fppf</b>.`,`El anillo de los gérmenes en ${v('z')} = 1 y el abierto ${v('z')} ≠ 1. Es plana, pero no de presentación finita. Solo cubre en la <b>fpqc</b>.`,`El punto ${v('z')} = 1 y el abierto ${v('z')} ≠ 1. Llegan a todos los puntos, pero el punto solo <b>no es plano</b>.`][cual(f)]},
+ meta:({f})=>cual(f)===4
+});
+
+return {diagonal,infinito,escalera};
+})();
+const m_escenas_modulos_js=(()=>{
+// Capítulo 8, segunda parte. Un campo que deriva funciones y un módulo repartido en los primos.
+const {C,lamina,texto,fuerte,mat,rect,punto,linea,op,fase,cual,elige,barra,veces,uno,v,entre,cifra,lista,no}=m_dibujo_js;
+const {va,enGrados}=m_flechas_js;
+const {escena}=m_guion_js;
+const {primos}=m_escenas_comun_js;
+
+// ---------- 8.4 Un campo que deriva funciones ----------
+const MX=x=>202+x*84,MY=y=>200-y*84,BORDE=2.24;
+const CAMPOS=[['∂_x',()=>[1,0]],['−y∂_x + x∂_y',(x,y)=>[-y,x]],['x∂_x + y∂_y',(x,y)=>[x,y]]],LARGO=[.34,.23,.23];
+const FUN=[['x',x=>x],['xy',(x,y)=>x*y],['x^2 + y^2',(x,y)=>x*x+y*y]];
+const DERIVA=[['1','y','2x'],['−y','x^2 − y^2','0'],['x','2xy','2(x^2 + y^2)']];
+const RITMO=[[()=>1,(x,y)=>y,x=>2*x],[(x,y)=>-y,(x,y)=>x*x-y*y,()=>0],[x=>x,(x,y)=>2*x*y,(x,y)=>2*(x*x+y*y)]];
+const viaje=[s=>[-1.5+3*s,.7],s=>{const a=(25+300*s)*Math.PI/180;return [1.35*Math.cos(a),1.35*Math.sin(a)]},s=>[.36*Math.exp(1.5*s),.29*Math.exp(1.5*s)]];
+const dentro=ps=>ps.filter(([x,y])=>Math.abs(x)<=BORDE&&Math.abs(y)<=BORDE).map(([x,y])=>[MX(x),MY(y)]);
+const nivel=[c=>[[[c,-BORDE],[c,BORDE]]],c=>Math.abs(c)<.02?[[[-BORDE,0],[BORDE,0]],[[0,-BORDE],[0,BORDE]]]:[1,-1].map(k=>veces(45,i=>{const x=k*Math.abs(c)/BORDE*Math.pow(BORDE*BORDE/Math.abs(c),i/44);return [x,c/x]})),c=>[veces(73,i=>{const a=i*Math.PI/36,r=Math.sqrt(Math.max(0,c));return [r*Math.cos(a),r*Math.sin(a)]})]];
+const CORTES=[[-2,-1.5,-1,-.5,0,.5,1,1.5,2],[-3,-1.8,-.9,-.3,0,.3,.9,1.8,3],[.25,1,2.25,4]];
+const derivada=escena({
+ tam:[640,404],
+ controles:[elige('k','Campo',['trasladar','girar','estirar'],'X'),elige('h','Función',['x','xy','x² + y²'],'S'),barra('s','Tiempo',0,1,.05,'P',x=>Math.round(x*100)+' %')],
+ inicio:{k:uno(2,3),h:uno(2,3),s:0,a:0,b:0},libre:{a:1,b:1},ajuste:{k:uno(2,3),h:uno(2,3),s:.55,a:1,b:1},
+ pasos:[{ms:1700,a:{a:1}},{ms:1900,a:{b:1}},{ms:3000,a:{s:1}},{ms:3900,a:{k:uno(1,3),s:u=>u<.2?1-fase(u,0,.2):fase(u,.24,1)},ventana:{k:[0,.2]}}],
+ dibuja({k,h,s,a,b}){
+  const K=cual(k),H=cual(h),p=viaje[K](s);
+  let c=rect(MX(-BORDE),MY(BORDE),2*BORDE*84,2*BORDE*84,C.papel,C.linea,1.6,12);
+  c+=op(b,h.map((w,i)=>op(w*.75,CORTES[i].map(z=>nivel[i](z).map(q=>linea(dentro(q),C.S,1.7)).join('')).join(''))).join(''));
+  c+=op(b,nivel[H](FUN[H][1](...p)).map(q=>linea(dentro(q),C.S,5)).join(''));
+  c+=veces(49,i=>{const x=(i%7-3)*.68,y=(Math.floor(i/7)-3)*.68,d=k.reduce((q,w,j)=>{const r=CAMPOS[j][1](x,y);return [q[0]+w*r[0]*LARGO[j],q[1]+w*r[1]*LARGO[j]]},[0,0]),l=Math.hypot(...d),u=fase(a,i/90,i/90+.45);
+   return l<.03?op(u,punto(MX(x),MY(y),2.6,C.X)):op(u,va([MX(x-d[0]/2),MY(y-d[1]/2)],[MX(x+d[0]/2),MY(y+d[1]/2)],{T:'X',ra:0,rb:0,g:2.3,cabeza:7.5}))}).join('');
+  c+=op(b,linea(dentro(veces(41,i=>viaje[K](s*i/40))),C.P,2.6,'none','stroke-dasharray="3 6"')+punto(MX(p[0]),MY(p[1]),10,C.P,C.lamina,2.6));
+  const caja=(y,T,x,t)=>rect(408,y,222,78,C[T+'s'],'none',0,14)+mat(519,y+30,x,{t:21})+mat(519,y+62,t,{t:22,color:C[T+'t']});
+  c+=op(a,caja(40,'X','[X:D] =',CAMPOS[K][0]))+op(b,caja(150,'S','[S:f] =',FUN[H][0])+caja(260,'P','[X:D]([S:f]) =',DERIVA[K][H]));
+  return [lamina('',c,{w:640,h:404,desc:'Un campo de vectores, las curvas de nivel de una función y un punto que sigue las flechas'})];
+ },
+ lee({k,h,s}){const K=cual(k),H=cual(h),p=viaje[K](s),r=RITMO[K][H](...p),q=FUN[H][1](...p);return K===1&&H===2?`El punto gira sin salir de su círculo. ${v('f')} vale siempre ${cifra(q)}, y <b>D(f) = 0</b>.`:`En el punto (${cifra(p[0])}, ${cifra(p[1])}), ${v('f')} vale ${cifra(q)} y cambia a razón de <b>${cifra(r)}</b>. Eso vale ahí ${v('D')}(${v('f')}).`},
+ meta:({k,h})=>cual(k)===1&&cual(h)===2
+});
+
+// ---------- 8.5 Un módulo repartido en los primos ----------
+const PR=[2,3,5,7,11,13],MOD=[12,60,36],cx=i=>76+i*98;
+const queda=(m,n)=>primos(m).filter(([p])=>n%p).reduce((q,[p,e])=>q*p**e,1);
+const columnas=escena({
+ tam:[640,316],
+ controles:[elige('m','Módulo M',MOD.map(x=>'ℤ/'+x),'X'),barra('n','Abierto D(n), n',1,30,1,'Q')],
+ inicio:{m:uno(1,3),n:1,q:[0,0,0,0,0,0],t:0},libre:{t:1,q:[0,0,0,0,0,0]},ajuste:{m:uno(1,3),n:2,t:1,q:[0,0,0,0,0,0]},
+ pasos:[{ms:1900,a:{t:1}},{ms:1900,a:{q:[1,0,0,0,0,0],n:u=>u<1?1:2}},{ms:1900,a:{q:[1,1,0,0,0,0],n:u=>u<1?1:6}},{ms:2100,a:{q:[0,0,0,1,0,0],n:u=>u<1?1:7}}],
+ dibuja({m,n,q,t}){
+  const N=Math.round(n),M=MOD[cual(m)],fuera=PR.map((p,i)=>Math.max(q[i],N%p===0?1:0)),nada=queda(M,PR.reduce((r,p,i)=>fuera[i]>.5?r*p:r,1));
+  let c=linea([[24,214],[616,214]],C.tinta,2.6);
+  c+=PR.map((p,i)=>{const f=fuera[i],u=fase(t,i*.07,i*.07+.5),x=cx(i),e=primos(M).find(z=>z[0]===p)?.[1]||0;
+   return op(u*(1-.86*f),veces(e,j=>rect(x-34,162-j*50+f*14,68,44,C.Xs,C.X,2.6,9)).join('')+(e?mat(x,162-e*50+34+f*14,'[X:ℤ/'+p**e+']',{t:23}):''))+punto(x,214,8.5,f>.5?C.lamina:C.S,f>.5?C.Q:C.lamina,f>.5?2.8:2.2)+op(f,linea([[x-15,229],[x+15,199]],C.Q,3.4))+mat(x,248,`(${p})`,{t:21,color:f>.5?C.Qt:C.tinta})}).join('');
+  c+=op(t,mat(320,38,`M = ℤ/${M}`,{t:27}))+op(t,rect(176,264,288,44,nada>1?C.Ss:C.Ns,'none',0,13)+mat(320,294,`D(${fuera.some((f,i)=>f>.5&&N%PR[i])?PR.reduce((r,p,i)=>fuera[i]>.5?r*p:r,1):N}) ↦ ${nada>1?'[S:ℤ/'+nada+']':'0'}`,{t:25}));
+  return [lamina('',c,{w:640,h:316,desc:'Un módulo finito sobre los enteros, repartido en columnas encima de los primos'})];
+ },
+ lee({m,n}){const N=Math.round(n),M=MOD[cual(m)],k=queda(M,N),f=primos(M).filter(([p])=>N%p===0).map(([p])=>p);return N===1?`${v('D')}(1) es todo. Ve el módulo completo, con sus ${M} elementos.`:f.length?`En ${v('D')}(${N}) ya se puede dividir entre ${lista(f.map(String))}. ${k>1?`Queda <b>ℤ/${k}</b>`:'No queda <b>nada</b>'}.`:`En ${v('D')}(${N}) no se perdió nada, porque ${N} no comparte primos con ${M}. Queda <b>ℤ/${k}</b>.`},
+ meta:({m,n})=>cual(m)===1&&queda(60,Math.round(n))===4
+});
+
+// ---------- 9.4 ¿Baja la función? ----------
+const AR=[158,112],AB=[158,314],CU=[468,192],POT=['','','²','³','⁴','⁵'];
+const desciende=escena({
+ tam:[640,398],
+ controles:[barra('g','Vuelta de z',0,360,15,'P',x=>Math.round(x)+'°'),barra('n','Potencia n',1,5,1,'X')],
+ inicio:{g:30,n:1,t:0,d:0},libre:{t:1,d:1},ajuste:{g:75,n:1,t:1,d:1},
+ pasos:[{ms:2900,a:{t:1,g:135},ventana:{t:[0,.35],g:[.4,1]}},{ms:2000,a:{d:1}},{ms:2400,a:{n:2}},{ms:4200,a:{g:u=>(135+360*u)%360},parejo:true}],
+ dibuja({g,n,t,d}){
+  const a=g/2,w=enGrados(...AR,86,a),m=enGrados(...AR,86,a+180),z=enGrados(...AB,58,g),par=Math.abs(n-2*Math.round(n/2))<.02,R=122;
+  let c=op(t,punto(...AR,86,'none',C.suave,2.6)+punto(...AB,58,'none',C.suave,2.6)+linea([m,w],C.linea,1.8,'none','stroke-dasharray="4 6"')+va([158,206],[158,248],{T:'N',color:C.tinta,ra:0,rb:2,g:3,n:'z = w^2',t:22,lado:-1})+punto(...z,10.5,C.P,C.lamina,2.6)+punto(...w,10.5,C.X,C.lamina,2.6)+punto(...m,10.5,C.Y,C.lamina,2.6));
+  const fuera=(o,r,k)=>enGrados(o[0],o[1],r,k),pon=(p,s)=>mat(p[0],p[1]+7,s,{t:24});
+  c+=op(t,pon(fuera(AR,60,a-19),'[X:w]')+pon(fuera(AR,56,a+159),'[Y:−w]')+pon(fuera(AB,35,g),'[P:z]'));
+  const u=enGrados(...CU,R,a*n),v2=enGrados(...CU,R,(a+180)*n),mano=(p,T)=>va(CU,p,{T,ra:0,rb:7,g:5.4,cabeza:17});
+  c+=op(d,punto(...CU,R,C.papel,C.linea,2)+punto(...CU,5,C.tinta)+(par?mano(u,'S')+punto(...u,9.5,C.X,C.lamina,2.4)+punto(u[0],u[1],4.4,C.Y):mano(v2,'Y')+mano(u,'X')));
+  const N=Math.round(n),e=N>1?`^${N}`:'';
+  c+=op(d,mat(CU[0],36,N>1?`[X:w${e}]   y   [Y:(−w)${e}]`:'[X:w]   y   [Y:−w]',{t:25})+rect(CU[0]-96,344,192,42,par?C.Ss:C.Qs,'none',0,14)+fuerte(CU[0],371,par?'sí baja':'no baja',par?C.St:C.Qt,20));
+  return [lamina('',c,{w:640,h:398,desc:'Un círculo que cubre dos veces a otro, y los valores de una potencia en los dos puntos de arriba'})];
+ },
+ lee({n}){const N=Math.round(n);return N%2?`${v('w')}${POT[N]} vale lo contrario en ${v('w')} y en −${v('w')}. No hay un valor para ponerle a ${v('z')}: <b>no baja</b>.`:`${v('w')}${POT[N]} vale lo mismo en ${v('w')} y en −${v('w')}. Viene de abajo: es <b>${v('z')}${POT[N/2]}</b>.`},
+ meta:({n})=>Math.round(n)===4
+});
+
+return {derivada,columnas,desciende};
+})();
 const m_escenas_puentes_js=(()=>{
 // Capítulo 17. Jalar abiertos, la sombra de una proyección y la categoría coma.
 const {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,op,fase,mezcla,cual,elige,barra,veces,junta,n2,si,no,v,entre,cifra,lista,juicio}=m_dibujo_js;
@@ -2683,6 +2870,8 @@ const {basta,relacion,sumaLinea,angulo}=m_escenas_topos_js;
 const {tabla,donde}=m_escenas_verdad_js;
 const {examen,dividir,funtores,orbitaPar}=m_escenas_giraud_js;
 const {vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar}=m_escenas_morfismos_js;
+const {diagonal,infinito,escalera}=m_escenas_esquemas_js;
+const {derivada,columnas,desciende}=m_escenas_modulos_js;
 const {jalaAbierto,sombra,escalonada}=m_escenas_puentes_js;
 const {subGraf,abreCierra,sobreG}=m_escenas_subtopos_js;
 const {idioma,escoge,cuantos,viaja,deduce,formulasPQ}=m_escenas_logica_js;
@@ -2695,8 +2884,8 @@ const completas={
  chicas,meter,regla,cubriente,
  caras,hilos,armar,kan,transversal,
  criba,jalar,axiomas,juzga,indivisibles,
- jalarCubierta,raices,saltos,tangente,
- parejas,cerradura,banda,vueltas,pintar4,identifica,
+ jalarCubierta,raices,saltos,tangente,diagonal,infinito,escalera,
+ parejas,cerradura,banda,derivada,columnas,vueltas,pintar4,identifica,desciende,
  graficas,productoGraf,subgrafica,omegaGraf,pruebas,
  basta,relacion,sumaLinea,angulo,
  tabla,donde,
@@ -3275,7 +3464,7 @@ const RUTAS=[
  {id:'todo',nombre:'De principio a fin',texto:'Todo el curso, en orden, de los grupos a los topos clasificantes.',paradas:null},
  {id:'corta',nombre:'Tengo una tarde',texto:'Lo indispensable: qué es una gavilla, qué es un sitio, qué es un topos y qué es uno de sus puntos.',paradas:['pregavillas','pegar','lema-yoneda','cribas','topologias','gavillas-sitio','topos','subobjetos','morfismos','puntos','clasificante']},
  {id:'visual',nombre:'Quiero ver dibujos',texto:'Las figuras que más se disfrutan, de los collares y los cubrientes a las gráficas y el árbol de una demostración.',paradas:['orbitas','pegar','tallos','primos','esquemas','cubrientes','kan','etale','gavillificar','limites-topos','clasificador','sobrios','subtopos','cuantificadores','morita','demostrar-topologias']},
- {id:'geometria',nombre:'Vengo por la geometría',texto:'De los abiertos a los esquemas, y de ahí a la topología étale, el descenso, la cohomología y los puntos.',paradas:['abiertos','pregavillas','pegar','tallos','primos','zariski','estructural','esquemas','cribas','topologias','sitio-geometrico','etale','planos','gavillas-sitio','descenso','gavillificar','topos','modulos','inyectivos','representar','colimites-geometricos','morfismos','puntos','sobrios','localizacion']},
+ {id:'geometria',nombre:'Vengo por la geometría',texto:'De los abiertos a los esquemas, y de ahí a la topología étale, el descenso, la cohomología y los puntos.',paradas:['abiertos','pregavillas','pegar','tallos','primos','zariski','estructural','esquemas','cribas','topologias','sitio-geometrico','etale','planos','espacio-proyectivo','topologias-esquemas','gavillas-sitio','descenso','gavillas-modulos','coherentes','gavillificar','topos','modulos','inyectivos','representar','colimites-geometricos','morfismos','puntos','sobrios','localizacion']},
  {id:'logica',nombre:'Vengo por la lógica',texto:'Del valor de verdad que cambia con el lugar a por qué demostrar es cubrir.',paradas:['pregavillas','lema-yoneda','cribas','topologias','gavillas-sitio','cribas-cerradas','topos','subobjetos','clasificador','logica-interna','teorias','interpretar','cuantificadores','geometricas','reglas','sintactica','clasificante','ejemplos-clasificantes','morita','dualidad','demostrar-topologias','tipo-pregavilla','cierre']}
 ];
 function mapa(resuelta){
