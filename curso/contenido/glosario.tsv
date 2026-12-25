@@ -215,12 +215,20 @@ geometricas	cartesian theory	teoría cartesiana	-	-
 geometricas	regular category	categoría regular	-	-
 geometricas	Heyting category	categoría de Heyting	-	-
 modelos-gavillas	Morleyization	morleyización	-	-
-modelos-gavillas	local ring	anillo local	-	-
 reglas	provable	demostrable	-	-
 reglas	soundness	corrección	-	-
 reglas	law of excluded middle	tercero excluido	-	-
+reglas	inference rule	regla de inferencia	-	-
+reglas	fragment	fragmento	-	-
+reglas	quotient theory	cociente de una teoría	-	4
+sintactica-algebraica	elementary homomorphism	homomorfismo elemental	-	-
+sintactica-algebraica	free model	modelo libre	-	-
 sintactica	syntactic category	categoría sintáctica	-	3
-sintactica	provably functional formula	fórmula funcional	-	-
+sintactica	provably functional formula	fórmula demostrablemente funcional	-	-
+sintactica	canonical model	modelo canónico	-	-
+sintactica	normal form	forma normal	-	-
+cartesianas	cartesian formula	fórmula cartesiana	-	-
+cartesianas	syntactically equivalent theories	teorías sintácticamente equivalentes	-	-
 clasificante	classifying topos	topos clasificante	-	3
 clasificante	universal model	modelo universal	modelo genérico	4
 clasificante	completeness	completud	-	4
@@ -228,7 +236,6 @@ ejemplos-clasificantes	finitely presented model	modelo de presentación finita	-
 ejemplos-clasificantes	simplicial set	conjunto simplicial	-	-
 morita	Morita equivalence	equivalencia de Morita	-	-
 morita	decidable object	objeto decidible	-	-
-dualidad	quotient theory	cociente de una teoría	-	4
 dualidad	complete theory	teoría completa	-	-
 demostrar-topologias	generated topology	topología generada	-	-
 tipo-pregavilla	theory of presheaf type	teoría de tipo pregavilla	-	-

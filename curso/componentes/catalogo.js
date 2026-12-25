@@ -20,6 +20,7 @@ import {derivada,columnas,desciende} from './escenas/modulos.js';
 import {jalaAbierto,engorda,sombra,escalonada} from './escenas/puentes.js';
 import {subGraf,partes,abreCierra,sobreG} from './escenas/subtopos.js';
 import {idioma,planoAfin,escoge,cuantos,viaja,esCampo,deduce,formulasPQ} from './escenas/logica.js';
+import {sustituye,unica} from './escenas/sintaxis.js';
 import {cortadura,reindexa,ordenes,cubo,arbolPrueba,patron,puente} from './escenas/clasifica.js';
 
 const completas={
@@ -39,7 +40,7 @@ const completas={
  jalaAbierto,engorda,sombra,escalonada,
  subGraf,cierra,partes,sobreG,abreCierra,theta,
  idioma,planoAfin,escoge,cuantos,viaja,esCampo,
- deduce,formulasPQ,
+ deduce,sustituye,formulasPQ,unica,
  cortadura,reindexa,ordenes,
  cubo,arbolPrueba,patron,puente
 };

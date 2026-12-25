@@ -1,7 +1,7 @@
 # cap-demostrar | 20 | Demostrar | Demostrar | X | Unas cuantas reglas bastan para deducir. Con ellas se arma una categoría cuyos objetos son las fórmulas, y en ella vive un modelo que cumple exactamente lo que se puede demostrar.
 ~ Una demostración es un camino con pasos muy cortos. Cada paso es tan sencillo que nadie lo discute, y lo difícil es escogerlos. Este capítulo dice cuáles pasos están permitidos, y por qué lo que se demuestra una vez sirve en todos los topos.
 
-## reglas | Reglas de deducción | Reglas | V.5
+## reglas | Reglas de inferencia | Reglas | V.5 | Una demostración, renglón por renglón.
 En un monoide, si $y\cdot x=1$ y $x\cdot z=1$, entonces $y=z$. Aquí está la prueba, renglón por renglón.
 % deduce | Llegar de $y$ a $z$ | Pulsa a la derecha la regla que sirve para el siguiente renglón. | ¿Qué regla se usa en cada paso?
 - Lo que se puede usar | Dos axiomas de los monoides y las dos hipótesis. | Queremos convertir el primer renglón en una zeta. A la derecha está todo lo que se puede usar, dos axiomas y dos hipótesis.
@@ -9,38 +9,201 @@ En un monoide, si $y\cdot x=1$ y $x\cdot z=1$, entonces $y=z$. Aquí está la pr
 - Mover los paréntesis | Son los mismos factores, agrupados de otra manera. | Luego movemos los paréntesis. El producto es el mismo.
 - Llegar | $y\cdot x=1$, y queda $1\cdot z=z$. | Lo que quedó adentro vale uno, por la primera hipótesis. Se borra, y ya llegamos.
 + Haz la demostración, escogiendo cada vez la regla que sigue. | El neutro, la segunda hipótesis, asociar, la primera hipótesis y otra vez el neutro.
-Todas las demostraciones se pueden escribir con pasos así. Estas son las reglas de la **lógica geométrica**.
+Todas las demostraciones se pueden escribir con pasos así. Hay que decir cuáles se permiten.
+@def V.5.1 | Secuentes demostrables | Sea $\TT$ una teoría de primer orden de signatura $\Sigma$. Un secuente de $\Sigma$ es **demostrable** en $\TT$ si se obtiene de los axiomas de $\TT$ con las reglas de la tabla. En (8), (9) y (10), $\varphi$ es de contexto $(\vec x,\vec y)$, y $\psi$, de contexto $\vec x$.
 | La regla | Lo que permite |
-| identidad y corte | $\varphi\vdash\varphi$. De $\varphi\vdash\psi$ y $\psi\vdash\chi$ se pasa a $\varphi\vdash\chi$. |
-| sustitución | De $\varphi\ent{y}\psi$ se pasa a $\varphi[t/y]\ent{\vec x}\psi[t/y]$, si $t$ tiene contexto $\vec x$. |
-| igualdad | $\top\ent{x}x=x$, y $x=y\wedge\varphi\vdash\varphi[y/x]$. |
-| $\top$ y $\wedge$ | $\varphi\vdash\top$. Tener $\chi\vdash\varphi\wedge\psi$ es tener $\chi\vdash\varphi$ y $\chi\vdash\psi$. |
-| $\bot$ y $\bigvee$ | $\bot\vdash\varphi$. Tener $\bigvee\varphi_i\vdash\chi$ es tener $\varphi_i\vdash\chi$ para cada $i$. |
-| $\exists$ | Tener $\exists y\,\varphi\ent{\vec x}\psi$ es tener $\varphi\ent{\vec x,y}\psi$, si $y$ no aparece en $\psi$. |
-| repartir | $\varphi\wedge\bigvee\psi_i\vdash\bigvee(\varphi\wedge\psi_i)$, y $\varphi\wedge\exists y\,\psi\vdash\exists y\,(\varphi\wedge\psi)$. |
-Para la lógica de primer orden se agregan dos: tener $\varphi\wedge\psi\vdash\chi$ es tener $\varphi\vdash(\psi\Rightarrow\chi)$, y tener $\varphi\ent{\vec x,y}\psi$ es tener $\varphi\ent{\vec x}\forall y\,\psi$, si $y$ no aparece en $\varphi$. Casi todas las reglas son adjunciones, dichas con otras palabras.
-@ Demostrable. | Un secuente es **demostrable** en $\TT$ si se obtiene de los axiomas de $\TT$ con estas reglas. Es la colección más chica de secuentes que tiene a los axiomas y es cerrada por las reglas.
+| (1) cortes | $\varphi\ent{\vec x}\varphi$. De $\varphi\ent{\vec x}\psi$ y $\psi\ent{\vec x}\chi$ se pasa a $\varphi\ent{\vec x}\chi$. |
+| (2) identidad | $\top\ent{\vec x}t=t$ para todo término $t$ de contexto $\vec x$. |
+| (3) igualdad | $x=y\wedge\varphi\ent{\vec x}\varphi[y/x]$, si $x$ y $y$ son dos variables de $\vec x$ del mismo tipo. |
+| (4) sustitución | De $\varphi\ent{\vec x}\psi$ se pasa a $\varphi[\vec t/\vec x]\ent{\vec y}\psi[\vec t/\vec x]$, si cada $t_i$ es un término de contexto $\vec y$ y del tipo de $x_i$. |
+| (5) conjunción | $\varphi\ent{\vec x}\top$ y $\bigwedge\varphi_i\ent{\vec x}\varphi_i$. Si $\chi\ent{\vec x}\varphi_i$ para toda $i$, entonces $\chi\ent{\vec x}\bigwedge\varphi_i$. |
+| (6) disyunción | $\bot\ent{\vec x}\varphi$ y $\varphi_i\ent{\vec x}\bigvee\varphi_i$. Si $\varphi_i\ent{\vec x}\chi$ para toda $i$, entonces $\bigvee\varphi_i\ent{\vec x}\chi$. |
+| (7) distributiva | $\varphi\wedge\bigvee\varphi_i\ent{\vec x}\bigvee(\varphi\wedge\varphi_i)$. |
+| (8) existencial | $\exists\vec y\,\varphi\ent{\vec x}\psi$ si y solo si $\varphi\ent{\vec x,\vec y}\psi$. |
+| (9) Frobenius | $\psi\wedge\exists\vec y\,\varphi\ent{\vec x}\exists\vec y\,(\psi\wedge\varphi)$. |
+| (10) universal | $\psi\ent{\vec x}\forall\vec y\,\varphi$ si y solo si $\psi\ent{\vec x,\vec y}\varphi$. |
+| (11) implicación | $\varphi\ent{\vec x}(\psi\Rightarrow\chi)$ si y solo si $\varphi\wedge\psi\ent{\vec x}\chi$. |
+| (12) negación | $\varphi\ent{\vec x}\neg\psi$ si y solo si $\varphi\wedge\psi\ent{\vec x}\bot$. |
 @/
-@ Teorema (de corrección). | Si un secuente es demostrable en $\TT$, lo cumplen todos los modelos de $\TT$ en todos los topos.
+Dicho de otra manera, los secuentes demostrables forman la colección más chica que tiene a los axiomas y es cerrada por las reglas. Entonces, para ver que todos los demostrables tienen una propiedad, basta revisar los axiomas y cada una de las reglas.
+@lema -,reglas-de-la-igualdad | Lo que se deduce de la igualdad | Estos secuentes son demostrables en cualquier teoría.
+- (i) | $x=y\vdash y=x$, y también $x=y\wedge y=z\vdash x=z$.
+- (ii) | $\vec x=\vec y\vdash t(\vec x)=t(\vec y)$ para todo término $t$.
+- (iii) | $\vec x=\vec y\wedge\varphi(\vec x)\dashv\vdash\vec x=\vec y\wedge\varphi(\vec y)$ para toda fórmula $\varphi$.
+- (iv) | $\varphi[t/y]\dashv\vdash_{\vec x}\exists y\,(y=t\wedge\varphi)$ para toda fórmula $\varphi$ de contexto $(\vec x,y)$ y todo término $t$ de contexto $\vec x$.
 @/
 > Demostración
-+ Hay que revisar cada regla.
-Sea $M$ un modelo de $\TT$ en un topos. Los secuentes que $M$ cumple incluyen a los axiomas. Si son cerrados por las reglas, incluyen a todos los demostrables.
-+ Las que solo hablan del orden.
-Que $M$ cumpla $\varphi\vdash\psi$ quiere decir $M\varphi\subseteq M\psi$. La contención es transitiva. Las reglas de $\wedge$ y de $\bigvee$ dicen que son el ínfimo y el supremo.
-+ La sustitución.
-Sustituir es jalar, y jalar conserva contenciones (lección [19.4](#cuantificadores)).
-+ La igualdad.
-$M(x=y)$ es la diagonal, y en ella las dos imágenes inversas de $M\varphi$ son la misma.
-+ Los cuantificadores.
-Las reglas de $\exists$ y de $\forall$ son las adjunciones $\exists_p\dashv p^{-1}\dashv\forall_p$. La de $\Rightarrow$ es la adjunción que la define.
-+ Repartir.
-La primera es que las uniones de subobjetos son estables por pullback. La segunda es la de Frobenius.
++ La primera.
+La regla (3) con la fórmula $x=z$ da $x=y\wedge x=z\vdash y=z$. Al poner $x$ en lugar de $z$ queda $x=y\wedge x=x\vdash y=x$, y $x=x$ es la regla (2). Para la otra, la regla (3) da $y=x\wedge y=z\vdash x=z$, y ya se sabe que $x=y\vdash y=x$.
++ La segunda y la tercera.
+Con una variable, la regla (3) da $x=y\wedge t(w)=t(x)\vdash t(w)=t(y)$, y se pone $x$ en lugar de $w$. Con varias, se cambia una a la vez. (iii) es la regla (3) de ida y, por (i), también de regreso.
++ La cuarta.
+La regla (8), aplicada a $\exists y\,(y=t\wedge\varphi)\vdash\exists y\,(y=t\wedge\varphi)$, da $y=t\wedge\varphi\ent{\vec x,y}\exists y\,(y=t\wedge\varphi)$. Al poner $t$ en lugar de $y$ sale la ida. De regreso, por (8) basta $y=t\wedge\varphi\ent{\vec x,y}\varphi[t/y]$, y eso es (iii).
 >/
-De aquí sale una economía enorme. El argumento de la figura es de unos cuantos renglones, y dice algo de los monoides, de las gavillas de monoides en un espacio, de los conjuntos con acción que tienen un producto compatible y de cualquier monoide en cualquier topos.
-!! Lo que no está en la lista | No está $\top\vdash\varphi\vee\neg\varphi$, el tercero excluido. Una demostración que lo use sigue valiendo en los topos donde la lógica es clásica, pero en los demás puede fallar.
+@ej -,inversos-por-los-dos-lados | La demostración de la figura | Sea $\varphi$ la fórmula $y\cdot x=1\wedge x\cdot z=1$, en la teoría de los monoides. Estos son los secuentes que se van demostrando. Todos tienen contexto $(x,y,z)$.
+| El secuente | De dónde sale |
+| $\top\vdash y=y\cdot1$ | el axioma $y\cdot1=y$, y la simetría |
+| $\varphi\vdash y\cdot1=y\cdot(x\cdot z)$ | $\varphi\vdash x\cdot z=1$ por la regla (5), y (ii) del lema |
+| $\top\vdash y\cdot(x\cdot z)=(y\cdot x)\cdot z$ | un axioma |
+| $\varphi\vdash(y\cdot x)\cdot z=1\cdot z$ | $\varphi\vdash y\cdot x=1$ por la regla (5), y (ii) del lema |
+| $\top\vdash1\cdot z=z$ | un axioma |
+| $\varphi\vdash y=z$ | la transitividad, cuatro veces |
+@/
+@obs p523,sin-tercero-excluido | Lo que está y lo que no está en la lista |
+- (i) | No está $\top\vdash\varphi\vee\neg\varphi$, el **tercero excluido**. A la lógica que consiste en estas doce reglas se le llama **intuicionista**.
+- (ii) | Los regresos de (7) y de (9) sí se demuestran: $\bigvee(\varphi\wedge\varphi_i)\vdash\varphi\wedge\bigvee\varphi_i$, y también $\exists\vec y\,(\psi\wedge\varphi)\vdash\psi\wedge\exists\vec y\,\varphi$.
+- (iii) | También se demuestra $(\varphi\vee\varphi_1)\wedge\cdots\wedge(\varphi\vee\varphi_k)\dashv\vdash\varphi\vee(\varphi_1\wedge\cdots\wedge\varphi_k)$.
+- (iv) | Donde hay implicación, las reglas (7) y (9) se deducen de las demás.
+@/
+> Demostración
++ La segunda.
+$\varphi\wedge\varphi_i\vdash\varphi$ y $\varphi\wedge\varphi_i\vdash\varphi_i\vdash\bigvee\varphi_i$. Se juntan con (5) y luego con (6). Con $\exists$ es igual, porque $\varphi\ent{\vec x,\vec y}\exists\vec y\,\varphi$ por la regla (8).
++ La tercera.
+Basta con $k=2$. Por la regla (7), $(\varphi\vee\varphi_1)\wedge(\varphi\vee\varphi_2)$ demuestra la disyunción de $\varphi\wedge\varphi$, $\varphi_1\wedge\varphi$, $\varphi\wedge\varphi_2$ y $\varphi_1\wedge\varphi_2$. Las tres primeras demuestran $\varphi$. De regreso, $\varphi$ y $\varphi_1\wedge\varphi_2$ demuestran cada $\varphi\vee\varphi_i$.
++ La cuarta.
+Sea $\chi$ el lado derecho de (7). Por la regla (11), $\varphi\wedge\bigvee\varphi_i\vdash\chi$ es lo mismo que $\bigvee\varphi_i\vdash(\varphi\Rightarrow\chi)$. Por (6), basta $\varphi_i\vdash(\varphi\Rightarrow\chi)$, que es $\varphi\wedge\varphi_i\vdash\chi$. Con (9) y la regla (8) es igual.
+>/
+### Los fragmentos
+Una teoría regular no habla de disyunciones, y sus demostraciones tampoco las necesitan.
+@def V.5.2 | Los fragmentos de la lógica | Las reglas (1) a (4) son las **reglas de base**. Cada lógica de la tabla consiste en ellas y en las que dice su renglón.
+| La lógica | Sus reglas, además de las de base |
+| de Horn | (5), para familias finitas |
+| regular | las de Horn, (8) y (9) |
+| coherente | las de la regular, y (6) y (7) para familias finitas |
+| geométrica | las de la regular, y (6) y (7) para cualquier familia |
+| de primer orden finitaria | las de la coherente, (10), (11) y (12) |
+| de primer orden infinitaria | todas, para cualquier familia |
+@/
+En las teorías algebraicas solo hay ecuaciones, y se necesita todavía menos.
+@def p519,p520,logica-de-ecuaciones | La lógica de las ecuaciones | Sea $\TT$ una teoría algebraica. Una ecuación $\top\ent{\vec x}s=t$ es **demostrable** en $\TT$ si se obtiene de los axiomas con estas reglas.
+- (i) | $t=t$. De $s=t$ se pasa a $t=s$, y de $r=s$ y $s=t$, a $r=t$.
+- (ii) | De $s=t$ se pasa a $s[r/x]=t[r/x]$, y también a $r[s/x]=r[t/x]$.
+@/
+: Una diferencia con el libro | En el libro, las reglas de la igualdad y de la sustitución son las de esta última lista, y se usan en todos los fragmentos. Pero solo hablan de ecuaciones demostradas sin hipótesis, y con ellas no se llega a $x=y\vdash y=x$. Para verlo, basta una signatura sin símbolos de función. Si en el conjunto $\{0,1\}$ se lee $\le$ donde dice $=$, se cumplen todas las reglas del libro, y ese secuente no. Por eso aquí la regla (3) admite hipótesis, y (4) sustituye en secuentes completos.
+De aquí en adelante, un **fragmento** es un renglón de las tablas: un tipo de teorías ([[V.4.5]]), el tipo de categorías donde se interpretan ([[V.4.7]]) y la lógica que les toca. Las teorías algebraicas y las cartesianas también forman fragmentos, la primera con la lógica de las ecuaciones y la segunda con la regular. Cuando se habla de una teoría de un fragmento, sus fórmulas, sus demostraciones, sus categorías y sus funtores son los de ese fragmento.
+### Lo que se demuestra se cumple
+@prop V.5.3 | Corrección de las ecuaciones | Sea $\TT$ una teoría algebraica, y $M$ un $\TT$-modelo en una categoría algebraica. Si $\top\ent{\vec x}s=t$ es demostrable en $\TT$, entonces $Ms=Mt$.
+@/
+> Demostración
+Las ecuaciones con $Ms=Mt$ incluyen a los axiomas. La igualdad de flechas es reflexiva, simétrica y transitiva. Y la interpretación de $s[r/x]$ es la de $s$, compuesta con una flecha que en el lugar de $x$ tiene a $Mr$. Al componer flechas iguales salen flechas iguales, y eso son las reglas de (ii).
+>/
+@prop V.5.4 | Corrección | Sea $\TT$ una teoría de un fragmento, y $M$ un $\TT$-modelo en una categoría $\C$ del tipo que le toca, o en un topos si $\TT$ es infinitaria. Si $\varphi\ent{\vec x}\psi$ es un secuente del fragmento demostrable en $\TT$, entonces $M$ lo cumple:
+= M\varphi(\vec x)\subseteq M\psi(\vec x)
+@/
+> Demostración
++ Qué hay que revisar.
+Los secuentes que $M$ cumple incluyen a los axiomas. Si son cerrados por las reglas, incluyen a todos los demostrables.
++ Las que solo hablan del orden.
+La contención es reflexiva y transitiva, y eso es (1). Las reglas (5) y (6) dicen que $M(\bigwedge\varphi_i)$ y $M(\bigvee\varphi_i)$ son el ínfimo y el supremo.
++ La igualdad.
+El igualador de $Mt$ consigo misma es todo, y eso es (2). La interpretación de $x=y$ es el subobjeto donde las proyecciones de $x$ y de $y$ son la misma. Ahí las imágenes inversas de $M\varphi$ por las dos coinciden, y eso es (3).
++ La sustitución.
+Sustituir es jalar ([[sustituir-es-jalar]]), y jalar conserva las contenciones.
++ La distributividad.
+Las uniones se conservan al jalar por el mono $M\varphi\hookrightarrow MA_1\times\cdots\times MA_n$.
++ Los cuantificadores.
+Sea $p$ la proyección que olvida $\vec y$. La interpretación de $\psi$ en el contexto $(\vec x,\vec y)$ es $p^{-1}M\psi$. Entonces (8) y (10) son las adjunciones $\exists_p\dashv p^{-1}\dashv\forall_p$, y (9) es la [[frobenius]].
++ La implicación y la negación.
+Las reglas (11) y (12) son las definiciones de $S\Rightarrow T$ y de $\neg S$.
+>/
+De aquí sale una economía enorme. La demostración de la figura tiene unos cuantos renglones, y dice algo de los monoides, de las gavillas de monoides en un espacio, de los monoides con una acción de un grupo y de cualquier monoide en cualquier topos. En cambio, una demostración que use el tercero excluido vale en los topos booleanos y puede fallar en los demás.
+Falta un caso. Un modelo de una teoría cartesiana puede vivir en una categoría que solo tiene límites finitos, y ahí no se sabe interpretar cada renglón de una demostración que usa $\exists$.
+@prop V.5.5 | Corrección en las categorías cartesianas | Sea $\TT$ una teoría cartesiana, y $M$ un $\TT$-modelo en una categoría cartesiana $\C$. Sea dado un secuente de Horn $\varphi\ent{\vec x}\psi$, o una pareja de secuentes $(S)$ como la de la [[V.4.6]]. Si es demostrable en $\TT$ con la lógica regular, o aunque sea con la de primer orden infinitaria, $M$ lo cumple. Es decir, $M\varphi(\vec x)\subseteq M\psi(\vec x)$, o bien
+= (Mu_1,\ldots,Mu_n)\colon MB\longrightarrow MA_1\times\cdots\times MA_n
+es un isomorfismo de $MB$ con el subobjeto donde $Ms_1=Mt_1,\ldots,Ms_k=Mt_k$.
+@/
+> Demostración
++ Encajar en un topos.
+Hay una subcategoría plena y pequeña $\C'\subseteq\C$ que tiene a todos los objetos $MA$ y es cerrada por límites finitos: se agregan los límites de los diagramas finitos que ya se tienen, y se repite. El encaje de Yoneda $\ell\colon\C'\to\pre{\C'}$ conserva los límites finitos. Entonces $\ell(M)$ es un $\TT$-modelo en el topos $\pre{\C'}$.
++ Regresar.
+En un topos, ser modelo de una teoría cartesiana es cumplir sus axiomas como secuentes regulares. Por la [[V.5.4]], $\ell(M)$ cumple el secuente o la pareja. $\ell$ es plenamente fiel y conserva los límites finitos. Entonces, si $\ell(S)\subseteq\ell(T)$, también $S\subseteq T$, y si $\ell(u)$ es un isomorfismo, $u$ también.
+>/
+### Teorías con los mismos teoremas
+@def V.5.6 | Cociente de una teoría y teorías equivalentes | Sean $\TT$ y $\TT'$ dos teorías de un mismo fragmento y con la misma signatura $\Sigma$.
+- (i) | $\TT'$ es un **cociente** de $\TT$ si todo axioma de $\TT$ es demostrable en $\TT'$, con la lógica del fragmento.
+- (ii) | $\TT$ y $\TT'$ son **equivalentes** si cada una es un cociente de la otra.
+@/
+Entonces todo lo que es demostrable en $\TT$ también lo es en sus cocientes. Dos teorías son equivalentes si tienen los mismos teoremas, aunque sus axiomas sean otros. La teoría de los grupos abelianos es un cociente de la de los grupos.
+@cor V.5.7 | Los modelos de un cociente | Sean $\TT$ y $\TT'$ dos teorías de un fragmento con la misma signatura, y $\C$ una categoría del tipo que les toca.
+- (i) | Si $\TT'$ es un cociente de $\TT$, $\mods{\TT'}{\C}$ es una subcategoría plena de $\mods{\TT}{\C}$.
+- (ii) | Si $\TT$ y $\TT'$ son equivalentes, $\mods{\TT}{\C}=\mods{\TT'}{\C}$.
+@/
+> Demostración
+Un modelo de $\TT'$ cumple todo lo demostrable en $\TT'$, por la [[V.5.3]], la [[V.5.4]] o la [[V.5.5]]. Entonces cumple los axiomas de $\TT$. En los dos casos los homomorfismos son los de las $\Sigma$-estructuras.
+>/
 ?? ¿Se puede demostrar $\top\vdash\exists x\,\top$ en la teoría que no tiene axiomas? | No. Si se pudiera, por el teorema de corrección lo cumplirían todos los conjuntos, y el vacío no lo cumple. // En cambio $\top\ent{x}\exists y\,\top$ sí se demuestra: se toma $y=x$. El contexto dice que ya hay un $x$. Por eso se escribe junto al símbolo $\vdash$.
 ? ¿Cuál de estos secuentes **no** se demuestra con las reglas de esta lección? | $\varphi\wedge(\psi\vee\chi)\vdash(\varphi\wedge\psi)\vee(\varphi\wedge\chi)$ | $\neg\neg\varphi\vdash\varphi$ | $\exists y\,(\varphi\wedge\psi)\vdash\exists y\,\varphi$ | 1 | Si se demostrara, valdría en todos los topos. En las gráficas, $\neg\neg A$ puede ser más grande que $A$ (lección 12.2). | ¿Cuál falla en alguno de los topos que ya conoces?
+
+## sintactica-algebraica | La categoría de los términos | Términos | V.6 | Componer es sustituir.
+Una teoría se puede interpretar en muchas categorías. En una de ellas el modelo está hecho con las propias palabras de la teoría.
+% sustituye | Componer dos flechas hechas de palabras | Escoge las palabras. Cada letra de $g$ se cambia por la palabra que le toca en $f$. | ¿Qué es componer en la categoría de los monoides?
+- Dos palabras | $f$ manda $(x,y)$ en $(xy,\,y)$. | En la teoría de los monoides, una palabra con las letras equis y ye es una flecha. Con dos palabras se forma una flecha de una pareja en otra pareja.
+- Otra palabra | $g$ manda $(x,y)$ en $xyx$. | Aquí hay otra flecha, con una sola palabra. Se quiere aplicar después de la primera.
+- Sustituir | Donde $g$ dice $x$ se escribe $xy$, y donde dice $y$, se escribe $y$. | Para componerlas, cada letra de la segunda se cambia por la palabra que le toca en la primera. Eso es todo.
+- Con un axioma más | Si $xy=yx$, solo importa cuántas hay de cada una. | Si además el orden no importa, basta contar las letras. Entonces componer es multiplicar matrices.
++ Consigue que la composición sea la palabra $xyyx$. | Por ejemplo, con $f=(xy,\,yx)$ y $g=xy$.
+### La categoría que representa a los modelos
+Sea $\TT$ una teoría de un fragmento, y $F\colon\C\to\D$ un funtor del tipo que le toca. $F$ manda $\TT$-modelos en $\TT$-modelos. Entonces un solo modelo en $\C$ da un modelo por cada funtor que sale de $\C$. El teorema dice que hay un modelo del que salen todos.
+@teo V.6.1 | Las categorías sintácticas | Sea $\TT$ una teoría de un fragmento: algebraico, cartesiano, regular, coherente, geométrico o de primer orden finitario. Hay una categoría $\C_{\TT}$ del tipo que le toca, con un $\TT$-modelo $M_{\TT}$, tal que para toda categoría $\C$ de ese tipo es una equivalencia el funtor
+= \bigl\{\text{funtores }F\colon\C_{\TT}\to\C\text{ de ese tipo}\bigr\}\longrightarrow\mods{\TT}{\C}\qquad F\longmapsto F(M_{\TT})
+$\C_{\TT}$ es única salvo equivalencia. Se llama la **categoría sintáctica** de $\TT$, y $M_{\TT}$, su **modelo canónico**.
+En el fragmento de primer orden finitario, a la derecha se toman solo los homomorfismos **elementales**: los que mandan a $M\varphi(\vec x)$ dentro de $N\varphi(\vec x)$ para toda fórmula $\varphi$ del fragmento.
+@/
+> Demostración
++ Es única.
+Sean $(\C_{\TT},M_{\TT})$ y $(\C'_{\TT},M'_{\TT})$ dos categorías así. Hay funtores $F\colon\C_{\TT}\to\C'_{\TT}$ y $G\colon\C'_{\TT}\to\C_{\TT}$ del tipo, con $F(M_{\TT})\cong M'_{\TT}$ y $G(M'_{\TT})\cong M_{\TT}$. Entonces $GF(M_{\TT})\cong M_{\TT}$. Ese isomorfismo sale de uno de funtores $GF\cong\id$, porque $H\mapsto H(M_{\TT})$ es plenamente fiel y refleja los isomorfismos. Por lo mismo, $FG\cong\id$.
++ Existe.
+En esta lección se construye para las teorías algebraicas ([[V.6.2]] y [[V.6.16]]). Para las demás se construye en las dos que siguen ([[V.6.5]], [[V.6.13]] y [[V.6.17]]).
+>/
+!! Por qué los homomorfismos elementales | El libro toma todos los homomorfismos también en el caso de primer orden, y ahí no alcanza. Con un símbolo $R\rightarrowtail A$ y ningún axioma, un homomorfismo $M\to N$ puede mandar a un elemento que no cumple $R$ en uno que sí. Entonces no da ninguna flecha de $M(\neg R)$ en $N(\neg R)$, y no puede salir de una transformación natural. En los demás fragmentos todos los homomorfismos son elementales, por la [[geometricas-y-homomorfismos]].
+### Las teorías algebraicas
+@def V.6.2 | La categoría sintáctica algebraica | Sea $\TT$ una teoría algebraica de signatura $\Sigma$. La categoría $\C_{\TT}=\C_{\TT}^{\text{alg}}$ y su modelo $M_{\TT}$ son lo que sigue.
+- (i) | Los objetos son las listas finitas $A_1\cdots A_n$ de tipos de $\Sigma$.
+- (ii) | Una flecha $A_1\cdots A_n\to B_1\cdots B_m$ es una lista de términos $(f_1(\vec x),\ldots,f_m(\vec x))$, donde $x_i$ es de tipo $A_i$ y $f_j$ de tipo $B_j$. Dos listas dan la misma flecha si, escritas con las mismas variables, $\TT$ demuestra $\top\ent{\vec x}f_j=g_j$ para cada $j$.
+- (iii) | Para componer $(f_1(\vec x),\ldots,f_m(\vec x))$ con $(g_1(\vec y),\ldots,g_\ell(\vec y))$ se pone $f_j(\vec x)$ en lugar de $y_j$.
+- (iv) | $M_{\TT}$ le asocia a cada tipo $A$ el objeto $A$, y a cada símbolo $f\colon A_1\cdots A_n\to B$ la flecha $f(\vec x)$.
+@/
+@lema p536,terminos-bien-definida | La definición es correcta | $\C_{\TT}^{\text{alg}}$ es una categoría pequeña con productos finitos, y $M_{\TT}$ es un $\TT$-modelo.
+@/
+> Demostración
++ Es una categoría.
+Ser demostrablemente iguales es una relación de equivalencia por las reglas (i) de la [[logica-de-ecuaciones]], y la composición la respeta por las reglas (ii). Sustituir es asociativo, y la lista de las variables $(x_1,\ldots,x_n)$ es la identidad.
++ Tiene productos finitos.
+La lista vacía es terminal, porque a ella llega una sola lista de términos, la vacía. El producto de $A_1\cdots A_n$ y $B_1\cdots B_m$ es $A_1\cdots A_nB_1\cdots B_m$, con las proyecciones que se quedan con unas de las variables.
++ $M_{\TT}$ es un modelo.
+La interpretación de un término $t(\vec x)$ en $M_{\TT}$ es la flecha $t(\vec x)$, porque los términos se arman componiendo. Entonces $M_{\TT}$ cumple $s=t$ si y solo si $\TT$ lo demuestra.
+>/
+@ej -,palabras-y-matrices | Dos categorías que ya se conocen |
+- (i) | En la teoría de los monoides, una flecha $G^n\to G$ es una palabra con $n$ letras. Es un elemento del monoide libre.
+- (ii) | En la de los monoides conmutativos, un término es $x_1^{a_1}\cdots x_n^{a_n}$, y lo determinan los exponentes. Una flecha $G^n\to G^m$ es una matriz de números naturales de $m\times n$, y componer es multiplicar matrices.
+- (iii) | En la de los módulos sobre un anillo $A$, un término es una combinación $a_1x_1+\cdots+a_nx_n$. Las flechas son las matrices con entradas en $A$.
+@/
+@prop V.6.16 | La propiedad universal de la categoría de los términos | Sea $\TT$ una teoría algebraica y $\C$ una categoría algebraica.
+- (i) | $F\mapsto F(M_{\TT})$ es una equivalencia, de la categoría de los funtores $\C_{\TT}^{\text{alg}}\to\C$ que conservan los productos finitos en $\mods{\TT}{\C}$.
+- (ii) | Su inversa manda a un modelo $M$ en el funtor $F_M$ con $F_M(A_1\cdots A_n)=MA_1\times\cdots\times MA_n$ y $F_M(f_1,\ldots,f_m)=(Mf_1,\ldots,Mf_m)$.
+@/
+> Demostración
++ $F_M$ es un funtor.
+Está bien definido por la corrección ([[V.5.3]]). La interpretación de $t[\vec s/\vec y]$ es $Mt\circ(Ms_1,\ldots,Ms_m)$, así que respeta la composición. Conserva los productos finitos, y $F_M(M_{\TT})=M$.
++ También en los homomorfismos.
+Un homomorfismo $u\colon M\to N$ conmuta con cada símbolo de función, y por lo tanto con cada término. Entonces las flechas $u_{A_1}\times\cdots\times u_{A_n}$ forman una transformación natural $F_M\to F_N$.
++ Todo funtor es uno de ellos.
+Sea $F$ un funtor que conserva los productos finitos, y $M=F(M_{\TT})$. Entonces $F(A_1\cdots A_n)\cong FA_1\times\cdots\times FA_n=F_M(A_1\cdots A_n)$. $F(t)$ es la interpretación de $t$ en $M$, porque $F$ conserva los productos y la composición. Así, $F\cong F_M$.
++ Y toda transformación natural.
+Una transformación natural entre dos funtores así queda determinada por sus componentes en los tipos $A$, porque es compatible con las proyecciones. Que sea natural en los símbolos de función dice que esas componentes forman un homomorfismo.
+>/
+En particular, un modelo en los conjuntos es un funtor $\C_{\TT}^{\text{alg}}\to\Conj$ que conserva los productos finitos. Entre ellos están los representables.
+@cor -,modelos-libres | Los modelos libres | Sea $\TT$ una teoría algebraica, y $A_1\cdots A_n$ una lista de tipos.
+- (i) | El funtor $\Hom(A_1\cdots A_n,-)$ es un $\TT$-modelo en los conjuntos. Sus elementos de tipo $B$ son los términos de tipo $B$ en las variables $x_1,\ldots,x_n$, donde dos son el mismo si $\TT$ demuestra que son iguales. Se llama el **modelo libre** en $x_1,\ldots,x_n$.
+- (ii) | Para todo modelo $N$ en los conjuntos, un homomorfismo del modelo libre en $N$ es lo mismo que una lista de elementos, uno de cada $NA_i$.
+- (iii) | $(\C_{\TT}^{\text{alg}})^{\op}$ es equivalente a la subcategoría plena de $\mods{\TT}{\Conj}$ que forman los modelos libres en una lista finita de variables.
+@/
+> Demostración
+Un representable conserva los límites, y por la [[V.6.16]] es un modelo. Por el lema de Yoneda, las transformaciones naturales de $\Hom(A_1\cdots A_n,-)$ en $F_N$ son los elementos de $F_N(A_1\cdots A_n)=NA_1\times\cdots\times NA_n$. (iii) es el encaje de Yoneda.
+>/
+Los grupos libres, los anillos de polinomios y los módulos libres son los modelos libres de sus teorías. La categoría sintáctica los tiene a todos, con las flechas al revés.
+?? ¿Cuántas flechas hay de $GG$ a $G$ si a los monoides conmutativos se les pide $x\cdot x=x$? | Cuatro: $1$, $x$, $y$ y $xy$. Solo importa si cada letra aparece o no. // Una flecha de $G^n$ a $G^m$ dice entonces, para cada una de las $m$ palabras, cuáles de las $n$ letras tiene. Es una relación entre dos conjuntos finitos, y componer es componer relaciones.
+? En la teoría de los monoides, $f=(xy,\,y)$ es una flecha de $GG$ a $GG$. ¿Cuál es $f\circ f$? | $(xxy,\,y)$ | $(xyy,\,y)$ | $(xy,\,yy)$ | 1 | Se pone $xy$ en lugar de $x$, y $y$ en lugar de $y$. La primera palabra queda $xy\cdot y$, y la segunda, $y$. | ¿Qué queda al escribir $xy$ donde dice $x$?
 
 ## sintactica | La categoría sintáctica | Categoría sintáctica | V.6 | La categoría de las fórmulas.
 Si una teoría solo tiene afirmaciones, sus fórmulas forman un orden: $\varphi\le\psi$ cuando se demuestra $\varphi\vdash\psi$. Dos fórmulas que se demuestran una a la otra cuentan como la misma.
@@ -51,33 +214,222 @@ Si una teoría solo tiene afirmaciones, sus fórmulas forman un orden: $\varphi\
 - Una contradicción | Se demuestra $\top\vdash\bot$, y con eso, todo. | Y si los axiomas se contradicen, se puede demostrar cualquier cosa. Todas las fórmulas son la misma.
 + Escoge axiomas que dejen solo dos fórmulas distintas. | Tres cualesquiera de los cuatro. Queda un solo modelo.
 Cuando hay tipos, las fórmulas tienen variables, y entre dos puede haber muchas flechas. ¿Qué es una flecha? Lo mismo que en los conjuntos: una relación que a cada quien le asocia uno y solo uno.
-@ Fórmula funcional. | Sean $\varphi(\vec x)$ y $\psi(\vec y)$ fórmulas geométricas. Una fórmula geométrica $\theta(\vec x,\vec y)$ es **funcional** de $\varphi$ a $\psi$ si $\TT$ demuestra
-- sale y llega a donde debe | $\theta\vdash\varphi\wedge\psi$,
-- siempre da algo | $\varphi\ent{\vec x}\exists\vec y\,\theta$,
-- da una sola cosa | $\theta(\vec x,\vec y)\wedge\theta(\vec x,\vec y\,')\vdash\vec y=\vec y\,'$.
+En esta lección $\TT$ es una teoría de un fragmento **con $\exists$**: regular, coherente, geométrico o de primer orden finitario.
+@def V.6.3 | Fórmulas que solo difieren en las variables | Sean $\vec x$ y $\vec y$ dos contextos con los mismos tipos. Dos fórmulas $\varphi(\vec x)$ y $\psi(\vec y)$ son **equivalentes por sustitución** si $\psi$ se obtiene de $\varphi$ al poner $\vec y$ en lugar de $\vec x$.
 @/
-@ Categoría sintáctica. | La **categoría sintáctica**[@3] $\C_{\TT}$ de una teoría geométrica tiene
-- objetos | las fórmulas geométricas en su contexto, $\{\vec x\mid\varphi\}$, sin importar cómo se llamen las variables,
-- flechas | las fórmulas funcionales $\theta$, donde dos son la misma si $\TT$ demuestra que son equivalentes,
-- composición | la de $\theta(\vec x,\vec y)$ con $\theta'(\vec y,\vec z)$ es $\exists\vec y\,(\theta\wedge\theta')$.
-Su **modelo canónico** $M_{\TT}$ asocia a cada tipo $A$ el objeto $\{x\mid\top\}$, a cada $f$ la flecha $f(\vec x)=y$, y a cada $R$ el objeto $\{\vec x\mid R(\vec x)\}$.
+Aquí no intervienen los axiomas. En la definición que sigue, sí.
+@def V.6.4 | Fórmula demostrablemente funcional | Sea $\TT$ una teoría de un fragmento con $\exists$, y sean $\varphi(\vec x)$ y $\psi(\vec y)$ dos fórmulas del fragmento cuyos contextos no comparten variables.
+- (i) | Una fórmula $\theta(\vec x,\vec y)$ del fragmento es **demostrablemente funcional** de $\varphi$ en $\psi$ si $\TT$ demuestra estos secuentes: // = \theta\ent{\vec x,\vec y}\varphi\wedge\psi\qquad\varphi\ent{\vec x}\exists\vec y\,\theta\qquad\theta(\vec x,\vec y)\wedge\theta(\vec x,\vec y\,')\vdash\vec y=\vec y\,'
+- (ii) | Dos fórmulas demostrablemente funcionales $\theta$ y $\theta'$ de $\varphi$ en $\psi$ son **equivalentes** si $\TT$ demuestra $\theta\dashv\vdash_{\vec x,\vec y}\theta'$.
 @/
+Los tres secuentes dicen que $\theta$ sale y llega a donde debe, que siempre da algo y que da una sola cosa.
+@def V.6.5 | La categoría sintáctica | Sea $\TT$ una teoría de un fragmento con $\exists$. Su **categoría sintáctica**[@3] $\C_{\TT}$ y el modelo $M_{\TT}$ son lo que sigue. Se escribe $\{\vec x\mid\varphi\}$ para la fórmula $\varphi(\vec x)$ vista como un objeto.
+- (i) | Los objetos son las fórmulas del fragmento con su contexto, $\{\vec x\mid\varphi\}$, salvo equivalencia por sustitución.
+- (ii) | Las flechas $\{\vec x\mid\varphi\}\to\{\vec y\mid\psi\}$ son las fórmulas demostrablemente funcionales de $\varphi$ en $\psi$, salvo equivalencia.
+- (iii) | La composición de $\theta(\vec x,\vec y)$ con $\theta'(\vec y,\vec z)$ es la fórmula $\exists\vec y\,(\theta\wedge\theta')$.
+- (iv) | $M_{\TT}$ le asocia a cada tipo $A$ el objeto $\{x\mid\top\}$, con $x$ de tipo $A$. A cada símbolo de función $f$, la flecha $f(\vec x)=y$. A cada símbolo de relación $R$, el subobjeto $\{\vec x\mid R(\vec x)\}\hookrightarrow\{\vec y\mid\top\}$ que da la fórmula $R(\vec x)\wedge\vec x=\vec y$.
+@/
+Según el fragmento, se escribe $\C_{\TT}^{\text{reg}}$, $\C_{\TT}^{\text{coh}}$, $\C_{\TT}^{\text{geo}}$ o $\C_{\TT}^{\text{He}}$.
 En la teoría de los anillos, $\{x\mid\exists y\,(xy=1)\}$ es «el objeto de las unidades». La fórmula $xy=1$ es una flecha de ese objeto en sí mismo, la que toma el inverso. No se define elemento por elemento. Es una sola flecha, y en cada modelo se vuelve una función.
-@ Teorema. | $\C_{\TT}$ tiene límites finitos, imágenes y uniones de subobjetos, estables por pullback. Los subobjetos de $\{\vec x\mid\varphi\}$ son los $\{\vec x\mid\psi\}$ con $\psi\vdash\varphi$ demostrable. Y $M_{\TT}$ cumple un secuente geométrico si y solo si $\TT$ lo demuestra.
+@obs p539 | De qué depende |
+- (i) | Los objetos de $\C_{\TT}$ dependen solo de la signatura y del fragmento. Las flechas dependen de los axiomas.
+- (ii) | Una teoría regular también es coherente y geométrica, y tiene una categoría sintáctica por cada uno de esos fragmentos. Una coherente tiene también la de primer orden finitario.
+@/
+### Formas normales
+Hay que ver primero cuántas fórmulas hay, porque con disyunciones infinitas no forman un conjunto.
+@lema V.6.8 | El «existe» se intercambia con los demás símbolos |
+- (i) | Si las $\varphi_i$ son fórmulas geométricas de contexto $(\vec x,\vec y)$, con la lógica geométrica se demuestra // = \exists\vec y\,\bigvee_{i\in I}\varphi_i\dashv\vdash_{\vec x}\bigvee_{i\in I}\exists\vec y\,\varphi_i // Si $I$ es finito y las fórmulas son coherentes, basta la lógica coherente.
+- (ii) | Si $\varphi$ y $\psi$ son regulares, de contextos $\vec x$ y $(\vec x,\vec y)$, con la lógica regular se demuestra // = \varphi\wedge\exists\vec y\,\psi\dashv\vdash_{\vec x}\exists\vec y\,(\varphi\wedge\psi)
 @/
 > Demostración
+Sea $\chi$ una fórmula de contexto $\vec x$. Por las reglas (8) y (6), cualquiera de los dos lados de (i) demuestra a $\chi$ exactamente cuando $\varphi_i\ent{\vec x,\vec y}\chi$ para toda $i$. Entonces cada lado demuestra al otro. (ii) es la regla de Frobenius y su regreso ([[sin-tercero-excluido]]).
+>/
+@lema V.6.7 | Formas normales | Sea $\Sigma$ una signatura.
+- (i) | Toda fórmula geométrica es demostrablemente equivalente a una de la forma $\bigvee_{i\in I}\varphi_i$, donde las $\varphi_i$ son fórmulas regulares, todas distintas. Si es coherente, $I$ se puede tomar finito.
+- (ii) | Toda fórmula regular es demostrablemente equivalente a una de la forma $\exists\vec y\,\psi$, donde $\psi$ es de Horn.
+@/
+> Demostración
++ La segunda.
+Una fórmula atómica ya es de Horn. Por el [[V.6.8]], si $\vec y$ y $\vec z$ no comparten variables, $\exists\vec y\,\psi\wedge\exists\vec z\,\chi$ equivale a $\exists\vec y,\vec z\,(\psi\wedge\chi)$. Y cuantificar dos veces es cuantificar una sola vez más variables.
++ La primera.
+Las fórmulas de esa forma incluyen a las atómicas y a las disjunciones vacías, y una disyunción de ellas se escribe como una sola. La conjunción de dos es una de ellas por la distributividad, y cuantificar una da otra por el [[V.6.8]]. Las repetidas se pueden borrar.
+>/
+Las fórmulas regulares son expresiones finitas, y forman un conjunto. Por eso las geométricas de un contexto también, si dos equivalentes cuentan como la misma.
+### Los subobjetos
+@lema V.6.9 | Los subobjetos son las fórmulas que implican a otra | Sea $\TT$ una teoría de un fragmento con $\exists$, y $\{\vec x\mid\varphi\}$ un objeto de $\C_{\TT}$.
+- (i) | Sus subobjetos son los $\{\vec x\mid\varphi_1\}$ para los que $\varphi_1\ent{\vec x}\varphi$ es demostrable en $\TT$.
+- (ii) | $\{\vec x\mid\varphi_1\}\subseteq\{\vec x\mid\varphi_2\}$ si y solo si $\varphi_1\ent{\vec x}\varphi_2$ es demostrable en $\TT$.
+- (iii) | $\varphi_1$ y $\varphi_2$ dan el mismo subobjeto si y solo si $\varphi_1\dashv\vdash_{\vec x}\varphi_2$ es demostrable en $\TT$.
+@/
+> Demostración
++ Cada una da un subobjeto.
+Si $\varphi_1\vdash\varphi$, la fórmula $\varphi_1(\vec x\,')\wedge\vec x\,'=\vec x$ es una flecha $\{\vec x\,'\mid\varphi_1\}\to\{\vec x\mid\varphi\}$. Componer $\theta(\vec z,\vec x\,')$ con ella da $\theta(\vec z,\vec x)$, por (iv) del [[reglas-de-la-igualdad]]. Entonces es un mono.
++ Cuándo una flecha es un isomorfismo.
+Si $\theta$ es demostrablemente funcional de $\psi(\vec y)$ en $\varphi(\vec x)$, y también de regreso, las dos lecturas son inversas: $\exists\vec x\,(\theta(\vec y,\vec x)\wedge\theta(\vec y\,',\vec x))$ equivale a $\psi(\vec y)\wedge\vec y=\vec y\,'$.
++ Un mono es inyectivo.
+Sea $\theta\colon\{\vec y\mid\psi\}\to\{\vec x\mid\varphi\}$ un mono. Sea $\kappa(\vec y,\vec y\,')$ la fórmula $\exists\vec x\,(\theta(\vec y,\vec x)\wedge\theta(\vec y\,',\vec x))$. De $\{\vec y,\vec y\,'\mid\kappa\}$ salen dos flechas a $\{\vec y\mid\psi\}$, una por cada variable. Compuestas con $\theta$ son la misma, porque $\theta$ es funcional. Entonces ellas son la misma, y eso dice que $\kappa\vdash\vec y=\vec y\,'$.
++ Todo subobjeto es de esos.
+Sea $\varphi_1$ la fórmula $\exists\vec y\,\theta$. Por el paso anterior, $\theta$ también es funcional de regreso, de $\varphi_1$ en $\psi$. Por el segundo paso es un isomorfismo $\{\vec y\mid\psi\}\cong\{\vec x\mid\varphi_1\}$.
++ La contención.
+Una flecha de $\{\vec x\mid\varphi_1\}$ en $\{\vec x\mid\varphi_2\}$ compatible con los dos monos tiene que ser $\varphi_1(\vec x)\wedge\vec x=\vec x\,'$. Es demostrablemente funcional si y solo si $\varphi_1\vdash\varphi_2$. (iii) sale de (ii).
+>/
+@prop V.6.6 | La categoría sintáctica es del tipo de la teoría | Sea $\TT$ una teoría de un fragmento con $\exists$.
+- (i) | Los objetos y las flechas de $\C_{\TT}$ forman conjuntos. En el caso geométrico, las clases de isomorfismo de los objetos.
+- (ii) | $\C_{\TT}$ es una categoría pequeña, o esencialmente pequeña en el caso geométrico.
+- (iii) | $\C_{\TT}$ es regular, coherente, geométrica o de Heyting, según el fragmento.
+- (iv) | $M_{\TT}$ es un $\TT$-modelo en $\C_{\TT}$.
+@/
+> Demostración
++ El tamaño.
+Las fórmulas finitas forman un conjunto. En el caso geométrico, por el [[V.6.7]], en cada contexto hay un conjunto de fórmulas salvo equivalencia, y dos fórmulas equivalentes son objetos isomorfos.
 + Es una categoría.
-La identidad de $\{\vec x\mid\varphi\}$ es $\varphi(\vec x)\wedge\vec x=\vec x\,'$. Que la composición de fórmulas funcionales es funcional, y que es asociativa, se demuestra con las reglas de $\exists$ y la de repartir.
-+ Límites finitos.
-El terminal es $\{\,\mid\top\}$, sin variables. El producto de $\{\vec x\mid\varphi\}$ y $\{\vec y\mid\psi\}$ es $\{\vec x,\vec y\mid\varphi\wedge\psi\}$. El igualador de $\theta$ y $\theta'$ es $\{\vec x\mid\exists\vec y\,(\theta\wedge\theta')\}$.
-+ Subobjetos.
-$\theta$ es mono si y solo si $\TT$ demuestra $\theta(\vec x,\vec y)\wedge\theta(\vec x\,',\vec y)\vdash\vec x=\vec x\,'$. En ese caso $\theta$ también es funcional de regreso, desde $\{\vec y\mid\exists\vec x\,\theta\}$, y es un isomorfismo entre los dos. Así, todo subobjeto de $\{\vec y\mid\psi\}$ es una fórmula que implica a $\psi$, y la contención es la implicación.
-+ Imágenes y uniones.
-La imagen de $\theta$ es $\{\vec y\mid\exists\vec x\,\theta\}$, y la unión de unas fórmulas es $\bigvee\varphi_i$. Son estables por pullback, por la regla de repartir.
-+ El modelo canónico.
-Con esas descripciones, la interpretación de $\varphi$ en $M_{\TT}$ es $\{\vec x\mid\varphi\}$. Entonces $M_{\TT}$ cumple $\varphi\vdash\psi$ si y solo si $\{\vec x\mid\varphi\}\subseteq\{\vec x\mid\psi\}$, y eso es que $\TT$ lo demuestre.
+Sean $\theta(\vec x,\vec y)$ y $\theta'(\vec y,\vec z)$ dos flechas que se componen. $\varphi\vdash\exists\vec y\,\theta$, y $\theta\vdash\exists\vec z\,\theta'$. Por la regla de Frobenius, $\varphi\vdash\exists\vec z\,\exists\vec y\,(\theta\wedge\theta')$. Y si $\theta(\vec x,\vec y)$, $\theta'(\vec y,\vec z)$, $\theta(\vec x,\vec y\,')$ y $\theta'(\vec y\,',\vec z\,')$, entonces $\vec y=\vec y\,'$ y por eso $\vec z=\vec z\,'$. Así, la composición es demostrablemente funcional. La de tres es $\exists\vec y,\vec z\,(\theta\wedge\theta'\wedge\theta'')$, agrupada como sea. La identidad de $\{\vec x\mid\varphi\}$ es $\varphi(\vec x)\wedge\vec x=\vec x\,'$.
++ Tiene límites finitos.
+El terminal es $\{\,\mid\top\}$, sin variables. El producto de $\{\vec x\mid\varphi\}$ y $\{\vec y\mid\psi\}$ es $\{\vec x,\vec y\mid\varphi\wedge\psi\}$: a dos flechas $\theta(\vec z,\vec x)$ y $\theta'(\vec z,\vec y)$ les toca la flecha $\theta\wedge\theta'$. El igualador de dos flechas $\theta$ y $\theta'$ de $\varphi$ en $\psi$ es el subobjeto $\exists\vec y\,(\theta\wedge\theta')$.
++ Imágenes inversas e imágenes.
+Sea $\theta\colon\{\vec x\mid\varphi\}\to\{\vec y\mid\psi\}$. Para $\varphi_1\vdash\varphi$ y $\psi_1\vdash\psi$,
+= \theta^{-1}\psi_1=\exists\vec y\,(\theta\wedge\psi_1)\qquad\exists_\theta\varphi_1=\exists\vec x\,(\theta\wedge\varphi_1)
+Son adjuntos: $\exists_\theta\varphi_1\vdash\psi_1$ y $\varphi_1\vdash\theta^{-1}\psi_1$ dicen, los dos, que $\theta\wedge\varphi_1\vdash\psi_1$.
++ El cuadrado.
+El producto fibrado de $\theta$ con $\sigma\colon\{\vec z\mid\chi\}\to\{\vec y\mid\psi\}$ es $\{\vec x,\vec z\mid\exists\vec y\,(\theta\wedge\sigma)\}$. Por el [[V.6.8]], $\sigma^{-1}\exists_\theta\varphi_1$ es $\exists\vec x\,(\varphi_1\wedge\exists\vec y\,(\theta\wedge\sigma))$. Esa es la imagen en $\{\vec z\mid\chi\}$ de lo que se jaló. Así, $\C_{\TT}$ es regular.
++ Las uniones.
+Por la regla (6), la unión de unos subobjetos $\varphi_i$ es $\bigvee\varphi_i$. Se conserva al jalar por la distributividad y el [[V.6.8]].
++ El caso de primer orden.
+Los adjuntos y las implicaciones que faltan son
+= \forall_\theta\varphi_1=\psi\wedge\forall\vec x\,(\theta\Rightarrow\varphi_1)\qquad(\varphi_1\Rightarrow\varphi_2)\text{ en }\{\vec x\mid\varphi\}\ =\ \varphi\wedge(\varphi_1\Rightarrow\varphi_2)
+$\forall_\theta$ se conserva al jalar porque $\exists_\theta$ se conserva, como en el [[V.3.12]]. La implicación también, porque $(S\Rightarrow T)=\forall_m(m^{-1}T)$, donde $m$ es el mono de $S$.
++ Es un modelo.
+Es el [[V.6.11]], aplicado a los axiomas.
+>/
+### El modelo canónico
+@lema V.6.10 | Una fórmula se interpreta en sí misma | Sea $\TT$ una teoría de un fragmento con $\exists$, y $\varphi$ una fórmula del fragmento de contexto $\vec x$. Su interpretación en $M_{\TT}$ es el subobjeto $\{\vec x\mid\varphi\}\hookrightarrow\{\vec x\mid\top\}$.
+@/
+> Demostración
++ Los términos.
+La interpretación de $t(\vec x)$ es la flecha $t(\vec x)=y$. Para $f(t_1,\ldots,t_m)$ hay que componer, y $\exists\vec y\,(\vec y=\vec t(\vec x)\wedge f(\vec y)=z)$ equivale a $f(\vec t(\vec x))=z$ por (iv) del [[reglas-de-la-igualdad]].
++ Las fórmulas atómicas.
+La de $\vec s=\vec t$ es un igualador, $\exists\vec y\,(\vec y=\vec s\wedge\vec y=\vec t)$, y equivale a $\vec s=\vec t$. La de $R(\vec t)$ es una imagen inversa, $\exists\vec y\,(\vec y=\vec t\wedge R(\vec y))$, y equivale a $R(\vec t)$.
++ Las demás.
+En la prueba de la [[V.6.6]] se calcularon las intersecciones, las uniones, las imágenes, las implicaciones y los adjuntos derechos. Cada uno es la fórmula con el símbolo que le toca. Con la proyección $p$ que olvida $\vec y$, por ejemplo, $\exists_p\varphi$ es $\exists\vec x\,',\vec y\,(\vec x\,'=\vec x\wedge\varphi(\vec x\,',\vec y))$, que equivale a $\exists\vec y\,\varphi$.
+>/
+@cor V.6.11 | El modelo canónico cumple justo lo que se demuestra | Sea $\TT$ una teoría de un fragmento con $\exists$. Un secuente $\varphi\ent{\vec x}\psi$ del fragmento es demostrable en $\TT$ si y solo si el modelo $M_{\TT}$ de $\C_{\TT}$ lo cumple.
+@/
+> Demostración
+Por el [[V.6.10]], que $M_{\TT}$ lo cumpla quiere decir que $\{\vec x\mid\varphi\}\subseteq\{\vec x\mid\psi\}$ como subobjetos de $\{\vec x\mid\top\}$. Por el [[V.6.9]], eso es que $\varphi\ent{\vec x}\psi$ sea demostrable.
 >/
 $M_{\TT}$ es un modelo que no sabe nada de más. No vive en un topos sino en una categoría más chica, pero en el capítulo que sigue se le dará uno.
-: ¿Cuántas fórmulas hay? | Con disyunciones infinitas las fórmulas no forman un conjunto. Pero toda fórmula geométrica es equivalente a una de la forma $\bigvee_i\exists\vec y\,\psi_i$, donde cada $\psi_i$ es una conjunción finita de atómicas, y esas sí forman un conjunto. Por eso $\C_{\TT}$ es, salvo equivalencia, pequeña.
 ?? En la teoría de los grupos, ¿cuántas flechas hay del terminal a $\{x\mid\top\}$? | Una sola, la fórmula $x=1$. Una flecha así es una fórmula geométrica $\theta(x)$ que en cada grupo escoge a un elemento. // Por ser geométrica, los homomorfismos llevan al elemento escogido en el escogido. El grupo de un elemento tiene un homomorfismo hacia cualquier otro, y manda su único elemento en el neutro. Así que siempre se escoge al neutro.
 ? En la teoría de los anillos conmutativos, ¿cuál de estas fórmulas es una flecha de $\{x\mid\exists z\,(xz=1)\}$ a $\{y\mid\top\}$? | $xy=1$ | $y^2=x$ | $y=x\vee y=1$ | 0 | Un elemento invertible tiene un inverso y solo uno. La segunda puede no dar nada, o dar varias cosas. La tercera casi siempre da dos. | ¿Cuál da exactamente una $y$ para cada $x$?
+
+## cartesianas | Fórmulas cartesianas y la propiedad universal | Cartesianas | V.6 | Un «existe» que da uno solo.
+Para interpretar $\exists$ hacen falta imágenes. Pero si lo que existe es único, no hacen falta: basta con límites finitos.
+% unica | A lo más una solución por columna | Cada punto es una solución $(x,y)$. Cambia la fórmula o el anillo. | ¿Cuándo se puede decir «el» en lugar de «un»?
+- Inversos | En $\mathbb Z/7$, todo $x\neq0$ tiene un inverso, y uno solo. | Estas son las parejas cuyo producto es uno, con los restos al dividir entre siete. En cada columna hay a lo más un punto.
+- Otro anillo | En $\mathbb Z/6$ solo tienen inverso el 1 y el 5. | En otro anillo puede haber menos puntos. Pero nunca hay dos en la misma columna, porque el inverso es único.
+- Raíces | En $\mathbb Z/7$, el 2 tiene dos raíces cuadradas: 3 y 4. | Con las raíces cuadradas no pasa lo mismo. Hay columnas con dos puntos. Se puede decir una raíz, pero no la raíz.
+- La diferencia | Lo primero se demuestra. Lo segundo falla en algún anillo. | Que el inverso es único se demuestra, y entonces vale en todos los anillos. Que la raíz es única no se puede demostrar.
++ Encuentra un anillo de la lista donde ningún $x$ tenga dos raíces cuadradas. | $\mathbb Z/2$. Que pase en un anillo no alcanza para que la fórmula sea cartesiana: se tiene que demostrar en la teoría.
+@def V.6.12 | Fórmula cartesiana | Sea $\TT$ una teoría cartesiana de signatura $\Sigma$. Una fórmula regular $\varphi(\vec x)$ es **$\TT$-cartesiana** si $\TT$ demuestra, con la lógica regular, que es equivalente a una de la forma $\exists\vec y\,\varphi'(\vec x,\vec y)$, donde $\varphi'$ es de Horn y $\TT$ demuestra
+= \varphi'(\vec x,\vec y)\wedge\varphi'(\vec x,\vec y\,')\vdash\vec y=\vec y\,'
+@/
+@obs p551 | Depende de la teoría |
+- (i) | Ser de Horn, regular o geométrica depende solo de los símbolos que tenga una fórmula. Ser $\TT$-cartesiana depende también de los axiomas.
+- (ii) | Toda fórmula de Horn es $\TT$-cartesiana, con $\vec y$ vacío.
+- (iii) | La definición incluye a las teorías algebraicas y a las de Horn, que son cartesianas.
+@/
+@lema p553,reglas-cartesianas | Cómo se arman | Sea $\TT$ una teoría cartesiana.
+- (i) | La conjunción de dos fórmulas $\TT$-cartesianas es $\TT$-cartesiana, y también lo que resulta de sustituir términos en una.
+- (ii) | Si $\varphi(\vec x,\vec y)$ es $\TT$-cartesiana y $\TT$ demuestra $\varphi(\vec x,\vec y)\wedge\varphi(\vec x,\vec y\,')\vdash\vec y=\vec y\,'$, entonces $\exists\vec y\,\varphi$ es $\TT$-cartesiana.
+@/
+> Demostración
+(i) $\exists\vec y\,\varphi'\wedge\exists\vec z\,\psi'$ equivale a $\exists\vec y,\vec z\,(\varphi'\wedge\psi')$, y $\vec y$ y $\vec z$ siguen siendo únicos. (ii) Sea $\varphi$ equivalente a $\exists\vec z\,\varphi'(\vec x,\vec y,\vec z)$. Entonces $\exists\vec y\,\varphi$ equivale a $\exists\vec y,\vec z\,\varphi'$. Dado $\vec x$, $\vec y$ es único por la hipótesis, y dados los dos, $\vec z$ también.
+>/
+@def V.6.13 | La categoría sintáctica cartesiana | Sea $\TT$ una teoría cartesiana.
+- (i) | $\C_{\TT}=\C_{\TT}^{\text{cart}}$ es la subcategoría de $\C_{\TT}^{\text{reg}}$ cuyos objetos son las fórmulas $\TT$-cartesianas, y cuyas flechas son las fórmulas demostrablemente funcionales que son $\TT$-cartesianas.
+- (ii) | Su modelo $M_{\TT}$ es la $\Sigma$-estructura de $\C_{\TT}^{\text{cart}}$ que la inclusión manda en el modelo canónico de $\C_{\TT}^{\text{reg}}$.
+@/
+@prop V.6.14 | La definición es correcta | Sea $\TT$ una teoría cartesiana.
+- (i) | Las flechas $\TT$-cartesianas se pueden componer, y $\C_{\TT}^{\text{cart}}$ es una subcategoría pequeña de $\C_{\TT}^{\text{reg}}$.
+- (ii) | $\C_{\TT}^{\text{cart}}$ es cartesiana, y la inclusión en $\C_{\TT}^{\text{reg}}$ conserva los límites finitos.
+- (iii) | La inclusión es conservativa.
+- (iv) | El modelo canónico de $\C_{\TT}^{\text{reg}}$ está en $\C_{\TT}^{\text{cart}}$, y ahí es un $\TT$-modelo.
+@/
+> Demostración
++ La composición.
+En $\exists\vec y\,(\theta(\vec x,\vec y)\wedge\theta'(\vec y,\vec z))$, $\vec y$ es único porque $\theta$ es funcional. Entonces es $\TT$-cartesiana por el [[reglas-cartesianas]]. Las identidades son de Horn, salvo por la fórmula $\varphi$, y también lo son.
++ Los límites finitos.
+Los de $\C_{\TT}^{\text{reg}}$ se describieron en la prueba de la [[V.6.6]]. El terminal y los productos se arman con $\top$ y con $\wedge$. En el igualador, $\exists\vec y\,(\theta\wedge\theta')$, otra vez $\vec y$ es único. Las flechas que dan las propiedades universales también son $\TT$-cartesianas, porque son conjunciones de las que se dieron.
++ Es conservativa.
+Si una flecha $\theta$ tiene inversa en $\C_{\TT}^{\text{reg}}$, la inversa es la misma fórmula leída de regreso, y sigue siendo $\TT$-cartesiana.
++ El modelo.
+$\top$, $f(\vec x)=y$ y $R(\vec x)\wedge\vec x=\vec y$ son de Horn. Los axiomas de Horn y las parejas de axiomas dicen que unas flechas entre límites finitos son isomorfismos. Lo son en $\C_{\TT}^{\text{reg}}$, y por (ii) y (iii), también en $\C_{\TT}^{\text{cart}}$.
+>/
+@obs p562,interpretar-cartesianas | Interpretar una fórmula cartesiana | Sea $\TT$ una teoría cartesiana, y $M$ un $\TT$-modelo en una categoría cartesiana $\C$. Sea $\varphi(\vec x)$ una fórmula $\TT$-cartesiana, equivalente a $\exists\vec y\,\varphi'(\vec x,\vec y)$ como en la [[V.6.12]]. La proyección de $M\varphi'(\vec x,\vec y)$ en $MA_1\times\cdots\times MA_n$ es un mono, y ese subobjeto es $M\varphi(\vec x)$. No depende de $\varphi'$. Si $\TT$ demuestra $\varphi\ent{\vec x}\psi$ entre dos fórmulas $\TT$-cartesianas, entonces $M\varphi(\vec x)\subseteq M\psi(\vec x)$.
+@/
+> Demostración
+Es un mono porque $M$ cumple el secuente de Horn que dice que $\vec y$ es único ([[V.5.5]]). Para lo demás se encaja en un topos, como en la prueba de esa proposición. Ahí la imagen de un mono es él mismo, así que $M\varphi(\vec x)$ se vuelve la interpretación de siempre, y se aplica la [[V.5.4]].
+>/
+@cor V.6.15 | Los subobjetos y el modelo canónico | Sea $\TT$ una teoría cartesiana, y $\{\vec x\mid\varphi\}$ un objeto de $\C_{\TT}^{\text{cart}}$.
+- (i) | Sus subobjetos en $\C_{\TT}^{\text{cart}}$ son los $\{\vec x\mid\varphi_1\}$, donde $\varphi_1$ es $\TT$-cartesiana y $\varphi_1\ent{\vec x}\varphi$ es demostrable en $\TT$.
+- (ii) | $\{\vec x\mid\varphi_1\}\subseteq\{\vec x\mid\varphi_2\}$ si y solo si $\varphi_1\ent{\vec x}\varphi_2$ es demostrable en $\TT$.
+- (iii) | La interpretación en $M_{\TT}$ de una fórmula $\TT$-cartesiana $\varphi$ es $\{\vec x\mid\varphi\}\hookrightarrow\{\vec x\mid\top\}$.
+- (iv) | Si $\varphi_1$ y $\varphi_2$ son $\TT$-cartesianas, $\varphi_1\ent{\vec x}\varphi_2$ es demostrable en $\TT$ si y solo si el modelo $M_{\TT}$ de $\C_{\TT}^{\text{cart}}$ lo cumple.
+@/
+> Demostración
+La inclusión en $\C_{\TT}^{\text{reg}}$ conserva los límites finitos y es conservativa. Entonces conserva los monos, y refleja los isomorfismos y las contenciones. Si $\theta(\vec y,\vec x)$ es un mono hacia $\{\vec x\mid\varphi\}$, $\vec y$ es único dado $\vec x$. Entonces $\exists\vec y\,\theta$ es $\TT$-cartesiana, y es el subobjeto. Lo demás sale del [[V.6.9]], el [[V.6.10]] y el [[V.6.11]].
+>/
+### La propiedad universal
+Ya se tiene una categoría sintáctica por cada fragmento. Falta ver que representa a los modelos.
+@prop V.6.17 | Un modelo es un funtor que sale de la categoría sintáctica | Sea $\TT$ una teoría de un fragmento cartesiano, regular, coherente, geométrico o de primer orden finitario, y $\C$ una categoría del tipo que le toca.
+- (i) | $F\mapsto F(M_{\TT})$ es una equivalencia, de la categoría de los funtores $F\colon\C_{\TT}\to\C$ de ese tipo en $\mods{\TT}{\C}$. En el caso de primer orden, con los homomorfismos elementales.
+- (ii) | Su inversa manda a un modelo $M$ en el funtor $F_M$ que a cada objeto $\{\vec x\mid\varphi\}$ le asocia $M\varphi(\vec x)$, y a cada flecha $\theta$ de $\varphi$ en $\psi$, la flecha $M\varphi(\vec x)\to M\psi(\vec y)$ cuya gráfica es $M\theta(\vec x,\vec y)$.
+@/
+> Demostración
++ $M\theta$ es la gráfica de una flecha.
+Por la corrección, $M\theta$ está contenida en $M\varphi\times M\psi$. El tercer secuente de la [[V.6.4]] dice que la proyección $M\theta\to M\varphi$ es un mono, y el segundo, que su imagen es todo $M\varphi$. Entonces es un isomorfismo. En el caso cartesiano, $\exists\vec y\,\theta$ es una fórmula $\TT$-cartesiana cuya interpretación es $M\theta$, y equivale a $\varphi$.
++ $F_M$ es un funtor de ese tipo.
+Dos fórmulas equivalentes tienen la misma interpretación. La gráfica de una composición es la imagen de $M\theta\wedge M\theta'$, que es la interpretación de $\exists\vec y\,(\theta\wedge\theta')$. Los límites finitos, las imágenes, las uniones, las implicaciones y los adjuntos derechos de $\C_{\TT}$ son fórmulas, y $M$ las interpreta con las construcciones del mismo nombre de $\C$. Además, $F_M(M_{\TT})=M$.
++ Los homomorfismos.
+Un homomorfismo $u\colon M\to N$ manda a $M\varphi(\vec x)$ dentro de $N\varphi(\vec x)$, por la [[geometricas-y-homomorfismos]] o porque es elemental. También manda a cada gráfica $M\theta$ dentro de $N\theta$. Eso es una transformación natural $F_M\to F_N$.
++ Todo funtor es uno de ellos.
+Sea $F\colon\C_{\TT}\to\C$ un funtor del tipo, y $M=F(M_{\TT})$. $F$ respeta las fórmulas del fragmento ([[lo-geometrico-viaja]]). Entonces $M\varphi(\vec x)$ es la imagen por $F$ de la interpretación de $\varphi$ en $M_{\TT}$, que es $\{\vec x\mid\varphi\}$. Lo mismo pasa con las gráficas de las flechas. Así, $F\cong F_M$.
++ Y toda transformación natural.
+Una transformación natural $F\to G$ queda determinada por sus componentes en los objetos $\{x\mid\top\}$, porque $G\{\vec x\mid\varphi\}$ es un subobjeto de $G\{\vec x\mid\top\}$, que es un producto de ellos. Esas componentes forman un homomorfismo de $F(M_{\TT})$ en $G(M_{\TT})$, y manda a $F\{\vec x\mid\varphi\}$ en $G\{\vec x\mid\varphi\}$ para toda $\varphi$.
+>/
+@obs p562,p563 | Una teoría con varias categorías sintácticas | Sea $\TT$ una teoría algebraica. Sus modelos canónicos dan funtores
+= \C_{\TT}^{\text{alg}}\to\C_{\TT}^{\text{cart}}\to\C_{\TT}^{\text{reg}}\to\C_{\TT}^{\text{coh}}\to\C_{\TT}^{\text{geo}}\qquad\C_{\TT}^{\text{coh}}\to\C_{\TT}^{\text{He}}
+que mandan cada modelo canónico en el siguiente. Si $\TT$ es cartesiana, regular o coherente, los hay a partir de la suya.
+@/
+### Teorías que dicen lo mismo con otras palabras
+@def V.6.18 | Teorías sintácticamente equivalentes | Dos teorías $\TT_1$ y $\TT_2$ de un mismo fragmento, con signaturas $\Sigma_1$ y $\Sigma_2$, son **sintácticamente equivalentes** si sus categorías sintácticas $\C_{\TT_1}$ y $\C_{\TT_2}$ son equivalentes.
+@/
+Es mucho más flexible que la equivalencia de la [[V.5.6]], que pide la misma signatura. Si $\Sigma_1=\Sigma_2$ y la equivalencia manda un modelo canónico en el otro, entonces sí son equivalentes de aquella manera, porque los dos cumplen los mismos secuentes.
+@cor V.6.19 | Se reconocen por sus modelos | $\TT_1$ y $\TT_2$ son sintácticamente equivalentes si y solo si para cada categoría $\C$ del tipo que les toca hay dos equivalencias, inversas una de la otra,
+= A_{\C}\colon\mods{\TT_1}{\C}\to\mods{\TT_2}{\C}\qquad B_{\C}\colon\mods{\TT_2}{\C}\to\mods{\TT_1}{\C}
+que son naturales: para todo funtor $F\colon\C\to\D$ de ese tipo, $F\circ A_{\C}\cong A_{\D}\circ F$ y $F\circ B_{\C}\cong B_{\D}\circ F$.
+@/
+> Demostración
++ La ida.
+Con una equivalencia $\C_{\TT_2}\to\C_{\TT_1}$, componer manda funtores que salen de $\C_{\TT_1}$ en funtores que salen de $\C_{\TT_2}$. Por la [[V.6.17]] o la [[V.6.16]], esos funtores son los modelos.
++ El regreso.
+$A(M_{\TT_1})$ es un $\TT_2$-modelo en $\C_{\TT_1}$. Le toca un funtor $G\colon\C_{\TT_2}\to\C_{\TT_1}$ con $G(M_{\TT_2})\cong A(M_{\TT_1})$. De la misma manera hay un $H\colon\C_{\TT_1}\to\C_{\TT_2}$ con $H(M_{\TT_1})\cong B(M_{\TT_2})$. Entonces
+= GH(M_{\TT_1})\cong G(B(M_{\TT_2}))\cong B(G(M_{\TT_2}))\cong BA(M_{\TT_1})\cong M_{\TT_1}
+y por eso $GH\cong\id$. Igual, $HG\cong\id$.
+>/
+Si dos teorías son sintácticamente equivalentes en un fragmento, también lo son en los fragmentos más grandes, porque una categoría regular, por ejemplo, también es cartesiana.
+@ej -,grupos-con-division | Los grupos con una sola operación | Sea $\TT_1$ la teoría de los grupos, y $\TT_2$ la que tiene un tipo $G$, una constante $1$, una operación $\div\colon GG\to G$ y los axiomas
+= x\div x=1\qquad x\div1=x\qquad(x\div z)\div(y\div z)=x\div y
+Son sintácticamente equivalentes. Se pasa de una a otra con $x\div y=x\cdot y^{-1}$, $y^{-1}=1\div y$ y $x\cdot y=x\div(1\div y)$.
+@/
+> Demostración
++ De un grupo a una división.
+En un grupo, $x\cdot y^{-1}$ cumple los tres axiomas. El tercero es $xz^{-1}(yz^{-1})^{-1}=xy^{-1}$.
++ Tres consecuencias.
+Sea $x\cdot y=x\div(1\div y)$. El tercer axioma con $y=1$ dice $(x\div z)\div(1\div z)=x$, o sea $(x\div z)\cdot z=x$. Si además $x=z$, queda $1\div(1\div z)=z$. Entonces $x\cdot(1\div z)=x\div z$. Al poner $1\div z$ en lugar de $z$ en la primera, $(x\cdot z)\div z=x$.
++ De regreso sale un grupo.
+El tercer axioma da $((x\cdot y)\cdot z)\div(y\cdot z)=(x\cdot y)\div y=x$. Al multiplicar los dos lados por $y\cdot z$ queda $(x\cdot y)\cdot z=x\cdot(y\cdot z)$. Además $x\cdot1=x\div1=x$ y $1\cdot x=1\div(1\div x)=x$. Y también $x\cdot(1\div x)=x\div x=1$ y $(1\div x)\cdot x=(1\div x)\div(1\div x)=1$.
++ Una traducción deshace a la otra.
+Todo esto se hizo con ecuaciones, así que vale en cualquier categoría con productos finitos. Es natural y no cambia los homomorfismos. Se aplica el [[V.6.19]].
+>/
+?? ¿Hay algo parecido al inverso para los elementos que no tienen inverso? | Sí. Las ecuaciones $x^2y=x$ y $xy^2=y$ tienen a lo más una solución $y$ en cualquier anillo conmutativo. Es la tercera fórmula de la figura. // Si $y$ y $z$ son dos soluciones, $y=xy^2=(x^2z)y^2=z(xy)^2$, y $(xy)^2=(x^2y)y=xy$. Entonces $y=xyz$. Por lo mismo $z=xyz$, y son iguales. Así que $\exists y\,(x^2y=x\wedge xy^2=y)$ es cartesiana.
+? En la teoría de los grupos, ¿cuál de estas fórmulas es cartesiana? | $\exists y\,(y\cdot y=x)$ | $\exists y\,(x\cdot y=y\cdot x)$ | $\exists y\,(x\cdot y=1)$ | 2 | El inverso es único, y eso se demuestra. En los otros dos casos hay grupos donde sirven varios $y$ para el mismo $x$. | ¿En cuál se puede demostrar que hay a lo más un $y$?
