@@ -259,6 +259,9 @@ Es el mismo argumento en $\E\op$ y con los funtores $\C\op\to\D\op$.
 >/
 @cor I.10.8 | Existencia | Sea $\Z\rho\colon\C\to\D$ un funtor entre categorías pequeñas. Si $\E$ es cocompleta existe $\Z\rho_!\colon[\C,\E]\to[\D,\E]$, y si es completa existe $\Z\rho_*$. Los dos se calculan con las fórmulas de la [[I.10.6]].
 @/
+> Demostración
+Las categorías $\rho\downarrow Y$ y $Y\downarrow\rho$ son pequeñas, porque $\C$ y $\D$ lo son. Entonces existen todos los colímites, o todos los límites, de la proposición. Una transformación $\alpha\colon H\to H'$ da una flecha entre los colímites en cada $Y$, así que $\rho_!$ es un funtor, y las biyecciones $\Hom(\rho_!H,G)\cong\Hom(H,\rho^*G)$ de la proposición también son naturales en $H$. Con los límites es igual.
+>/
 Con $\E=\Conj$ y las categorías opuestas se obtiene el caso de las pregavillas, que es el que más se usa.
 @teo +I.10.8 | Extensiones de Kan de pregavillas | El funtor $\Z\rho^*\colon\pre{\D}\to\pre{\C}$ tiene adjuntos de los dos lados.
 = \Z\rho_!\ \dashv\ \Z\rho^*\ \dashv\ \Z\rho_*
@@ -302,6 +305,9 @@ Si las funciones son biyecciones, son naturales en $X$ y en $Y$, y dan la adjunc
 ### Inducir una acción
 @cor I.10.9 | Restricción, inducción y coinducción | Sea $\Z\rho\colon M\to M'$ un homomorfismo de monoides y $\E$ una categoría localmente pequeña. Un objeto de $[M,\E]$ es un objeto de $\E$ con una acción de $M$. El funtor $\Z\rho^*=\Res$ restringe una acción de $M'$ a $M$. Si $\E$ es completa tiene adjunto derecho $\Z\rho_*=\Ind$, y si es cocompleta, adjunto izquierdo $\Z\rho_!$, que es la **coinducción**. Cuando $M'$ es trivial, el derecho da los invariantes $V^M$, y el izquierdo, los coinvariantes $M\backslash V$.
 @/
+> Demostración
+Un monoide es una categoría con un solo objeto, y un homomorfismo es un funtor entre dos de ellas. Los adjuntos son los del [[I.10.8]]. Si $M'$ es trivial, tiene un solo objeto y una sola flecha, y la categoría de la fórmula es $M$ completo. La extensión por la derecha es el límite de $V$ en $M$: en los conjuntos, los $v$ con $m\cdot v=v$ para todo $m$. La izquierda es el colímite, el cociente de $V$ que pega cada $v$ con todos los $m\cdot v$.
+>/
 Cuando $\Z\rho$ es la inclusión de un subgrupo $H$ en $G$ y $\E=\Conj$, los tres funtores son conocidos. $\Z\rho^*$ olvida la acción de lo que no está en $H$.
 | | fórmula | cómo se piensa |
 | $\Z\rho_!X$ | $G\times_HX$, las parejas $(g,x)$ con $(gh,x)$ pegado a $(g,h\cdot x)$ | copias de $X$, una por cada clase de $G/H$, sin más relaciones |

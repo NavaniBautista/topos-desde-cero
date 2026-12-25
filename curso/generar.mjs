@@ -41,7 +41,9 @@ for(const g of glosario)for(const f of g.de)if(!fuentes.some(x=>x.id===f))throw 
 const cita=ids=>ids.map(i=>`<a class="cita" href="#fuente-${i}" aria-label="Fuente ${i}">${i}</a>`).join('');
 const citas=s=>s.replace(/\[@([\d,]+)\]/g,(_,v)=>`<span class="citas">${cita(v.split(','))}</span>`);
 // [[II.2.1]] cita un enunciado por su número en el libro, por su nombre o por su número en el curso. Se resuelve al final, cuando todos tienen número.
-const remite=s=>s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(_,k,t)=>`<a class="ver" data-k="${k}">${t||''}</a>`);
+// [[p65]] lleva a esa página del libro.
+const remite=s=>s.replace(/\[\[p(\d+)(?:\|([^\]]+))?\]\]/g,(_,n,t)=>`<a class="ver" href="${HOJA}${n}" rel="noopener" title="Página ${n} del libro">${t||'p.&nbsp;'+n}</a>`)
+ .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(_,k,t)=>`<a class="ver" data-k="${k}">${t||''}</a>`);
 const F=s=>remite(citas(fmt(s)));
 // Un párrafo que empieza con una marca es una marca mal puesta.
 const P=s=>{if(/^[-+#@>%^=~:!?&|]/.test(s))throw Error('Esta línea quedó como párrafo: '+s.slice(0,90));return `<p>${F(s)}</p>`};
@@ -107,7 +109,7 @@ const cierraCuerpo=()=>{if(lec?.cuerpo){html+='</div>';lec.cuerpo=false}};
 const cierraLec=()=>{cierraCuerpo();if(lec){html=html.replace(`<!--pal-${lec.id}-->`,palabras(lec.id));html+=`<!--fin-${lec.id}--></section>`;lec=null}};
 const cierraCap=()=>{cierraLec();if(cap){cap.html=html+'</section>';html='';cap=null}};
 const usa=/^(?:-|\+) /;
-const tabla=filas=>{const g=filas.map(x=>x.trim().slice(1,-1).split(/\s\|\s?/).map(y=>y.trim()));return `<div class="tabla-datos"><table><thead><tr>${g[0].map(x=>`<th>${F(x)}</th>`).join('')}</tr></thead><tbody>${g.slice(1).map(r=>`<tr>${r.map(x=>`<td>${F(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
+const tabla=filas=>{const g=filas.map(x=>x.trim().slice(1,-1).split(/\s\|\s?/).map(y=>y.trim()));return `<div class="tabla-datos${g[0][0]==='Página'?' por-pagina':''}"><table><thead><tr>${g[0].map(x=>`<th>${F(x)}</th>`).join('')}</tr></thead><tbody>${g.slice(1).map(r=>`<tr>${r.map(x=>`<td>${F(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
 for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).sort((a,b)=>parseInt(a)-parseInt(b))){
  const filas=lee('contenido/'+archivo).split('\n').map(s=>s.replace(/\s+$/,''));
  for(let i=0;i<filas.length;i++){
@@ -202,7 +204,7 @@ const indiceEnunciados=()=>[...secciones].map(([sec,x])=>{
 
 // ---------- Páginas ----------
 const REMITE=/<a class="ver" data-k="(\+?)([^"]+)">([^<]*)<\/a>/g;
-const resuelveCitas=h=>h.replace(REMITE,(_,mayus,k,t)=>{const e=citables.get(k);if(!e){if(borrador)return `<mark>${k}</mark>`;throw Error('Nadie se llama '+k)}const d=`${nombrados[e.tipo]} ${e.n}`;return `<a class="ver" href="#${e.id}">${t||(mayus?d[0].toUpperCase()+d.slice(1):d)}</a>`});
+const resuelveCitas=h=>h.replace(REMITE,(_,mayus,k,t)=>{const e=citables.get(k);if(!e){if(borrador)return `<mark>${k}</mark>`;throw Error('Nadie se llama '+k)}const d=`${nombrados[e.tipo]} ${e.n}`;return `<a class="ver${t?'':' unida'}" href="#${e.id}">${t||(mayus?d[0].toUpperCase()+d.slice(1):d)}</a>`});
 const intro=lee('contenido/intro.html').replace('<!--juego-->',marcoJuego()).replace(/\$\$([^$]+)\$\$/g,(_,m)=>mates(m)).replace(/\[@([\d,]+)\]/g,(_,v)=>`<span class="citas">${cita(v.split(','))}</span>`);
 const mapa=`<section class="mapa" id="mapa"><h3>Mapa del curso</h3><p>Son ${cursadas.length} lecciones en ${numerados.length} capítulos, uno por parcela. Si no sabes por dónde entrar, elige una ruta.</p><div class="rutas">${RUTAS.filter(r=>!r.paradas||r.paradas.filter(n=>cursadas.some(l=>l.id===n)).length>1).map(r=>`<button type="button" data-ruta="${r.id}" aria-pressed="false">${r.nombre}</button>`).join('')}</div>
 <div class="plano">${numerados.map(c=>`${c.parte?`<a class="tramo-parte" href="#${c.parte.id}">${fmt(c.parte.titulo)}</a>`:''}<div class="via" data-capitulo="${c.numero}" ${color(c.T)}><a class="mini parcelita" href="#${c.id}" data-emblema="${c.numero}" tabindex="-1" aria-hidden="true">${dibujaEmblema(c.numero-1)}${dibujaGavilla()}</a><a href="#${c.id}"><span>${c.numero}</span> ${fmt(c.titulo)}</a><ol class="paradas">${c.lecciones.map(l=>`<li><a href="#${l.id}" data-parada="${l.numero}" data-leccion="${l.id}" aria-label="${l.numero}. ${rotulo(l.titulo)}"><i>${icono('check','')}</i>${fmt(l.corto)}</a></li>`).join('')}</ol></div>`).join('')}</div><p class="mapa-nota" role="status">Un círculo lleno marca una lección con sus ejercicios resueltos. Cuando un capítulo se completa, su parcela gana una gavilla.</p></section>`;

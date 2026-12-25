@@ -100,7 +100,7 @@ Los subtopos de $\gav{\C}{J}$ son las topologías que contienen a $J$ ([[IV.7.2]
 >/
 ### Cómo se genera una topología
 La topología que generan unas cubiertas es la más chica que las tiene ([[topologia-generada]]). Eso no dice cómo saber si una criba está en ella. El árbol de la figura sí.
-@prop -,generar-con-arboles | La topología generada, paso por paso | Sea $\C$ una categoría pequeña y $D$ una colección de cribas estable por pullback, que serán las cubiertas dadas. En la topología que genera $D$, una criba $S$ cubre a $X$ si y solo si se obtiene con estas dos reglas:
+@prop -,generar-con-arboles | La topología generada, paso por paso | Sea $\C$ una categoría pequeña y $D$ una colección de cribas estable por imagen inversa, que serán las cubiertas dadas. En la topología que genera $D$, una criba $S$ cubre a $X$ si y solo si se obtiene con estas dos reglas:
 - (i) | la criba máxima cubre a $X$,
 - (ii) | si $R\in D(X)$ y $h^*S$ cubre a $U$ para cada $h\colon U\to X$ en $R$, entonces $S$ cubre a $X$.
 @/

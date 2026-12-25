@@ -79,13 +79,13 @@ Los elementos de $J$ son las combinaciones finitas de los $f_i$. En la que da el
 Cada abierto es unión de básicos. De los básicos se escogen finitos que cubran, y por cada uno se escoge un abierto de la cubierta que lo contenga.
 >/
 «Cubrir» era una palabra de geometría, y ahora es una ecuación. Esa ecuación será la que pegue las funciones en la próxima lección.
-@prop +I.3.5 | Cerrados irreducibles | Un cerrado $Z$ es **irreducible** si no es vacío y dos abiertos no vacíos de $Z$ siempre se intersectan. Un cerrado $Z$ de $\Spec A$ es irreducible si y solo si el ideal $I_Z$ es primo. En consecuencia, $\Spec A$ es **sobrio**: todo cerrado irreducible es la adherencia de exactamente un punto.
+@prop +I.3.5 | Cerrados irreducibles | Un cerrado $Z$ es **irreducible** si no es vacío y dos abiertos no vacíos de $Z$ siempre se cortan. Un cerrado $Z$ de $\Spec A$ es irreducible si y solo si el ideal $I_Z$ es primo. En consecuencia, $\Spec A$ es **sobrio**: todo cerrado irreducible es la adherencia de exactamente un punto.
 @/
 > Demostración
 + Si $I_Z$ es primo, $Z$ es irreducible.
 Por la [[abiertos-basicos]], $Z=V(I_Z)$, así que $I_Z$ es un punto de $Z$. Si $D(f)\cap Z$ no es vacío, algún $p\in Z$ no tiene a $f$, y como $I_Z\subseteq p$, tampoco lo tiene $I_Z$. O sea que el punto $I_Z$ está en todos los abiertos no vacíos de $Z$.
 + Si $Z$ es irreducible, $I_Z$ es primo.
-No tiene al 1, porque $Z\neq\emptyset$. Si $f,g\notin I_Z$, los abiertos $D(f)\cap Z$ y $D(g)\cap Z$ no son vacíos. Entonces se intersectan, hay un punto de $Z$ en $D(fg)$, y $fg\notin I_Z$.
+No tiene al 1, porque $Z\neq\emptyset$. Si $f,g\notin I_Z$, los abiertos $D(f)\cap Z$ y $D(g)\cap Z$ no son vacíos. Entonces se cortan, hay un punto de $Z$ en $D(fg)$, y $fg\notin I_Z$.
 + El punto.
 La adherencia de $\{p\}$ es $V(p)$, el cerrado más chico que lo tiene. Si $Z$ es irreducible, $Z=V(I_Z)$ es la adherencia del punto $I_Z$. Y $V(p)=V(q)$ da $p\subseteq q\subseteq p$, así que no hay otro.
 >/

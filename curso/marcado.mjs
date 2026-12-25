@@ -12,11 +12,28 @@ const macros={'\\va':'\\xrightarrow{\\;#1\\;}',...Object.fromEntries([...'xyrtpz
  '\\Geom':'\\mathbf{Geom}','\\Flat':'\\mathbf{Plano}','\\mods':'#1\\text{-}\\mathbf{mod}(#2)','\\ent':'\\vdash_{#1}',
  ...Object.fromEntries('Conj Mon Grp Ab Ani Top Esq Afin Mod Cat Ord Topos'.split(' ').map(n=>['\\'+n,`\\mathbf{${n}}`]))};
 for(const T of 'XYRTSPZQN')macros['\\'+T]=`\\htmlClass{t${T}}{#1}`;
+// Cuántos símbolos se ven en una fórmula, más o menos.
+const largo=t=>t.replace(/\\(?:mathrm|mathbf|operatorname|text|mathfrak|mathcal|widehat|overline|vec|htmlClass)(?![a-zA-Z])/g,'').replace(/\\([A-Z][a-zA-Z]{2,}|im|ker|det|dim|nuc)(?![a-zA-Z])/g,' $1').replace(/\\[a-zA-Z]+/g,'x').replace(/[{}$^_\\\s,;!]/g,'').length;
 // En un renglón, un paréntesis con una composición o un producto no se parte: (h∘k)* queda junto.
 const trasOperador=/(?:\\[A-Z][a-zA-Z]*|\\(?:im|ker|det|pt|nuc|dim)|\\operatorname\*?\{[^}]*\})(?:[_^](?:\{[^}]*\}|\\?\w+))*\s*$/;
 const juntos=t=>t.replace(/\(([^()]*\\(?:circ|cdot|times|otimes|wedge|cap|cup)(?![a-z])[^()]*)\)/g,(m,x,i)=>x.length>34||/\\[bB]igg?[lr]?$/.test(t.slice(0,i))||trasOperador.test(t.slice(0,i))?m:`{${m}}`);
+// Una fórmula se parte en sus relaciones, después de un = o de una flecha. En una suma o un producto solo se parte si el pedazo es largo.
+const RELACION=/^(?:[=<>]|\\(?:to|cong|le|ge|in|notin|neq|equiv|mid|subseteq|supseteq|not|Rightarrow|Leftrightarrow|iff|longrightarrow|hookrightarrow|rightarrowtail|rightrightarrows|leftarrow|mapsto|dashv|vdash|ent|models|simeq|nat|solo|va|a[xyrtpzsqn])(?![a-zA-Z]))/;
+const OPERACION=/^(?:[-+*]|\\(?:cdot|times|otimes|circ|cup|cap|sqcup|wedge|vee|setminus|oplus|amalg|star)(?![a-zA-Z]))/;
+const sinCortes=t=>{
+ const pasa=i=>{if(t[i]==='\\')return i+t.slice(i).match(/^\\(?:[a-zA-Z]+|.)/)[0].length;if(t[i]!=='{')return i+1;let n=0;do{if(t[i]==='\\')i++;else if(t[i]==='{')n++;else if(t[i]==='}')n--;i++}while(n&&i<t.length);return i};
+ const trozos=[{s:'',v:[]}];
+ for(let i=0;i<t.length;){
+  const z=trozos.at(-1),r=t.slice(i),op=r.match(OPERACION);let j=op?i+op[0].length:pasa(i);
+  if(r[0]==='_'||r[0]==='^'){while(t[j]===' ')j++;j=pasa(j);z.s+=t.slice(i,j);i=j;continue}
+  if(op){while(t[j]==='_'||t[j]==='^')j=pasa(j+1);z.s+=t.slice(i,j);z.v.push(z.s.length)}
+  else{z.s+=t.slice(i,j);if(RELACION.test(r))trozos.push({s:'',v:[]})}
+  i=j;
+ }
+ return trozos.map(({s,v})=>{if(v.length&&largo(s)<=12)for(const k of v.reverse())s=s.slice(0,k)+'\\nobreak '+s.slice(k);return s}).join('');
+};
 export const mates=(t,displayMode=false)=>{
- if(!displayMode)t=juntos(t);
+ if(!displayMode)t=sinCortes(juntos(t));
  try{return katex.renderToString(t,{throwOnError:true,displayMode,macros:{...macros},trust:x=>x.command==='\\htmlClass',strict:k=>k==='htmlExtension'?'ignore':'error',output:'htmlAndMathml'})}
  catch(e){console.error('Revisa la fórmula:',t);throw e}
 };
@@ -28,12 +45,13 @@ const llano=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(
 // Una fórmula que no se puede partir se queda en el mismo renglón que el signo que la acompaña. Si se puede partir, el signo se guarda dentro de su último trozo.
 const parte=/=|<|>|\+|-|\\(?:to|cong|le|ge|in|neq|equiv|circ|times|otimes|colon|mid|cap|cup|sqcup|subseteq|Rightarrow|Leftrightarrow|longrightarrow|mapsto|dashv|vdash|ent|models|wedge|vee|simeq|nat|solo|va|a[xyrtpzsqn])(?![a-z])/;
 // Una fórmula corta, como g·x=x, no se parte aunque tenga dónde.
-const largo=t=>t.replace(/\\(?:mathrm|mathbf|operatorname|text|mathfrak|mathcal|widehat|overline|vec|htmlClass)(?![a-zA-Z])/g,'').replace(/\\([A-Z][a-zA-Z]{2,}|im|ker|det|dim|nuc)(?![a-zA-Z])/g,'$1').replace(/\\[a-zA-Z]+/g,'x').replace(/[{}$^_\\\s,;!]/g,'').length;
 const partible=t=>parte.test(t)&&largo(t)>13;
+// Una mediana sí se puede partir en el teléfono, donde a veces no cabe en un renglón.
+const mediana=t=>parte.test(t)&&largo(t)>10?' mediana':'';
 export const fmt=s=>{
  const v=[],hueco=s.replace(/\$[^$]+\$|`[^`]+`/g,p=>'\u0001'+(v.push(p)-1)+'\u0002');
  const pone=i=>{const p=v[i];return p[0]==='$'?mates(p.slice(1,-1)):`<code>${esc(p.slice(1,-1))}</code>`};
- return llano(hueco).replace(/([(«¿¡]?)\u0001(\d+)\u0002((?:-[a-záéíóúüñ]+)?[.,;:?!)»]*)/gi,(_,a,i,b)=>(a||b||v[i][0]==='$'&&parte.test(v[i]))&&!partible(v[i])?`<span class="junto">${a}${pone(i)}${b}</span>`:a+(b&&v[i][0]==='$'?pone(i).replace(/(<\/span>){3}$/,`<span class="signo">${b}</span>$&`):pone(i)+b));
+ return llano(hueco).replace(/([(«¿¡]?)\u0001(\d+)\u0002((?:-[a-záéíóúüñ]+)?[.,;:?!)»]*)/gi,(_,a,i,b)=>(a||b||v[i][0]==='$'&&parte.test(v[i]))&&!partible(v[i])?`<span class="junto${mediana(v[i])}">${a}${pone(i)}${b}</span>`:a+(b&&v[i][0]==='$'?pone(i).replace(/(<\/span>){3}$/,`<span class="signo">${b}</span>$&`):pone(i)+b));
 };
 // Una ecuación larga se puede cortar antes de cada igualdad, isomorfismo o equivalencia, y dos unidas por «y» se ponen una debajo de otra si no caben.
 const tiras=s=>{

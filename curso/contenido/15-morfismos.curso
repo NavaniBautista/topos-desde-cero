@@ -176,9 +176,9 @@ Entonces $\pt(\E_X)$ es equivalente al conjunto ordenado de los cerrados irreduc
 @/
 > Demostración
 + De un cerrado a un punto.
-Los abiertos que tocan a $Y$ son cerrados al intersectar, porque $Y$ es irreducible, y hay al menos uno. El colímite es filtrante y conserva los límites finitos. Para los colímites, la fórmula se puede aplicar también a una pregavilla $P$, y da lo mismo en $P$ que en $j^*P$: si unos abiertos cubren a $U$ y $U$ toca a $Y$, alguno de ellos toca a $Y$. Como un colímite de gavillas es $j^*$ del colímite de pregavillas, $p_Y^*$ lo conserva.
+Los abiertos que tocan a $Y$ son cerrados al intersecar, porque $Y$ es irreducible, y hay al menos uno. El colímite es filtrante y conserva los límites finitos. Para los colímites, la fórmula se puede aplicar también a una pregavilla $P$, y da lo mismo en $P$ que en $j^*P$: si unos abiertos cubren a $U$ y $U$ toca a $Y$, alguno de ellos toca a $Y$. Como un colímite de gavillas es $j^*$ del colímite de pregavillas, $p_Y^*$ lo conserva.
 + De un punto a un cerrado.
-Sea $p$ un punto y $\mathcal F$ el conjunto de los abiertos $U\subseteq1$ con $p^*U\neq\emptyset$. Tiene a $X$, es cerrado al intersectar, y si tiene a una unión tiene a alguno de los uniendos. Sea $W$ la unión de todos los que no están en $\mathcal F$. Entonces $W\notin\mathcal F$, y $U\in\mathcal F$ si y solo si $U\not\subseteq W$. El cerrado $Y=X\setminus W$ es irreducible, y $U\in\mathcal F$ si y solo si $U$ toca a $Y$.
+Sea $p$ un punto y $\mathcal F$ el conjunto de los abiertos $U\subseteq1$ con $p^*U\neq\emptyset$. Tiene a $X$, es cerrado al intersecar, y si tiene a una unión tiene a alguno de los que se unen. Sea $W$ la unión de todos los que no están en $\mathcal F$. Entonces $W\notin\mathcal F$, y $U\in\mathcal F$ si y solo si $U\not\subseteq W$. El cerrado $Y=X\setminus W$ es irreducible, y $U\in\mathcal F$ si y solo si $U$ toca a $Y$.
 + La fibra.
 $F$ es el colímite de los abiertos $U$ sobre las parejas $(U,s)$ con $s\in F(U)$. Entonces $p^*F$ es el colímite de los $p^*U$, que tienen un elemento si $U\in\mathcal F$ y ninguno si no. Es el conjunto de las parejas $(U,s)$ con $U\in\mathcal F$, donde $(U,s)$ y $(V,s|_V)$ son la misma. O sea $p_Y^*F$.
 + Las transformaciones.

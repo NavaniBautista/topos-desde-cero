@@ -74,7 +74,7 @@ El segundo renglón ya lo usamos. Los collares de la lección [1.2](#orbitas) so
 ? En $BG$, ¿cuándo una función $f\in Z^X$ es un punto fijo de la acción? | cuando es constante | cuando es equivariante | cuando es biyectiva | 1 | $g\cdot f=f$ dice $g\cdot f(g^{-1}\cdot x)=f(x)$, o sea $g\cdot f(y)=f(g\cdot y)$. Es el caso particular $\Hom(1,Z^X)=\Hom(X,Z)$. | Escribe $g\cdot f=f$ con la fórmula de la tabla.
 
 ## subobjetos | El marco de los subobjetos | Subobjetos | III.6 | Las partes de un objeto.
-Las partes de un conjunto se pueden unir, intersectar y complementar. En un topos también, con un cuidado. El complemento de una parte es **lo más grande que no la toca**, y puede ser que entre las dos no llenen el total.
+Las partes de un conjunto se pueden unir, intersecar y complementar. En un topos también, con un cuidado. El complemento de una parte es **lo más grande que no la toca**, y puede ser que entre las dos no llenen el total.
 % subgrafica | Una parte y su negación | Pulsa vértices y flechas para meterlos en $A$ o sacarlos. | ¿Una parte y su complemento forman siempre el total?
 - Una subgráfica | $A$ tiene dos vértices y la flecha que los une. | Escojamos una parte de esta gráfica. Tiene dos vértices y la flecha que va de uno al otro.
 - Lo más grande sin $A$ | $\neg A$ tiene los demás vértices y las flechas entre ellos. | Ahora tomemos la parte más grande que no toca a la primera. Son los demás vértices, con las flechas que van entre ellos.

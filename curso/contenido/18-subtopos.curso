@@ -1,4 +1,4 @@
-# cap-subtopos | 18 | Subtopos y localización | Subtopos | R | Un topos tiene partes, y se pueden unir, intersectar y quitar. También se le puede mirar por encima de uno de sus objetos. Las dos operaciones se leen en el sitio.
+# cap-subtopos | 18 | Subtopos y localización | Subtopos | R | Un topos tiene partes, y se pueden unir, intersecar y quitar. También se le puede mirar por encima de uno de sus objetos. Las dos operaciones se leen en el sitio.
 ~ Si a una red le cierras más los hilos, pasan menos peces. Con las gavillas ocurre algo así: mientras más cosas se consideren cubiertas, menos gavillas quedan. Cada manera de apretar la red es una parte del topos.
 
 ## subtopos | Subtopos y topologías | Subtopos | IV.7 | Las partes de un topos.
@@ -191,14 +191,14 @@ En los abiertos de un espacio, $\neg\neg$ da la topología densa. En las gráfic
 ?? ¿Qué tiene de especial $\neg\neg$ entre los operadores que dejan cerrado al vacío? | Es el que más agrega. Si $\overline\emptyset=\emptyset$, entonces $\overline A\wedge\overline{\neg A}=\overline{A\wedge\neg A}=\emptyset$. Así $\overline A$ es ajena a $\neg A$, y $\overline A\subseteq\neg\neg A$. // Un subtopos es **denso** si su operador deja cerrado al vacío. Entonces el de $\neg\neg$ es el subtopos denso más chico. En los espacios no existe algo así: los racionales y los irracionales son densos en $\RR$ y no se tocan.
 ? ¿Cuál de estas reglas **no** es un operador de cerradura en las gráficas? | agregar las flechas con las dos puntas en $A$ | agregar todos los vértices | agregar los vértices a los que llega una flecha que sale de $A$ | 2 | No es natural. Sea $F'\subseteq F$ un vértice que no está en $A$ y al que llega una flecha desde $A$. En $F$ se agrega. Pero dentro de $F'$ la parte es vacía y no se le agrega nada. | ¿Cuál cambia si solo se mira un pedazo de la gráfica?
 
-## algebra-subtopos | El álgebra de los subtopos | Álgebra | IV.7 | Unir, intersectar y quitar.
+## algebra-subtopos | El álgebra de los subtopos | Álgebra | IV.7 | Unir, intersecar y quitar.
 Los subtopos de un topos están ordenados, y se puede calcular con ellos casi como con las partes de un conjunto. El *casi* importa.
 % partes | Cuentas con las partes de una recta | Escoge dos subtopos de $\E_\RR$ y qué hacer con ellos. El polvo dibuja una parte que no tiene ningún punto. | ¿Se calcula con los subtopos igual que con las partes de un conjunto?
 - Dos partes de la recta | $\X A$ es un intervalo cerrado, y $\Y B$, uno abierto. | Aquí hay dos partes de la recta. Una es un intervalo cerrado, y la otra, un intervalo abierto.
-- Unir, intersectar y quitar | Con intervalos sale lo mismo que con conjuntos de puntos. | Se pueden unir, intersectar o quitar. Con intervalos sale lo mismo que con los conjuntos de puntos.
+- Unir, intersecar y quitar | Con intervalos sale lo mismo que con conjuntos de puntos. | Se pueden unir, intersecar o quitar. Con intervalos sale lo mismo que con los conjuntos de puntos.
 - Una parte sin puntos | Es la de la topología densa. No contiene a ningún punto, y no es vacía. | Pero hay partes que no se ven así. Esta es la de la topología densa. No tiene ningún punto, y sin embargo no es vacía.
 - Quitarla no cambia nada | $\X A\setminus\Y B=\X A$ | Si a toda la recta le quitas esa parte, queda otra vez toda la recta.
-+ Encuentra dos partes que no tienen puntos en común y aun así se intersectan. | Una es la parte densa. La otra, cualquiera que tenga un intervalo.
++ Encuentra dos partes que no tienen puntos en común y aun así se cortan. | Una es la parte densa. La otra, cualquiera que tenga un intervalo.
 @prop IV.7.8 | La unión de subtopos | Sea $\E$ un topos.
 - (i) | Toda familia $(\E_i)$ de subtopos de $\E$ tiene un supremo, que se escribe $\bigvee\E_i$: un subtopos $\E'$ cumple $\bigvee\E_i\le\E'$ si y solo si $\E_i\le\E'$ para toda $i$.
 - (ii) | Si $\E=\gav{\C}{J}$ y $\E_i$ es el subtopos de $K_i\supseteq J$, $\bigvee\E_i$ es el de la topología $\bigcap K_i$.
@@ -387,7 +387,7 @@ Un abierto de un espacio da dos partes, él mismo y lo que queda fuera. En un to
 - Un subtopos abierto | Con cada objeto están todos los que tiene debajo. | Este es abierto. Con cada objeto están todos los que quedan debajo de él.
 - Un subtopos cerrado | Con cada objeto están todos los que tiene arriba. | Este es cerrado, que es lo contrario. Con cada objeto están los que quedan arriba.
 - Ninguna de las dos | Hay un hueco entre los dos escogidos. | Y este no es ninguna de las dos cosas. Entre los dos objetos escogidos hay uno que falta.
-+ Escoge uno que no sea abierto ni cerrado, pero sí localmente cerrado. | Lo que queda al intersectar uno abierto con uno cerrado. Por ejemplo, solo el objeto 2.
++ Escoge uno que no sea abierto ni cerrado, pero sí localmente cerrado. | Lo que queda al intersecar uno abierto con uno cerrado. Por ejemplo, solo el objeto 2.
 @lema IV.8.7 | Cuándo una localización es un encaje | Sea $f\colon F_2\to F_1$ una flecha de un topos $\E$. El morfismo $\E/F_2\to\E/F_1$ es un encaje si y solo si $f$ es mono.
 @/
 > Demostración

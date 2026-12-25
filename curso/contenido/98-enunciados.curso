@@ -1,4 +1,58 @@
-# enunciados |  | Índice de enunciados | Enunciados | N | Los enunciados numerados del libro de Caramello y Lafforgue y el lugar donde están en este curso.
+# enunciados |  | Índice de enunciados | Enunciados | N | Los enunciados numerados del libro de Caramello y Lafforgue, el lugar donde están en este curso y lo que aquí se escribió distinto.
+
 ## indice-enunciados | Del libro al curso | Enunciados
-El número de la izquierda es el del libro y abre su página. El de la derecha es el de este curso.
+El número de la izquierda es el del libro y abre su página. El de la derecha es el de este curso. Después de la lista están las [diferencias con el libro](#diferencias).
 <enunciados>
+
+## diferencias | Diferencias con el libro | Diferencias
+Al escribir el curso se revisó cada demostración. En algunos lugares el enunciado que quedó aquí no es igual al que está impreso en el libro, que es la primera versión publicada en arXiv. Esta sección los junta, para quien quiera leer los dos al mismo tiempo. Cada número de página abre el libro en ese lugar.
+### Hipótesis que cambian
+| Página | En el libro | En el curso |
+| [[p53]], [[p228]] | En los monoides y en los anillos, los epis son los homomorfismos suprayectivos. | $\NN\to\ZZ$ y $\ZZ\to\QQ$ también son epis: [[epis-no-suprayectivos]]. |
+| [[p95]] | El cociente de una variedad $X$ es una variedad si la relación de equivalencia $R$ es un cerrado regular. | También hace falta que $R\to X$ sea sumersiva: [[I.9.19]]. Dos rectas pegadas en un punto cumplen lo primero, y no son una variedad. |
+| [[p99]] | Un funtor que se cubre con abiertos representables es un esquema. | Además tiene que ser una gavilla de Zariski: [[esquemas-son-funtores]]. |
+| [[p125]] | Una familia con algún iso siempre es una cubierta. | Lo es toda familia en la que alguna flecha tiene una sección. Si solo se pide lo primero, puede fallar la transitividad: [[II.3.1]]. |
+| [[p143]] | Si $df_1,\ldots,df_n$ son una base de las diferenciales, las $f_i$ dan un morfismo plano. | El número $n$ tiene que ser la dimensión de las fibras. En característica $p$, sin eso falla $k[x]/(x^p)$: [[II.3.16]] y [[II.3.17]]. |
+| [[p146]], [[p156]] | En una familia fpqc cada flecha es cuasicompacta, y sobre cada abierto afín solo una cantidad finita no es vacía. | Esa condición no es local, y una noción geométrica de cubierta lo tiene que ser. Se usa la definición de costumbre: [[familia-fpqc]]. |
+| [[p152]] | Las inmersiones localmente cerradas se pueden revisar después de una cubierta fpqc. | La demostración necesita que sean cuasicompactas, y así se enuncia: [[II.3.23]]. |
+| [[p166]] | Un submódulo es un submódulo en cada objeto, compatible con las restricciones. | Además tiene que ser una gavilla. Está en la lección [8.4](#gavillas-modulos). |
+| [[p208]] | La gavilla inicial $\emptyset$ no tiene elementos en ningún objeto. | Tiene uno en los objetos que cubre la criba vacía: [[terminal-inicial]]. |
+| [[p211]] | A un módulo se le pide $a(bm)=(ab)m$ y $a(m+n)=am+an$. | También $1m=m$ y $(a+b)m=am+bm$: [[III.2.6]]. |
+| [[p281]] | Una familia es epi estricta universal si sobre cada $X'\to X$ hay alguna familia epi estricta de flechas que se factorizan por ella. | Tiene que serlo la familia de todas las que se factorizan, porque al agrandar una familia epi estricta se puede echar a perder: [[III.9.2]]. |
+| [[p295]] | Para que unas piezas den una geometría se pide que $f$ sea un iso cuando $\Z G(f)$ lo es. | Se pide que toda inmersión abierta $\Z G(U)\to\Z G(V)$ venga de $\C$: [[III.10.2]]. Las métricas en $\RR$ muestran que lo primero no alcanza. |
+| [[p298]] | Al enriquecer una categoría se agregan pregavillas. | Se agregan gavillas. Con pregavillas, enriquecer dos veces daría más que enriquecer una: [[III.10.3]]. |
+| [[p311]] | Un cerrado es irreducible si dos de sus abiertos que no son vacíos siempre se cortan. | También se pide que el cerrado no sea vacío, porque el vacío no da un punto: [[IV.1.10]]. |
+| [[p359]], [[p378]] | Un funtor entre dos geometrías da un morfismo entre los sitios chicos, y el topos chico es un retracto del grande. | En la clase de flechas se tiene que poder cancelar. Sin eso, lo primero falla con los morfismos lisos y con los planos: [[IV.4.8]] y [[chico-retracto]]. |
+| [[p362]] | Para saber si un funtor es continuo basta con revisar una parte de cada criba. | Hay que revisar la criba completa: [[IV.4.10]]. |
+| [[p473]], [[p504]] | Los axiomas de los campos y de los anillos locales no descartan al anillo de un solo elemento. | Se agrega el axioma $0=1\vdash\bot$: [[campos]]. |
+| [[p507]] | Una categoría de Heyting es una categoría coherente que tiene implicación. | También se le pide la cuantificación universal, para poder interpretar $\forall$: [[V.4.7]]. |
+| [[p520]] | Las reglas de la igualdad solo hablan de ecuaciones sin hipótesis. | Admiten hipótesis. Sin ellas no se puede demostrar $x=y\vdash y=x$: [[V.5.1]]. |
+| [[p534]], [[p566]] | Los modelos de una teoría de primer orden se toman con todos los homomorfismos. | Se toman con los elementales, que conservan todas las fórmulas: [[V.6.1]]. |
+### Detalles de escritura
+| Página | Dice | Debe decir |
+| [[p65]] | En la ecuación de la matriz ortogonal, $X_{i,i'}$. | $X_{i',i}$, para que quede $X^{\mathsf t}PX=P$: [[I.7.7]]. |
+| [[p73]] | Las órbitas son el adjunto derecho y los puntos fijos, el izquierdo. | Van al revés. Está en la lección [5.1](#adjuntos). |
+| [[p118]] | La criba de Eratóstenes tiene a los números que no son primos. | A los compuestos. El 1 no es primo, y una criba que tiene al 1 los tiene a todos. Está en la lección [6.1](#cribas). |
+| [[p297]] | La equivalencia va de $\G'$ a $\gav{\C}{J}$. | A la parte de $\gav{\C}{J}$ que forman las gavillas del enunciado: [[III.10.2]]. |
+| [[p343]] | Un funtor es plano si conserva los productos finitos. | Los límites finitos: [[IV.3.10]]. |
+| [[p348]] | Si $J\supseteq K$, la identidad es un morfismo de sitios de $(\C,J)$ a $(\C,K)$. | De $(\C,K)$ a $(\C,J)$: [[morfismos-de-sitios]]. |
+| [[p365]] | $(\rho\circ\eta)^{-1}K\subseteq\eta^{-1}(\rho^{-1}K)$. | La contención va al revés: [[continuo-y-plano]]. |
+| [[p374]] | $\eta_*(\rho_*J)$ y $(\eta\circ\rho)_*J$ pueden ser distintas. | Siempre son iguales: [[IV.5.5]]. |
+| [[p377]] | La inclusión del sitio chico en el grande es un morfismo de sitios. | Es un comorfismo de sitios: [[IV.5.7]]. |
+| [[p418]] | $\E\setminus\E_1$ es el complemento de $\E$. | De $\E_1$: [[restar-dos-veces]]. |
+| [[p420]] | $\E_{Y_2}\vee\E_{Y_2\setminus Y_1}=\E_{Y_2}$. | $\E_{Y_1}\vee\E_{Y_2\setminus Y_1}=\E_{Y_2}$: [[partes-localmente-cerradas]]. |
+| [[p430]], [[p431]] | $f^*$ va de $\E_1/E_1$ a $\E_2/E_2$, y en (iii) la pregavilla es sobre $\C/P_2$. | Va de $\E/E_1$ a $\E/E_2$, y la pregavilla es sobre $\C/P_1$: [[IV.8.6]]. |
+| [[p438]] | $U$ es un objeto terminal. | Un objeto subterminal: [[IV.8.12]]. |
+| [[p446]] | $\E_2$ es un subtopos de $\E/E_1$. | De $\E/E_2$: [[IV.8.16]]. |
+| [[p457]], [[p458]] | El lenguaje de los módulos no tiene el símbolo $-m$. | Lo tiene, porque los axiomas lo usan: [[V.1.2]]. |
+| [[p473]] | En las acciones de $G$, $g_1$ y $g_2$ son elementos de $X$. En los módulos hay una operación $MM\to M$ de más. | Son elementos de $G$, y esa operación no va: [[V.2.4]]. |
+| [[p506]] | La aritmética de Peano y la teoría de los conjuntos son ejemplos de teorías infinitarias. | Son finitarias, porque cada uno de sus axiomas es una fórmula finita. Está en la lección [19.5](#geometricas). |
+| [[p548]] | $\forall\vec x\,(\theta\Rightarrow\varphi')$. | $\psi\wedge\forall\vec x\,(\theta\Rightarrow\varphi')$, para que sea una parte de $\psi$: [[V.6.6]]. |
+| [[p604]] | $N$ es un modelo de $A$. | De $\TT$: [[V.9.15]]. |
+### Símbolos que cambian
+| En el libro | En el curso | Qué es |
+| $\mathrm{Ens}$ | $\Conj$ | La categoría de los conjuntos |
+| $\varprojlim$ y $\varinjlim$ | $\Lim$ y $\Colim$ | Los límites y los colímites |
+| $[\E',\E]_T$ | $\Geom(\E',\E)$ | La categoría de los morfismos de topos de $\E'$ a $\E$ |
+| $(\rho_!,\rho^!)$ | $(f^*,f_*)$ | El morfismo de topos que da un morfismo de sitios |
+| $\Omega_T$ | $\Theta$ | El objeto de los subtopos de un topos |
