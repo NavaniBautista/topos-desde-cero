@@ -300,7 +300,7 @@ ${dialogos}
 const comunes=new Set([...dialogos.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]));
 let peso=0,mayor=0;
 for(const p of paginas){
- const texto=resuelveCitas(arma(p)).replace(/href="#([^"]+)"/g,(m,id)=>{const f=donde.get(id);if(f===p.archivo||comunes.has(id))return m;if(!f){if(borrador)return m;throw Error('Falta #'+id+' en '+p.archivo)}return `href="./${f}#${id}"`});
+ const texto=resuelveCitas(arma(p)).replace(/href="#([^"]+)"/g,(m,id)=>{const f=donde.get(id);if(f===p.archivo||comunes.has(id)||p.cuerpo.includes(` id="${id}"`))return m;if(!f){if(borrador)return m;throw Error('Falta #'+id+' en '+p.archivo)}return `href="./${f}#${id}"`});
  writeFileSync(`${sitio}/${p.archivo}`,texto);peso+=texto.length;mayor=Math.max(mayor,texto.length);
 }
 for(const f of readdirSync(sitio))if(f.endsWith('.html')&&!paginas.some(p=>p.archivo===f))rmSync(`${sitio}/${f}`);

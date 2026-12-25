@@ -1,5 +1,10 @@
 # Cambios
 
+## 2.0.1
+
+* Al imprimir un capítulo, los títulos ya no se quedan solos al final de una hoja y las figuras no dejan media página en blanco.
+* El enlace para saltar al contenido con el teclado llevaba al glosario. Ahora se queda en la página, y el recorrido de prueba lo revisa.
+
 ## 2.0.0
 
 La edición formal está completa: los 415 enunciados numerados del libro de Caramello y Lafforgue, con todas sus hipótesis y su demostración.

@@ -561,10 +561,12 @@ dialog::backdrop{background:#10131f73}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{
  .tinta,.cuerpo{content-visibility:visible}
- .alta,.salta,.ejercicio-botones,.mapa-nota,.retoma,.herramientas,.mando,.tramos,.pregunta,.explora .barra,.explora .elige,.lanzar,.sigue,.rutas,.viento,.pie,.juego{display:none!important}
+ .alta,.salta,.ejercicio-botones,.mapa-nota,.retoma,.herramientas,.mando,.tramos,.pregunta,.explora,.lanzar,.sigue,.rutas,.viento,.pie,.juego{display:none!important}
  .relato ol{gap:.6rem}.relato li:not(.pregunta){grid-area:auto;visibility:visible;opacity:1}
  .escena,.plano,.parte{width:100%;left:0;transform:none}
- .escena,.enunciado,.ejercicio,.via{break-inside:avoid}
+ .enunciado,.ejercicio,.via,.escena .arte,.relato li{break-inside:avoid}
+ /* Un título no se queda solo al final de una hoja. */
+ h2,h3,h4,.divisa,.laminas,.escena figcaption,.prueba-larga>summary,.pensar>summary{break-after:avoid}
  .parte,.capitulo{break-before:page}.parte+.capitulo{break-before:auto}.capitulo,.leccion,.parte{margin-top:2.2rem}
  .guion{grid-template-columns:1fr}
  .portada{break-inside:avoid;break-after:page;min-height:40rem}

@@ -171,6 +171,8 @@ def enlaces():
         t = (DOCS / f).read_text(encoding='utf8')
         rotos = sorted({h for h in re.findall(r'<a [^>]*?href="([^"]+)"', t) if not h.startswith('https://') and not existe(h, f)})
         revisa(not rotos, f'{f} tiene enlaces sin destino: {rotos[:6]}')
+        salto = re.search(r'<a class="salta" href="([^"]*)"', t)
+        revisa(salto and salto[1].startswith('#'), f'{f}: el enlace para saltar al contenido lleva a otra página')
         repetidos = sorted({x for x in IDS[f] if IDS[f].count(x) > 1}); revisa(not repetidos, f'{f} repite identificadores: {repetidos[:5]}')
 
 async def main():
