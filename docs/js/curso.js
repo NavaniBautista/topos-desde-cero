@@ -215,7 +215,7 @@ const recortes={
  cuadrado:[30,0,615,353],
  collares:[14,26,625,320],
  equivariante:[0,29,635,331],
- topologia:[24,25,666,346],
+ topologia:[24,25,665,346],
  restringe:[16,19,697,341],
  pegado:[24,0,565,366],
  propiedades:[20,0,635,348],
@@ -254,7 +254,7 @@ const recortes={
  pintar4:[22,41,596,242],
  identifica:[5,21,660,284],
  desciende:[51,2,559,393],
- graficas:[5,0,683,354],
+ graficas:[5,0,682,354],
  productoGraf:[67,14,563,358],
  subgrafica:[36,29,611,274],
  omegaGraf:[36,15,651,340],
@@ -272,7 +272,7 @@ const recortes={
  espejo:[4,0,668,369],
  funtores:[21,6,622,351],
  orbitaPar:[4,24,665,314],
- superficie:[12,3,671,372],
+ superficie:[12,4,671,372],
  vaiven:[11,74,666,313],
  esPunto:[5,13,672,328],
  sobrio:[29,0,601,342],
@@ -281,16 +281,19 @@ const recortes={
  asigna:[9,6,609,334],
  bajar:[25,24,589,343],
  jalaAbierto:[37,7,535,368],
+ engorda:[25,36,645,340],
  sombra:[29,38,629,311],
  escalonada:[43,8,554,391],
  subGraf:[11,5,660,339],
  cierra:[36,25,665,282],
- abreCierra:[34,22,648,277],
+ partes:[5,34,670,280],
  sobreG:[18,14,625,333],
+ abreCierra:[34,22,648,277],
+ theta:[36,4,669,358],
  idioma:[0,5,717,307],
  escoge:[6,0,691,307],
  cuantos:[9,30,688,328],
- viaja:[5,7,776,321],
+ viaja:[5,7,776,322],
  deduce:[26,12,651,308],
  formulasPQ:[14,6,662,331],
  cortadura:[30,18,668,320],
@@ -2627,10 +2630,11 @@ const engorda=escena({
   s+=op(t*vive[1],[[0,1],[1,2]].map(([i,j])=>{const a=EX(P[j][0]),b=EX(P[i][1]);return rect(a,alto[i]-10,b-a,alto[j]-alto[i]+20,C.Rs,C.R,1.6,5,'fill-opacity=".45"')}).join('')+P.map(([a,b,T],i)=>linea([[EX(a),alto[i]],[EX(b),alto[i]]],C[T],13)).join(''));
   // Abajo, los pedazos gordos: lo claro es lo que se agrega.
   s+=op(g,va([656,104],[656,238],{T:'Z',ra:0,rb:0,g:3})+mat(636,178,'ρ',{t:24,color:C.Zt}));
-  s+=op(g,linea([[EX(0),294],[EX(10),294]],C.suave,2.4)+P.map(([a,b,T],i)=>op(vive[i],rect(EX(a-e),bajo[i]-6.5,EX(b+e)-EX(a-e),13,C[T+'s'],C[T],1.6,3)+linea([[EX(a),bajo[i]],[EX(b),bajo[i]]],C[T],13)+mat(EX(a-e)-32,bajo[i]+7,'ρ('+nom[i]+')',{t:18,color:C[T+'t']}))).join('')+op(fase(e,.25,.5),mat(EX(P[0][1]+e/2),bajo[0]-13,'ε',{t:18,color:C.Xt})));
+  s+=op(g*fase(c,0,.5),linea([[EX(y),190],[EX(y),294]],C.Pt,2,'none','stroke-dasharray="3 5"'));
+  s+=op(g,linea([[EX(0),294],[EX(10),294]],C.suave,2.4)+P.map(([a,b,T],i)=>op(vive[i],rect(EX(a-e),bajo[i]-6.5,EX(b+e)-EX(a-e),13,C[T+'s'],C[T],1.6,3)+linea([[EX(a),bajo[i]],[EX(b),bajo[i]]],C[T],13)+mat(EX(a-e)-32,bajo[i]+7,'ρ('+nom[i]+')',{t:18,color:C[T+'t'],halo:true}))).join('')+op(fase(e,.25,.5),mat(EX(P[0][1]+e/2),bajo[0]-13,'ε',{t:18,color:C.Xt,halo:true})));
   // El punto y, y la cadena que une los pedazos en los que está.
   const k=[0,1,2].filter(i=>den[i]),cad=vive[1]>.5&&k.length>1&&k.slice(1).every((j,n)=>j-k[n]===1),rota=k.length>1&&!cad;
-  s+=op(g*fase(c,0,.5),linea([[EX(y),190],[EX(y),294]],C.Pt,2,'none','stroke-dasharray="3 5"')+punto(EX(y),294,6.5,C.P,C.lamina,2)+mat(EX(y),318,'y',{t:21,color:C.Pt}));
+  s+=op(g*fase(c,0,.5),punto(EX(y),294,6.5,C.P,C.lamina,2)+mat(EX(y),318,'y',{t:21,color:C.Pt}));
   if(k.length>1)s+=op(g*fase(c,.3,1),linea([[EX(y),bajo[k[0]]],[EX(y),bajo[k.at(-1)]]],rota?C.Q:C.S,5,'none',rota?'stroke-dasharray="7 7"':''));
   s+=op(g*fase(c,.2,.8),k.map(i=>punto(EX(y),bajo[i],8,C.lamina,rota?C.Q:C.S,3.4)).join(''));
   const hueco=P[2][0]-P[0][1],bien=vive[1]>.5||2*e<=hueco+1e-6;

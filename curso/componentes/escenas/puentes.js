@@ -71,10 +71,11 @@ export const engorda=escena({
   s+=op(t*vive[1],[[0,1],[1,2]].map(([i,j])=>{const a=EX(P[j][0]),b=EX(P[i][1]);return rect(a,alto[i]-10,b-a,alto[j]-alto[i]+20,C.Rs,C.R,1.6,5,'fill-opacity=".45"')}).join('')+P.map(([a,b,T],i)=>linea([[EX(a),alto[i]],[EX(b),alto[i]]],C[T],13)).join(''));
   // Abajo, los pedazos gordos: lo claro es lo que se agrega.
   s+=op(g,va([656,104],[656,238],{T:'Z',ra:0,rb:0,g:3})+mat(636,178,'ρ',{t:24,color:C.Zt}));
-  s+=op(g,linea([[EX(0),294],[EX(10),294]],C.suave,2.4)+P.map(([a,b,T],i)=>op(vive[i],rect(EX(a-e),bajo[i]-6.5,EX(b+e)-EX(a-e),13,C[T+'s'],C[T],1.6,3)+linea([[EX(a),bajo[i]],[EX(b),bajo[i]]],C[T],13)+mat(EX(a-e)-32,bajo[i]+7,'ρ('+nom[i]+')',{t:18,color:C[T+'t']}))).join('')+op(fase(e,.25,.5),mat(EX(P[0][1]+e/2),bajo[0]-13,'ε',{t:18,color:C.Xt})));
+  s+=op(g*fase(c,0,.5),linea([[EX(y),190],[EX(y),294]],C.Pt,2,'none','stroke-dasharray="3 5"'));
+  s+=op(g,linea([[EX(0),294],[EX(10),294]],C.suave,2.4)+P.map(([a,b,T],i)=>op(vive[i],rect(EX(a-e),bajo[i]-6.5,EX(b+e)-EX(a-e),13,C[T+'s'],C[T],1.6,3)+linea([[EX(a),bajo[i]],[EX(b),bajo[i]]],C[T],13)+mat(EX(a-e)-32,bajo[i]+7,'ρ('+nom[i]+')',{t:18,color:C[T+'t'],halo:true}))).join('')+op(fase(e,.25,.5),mat(EX(P[0][1]+e/2),bajo[0]-13,'ε',{t:18,color:C.Xt,halo:true})));
   // El punto y, y la cadena que une los pedazos en los que está.
   const k=[0,1,2].filter(i=>den[i]),cad=vive[1]>.5&&k.length>1&&k.slice(1).every((j,n)=>j-k[n]===1),rota=k.length>1&&!cad;
-  s+=op(g*fase(c,0,.5),linea([[EX(y),190],[EX(y),294]],C.Pt,2,'none','stroke-dasharray="3 5"')+punto(EX(y),294,6.5,C.P,C.lamina,2)+mat(EX(y),318,'y',{t:21,color:C.Pt}));
+  s+=op(g*fase(c,0,.5),punto(EX(y),294,6.5,C.P,C.lamina,2)+mat(EX(y),318,'y',{t:21,color:C.Pt}));
   if(k.length>1)s+=op(g*fase(c,.3,1),linea([[EX(y),bajo[k[0]]],[EX(y),bajo[k.at(-1)]]],rota?C.Q:C.S,5,'none',rota?'stroke-dasharray="7 7"':''));
   s+=op(g*fase(c,.2,.8),k.map(i=>punto(EX(y),bajo[i],8,C.lamina,rota?C.Q:C.S,3.4)).join(''));
   const hueco=P[2][0]-P[0][1],bien=vive[1]>.5||2*e<=hueco+1e-6;

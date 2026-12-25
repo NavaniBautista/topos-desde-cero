@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.5.0
+
+Cuarta parte de la edición formal: los 81 enunciados numerados del capítulo IV del libro, con su demostración. Ya son 310 de 415.
+
+* Los capítulos 15 a 18 se escribieron de nuevo. Tratan de los morfismos de topos y sus puntos, el teorema de Diaconescu, los morfismos y los comorfismos de sitios, y los subtopos.
+* Lecciones nuevas sobre funtores continuos y topologías inducidas (17.2), subtopos abiertos y cerrados (18.5) y el objeto que clasifica a los subtopos (18.6).
+* Un lema de comparación más general, con su demostración (17.4). Con él se prueba que todo morfismo de topos viene de un comorfismo de sitios, y se describen las localizaciones.
+* Tres figuras nuevas con voz: engordar los pedazos de una cubierta, hacer cuentas con las partes de una recta y escoger un subtopos de las gráficas sobre otra gráfica.
+* Los puntos del topos de un espacio, los espacios sobrios y los puntos de un topos de pregavillas, con todos los detalles.
+
 ## 1.4.0
 
 Tercera parte de la edición formal: los 80 enunciados numerados del capítulo III del libro, con su demostración. Ya son 229 de 415.

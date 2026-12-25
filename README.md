@@ -23,7 +23,7 @@ Las palabras de este tema vienen del campo: germen, tallo, gavilla y criba. Por 
 
 ## Qué hay en el curso
 
-Son 88 lecciones en 22 capítulos. Cada lección trae
+Son 91 lecciones en 22 capítulos. Cada lección trae
 
 * una figura que se explica por pasos, con voz, y que se puede tocar,
 * un reto que se comprueba solo,
@@ -55,7 +55,7 @@ Las traducciones del [glosario](https://navanibautista.github.io/topos-desde-cer
 
 ## La narración
 
-Una voz explica los 352 pasos de las figuras y el dibujo se mueve a su ritmo. Son 43 minutos a velocidad normal. Empieza a 1.5× y se elige de 0.6× a 3×. Es una voz sintética. De cada paso se hicieron varias tomas, se transcribieron para comprobar que dicen lo que deben y se conservó la mejor. También se puede callar, porque todo lo necesario está escrito.
+Una voz explica los 364 pasos de las figuras y el dibujo se mueve a su ritmo. Son 44 minutos a velocidad normal. Empieza a 1.5× y se elige de 0.6× a 3×. Es una voz sintética. De cada paso se hicieron varias tomas, se transcribieron para comprobar que dicen lo que deben y se conservó la mejor. También se puede callar, porque todo lo necesario está escrito.
 
 ## Correrlo en tu computadora
 
