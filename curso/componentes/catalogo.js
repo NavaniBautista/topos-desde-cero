@@ -17,7 +17,7 @@ import {vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar} from './escenas
 import {diagonal,infinito,escalera} from './escenas/esquemas.js';
 import {superficie} from './escenas/superficies.js';
 import {derivada,columnas,desciende} from './escenas/modulos.js';
-import {jalaAbierto,sombra,escalonada} from './escenas/puentes.js';
+import {jalaAbierto,engorda,sombra,escalonada} from './escenas/puentes.js';
 import {subGraf,abreCierra,sobreG} from './escenas/subtopos.js';
 import {idioma,escoge,cuantos,viaja,deduce,formulasPQ} from './escenas/logica.js';
 import {cortadura,reindexa,ordenes,cubo,arbolPrueba,patron,puente} from './escenas/clasifica.js';
@@ -36,7 +36,7 @@ const completas={
  tabla,donde,tensor,
  examen,dividir,espejo,funtores,orbitaPar,superficie,
  vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar,
- jalaAbierto,sombra,escalonada,
+ jalaAbierto,engorda,sombra,escalonada,
  subGraf,cierra,abreCierra,sobreG,
  idioma,escoge,cuantos,viaja,
  deduce,formulasPQ,

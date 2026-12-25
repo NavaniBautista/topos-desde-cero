@@ -54,7 +54,42 @@ export const sombra=escena({
  meta:({u,w,h})=>cual(h)===1&&Math.abs(red(u)-red(w))*42<LS
 });
 
-// ---------- 17.3 La categoría coma ----------
+// ---------- 17.2 Funtores continuos: engordar un abierto ----------
+const EX=u=>98+u*51.6;
+// Los pedazos de la cubierta. Con dos pedazos separados, el de en medio desaparece.
+const PEDAZOS=m=>[[1.2,mezcla(3.6,3.9,m),'X'],[3.1,6,'T'],[mezcla(5.5,5.5,m),8.2,'Y']];
+export const engorda=escena({
+ tam:[684,384],
+ controles:[barra('e','Cuánto engorda',0,1.4,.05,'S',x=>'ε = '+cifra(x)),barra('y','El punto y',.3,9.1,.1,'P',x=>cifra(x,1)),elige('m','La cubierta',['tres pedazos que se enciman','dos pedazos separados'],'Z')],
+ inicio:{e:0,y:4.5,m:[1,0],t:0,g:0,c:0},libre:{t:1,g:1,c:1},ajuste:{e:1.15,y:4.55,m:[1,0],t:1,g:1,c:1},
+ pasos:[{ms:1900,a:{t:1}},{ms:2200,a:{g:1,e:.6},ventana:{e:[.35,1],g:[0,.4]}},{ms:2400,a:{e:1.15,y:4.55,c:1},ventana:{e:[0,.6],y:[0,.6],c:[.6,1]}},{ms:2600,a:{m:[0,1],y:4.7}}],
+ dibuja({e,y,m,t,g,c}){
+  const M=m[1],P=PEDAZOS(M),vive=[1,1-fase(M,0,.7),1],nom=['U_1','U_2',M>.5?'U_2':'U_3'],alto=[56,84,112],bajo=[210,238,266];let s='';
+  const den=P.map(([a,b],i)=>vive[i]>.5&&y>a-e&&y<b+e),en=(a,b)=>y>a-e&&y<b+e;
+  // Arriba, la cubierta. Las partes que se enciman van en morado.
+  s+=op(t,linea([[EX(0),140],[EX(10),140]],C.suave,2.4)+P.map(([a,b,T],i)=>op(vive[i],linea([[EX(a),alto[i]],[EX(b),alto[i]]],C[T],13)+mat(EX(a)-20,alto[i]+7,nom[i],{t:20,color:C[T+'t']}))).join(''));
+  s+=op(t*vive[1],[[0,1],[1,2]].map(([i,j])=>{const a=EX(P[j][0]),b=EX(P[i][1]);return rect(a,alto[i]-10,b-a,alto[j]-alto[i]+20,C.Rs,C.R,1.6,5,'fill-opacity=".45"')}).join('')+P.map(([a,b,T],i)=>linea([[EX(a),alto[i]],[EX(b),alto[i]]],C[T],13)).join(''));
+  // Abajo, los pedazos gordos: lo claro es lo que se agrega.
+  s+=op(g,va([656,104],[656,238],{T:'Z',ra:0,rb:0,g:3})+mat(636,178,'ρ',{t:24,color:C.Zt}));
+  s+=op(g,linea([[EX(0),294],[EX(10),294]],C.suave,2.4)+P.map(([a,b,T],i)=>op(vive[i],rect(EX(a-e),bajo[i]-6.5,EX(b+e)-EX(a-e),13,C[T+'s'],C[T],1.6,3)+linea([[EX(a),bajo[i]],[EX(b),bajo[i]]],C[T],13)+mat(EX(a-e)-32,bajo[i]+7,'ρ('+nom[i]+')',{t:18,color:C[T+'t']}))).join('')+op(fase(e,.25,.5),mat(EX(P[0][1]+e/2),bajo[0]-13,'ε',{t:18,color:C.Xt})));
+  // El punto y, y la cadena que une los pedazos en los que está.
+  const k=[0,1,2].filter(i=>den[i]),cad=vive[1]>.5&&k.length>1&&k.slice(1).every((j,n)=>j-k[n]===1),rota=k.length>1&&!cad;
+  s+=op(g*fase(c,0,.5),linea([[EX(y),190],[EX(y),294]],C.Pt,2,'none','stroke-dasharray="3 5"')+punto(EX(y),294,6.5,C.P,C.lamina,2)+mat(EX(y),318,'y',{t:21,color:C.Pt}));
+  if(k.length>1)s+=op(g*fase(c,.3,1),linea([[EX(y),bajo[k[0]]],[EX(y),bajo[k.at(-1)]]],rota?C.Q:C.S,5,'none',rota?'stroke-dasharray="7 7"':''));
+  s+=op(g*fase(c,.2,.8),k.map(i=>punto(EX(y),bajo[i],8,C.lamina,rota?C.Q:C.S,3.4)).join(''));
+  const hueco=P[2][0]-P[0][1],bien=vive[1]>.5||2*e<=hueco+1e-6;
+  s+=op(g,juicio(56,356,1,'los gordos cubren',{t:17})+op(fase(c,0,.6),juicio(330,356,bien?1:0,bien?'todo encuentro tiene su cadena':'hay encuentros sin cadena',{t:17})));
+  return [lamina('',s,{w:684,h:384,desc:'Una cubierta de un intervalo, y la misma cubierta después de engordar cada pedazo'})];
+ },
+ lee({e,y,m}){
+  const M=cual(m),P=PEDAZOS(M),n=[1,2,M?2:3],k=[0,1,2].filter(i=>(i!==1||!M)&&y>P[i][0]-e&&y<P[i][1]+e),N=k.map(i=>`${v('ρ')}(${v('U')}<sub>${n[i]}</sub>)`);
+  if(!k.length)return `${v('y')} no está en ninguno de los pedazos gordos.`;
+  if(k.length===1)return `${v('y')} solo está en ${N[0]}.`;
+  return `${v('y')} está en ${lista(N)}. ${M?'Ningún pedazo de la cubierta los une: <b>es un encuentro sin cadena</b>.':'Una cadena de pedazos que se enciman une a cualesquiera dos.'}`},
+ meta:({e,m})=>cual(m)===1&&e>.68&&e<=.8+1e-6
+});
+
+// ---------- 17.4 La categoría coma ----------
 const GXC=c=>150+c*62,GYD=d=>300-d*46;
 const ajusta=(r,c,d)=>r.map((x,i)=>i===c?d:i>c?Math.max(red(x),d):Math.min(red(x),d));
 export const escalonada=escena({
