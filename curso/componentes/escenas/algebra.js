@@ -1,5 +1,5 @@
-// Capítulos 11 y 12. Los huecos de un tetraedro y el producto tensorial de dos grupos cíclicos.
-import {C,lamina,texto,fuerte,mat,rect,punto,linea,op,fase,entre,barra,veces,cifra,v} from '../dibujo.js';
+// Capítulos 11 a 13. Los huecos de un tetraedro, el producto tensorial de dos grupos cíclicos y un punto fijo que no sube.
+import {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,si,no,op,fase,entre,barra,veces,cifra,v} from '../dibujo.js';
 import {va,ronda} from '../flechas.js';
 import {escena} from '../guion.js';
 import {mcd,plural} from './comun.js';
@@ -60,4 +60,29 @@ export const tensor=escena({
  },
  lee({m,n}){const M=Math.round(m),N=Math.round(n),d=mcd(M,N);return d===1?`El máximo común divisor de ${M} y ${N} es 1. Todos los productos cuentan como cero, y <b>ℤ/${M} ⊗ ℤ/${N} = 0</b>.`:`${v('a')} ⊗ ${v('b')} es ${v('ab')}, y solo se sabe módulo <b>${d}</b>, el máximo común divisor de ${M} y ${N}. Quedan ${plural(d,'elemento','elementos')}.`},
  meta:({m,n})=>{const M=Math.round(m),N=Math.round(n);return M>3&&N>3&&mcd(M,N)===3}
+});
+
+// ---------- 13.4 Un punto fijo que no sube ----------
+const RX=n=>338+n*38,ENTEROS=veces(17,i=>i-8);
+export const espejo=escena({
+ tam:[676,372],
+ controles:[barra('m','m',2,9,1,'X')],
+ inicio:{m:6,t:0,w:0,f:0,s:0},libre:{t:1,w:1,f:1,s:1},ajuste:{m:4,t:1,w:1,f:1,s:1},
+ pasos:[{ms:2200,a:{t:1}},{ms:2400,a:{w:1}},{ms:2000,a:{f:1}},{ms:2200,a:{s:1}}],
+ dibuja({m,t,w,f,s}){
+  const M=Math.round(m),h=M%2?0:M/2,mitad=n=>h>0&&((n%M)+M)%M===h,cero=n=>n%M===0,r=M>7?15:17;
+  const arco=(n,c,g)=>trazo(`M${RX(-n)} 58A${n*38} ${7+n*3.6} 0 0 1 ${RX(n)} 58`,c,g);
+  const bola=(x,y,n,R,T)=>punto(x,y,R,C.caja,C.suave,1.8)+T.map(([q,o])=>op(o,punto(x,y,R,C[q],C.lamina,2))).join('')+fuerte(x,y+R*.34,n,T.some(([,o])=>o>.5)?C.sobre:C.tinta,R*.98);
+  let c=op(t,linea([[14,76],[662,76]],C.linea,2)+veces(8,i=>arco(i+1,C.linea,1.7)).join('')+linea([[338,8],[338,108]],C.P,2.4,'none','stroke-dasharray="7 6"'));
+  c+=op(s,ENTEROS.filter(n=>n>0&&mitad(n)).map(n=>arco(n,C.T,3)).join(''));
+  c+=ENTEROS.map(n=>op(fase(t,Math.abs(n)*.06,Math.abs(n)*.06+.4),bola(RX(n),76,String(n).replace('-','−'),15.5,[['S',n===0?1:cero(n)?w*.42:0],['T',mitad(n)?f*(s>.5?1:.6):0]]))).join('');
+  const P=ronda(M,172,240,86);
+  c+=op(w,punto(172,240,86,'none',C.linea,2)+veces(M,a=>a>0&&a<M-a?linea([P[a],P[M-a]],C.linea,2):'').join('')+linea([[172,126],[172,358]],C.P,2.4,'none','stroke-dasharray="7 6"')+P.map((p,a)=>bola(...p,a,r,[['S',a===0?1:0],['T',a===h&&h?f:0]])).join(''));
+  const fila=(y,T,s1,x,o)=>op(o,rect(344,y,308,60,C[T+'s'],'none',0,14)+texto(362,y+36,s1,C.tinta,16.5,'start')+mat(632,y+39,x,{t:25,ancla:'end',color:C[T+'t']}));
+  c+=fila(130,'S','no se mueven en la recta','{0}',t)+fila(200,h?'T':'S','no se mueven en la rueda',h?`{0, ${h}}`:'{0}',f);
+  c+=op(s,rect(344,270,308,60,h?C.Qs:C.Ss,h?C.Q:C.S,2.4,14)+(h?no:si)(376,300,12)+fuerte(402,306,h?`el ${h} de la rueda no sube`:'todos suben',h?C.Qt:C.St,17.5,'start'));
+  return [lamina('',c,{w:676,h:372,desc:'Los enteros en una recta y enrollados en una rueda, con un espejo que cambia cada número por su negativo'})];
+ },
+ lee({m}){const M=Math.round(m);return M%2?`Módulo ${M}, el único punto de la rueda que no se mueve es el 0, y viene del 0 de la recta. <b>Todos suben.</b>`:`En la rueda no se mueven el 0 y el ${M/2}. El ${M/2} viene de ${M/2}, de −${M/2} y de otros, y el espejo los cambia de dos en dos. <b>No sube.</b>`},
+ meta:({m})=>Math.round(m)%2===1
 });

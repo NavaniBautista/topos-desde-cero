@@ -10,11 +10,12 @@ import {jalarCubierta,raices,saltos,tangente} from './escenas/geometria.js';
 import {parejas,cerradura,banda,vueltas,pintar4,identifica} from './escenas/gavillas.js';
 import {graficas,productoGraf,subgrafica,omegaGraf,pruebas,cierra} from './escenas/graficas.js';
 import {basta,relacion,sumaLinea,angulo} from './escenas/topos.js';
-import {huecos,tensor} from './escenas/algebra.js';
+import {huecos,tensor,espejo} from './escenas/algebra.js';
 import {tabla,donde} from './escenas/verdad.js';
 import {examen,dividir,funtores,orbitaPar} from './escenas/giraud.js';
 import {vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar} from './escenas/morfismos.js';
 import {diagonal,infinito,escalera} from './escenas/esquemas.js';
+import {superficie} from './escenas/superficies.js';
 import {derivada,columnas,desciende} from './escenas/modulos.js';
 import {jalaAbierto,sombra,escalonada} from './escenas/puentes.js';
 import {subGraf,abreCierra,sobreG} from './escenas/subtopos.js';
@@ -33,7 +34,7 @@ const completas={
  graficas,productoGraf,subgrafica,omegaGraf,pruebas,
  basta,relacion,sumaLinea,angulo,huecos,
  tabla,donde,tensor,
- examen,dividir,funtores,orbitaPar,
+ examen,dividir,espejo,funtores,orbitaPar,superficie,
  vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar,
  jalaAbierto,sombra,escalonada,
  subGraf,cierra,abreCierra,sobreG,

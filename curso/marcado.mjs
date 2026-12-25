@@ -14,7 +14,7 @@ const macros={'\\va':'\\xrightarrow{\\;#1\\;}',...Object.fromEntries([...'xyrtpz
 for(const T of 'XYRTSPZQN')macros['\\'+T]=`\\htmlClass{t${T}}{#1}`;
 // En un renglón, un paréntesis con una composición o un producto no se parte: (h∘k)* queda junto.
 const trasOperador=/(?:\\[A-Z][a-zA-Z]*|\\(?:im|ker|det|pt|nuc|dim)|\\operatorname\*?\{[^}]*\})(?:[_^](?:\{[^}]*\}|\\?\w+))*\s*$/;
-const juntos=t=>t.replace(/\(([^()]*\\(?:circ|cdot|times|otimes|wedge|cap|cup)(?![a-z])[^()]*)\)/g,(m,x,i)=>x.length>34||trasOperador.test(t.slice(0,i))?m:`{${m}}`);
+const juntos=t=>t.replace(/\(([^()]*\\(?:circ|cdot|times|otimes|wedge|cap|cup)(?![a-z])[^()]*)\)/g,(m,x,i)=>x.length>34||/\\[bB]igg?[lr]?$/.test(t.slice(0,i))||trasOperador.test(t.slice(0,i))?m:`{${m}}`);
 export const mates=(t,displayMode=false)=>{
  if(!displayMode)t=juntos(t);
  try{return katex.renderToString(t,{throwOnError:true,displayMode,macros:{...macros},trust:x=>x.command==='\\htmlClass',strict:k=>k==='htmlExtension'?'ignore':'error',output:'htmlAndMathml'})}

@@ -34,7 +34,7 @@ Ya conocemos varios topos.
 > Demostración
 Se puede suponer que los objetos son gavillas $F_1$ y $F_2$ en un sitio $(\C,J)$ con $\C$ pequeña. Una flecha $F_1\to F_2$ es una familia de funciones $F_1(X)\to F_2(X)$, una por cada objeto $X$ de $\C$. Entonces $\Hom(F_1,F_2)$ es una parte del producto $\prod_X\Hom(F_1(X),F_2(X))$, que es un conjunto.
 >/
-@prop p200 | Un topos casi nunca es pequeño | El **topos trivial** es la categoría con un solo objeto y una sola flecha. Si un topos no es equivalente al trivial, no es equivalente a ninguna categoría pequeña.
+@prop p200,topos-no-pequeno | Un topos casi nunca es pequeño | El **topos trivial** es la categoría con un solo objeto y una sola flecha. Si un topos no es equivalente al trivial, no es equivalente a ninguna categoría pequeña.
 @/
 > Demostración
 + Cada conjunto deja su huella.

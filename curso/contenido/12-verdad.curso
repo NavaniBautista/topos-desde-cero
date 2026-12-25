@@ -1,7 +1,7 @@
 # verdad | 12 | Exponenciales y verdad | Verdad | Y | Las funciones de un objeto a otro forman un objeto, y las partes de un objeto son las flechas hacia uno muy especial, el de los valores de verdad. Con esos dos, un topos tiene su propia lógica.
 ~ En los conjuntos hay dos construcciones que todo el mundo usa sin pensarlas: el conjunto de las funciones de $X$ a $Z$, y la función que contesta sí o no según un elemento esté en una parte. Las dos existen en cualquier topos. La segunda trae una sorpresa, porque ahí las respuestas son más de dos.
 
-## exponenciales | Exponenciales | Exponenciales | III.5 | Las funciones forman un objeto.
+## exponenciales | Objetos exponenciables | Exponenciales | III.5 | Las funciones forman un objeto.
 Una tabla con filas y columnas se puede leer de dos maneras. Es una función de parejas, y también es una lista de filas. Nada más. Pasar de una lectura a la otra es la propiedad que define a las exponenciales.
 % tabla | Una tabla es una lista de filas | Pulsa una casilla para cambiar su color. | ¿En qué se convierte una función de dos variables si se fija una?
 - Una función de dos variables | A cada pareja $(x,y)$ le toca un color. | Una tabla de colores es una función de dos variables. A cada columna y a cada fila les toca un color.
@@ -9,25 +9,59 @@ Una tabla con filas y columnas se puede leer de dos maneras. Es una función de 
 - De $Y$ a $Z^X$ | A cada $y$ le toca su fila. | Entonces la tabla también es una función que a cada renglón le asigna una función. Las dos maneras de verla dicen lo mismo.
 - Dos filas iguales | Llegan al mismo elemento de $Z^X$. | Si dos filas son iguales llegan al mismo lugar.
 + Haz que $Y\to Z^X$ sea constante, pero que ninguna fila sea de un solo color. | Las tres filas tienen que ser iguales, y la fila debe tener al menos dos colores.
-@ Exponencial. | En una categoría con productos finitos, la **exponencial**[@11] $Z^X$ es un objeto con una biyección natural en $Y$
+@def III.5.1 | Objeto exponenciable | Sea $\C$ una categoría localmente pequeña y $X$ un objeto para el que existen todos los productos $X\times Y$. Se dice que $X$ es **exponenciable** si el funtor $Y\mapsto X\times Y$ tiene un adjunto derecho, que se escribe $Z\mapsto Z^X$. Es decir, para todo $Z$ hay un objeto $Z^X$ con biyecciones naturales en $Y$ y en $Z$
 = \Hom(Y,Z^X)\cong\Hom(X\times Y,Z)
-Dicho de otro modo, $(\,\cdot\,)^X$ es el adjunto derecho de $X\times(\,\cdot\,)$. También se escribe $\HOM(X,Z)$ y se le llama **Hom interno**.
+$Z^X$ es la **exponencial**[@11] de $Z$ con exponente $X$. También se escribe $\HOM(X,Z)$ y se le llama **Hom interno**, porque es un objeto de $\C$ y no un conjunto.
 @/
-@ Teorema. | En un topos existen todas las exponenciales. En $\gav{\C}{J}$,
-= H^F(X)=\Hom(\ell(X)\times F,\,H)\cong\Hom(F|_X,\,H|_X)
+@obs p232 | La exponencial depende de sus dos variables | Una flecha $v\colon Z_1\to Z_2$ da $Z_1^X\to Z_2^X$. Si $X$ y $X'$ son exponenciables, una flecha $u\colon X'\to X$ da $Z^X\to Z^{X'}$, en el sentido contrario. Da igual aplicar primero una y luego la otra.
+@/
+> Demostración
+Vistas desde un objeto $Y$, son las funciones de $\Hom(X\times Y,Z)$ que componen con $v$ por un lado y con $u\times\id_Y$ por el otro. Las dos son naturales en $Y$ y conmutan entre sí. Por Yoneda vienen de flechas, que también conmutan.
+>/
+### Una gavilla, hecha de objetos del sitio
+Para construir exponenciales en un topos hacen falta dos lemas que sirven en muchos otros lugares.
+@lema III.5.2 | Toda gavilla es un colímite de objetos del sitio | Sea $F$ una gavilla en un sitio $(\C,J)$ y $\el F$ su categoría de elementos. En $\gav{\C}{J}$,
+= F\cong\Colim_{(X,x)\in\el F}\ell(X)
+@/
+> Demostración
+Entre las pregavillas, $F$ es el colímite de los $y(X)$, por el [[I.10.4]]. El funtor $j^*$ conserva los colímites, manda $y(X)$ a $\ell(X)$ y no cambia a $F$.
+>/
+@lema III.5.3 | Cubrir, dicho en el topos | Sea $(\C,J)$ un sitio y $(U_i\to X)$ una familia de flechas de $\C$ que genera la criba $S$. Son equivalentes:
+- (A) | La familia cubre a $X$, o sea $S\in J(X)$.
+- (B) | En $\gav{\C}{J}$, $\ell(X)$ es el colímite de los $\ell(U)$, donde $U\to X$ recorre $S$.
+- (C) | La familia $\ell(U_i)\to\ell(X)$ es epi en conjunto: para toda gavilla $F$, la función $\Hom(\ell(X),F)\to\prod_i\Hom(\ell(U_i),F)$ es inyectiva.
+- (D) | $\ell(X)$ es el colímite del diagrama que forman los $\ell(U_i)$ y, por cada cuadrado conmutativo como el de abajo, un $\ell(U')$ con sus dos flechas a $\ell(U_i)$ y a $\ell(U_j)$.
+^ Un cuadrado por cada objeto que cae al mismo tiempo en dos piezas | A:U' 0 0, B:U_i 1.4 0, C:U_j 0 1, X 1.4 1 | A>B k X, A>C k' Y o, B>X u_i N, C>X u_j N o
+@/
+> Demostración
++ Los colímites de (B) y de (D) son $j^*S$.
+Una familia de flechas $\ell(U)\to F$, compatible para las $U\to X$ de $S$, es una familia compatible de $F$ en $S$, o sea una flecha $S\to F$. Una familia $f_i\colon\ell(U_i)\to F$ que da lo mismo en todos los cuadrados se extiende a $S$ de una única manera, con $f_i\circ\ell(k)$ en $u_i\circ k$, y también es una flecha $S\to F$. Los dos colímites representan entonces a $F\mapsto\Hom(S,F)\cong\Hom(j^*S,F)$. Por eso (B) y (D) dicen lo mismo, que $j^*S\to\ell(X)$ es un iso.
++ (A) implica (B).
+Si $S$ cubre, $\Hom(S,F)\cong F(X)\cong\Hom(\ell(X),F)$ para toda gavilla $F$.
++ (B) implica (C).
+Las flechas hacia un colímite, desde las piezas, son epi en conjunto. Y cada $\ell(U)\to\ell(X)$ con $U\to X$ en $S$ pasa por alguna $\ell(U_i)$.
++ (C) implica (A).
+Es la [[cubrir-es-ser-epi]].
+>/
+La equivalencia entre (A) y (C) dice que la topología se puede recuperar a partir del topos y del funtor $\ell$.
+### Las exponenciales de un topos
+@teo III.5.4 | En un topos todo es exponenciable |
+- (i) | Todo objeto de un topos es exponenciable.
+- (ii) | Si $F$ y $H$ son gavillas en $(\C,J)$, la gavilla $H^F=\HOM(F,H)$ es
+= H^F(X)=\Hom(F|_X,\,H|_X)\cong\Hom(\ell(X)\times F,\,H)
 donde $F|_X$ es la restricción de $F$ a los objetos sobre $X$, la pregavilla $(U\to X)\mapsto F(U)$ en $\C/X$.
 @/
 > Demostración
 + No hay otra opción.
 Si $H^F$ existe, $H^F(X)\cong\Hom(\ell(X),H^F)\cong\Hom(\ell(X)\times F,H)$. Tomemos eso como definición. Como $j^*$ conserva productos finitos y $H$ es una gavilla, es lo mismo que el conjunto de las flechas de pregavillas $y(X)\times F\to H$.
-+ La segunda fórmula.
++ La otra fórmula.
 Una flecha $y(X)\times F\to H$ da, por cada $u\colon U\to X$, una función $F(U)\to H(U)$, compatible con las restricciones. Es justo una flecha $F|_X\to H|_X$.
 + Es una gavilla.
-Sea $S\in J(X)$. Como pregavilla, $S$ es el colímite de los $y(U)$ con $U\to X$ en $S$, y multiplicar por $F$ conserva colímites. Por eso las familias compatibles de $H^F$ en $S$ son
-= \Lim\Hom(y(U)\times F,H)\cong\Hom(S\times F,H)\cong\Hom(j^*S\times F,H)
-Pero $j^*S\cong\ell(X)$, porque $S$ cubre (lección [9.3](#canonico)). Lo que queda es $H^F(X)$.
+Sea $S\in J(X)$. Por el [[III.5.3]], $\ell(X)$ es el colímite de los $\ell(U)$ con $U\to X$ en $S$. El funtor $(\,\cdot\,)\times F$ conserva los colímites, por la [[III.4.1]]. Entonces
+= H^F(X)=\Hom(\ell(X)\times F,H)\cong\Lim_{(U\to X)\in S}\Hom(\ell(U)\times F,H)=\Lim_{(U\to X)\in S}H^F(U)
+que es el conjunto de las familias compatibles de $H^F$ en $S$.
 + La biyección para todo $Y$.
-Para $Y=\ell(X)$ es la definición. Toda gavilla $Y$ es un colímite de gavillas $\ell(X)$, y los dos lados convierten colímites de $Y$ en límites. El derecho lo hace porque $F\times(\,\cdot\,)$ conserva colímites (lección [11.2](#sumas)).
+Para $Y=\ell(X)$ es la definición. Toda gavilla $Y$ es un colímite de gavillas $\ell(X)$, por el [[III.5.2]], y los dos lados convierten los colímites en $Y$ en límites. El derecho lo hace porque $F\times(\,\cdot\,)$ los conserva.
 >/
 Así, una sección de $H^F$ en $X$ es un morfismo de $F$ a $H$ que **solo está definido sobre $X$**. Las secciones globales son los morfismos de siempre, $\Hom(1,H^F)=\Hom(F,H)$.
 | El topos | $Z^X$ es |
@@ -36,21 +70,10 @@ Así, una sección de $H^F$ en $X$ es un morfismo de $F$ a $H$ que **solo está 
 | las gráficas | tiene por vértices todas las funciones entre los vértices de $X$ y los de $Z$ |
 | las gavillas en un espacio | en $U$, los morfismos de $X|_U$ a $Z|_U$ |
 El segundo renglón ya lo usamos. Los collares de la lección [1.2](#orbitas) son la exponencial de colores a la rueda, con $G$ girándolos.
-Con módulos hay una versión lineal. El producto se cambia por el producto tensorial.
-@ Proposición. | Sea $(\E,A)$ un topos anillado con $A$ conmutativo. Para cada módulo $M$ existen $M\otimes_AL$ y $\HOM_A(M,N)$, y
-= \Hom_A(M\otimes_AL,N)\cong\Hom_A(L,\HOM_A(M,N))
-En un sitio, $M\otimes_AL$ es la gavilla asociada a $U\mapsto M(U)\otimes_{A(U)}L(U)$, y $\HOM_A(M,N)(X)$ son las flechas lineales de $M|_X$ a $N|_X$.
-@/
-> Demostración
-+ El Hom lineal es una gavilla.
-Es la parte de $N^M$ formada por las flechas lineales. Ser lineal es una igualdad entre secciones de $N$, y las igualdades se pueden comprobar en una cubierta.
-+ La adjunción.
-Una flecha lineal $L\to\HOM_A(M,N)$ es una familia de funciones $M(U)\times L(U)\to N(U)$, bilineales y compatibles con las restricciones. Por la propiedad del producto tensorial son flechas lineales $M(U)\otimes_{A(U)}L(U)\to N(U)$, compatibles. Como $N$ es una gavilla, son las flechas desde la gavilla asociada.
->/
 ?? ¿Por qué no todos los espacios topológicos tienen exponencial? | Si $X$ la tuviera, $X\times(\,\cdot\,)$ sería un adjunto izquierdo y conservaría los cocientes. Con $X=\QQ$ eso falla: hay cocientes que dejan de serlo al multiplicar por $\QQ$. // Una salida es meter los espacios en un topos, el de las gavillas en un sitio de espacios. Ahí el espacio de las funciones siempre existe, aunque a veces no sea un espacio sino una gavilla.
 ? En $BG$, ¿cuándo una función $f\in Z^X$ es un punto fijo de la acción? | cuando es constante | cuando es equivariante | cuando es biyectiva | 1 | $g\cdot f=f$ dice $g\cdot f(g^{-1}\cdot x)=f(x)$, o sea $g\cdot f(y)=f(g\cdot y)$. Es el caso particular $\Hom(1,Z^X)=\Hom(X,Z)$. | Escribe $g\cdot f=f$ con la fórmula de la tabla.
 
-## subobjetos | Subobjetos | Subobjetos | III.6 | Las partes de un objeto.
+## subobjetos | El marco de los subobjetos | Subobjetos | III.6 | Las partes de un objeto.
 Las partes de un conjunto se pueden unir, intersectar y complementar. En un topos también, con un cuidado. El complemento de una parte es **lo más grande que no la toca**, y puede ser que entre las dos no llenen el total.
 % subgrafica | Una parte y su negación | Pulsa vértices y flechas para meterlos en $A$ o sacarlos. | ¿Una parte y su complemento forman siempre el total?
 - Una subgráfica | $A$ tiene dos vértices y la flecha que los une. | Escojamos una parte de esta gráfica. Tiene dos vértices y la flecha que va de uno al otro.
@@ -58,38 +81,78 @@ Las partes de un conjunto se pueden unir, intersectar y complementar. En un topo
 - Lo que nadie quiso | Dos flechas van de $A$ a $\neg A$ y no están en ninguna. | Pero sobran dos flechas. Cada una tiene una punta en un lado y la otra en el otro, así que no son de ninguna de las dos partes.
 - Negar dos veces | Sin la flecha entre 1 y 2, $\neg\neg A$ la agrega. | Y si a la parte le falta la flecha entre sus dos vértices, negar dos veces la agrega. Negar dos veces no siempre regresa a lo mismo.
 + Encuentra una $A$, ni vacía ni completa, que junto con $\neg A$ forme toda la gráfica. | Uno de los dos pedazos separados. Solo así ninguna flecha queda en medio.
-@ Subobjetos. | Un **subobjeto**[@3] de $F$ es un mono $A\hookrightarrow F$. Dos monos son el mismo subobjeto si hay un isomorfismo entre ellos que conmuta con las flechas a $F$. En un sitio, es escoger $A(X)\subseteq F(X)$ de modo que
-- Se restringe | si $x\in A(X)$, también $u^*x\in A(U)$ para cada $u\colon U\to X$.
-- Se decide localmente | si $x\in F(X)$ está en $A$ al pasar a una cubierta, entonces $x\in A(X)$.
+@def p243,subobjeto | Subobjeto | Un **subobjeto**[@3] de un objeto $F$ es un mono $A\hookrightarrow F$. Dos monos dan el mismo subobjeto si hay un iso entre ellos que conmuta con las flechas a $F$. Se escribe $A\subseteq B$ si $A\hookrightarrow F$ se factoriza por $B\hookrightarrow F$. Los subobjetos de $F$ forman el orden $\Sub(F)$.
 @/
-@ Teorema. | Los subobjetos de $F$ forman un conjunto $\Sub(F)$, y ese conjunto es un **marco**: tiene intersecciones finitas, uniones de cualquier tamaño, y
-= A\wedge\bigvee_iB_i=\bigvee_i(A\wedge B_i)
-Para cada $f\colon G\to F$, la imagen inversa $f^{-1}\colon\Sub(F)\to\Sub(G)$ conserva intersecciones finitas y uniones.
+@lema -,subobjetos-en-un-sitio | Las partes de una gavilla | Sea $F$ una gavilla en un sitio $(\C,J)$. Un subobjeto de $F$ es lo mismo que una parte $A(X)\subseteq F(X)$ por cada objeto $X$, con dos condiciones.
+- (i) | Se restringen: si $x\in A(X)$, también $u^*x\in A(U)$ para cada $u\colon U\to X$.
+- (ii) | Se deciden localmente: si $x\in F(X)$ está en $A$ al pasar a una cubierta de $X$, entonces $x\in A(X)$.
 @/
 > Demostración
-+ Es un conjunto.
-Un subobjeto es una parte de cada $F(X)$, con $X$ en una categoría pequeña.
-+ Intersección.
-Es $(A\wedge B)(X)=A(X)\cap B(X)$.
-+ Unión.
-$x\in F(X)$ está en $\bigvee B_i$ si hay una criba cubriente $S$ en $X$ tal que, para cada $u\in S$, $u^*x$ está en alguno de los $B_i(U)$. Se restringe por la estabilidad y se decide localmente por la transitividad. Es la más chica que contiene a todos, porque cualquier subobjeto que los contenga tiene a esos $x$.
+Un mono de gavillas es inyectivo en cada $X$, así que un subobjeto es una pregavilla $A$ de partes de $F$ que además es gavilla. Una familia compatible de $A$ tiene una única amalgama en $F$. Que siempre caiga en $A$ es la condición (ii).
+>/
+@prop III.6.1 | Las partes y los cocientes forman conjuntos | Sea $F$ un objeto de un topos. Sus subobjetos forman un conjunto, y sus objetos cocientes también.
+@/
+> Demostración
+Por el lema, un subobjeto es escoger una parte de cada conjunto $F(X)$, con $X$ en una categoría pequeña. Un cociente de $F$ es una relación de equivalencia en $F$, por el [[imagen]], y esa es un subobjeto de $F\times F$.
+>/
+@teo III.6.2 | Los subobjetos forman un marco | Sea $F$ un objeto de un topos. $\Sub(F)$ es un marco, como los de la [[II.2.3]].
+- (i) | Toda familia $(A_i)$ de subobjetos tiene una unión $\bigvee_iA_i$, el subobjeto más chico que los contiene a todos.
+- (ii) | Toda familia $(A_i)$ tiene una intersección $\bigwedge_iA_i$, el más grande que está contenido en todos.
+- (iii) | Para todo subobjeto $A$ y toda familia $(B_i)$,
+= A\wedge\bigvee_iB_i=\bigvee_i(A\wedge B_i)
+@/
+> Demostración
++ La intersección.
+En un sitio es $\bigl(\bigwedge_iA_i\bigr)(X)=\bigcap_iA_i(X)$, que cumple las dos condiciones del [[subobjetos-en-un-sitio]].
++ La unión.
+Un $x\in F(X)$ está en $\bigvee_iA_i$ si hay una criba cubriente $S$ en $X$ tal que, para cada $u\in S$, $u^*x$ está en alguno de los $A_i(U)$. Se restringe por la estabilidad, y se decide localmente por la transitividad. Es el más chico, porque cualquier subobjeto que contenga a todos los $A_i$ tiene a esos $x$.
 + La ley distributiva.
-Si $x\in A(X)$ y en una cubierta $u^*x$ está en algún $B_i(U)$, entonces en esa cubierta $u^*x$ está en $A(U)\cap B_i(U)$. El otro lado es claro.
-+ La imagen inversa.
-Es $f^{-1}(A)(X)=\{y\in G(X)\mid f(y)\in A(X)\}$. Con las descripciones anteriores, conserva intersecciones y uniones.
+Si $x\in A(X)$ y en una cubierta cada $u^*x$ está en algún $B_i(U)$, entonces en esa cubierta $u^*x$ está en $A(U)\cap B_i(U)$. El otro lado es claro.
 >/
 En un marco siempre se puede implicar y negar.
-@ Implicación y negación. | $A\Rightarrow B$ es la parte más grande $C$ tal que $C\wedge A\subseteq B$. La **negación** es $\neg A=(A\Rightarrow\emptyset)$. En un sitio,
-= x\in(A\Rightarrow B)(X)\iff\text{para toda }u\colon U\to X,\ \text{si }u^*x\in A(U)\text{ entonces }u^*x\in B(U)
+@def p245,implicacion | Implicación y negación | Sean $A$ y $B$ subobjetos de $F$. El subobjeto más chico de $F$ es $\emptyset\hookrightarrow F$.
+- (i) | La **implicación** $A\Rightarrow B$ es el subobjeto más grande $C$ con $C\wedge A\subseteq B$. O sea que $A\Rightarrow(\,\cdot\,)$ es el adjunto derecho de $A\wedge(\,\cdot\,)$:
+= C\subseteq(A\Rightarrow B)\iff C\wedge A\subseteq B
+- (ii) | La **negación** $\neg A$ es $A\Rightarrow\emptyset$, el subobjeto más grande ajeno a $A$.
 Un marco con estas operaciones se llama **álgebra de Heyting**[@11].
 @/
-La parte más grande existe gracias a la ley distributiva. Es la unión de todas las $C$ que cumplen, y esa unión también cumple. En una gráfica, $\neg A$ tiene los vértices que no están en $A$ y las flechas que no tocan a $A$. Y $\neg\neg A$ tiene los vértices de $A$ y **todas** las flechas entre ellos.
+@prop -,implicacion-en-un-sitio | La implicación existe y se lee en el sitio | Para cualesquiera $A$ y $B$ existe $A\Rightarrow B$. En $\gav{\C}{J}$, un $x\in F(X)$ está en $(A\Rightarrow B)(X)$ si y solo si para toda $u\colon U\to X$ con $u^*x\in A(U)$ también $u^*x\in B(U)$.
+@/
+> Demostración
+Existe por la ley distributiva: es la unión de todos los $C$ con $C\wedge A\subseteq B$, y esa unión también cumple. Sea $D(X)$ el conjunto de los $x$ que cumplen la condición. Se restringe. Se decide localmente: si $x$ está en $D$ en una cubierta y $u^*x\in A(U)$, entonces $u^*x$ está en $B$ en una cubierta de $U$, y por lo tanto en $B(U)$. Si se toma $u=\id$, $D\wedge A\subseteq B$. Y si $C\wedge A\subseteq B$ y $x\in C(X)$, cada $u^*x$ está en $C(U)$, así que $x\in D(X)$.
+>/
+En una gráfica, $\neg A$ tiene los vértices que no están en $A$ y las flechas que no tocan a $A$. Y $\neg\neg A$ tiene los vértices de $A$ y **todas** las flechas entre ellos.
 | Siempre es cierto | Puede fallar |
 | $A\wedge\neg A=\emptyset$ | $A\vee\neg A=F$ |
 | $A\subseteq\neg\neg A$ | $\neg\neg A\subseteq A$ |
 | $\neg(A\vee B)=\neg A\wedge\neg B$ | $\neg(A\wedge B)=\neg A\vee\neg B$ |
-@ Topos booleano. | Un topos es **booleano** si $A\vee\neg A=F$ para todo subobjeto. $\Conj$ y $BG$ lo son. Las gráficas no.
+@lema III.6.3 | La imagen inversa de una parte | Sea $f\colon G\to F$ una flecha de un topos. La función $f^{-1}\colon\Sub(F)\to\Sub(G)$, con $f^{-1}(A)=A\times_FG$,
+- (i) | respeta el orden,
+- (ii) | conserva las intersecciones
+- (iii) | y conserva las uniones.
 @/
+@prop p247,imagen-inversa-logica | La imagen inversa conserva la lógica | Con las hipótesis del lema, $f^{-1}(A\Rightarrow B)=(f^{-1}A\Rightarrow f^{-1}B)$ y $f^{-1}(\neg A)=\neg f^{-1}(A)$.
+@/
+> Demostración de los dos
+En un sitio, $f^{-1}(A)(X)$ son los $y\in G(X)$ con $f(y)\in A(X)$. Todas las operaciones están descritas con las restricciones $u^*$ y con cubiertas, y $f(u^*y)=u^*f(y)$. Entonces $f(y)$ cumple la descripción para $A$ y $B$ si y solo si $y$ la cumple para $f^{-1}A$ y $f^{-1}B$. Con la negación es igual, porque $f^{-1}(\emptyset)=\emptyset$: una sección está en la parte vacía si y solo si la criba vacía cubre al lugar donde está.
+>/
+@def -,topos-booleano | Topos booleano | Un topos es **booleano** si $A\vee\neg A=F$ para todo objeto $F$ y todo subobjeto $A$ de $F$. $\Conj$ y $BG$ lo son. Las gráficas no.
+@/
+### Con módulos
+En una categoría abeliana, las partes de un objeto dicen lo mismo que sus cocientes.
+@lema III.6.8 | Partes y cocientes en una categoría abeliana | Sea $M$ un objeto de una categoría abeliana. Las dos correspondencias
+= (M'\hookrightarrow M)\longmapsto\conuc(M'\to M)\qquad(M\twoheadrightarrow M'')\longmapsto\nuc(M\to M'')
+son inversas una de otra. Son una biyección entre los subobjetos y los objetos cocientes de $M$.
+@/
+> Demostración
+Si $u\colon M'\to M$ es un mono, su núcleo es $0$ y $\im u=M'$. Por la definición de categoría abeliana, $\im u$ es el núcleo de $M\to\conuc u$. Si $v\colon M\to M''$ es un epi, su conúcleo es $0$, así que $\im v=M''$, y $\im v$ es el conúcleo de $\nuc v\hookrightarrow M$.
+>/
+@cor III.6.9 | Los submódulos forman un conjunto | Sea $M$ un módulo de un topos anillado $(\E,A)$. Sus submódulos forman un conjunto, y sus módulos cocientes también.
+@/
+> Demostración
+Un submódulo de $M$ es un subobjeto de $M$ en $\E$, por el [[III.4.6]], y esos forman un conjunto. Para los cocientes se usa el lema.
+>/
+Los submódulos tienen uniones, que son sumas, e intersecciones. Lo que no tienen es la ley distributiva. Tres rectas distintas del plano la rompen, y son las de la figura de la lección [11.2](#sumas).
 ?? Negar dos veces puede agrandar. ¿Y negar tres? | Da lo mismo que negar una. Negar invierte el orden, y siempre $A\subseteq\neg\neg A$. Si se niega esa contención, $\neg\neg\neg A\subseteq\neg A$. Y si se aplica a $\neg A$ en lugar de $A$, $\neg A\subseteq\neg\neg\neg A$. // Las partes con $\neg\neg A=A$ forman un álgebra de Boole. En los abiertos de un espacio son los abiertos regulares de la lección [8.2](#cribas-cerradas).
 ? En $BG$, ¿por qué siempre $A\vee\neg A=X$? | porque $G$ es finito | porque una parte que $G$ respeta es una unión de órbitas, y lo que queda también | porque todo punto es fijo | 1 | Si $x\notin A$, ningún $g\cdot x$ está en $A$, porque al deshacer $g$ se regresaría a $A$. El complemento de siempre ya es un subobjeto. Con un monoide que no es grupo esto falla. | ¿Qué partes de $X$ son subobjetos cuando actúa un grupo?
 
@@ -101,9 +164,11 @@ Una parte $A$ de un conjunto $X$ es lo mismo que una función de $X$ a $\{\text{
 - Las flechas | Puede estar fuera, entrar, salir, tener las dos puntas adentro, o estar. | Con las flechas hay más. Puede tener las dos puntas fuera, puede entrar, puede salir, puede tener las dos puntas adentro sin ser parte, y puede estar completa. Son cinco respuestas.
 - La respuesta «cierto» | $A$ es lo que cae en el lazo $\top$. | Una de las cinco significa que sí por completo. La parte se recupera mirando qué cayó ahí.
 + Cambia a $A$ para que aparezcan las cinco respuestas. | Hace falta una flecha con las dos puntas en $A$ que no esté en $A$, además de las otras cuatro.
-@ Teorema. | En un topos hay un objeto $\Omega$ y una flecha $\S{\top}\colon1\to\Omega$ tales que cada subobjeto $A\hookrightarrow F$ tiene una única $\Z{\chi_A}\colon F\to\Omega$ para la que el cuadrado es cartesiano.
+@teo III.6.4 | El clasificador de subobjetos | Sea $\E$ un topos.
+- (i) | El funtor $\E\op\to\Conj$ que manda $F$ a $\Sub(F)$ y cada flecha a su imagen inversa es representable. Hay un objeto $\Omega$ con biyecciones naturales $\Sub(F)\cong\Hom(F,\Omega)$.
+- (ii) | Si $\E=\gav{\C}{J}$, $\Omega$ es la gavilla $\Omega_J$ de las cribas cerradas.
+Dicho con diagramas, hay una flecha $\S{\top}\colon1\to\Omega$, que se lee **verdadero**, tal que cada subobjeto $A\hookrightarrow F$ tiene una única $\Z{\chi_A}\colon F\to\Omega$ para la que el cuadrado es cartesiano. En el sitio, $\S{\top}$ es la criba máxima. $\Omega$ es el **clasificador de subobjetos**[@3], y $\Z{\chi_A}$, la **función característica** de $A$.
 ^ El subobjeto A es la imagen inversa de verdadero | A:A 0 0, B:1 1.4 0, D:F 0 1, E:Ω 1.4 1 | A>B ., A>D . . mono, B>E ⊤ S, D>E χ_A Z o, esquina A 1 1
-O sea que $\Sub(F)\cong\Hom(F,\Omega)$. $\Omega$ es el **clasificador de subobjetos**[@3]. En $\gav{\C}{J}$ es $\Omega_J$, la gavilla de las cribas cerradas, y $\S{\top}$ es la criba máxima.
 @/
 > Demostración
 + La función característica.
@@ -115,7 +180,7 @@ $\chi_A(x)$ es la criba máxima si y solo si tiene a $\id_X$, o sea si $x\in A(X
 + No hay otra.
 Sea $\varphi\colon F\to\Omega_J$ con $A=\varphi^{-1}(\top)$. Una $u$ está en la criba $\varphi(x)$ si y solo si $u^*\varphi(x)=\varphi(u^*x)$ es la máxima, si y solo si $u^*x\in A(U)$. Entonces $\varphi=\chi_A$.
 >/
-Un valor de verdad no es una palabra, es una criba. Dice **dónde** es cierto. Con $F=\ell(X)$, el teorema dice que las partes de $\ell(X)$ son las cribas cerradas en $X$.
+Un valor de verdad no es una palabra, es una criba. Dice **dónde** es cierto.
 | El topos | $\Omega$ es |
 | $\Conj$ | $\{\text{no},\text{sí}\}$ |
 | $BG$, con $G$ un grupo | $\{\text{no},\text{sí}\}$, sin que $G$ mueva nada |
@@ -123,12 +188,31 @@ Un valor de verdad no es una palabra, es una criba. Dice **dónde** es cierto. C
 | las gráficas | dos vértices y cinco flechas, los de la figura |
 | los conjuntos que cambian una vez, $A\to B$ | tres respuestas al principio: «sí», «después» y «nunca», y dos al final |
 | las gavillas en un espacio | en $U$, los abiertos contenidos en $U$ |
-Las operaciones de la lección anterior son compatibles con las imágenes inversas. Por Yoneda son flechas $\wedge,\vee,\Rightarrow\colon\Omega\times\Omega\to\Omega$ y $\neg\colon\Omega\to\Omega$. Son las tablas de verdad del topos.
-! El conjunto potencia | Como hay exponenciales, hay un objeto $\Omega^F$, y $\Hom(G,\Omega^F)\cong\Hom(F\times G,\Omega)\cong\Sub(F\times G)$. Una flecha hacia $\Omega^F$ es una relación. Hace el papel del conjunto de las partes de $F$.
+@lema III.6.5 | Las partes de un objeto del sitio | Sea $(\C,J)$ un sitio y $X$ un objeto de $\C$. Los subobjetos de $\ell(X)$ corresponden uno a uno a las cribas cerradas en $X$. A $G\hookrightarrow\ell(X)$ le toca la criba $G\times_{\ell(X)}y(X)$, y a una criba cerrada $S$ le toca $j^*S\hookrightarrow\ell(X)$.
+@/
+> Demostración
+Por el teorema y por Yoneda, $\Sub(\ell(X))\cong\Hom(\ell(X),\Omega_J)\cong\Omega_J(X)$. A $G$ le toca la criba $\chi_G$ en la sección $\id_X$, que son las $u\colon U\to X$ que caen en $G$, o sea $G\times_{\ell(X)}y(X)$. Si $S$ es esa criba, $j^*S=G\times_{\ell(X)}\ell(X)=G$, porque $j^*$ conserva los productos fibrados.
+>/
+@lema III.6.6 | Las partes de un colímite | Sea $(F_i)$ un diagrama en un topos. Entonces $\Sub(\Colim F_i)\cong\Lim\Sub(F_i)$. Es decir, un subobjeto del colímite es una familia de subobjetos $A_i\subseteq F_i$ tal que $u^{-1}(A_j)=A_i$ para cada flecha $u\colon F_i\to F_j$ del diagrama.
+@/
+> Demostración
+$\Sub(\,\cdot\,)$ es $\Hom(\,\cdot\,,\Omega)$, que convierte los colímites en límites.
+>/
+@cor III.6.7 | Las tablas de verdad de un topos | Sea $\Omega$ el clasificador de un topos. Las operaciones entre subobjetos son flechas
+= {\wedge},\,{\vee},\,{\Rightarrow}\,\colon\,\Omega\times\Omega\to\Omega\qquad\neg\colon\Omega\to\Omega
+$\wedge$ y $\vee$ son asociativas y conmutativas, y $p_1\wedge(p_2\vee p_3)=(p_1\wedge p_2)\vee(p_1\wedge p_3)$, como flechas de $\Omega\times\Omega\times\Omega$ a $\Omega$.
+@/
+> Demostración
+Las operaciones en $\Sub(F)\cong\Hom(F,\Omega)$ son naturales en $F$, por el [[III.6.3]] y la [[imagen-inversa-logica]]. Por Yoneda vienen de flechas entre productos de $\Omega$. Las leyes valen porque valen en cada $\Sub(F)$.
+>/
+@obs -,objeto-potencia | El objeto de las partes | Como hay exponenciales, hay un objeto $\Omega^F$, y
+= \Hom(G,\Omega^F)\cong\Hom(F\times G,\Omega)\cong\Sub(F\times G)
+Una flecha $G\to\Omega^F$ es una relación entre $F$ y $G$. $\Omega^F$ hace el papel del conjunto de las partes de $F$, y sus secciones globales son los subobjetos de $F$.
+@/
 ?? ¿Cuántos valores de verdad tiene un topos «en total»? | Los globales son $\Hom(1,\Omega)=\Sub(1)$. En los conjuntos son dos. En las gráficas son tres, porque el lazo tiene tres partes: el vacío, el vértice solo y el lazo completo. En las gavillas de un espacio $X$ son todos los abiertos de $X$. // Un topos con solo dos valores globales puede no ser booleano. Los conjuntos con acción de un monoide que no es grupo son un ejemplo.
 ? Un conjunto que cambia una vez es una función $\text{hoy}\to\text{mañana}$. Si $x$ es un elemento de hoy y $A$ una parte, ¿cuántas respuestas puede tener «¿$x$ está en $A$?»? | 2 | 3 | 4 | 1 | Puede estar desde hoy, puede entrar mañana, o no entrar nunca. Lo que no puede es estar hoy y salirse mañana, porque una parte se tiene que respetar al avanzar. | ¿Qué cribas hay en el objeto de hoy?
 
-## logica-interna | Lógica interna | Lógica interna | III.6 | La lógica de adentro.
+## logica-interna | Cuantificadores y semántica de Kripke y Joyal | Lógica interna | III.6 | La lógica de adentro.
 Con $\Omega$ se puede razonar dentro de un topos como si sus objetos fueran conjuntos. La diferencia es qué quiere decir «cierto». En las gavillas de un espacio, una afirmación no es cierta o falsa. Es cierta **en un abierto**.
 % donde | ¿Dónde es cierto? | $P$ dice «$f$ es mayor que el nivel». Un círculo hueco es un punto que no entra. | ¿Puede fallar «$P$ o no $P$»?
 - Una afirmación | $P$ vale en el abierto donde la curva pasa del nivel. | Tenemos una curva y un nivel. La afirmación es que la curva está arriba del nivel. No es cierta ni falsa. Es cierta en unos tramos.
@@ -137,7 +221,7 @@ Con $\Omega$ se puede razonar dentro de un topos como si sus objetos fueran conj
 - No no $P$ | Con el nivel en 1, $\neg\neg P$ tiene un punto que $P$ no tiene. | Bajemos el nivel hasta que apenas toque la curva por abajo. Ese punto no cumple la afirmación. Pero está solo, y negar dos veces lo recupera.
 + Encuentra un nivel en el que «$P$ o no $P$» sea cierto en todos lados. | Arriba de toda la curva, abajo de toda, o justo en su punto más alto.
 Lo que falta para tener una lógica completa son los cuantificadores. También son adjuntos.
-@ Proposición. | Sea $f\colon X\to Y$ una flecha de un topos. La imagen inversa $f^{-1}\colon\Sub(Y)\to\Sub(X)$ tiene adjunto izquierdo $\exists_f$ y adjunto derecho $\forall_f$.
+@prop -,cuantificadores-adjuntos | Los cuantificadores son adjuntos | Sea $f\colon X\to Y$ una flecha de un topos. La imagen inversa $f^{-1}\colon\Sub(Y)\to\Sub(X)$ tiene un adjunto izquierdo $\exists_f$ y un adjunto derecho $\forall_f$.
 = \exists_fA\subseteq B\iff A\subseteq f^{-1}B\qquad\text{y}\qquad B\subseteq\forall_fA\iff f^{-1}B\subseteq A
 @/
 > Demostración
@@ -146,8 +230,9 @@ $\exists_fA$ es la imagen de $A\hookrightarrow X\to Y$. Un subobjeto $B$ la cont
 + Para todo.
 $\forall_fA$ es la unión de todos los $B$ con $f^{-1}B\subseteq A$. Como $f^{-1}$ conserva uniones, esa unión también cumple, y es el más grande.
 >/
-Con esto cada fórmula tiene un significado en el topos. Si $\varphi$ habla de un elemento de $F$ y $x\in F(U)$, se escribe $U\Vdash\varphi(x)$ cuando $\varphi(x)$ es cierta en todo $U$.
-@ Teorema (semántica de Kripke y Joyal[@3]). | En $\gav{\C}{J}$, las fórmulas se interpretan así.
+@def -,valer-en | Valer en un objeto del sitio | Sea $F$ una gavilla en $(\C,J)$ y $\varphi$ una fórmula con una variable en $F$. $\varphi$ se interpreta como un subobjeto de $F$, el de los $x$ que la cumplen: los conectivos son las operaciones del [[III.6.7]] y los cuantificadores son $\exists_f$ y $\forall_f$, con $f$ la proyección que olvida la variable cuantificada. Si $x\in F(U)$ está en ese subobjeto se escribe $U\Vdash\varphi(x)$, y se dice que $\varphi(x)$ **vale en** $U$.
+@/
+@teo -,kripke-joyal | La semántica de Kripke y Joyal | En $\gav{\C}{J}$, las fórmulas se leen de esta manera[@3].
 - $U\Vdash\varphi\wedge\psi$ | $U\Vdash\varphi$ y $U\Vdash\psi$.
 - $U\Vdash\varphi\vee\psi$ | hay una cubierta de $U$ y en cada pedazo vale $\varphi$ o vale $\psi$.
 - $U\Vdash\varphi\Rightarrow\psi$ | para cada $V\to U$, si $V\Vdash\varphi$ entonces $V\Vdash\psi$.
@@ -157,15 +242,64 @@ Con esto cada fórmula tiene un significado en el topos. Si $\varphi$ habla de u
 @/
 > Demostración
 + Los conectivos.
-Son las descripciones de $\wedge$, $\vee$, $\Rightarrow$ y $\neg$ de la lección anterior.
+Son las descripciones del [[III.6.2]] y de la [[implicacion-en-un-sitio]].
 + Existe.
 $\exists_f$ es una imagen, y una sección está en la imagen si viene de arriba al pasar a una cubierta.
 + Para todo.
 Sea $\pi\colon Y\times F\to Y$ la proyección, $A\subseteq Y\times F$ y $x\in Y(U)$. Por la adjunción, $x$ está en $\forall_\pi A$ si y solo si la imagen inversa de $A$ por $\ell(U)\times F\to Y\times F$ es todo. Eso dice que para cada $V\to U$ y cada $y\in F(V)$ la pareja $(x|_V,y)$ está en $A(V)$.
 >/
-Dos renglones llevan la palabra «cubierta», el «o» y el «existe». Esa es toda la diferencia con los conjuntos. En el plano sin el cero, con la gavilla de las funciones continuas a $\CC$ que nunca se anulan, es cierto que
+Dos renglones llevan la palabra «cubierta», el «o» y el «existe». Esa es toda la diferencia con los conjuntos.
+@ej -,raiz-local | Existir quiere decir existir localmente | En el plano sin el cero, sea $F$ la gavilla de las funciones continuas a $\CC$ que nunca se anulan. Ahí vale
 = \forall z\,\exists w\ \ w^2=z
-porque cada $z$ tiene raíz cerca de cada punto. Pero no hay una raíz de la función $z$ en todo el espacio. **Existir** quiere decir existir localmente.
+porque cada $z$ tiene una raíz cerca de cada punto. Pero la función $z$ no tiene una raíz continua en todo el espacio.
+@/
 !! Qué demostraciones valen aquí | En un topos vale todo argumento que no use el tercero excluido ni el axioma de elección. La prueba de que $\sqrt2$ no es racional vale. Una que empiece con «o es cierto o es falso, veamos los dos casos» no siempre.
 ?? ¿Por qué quien acepta el axioma de elección tiene que aceptar el tercero excluido? | Es un teorema de Diaconescu. Sea $A\subseteq F$ y sea $Q$ el resultado de pegar dos copias de $F$ a lo largo de $A$. Si el epi $F\sqcup F\to Q$ tiene una sección $s$, cada $x$ da dos puntos de $Q$, $x_1$ y $x_2$, y $s$ escoge un representante de cada uno. // Como $F\sqcup F$ es una suma, se puede decidir en qué copia cayó cada representante. Si $s(x_1)$ está en la primera copia y $s(x_2)$ en la segunda, son distintos, así que $x_1\neq x_2$ y $x\in\neg A$. En los otros casos un representante está en la copia que no le tocaba, y eso solo pasa si $x\in A$. Entonces $A\vee\neg A=F$.
 ? En las gavillas de un espacio, ¿qué quiere decir $U\Vdash\exists w\,(w^2=z)$? | que hay una raíz de $z$ en todo $U$ | que cada punto de $U$ tiene una vecindad donde $z$ tiene raíz | que $z$ tiene raíz en algún punto de $U$ | 1 | El «existe» se cumple en una cubierta de $U$, y cada pedazo puede tener su propia raíz. | ¿Qué dice el renglón de $\exists$ en el teorema?
+
+## tensorial | Hom interno y producto tensorial de módulos | Tensorial | III.5 | Exponenciales donde todo es lineal.
+Para los módulos hay una versión lineal de las exponenciales. En lugar del producto $X\times Y$ se usa el **producto tensorial**, que es a donde llegan las funciones que son lineales en cada variable. Conviene verlo primero con dos grupos finitos.
+% tensor | ¿Qué queda de un producto? | En cada casilla está $a\otimes b$, que es $ab$ hasta donde se puede saber. | ¿Cuánto se sabe de $ab$ si de cada factor solo se sabe el residuo?
+- La tabla | De $a$ se sabe el residuo entre 4, y de $b$, el residuo entre 6. | A cada pareja le toca su producto. Pero del primer número solo se sabe el residuo entre cuatro, y del segundo, el residuo entre seis.
+- Lo que cuenta como cero | $ab$ puede cambiar en 4 y puede cambiar en 6. Entonces puede cambiar en 2. | El producto puede cambiar de cuatro en cuatro, y también de seis en seis. Entonces puede cambiar de dos en dos, y solo se sabe si es par.
+- Todo | Con 6 y 6 no se pierde nada. | Si los dos residuos son entre seis, del producto también se sabe el residuo entre seis.
+- Nada | $\ZZ/3\otimes\ZZ/5=0$, porque 3 y 5 no tienen divisores en común. | Con tres y cinco no queda nada. El producto de dos grupos que no son cero puede ser cero.
++ Encuentra $m$ y $n$, los dos mayores que 3, con los que queden exactamente 3 elementos. | 6 y 9, en cualquier orden.
+@ej -,tensor-ciclicos | Dos grupos cíclicos | Si $d$ es el máximo común divisor de $m$ y $n$, $\ZZ/m\otimes\ZZ/n\cong\ZZ/d$. A $a\otimes b$ le toca $ab$.
+@/
+> Demostración
+Una función $f\colon\ZZ/m\times\ZZ/n\to N$ aditiva en cada variable está decidida por $c=f(1,1)$, y $c$ puede ser cualquier elemento de $N$ con $mc=0$ y $nc=0$. Como $d=rm+sn$ para dos enteros $r$ y $s$, eso equivale a $dc=0$, y es lo mismo que un homomorfismo $\ZZ/d\to N$.
+>/
+### El Hom interno de dos módulos
+@def III.5.5 | Módulos exponenciables | Sea $\E$ una categoría localmente pequeña con productos finitos, $A$ un anillo interno y $M$ y $N$ dos $A$-módulos.
+- (i) | Una flecha $M\times E\to N$ de $\E$ es **lineal en el primer factor** si, para todo objeto $X$, la función $\Hom(X,M)\times\Hom(X,E)\to\Hom(X,N)$ es lineal en la primera variable, sobre el anillo $\Hom(X,A)$.
+- (ii) | $M$ es **exponenciable** si para cada $N$ hay un objeto $\HOM_A(M,N)$ que representa al funtor que manda $E$ al conjunto de las flechas $M\times E\to N$ lineales en el primer factor.
+@/
+@obs p239 | La estructura de $\HOM_A(M,N)$ | Dos flechas lineales en el primer factor se pueden sumar, así que $\HOM_A(M,N)$ es un grupo abeliano interno. Si $A$ es conmutativo también se pueden multiplicar por $A$, y es un $A$-módulo. Es un funtor en $N$, y si $M'$ también es exponenciable, un morfismo $M'\to M$ da $\HOM_A(M,N)\to\HOM_A(M',N)$.
+@/
+@prop III.5.6 | El Hom interno de los módulos de un topos | Sea $(\E,A)$ un topos anillado.
+- (i) | Todo $A$-módulo es exponenciable.
+- (ii) | Si $\E=\gav{\C}{J}$, $\HOM_A(M,N)(X)$ es el grupo de los morfismos de $M|_X$ a $N|_X$, como módulos sobre la restricción $A|_X$ de $A$ a $\C/X$. Si $A$ es conmutativo, es un módulo sobre $A(X)$.
+@/
+> Demostración
++ Es una gavilla.
+Sea $H(X)\subseteq\HOM(M,N)(X)$ el conjunto de las flechas $M|_X\to N|_X$ que son lineales. La restricción de una lineal es lineal. Que una flecha sea lineal es que valgan ciertas igualdades entre secciones de $N$, y las igualdades se comprueban en una cubierta. Por el [[subobjetos-en-un-sitio]], $H$ es un subobjeto de la gavilla $\HOM(M,N)$.
++ Representa lo que debe.
+A una flecha $\varphi\colon M\times E\to N$ le toca la flecha $E\to\HOM(M,N)$ que manda $e\in E(X)$ a las funciones $m\mapsto\varphi(m,u^*e)$, con $u\colon U\to X$ y $m\in M(U)$. Cae en $H$ si y solo si todas son lineales, es decir, si $\varphi$ es lineal en el primer factor.
+>/
+### El producto tensorial
+@prop III.5.7 | El producto tensorial en un topos | Sea $\E$ un topos, $A$ un anillo interno y $M$ un $A$-módulo.
+- (i) | El funtor $\HOM_A(M,\,\cdot\,)\colon\Mod_A\to\Ab_\E$ tiene un adjunto izquierdo $L\mapsto M\otimes L$. Si $A$ es conmutativo, $\HOM_A(M,\,\cdot\,)\colon\Mod_A\to\Mod_A$ tiene un adjunto izquierdo $L\mapsto M\otimes_AL$:
+= \Hom_A(M\otimes_AL,N)\cong\Hom_A(L,\HOM_A(M,N))
+- (ii) | Si $\E=\gav{\C}{J}$, son las gavillas asociadas a las pregavillas $X\mapsto M(X)\otimes L(X)$ y $X\mapsto M(X)\otimes_{A(X)}L(X)$.
+@/
+> Demostración
+Un morfismo $L\to\HOM_A(M,N)$ es una flecha $M\times L\to N$ que es lineal en el primer factor y también en el segundo. En un sitio, es una familia de funciones $M(X)\times L(X)\to N(X)$, lineales en cada variable y compatibles con las restricciones. Por la [[I.7.4]], son homomorfismos $M(X)\otimes_{A(X)}L(X)\to N(X)$, también compatibles. Como $N$ es una gavilla, son los morfismos de módulos desde la gavilla asociada, por el [[III.2.8]]. La versión con $L$ un grupo abeliano es igual.
+>/
+@obs p242 | Lo que hereda el producto tensorial | Sea $A$ un anillo conmutativo interno de un topos.
+- (i) | $M\otimes_AL$ depende de manera funtorial de $M$ y de $L$, y $M\otimes_AL\cong L\otimes_AM$.
+- (ii) | $M\otimes_A(\,\cdot\,)$ conserva los colímites, porque es un adjunto izquierdo. En particular se reparte sobre las sumas $\bigoplus$.
+@/
+!! Aquí sí hay que gavillificar | Sea $T$ la gavilla de las secciones localmente constantes de la banda de Möbius, sobre el círculo: en cada arco vale $\RR$, y al dar la vuelta cambia de signo. $T(S^1)=0$, porque una sección tendría que ser igual a su negativo. La pregavilla $U\mapsto T(U)\otimes T(U)$ vale $0$ en $S^1$. Pero en $T\otimes T$ los signos se cancelan, así que es la gavilla constante $\RR$, y sus secciones globales son $\RR$.
+?? ¿Por qué $\QQ\otimes\ZZ/n=0$? | Porque en $\QQ$ siempre se puede dividir entre $n$. Si $q=nr$, entonces $q\otimes a=nr\otimes a=r\otimes na=0$. // Es la misma cuenta de la figura, llevada al extremo. En un factor todo es múltiplo de $n$, y en el otro los múltiplos de $n$ son cero.
+? Con $T$ la gavilla de la banda de Möbius del recuadro, ¿qué es $T\otimes T\otimes T$? | la gavilla constante $\RR$ | $T$ | $0$ | 1 | Al dar la vuelta, el signo es $(-1)^3=-1$, el mismo que el de $T$. | Multiplica los signos de los tres factores.

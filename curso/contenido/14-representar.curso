@@ -1,7 +1,7 @@
 # representable | 14 | Cuándo un funtor es un objeto | Representar | Y | Muchos objetos se definen por lo que se puede hacer con ellos, o sea por un funtor. Las gavillas dicen cuándo ese funtor viene de un objeto de verdad, y qué hacer cuando no.
 ~ En geometría casi nunca se construye un espacio punto por punto. Se dice qué debe ser una flecha hacia él y se pregunta si existe. El sitio da una primera respuesta muy rápida: si el funtor no es una gavilla, no existe.
 
-## representar | Funtores representables | Representar | III.9 y III.10 | Funtores que vienen de un objeto.
+## representar | Funtores representables y gavillas | Representar | III.9 | Funtores que vienen de un objeto.
 Un funtor $P\colon\C\op\to\Conj$ es una lista de deseos. $P(U)$ son las flechas que nos gustaría tener de $U$ a un objeto que quizá no exista. Si existe, $P$ se tiene que portar como sus flechas, y las flechas se pegan.
 El sitio de la figura es otra vez el de los conjuntos finitos. Ahí ser gavilla es muy concreto: $F(2)$ debe tener exactamente un elemento por cada pareja de elementos de $F(1)$.
 % funtores | ¿Quién lo representa? | Cada casilla es una pareja de elementos de $F(1)$. Adentro van los elementos de $F(2)$ que se ven así en cada punto. | ¿Cómo se nota que un funtor no viene de un objeto?
@@ -10,16 +10,54 @@ El sitio de la figura es otra vez el de los conjuntos finitos. Ahí ser gavilla 
 - Hay quien lo represente | Un subconjunto de $n$ es una función de $n$ a $\{\text{no},\text{sí}\}$. | Eso es buena señal. Y en efecto, un subconjunto es lo mismo que una función a un conjunto de dos respuestas.
 - Con relaciones de equivalencia, no | En un punto hay una. En dos puntos hay dos, y se ven igual. | Ahora contemos relaciones de equivalencia. En un punto hay una sola. Pero en dos puntos hay dos, y mirando punto por punto no se distinguen. Ningún conjunto las representa.
 + Encuentra un funtor que tenga 4 elementos en $F(2)$ y que nadie represente. | Los preórdenes. Son 4 en dos puntos, pero en cada punto se ven igual.
-@ Proposición. | Si $P$ es representable, es una gavilla para toda topología subcanónica. En particular, lo es para la canónica.
+@cor III.9.1 | Un representable es una gavilla | Sea $\C$ una categoría pequeña. Si un funtor $P\colon\C\op\to\Conj$ es representable, es una gavilla para la topología canónica de $\C$, y por lo tanto para toda topología subcanónica.
 @/
 > Demostración
-+ Es la definición.
-Una topología es subcanónica si los $\Hom(\,\cdot\,,X)$ son gavillas (lección [9.3](#canonico)).
+La topología canónica es la más fina para la que los $\Hom(\,\cdot\,,X)$ son gavillas, por el [[II.5.10]].
 >/
+@obs p279,p280 | Cómo se usa |
+- (i) | La topología canónica casi siempre es difícil de describir. Conviene usar una subcanónica que se entienda bien y que sea fina. En los esquemas de presentación finita sobre una base se usa la fppf.
+- (ii) | Si $P$ no es una gavilla no lo representa nadie. Pero puede ser que a su gavilla asociada sí.
+- (iii) | La condición está muy lejos de bastar. Las inclusiones $\C\subseteq\gav{\C}{J_c}\subseteq\gav{\C}{J}\subseteq\pre{\C}$ son casi siempre estrictas, porque $\C$ es pequeña y un topos que no es trivial no lo es ([[topos-no-pequeno]]).
+@/
+### Las cubiertas canónicas
+Para usar la condición hay que saber qué familias cubren en la topología canónica. Se pueden describir sin salir de $\C$.
+@def III.9.2 | Familias epi estrictas | Sea $\C$ una categoría pequeña y $(p_i\colon U_i\to X)$ una familia de flechas.
+- (i) | Es **epi estricta** si hay unos cuadrados conmutativos como el de abajo tales que, para todo objeto $Z$, componer con las $p_i$ identifica a $\Hom(X,Z)$ con las familias $(f_i)$, con $f_i\colon U_i\to Z$, que cumplen $f_i\circ q=f_j\circ q'$ en todos ellos.
+- (ii) | Es **epi estricta universal** si, para cada $x\colon X'\to X$, es epi estricta la familia de todas las flechas $U'\to X'$ cuya composición con $x$ pasa por alguna $p_i$.
+^ Uno de los cuadrados: un objeto W con flechas a dos de los U, que dan lo mismo en X | W 0 0, B:U_i 1.5 0, C:U_j 0 1, X 1.5 1 | W>B q X, W>C q' Y o, B>X p_i N, C>X p_j N o
+@/
+@obs p281,estricta-criba | Lo mismo, dicho con cribas | Sea $S$ la criba que genera la familia $(U_i\to X)$.
+- (i) | La familia es epi estricta si y solo si $X$ es el colímite en $\C$ de los objetos $U$, donde $U\to X$ recorre $S$.
+- (ii) | Es epi estricta universal si y solo si, para cada $x\colon X'\to X$, $X'$ es el colímite de los $U'$, donde $U'\to X'$ recorre $x^*S$.
+- (iii) | Si existen los productos fibrados $U_i\times_XU_j$, es epi estricta si y solo si $X$ es el colímite del diagrama que forman ellos y los $U_i$. Si además existen los $U_i\times_XX'$, es universal si y solo si cada familia $(U_i\times_XX'\to X')$ es epi estricta.
+@/
+> Demostración
+Sea $(z_v)$ una familia compatible de flechas a $Z$, una por cada $v\in S$. Las $f_i=z_{p_i}$ cumplen las ecuaciones de todos los cuadrados. Si la familia es epi estricta hay una única $h\colon X\to Z$ con $h\circ p_i=f_i$, y si $v=p_i\circ k$, $h\circ v=z_{p_i}\circ k=z_v$. Entonces $X$ es el colímite. Al revés, si lo es, se toman todos los cuadrados. (ii) es (i) aplicada a cada $x^*S$. Para (iii), un cuadrado cualquiera se factoriza por el producto fibrado, y las flechas de $x^*S$ son las que se factorizan por algún $U_i\times_XX'$.
+>/
+@ej -,plano-sin-origen | Una familia epi estricta que no es universal | Sea $k$ un campo. En los esquemas afines de tipo finito sobre $k$, los abiertos $D(x)$ y $D(y)$ del plano $\Af^2$ forman una familia epi estricta, aunque no cubren el origen.
+@/
+> Demostración
+Una flecha de $\Af^2$ a $\Spec B$ es un homomorfismo $B\to k[x,y]$. Dos flechas de $D(x)$ y de $D(y)$ que coinciden en $D(xy)$ son un homomorfismo de $B$ al anillo $k[x,y][\tfrac1x]\cap k[x,y][\tfrac1y]$, que es $k[x,y]$. No es universal: sobre el origen solo queda el esquema vacío, y $\emptyset\to\{0\}$ no es epi estricta.
+>/
+!! Agrandar una familia puede estropearla | En ese ejemplo, agrega a $D(x)$ y $D(y)$ la flecha $\{0\}\to\Af^2$. La familia más grande ya no es epi estricta, porque el valor en el origen se podría escoger aparte. Por eso en la segunda parte de la definición se piden **todas** las flechas $U'\to X'$ de ese tipo. Con pedir que algunas formen una familia epi estricta no basta para el lema que sigue.
+@lema III.9.3 | Quién cubre en la topología canónica | En una categoría pequeña, una familia de flechas cubre para la topología canónica si y solo si es epi estricta universal.
+@/
+> Demostración
+Sea $S$ la criba que genera. Por la observación, la familia es epi estricta universal si y solo si $X'=\Colim_{x^*S}U'$ para toda $x\colon X'\to X$. Esa es la descripción de las cribas de la topología canónica en el [[II.5.10]].
+>/
+@cor III.9.4 | Una condición necesaria | Sea $\C$ una categoría pequeña y $P\colon\C\op\to\Conj$ un funtor representable. Para toda familia epi estricta universal $(U_i\to X)$, si $S$ es la criba que genera,
+= P(X)\cong\Lim_{(U\to X)\in S}P(U)
+Si existen los productos fibrados $U_i\times_XU_j$, eso dice que $P(X)$ es el igualador de $\prod_iP(U_i)\rightrightarrows\prod_{i,j}P(U_i\times_XU_j)$.
+@/
+> Demostración
+Es el [[III.9.1]] con el lema. El conjunto de las familias compatibles en $S$ es ese límite.
+>/
+### Calcular afuera y regresar
 Al revés no vale. En $\gav{\C}{J}$ hay muchas más gavillas que objetos en $\C$. Pero buscar entre las gavillas es una buena estrategia: ahí todo existe, y después solo hay que preguntar si el resultado es representable.
-@ Proposición (calcular afuera y regresar). | Sea $J$ subcanónica, con $\ell\colon\C\hookrightarrow\gav{\C}{J}$.
-- Límites | un diagrama $(X_d)$ de $\C$ tiene límite en $\C$ si y solo si la gavilla $\Lim\ell(X_d)$ es representable, y en ese caso lo representa el límite.
-- Exponenciales | si existen los productos $X\times Y$ en $\C$, existe $Z^X$ en $\C$ si y solo si la gavilla $\ell(Z)^{\ell(X)}$ es representable.
+@prop III.9.5 | Límites y exponenciales | Sea $J$ una topología subcanónica en una categoría pequeña $\C$, con $\ell\colon\C\hookrightarrow\gav{\C}{J}$.
+- (i) | Un diagrama $(X_d)$ de $\C$ tiene límite en $\C$ si y solo si la gavilla $\Lim\ell(X_d)$ es representable, y en ese caso lo representa el límite.
+- (ii) | Sean $X$ y $Z$ objetos de $\C$ tales que existen todos los productos $X\times Y$. Existe $Z^X$ en $\C$ si y solo si la gavilla $\ell(Z)^{\ell(X)}$ es representable, y en ese caso la representa $Z^X$.
 @/
 > Demostración
 + Límites.
@@ -29,10 +67,11 @@ $\ell$ conserva productos, y es pleno y fiel. Entonces
 = \ell(Z)^{\ell(X)}(Y)=\Hom(\ell(Y)\times\ell(X),\ell(Z))=\Hom(Y\times X,Z)
 Que un objeto represente a ese funtor es la definición de la exponencial.
 >/
-En los esquemas hay un criterio que sí es completo. Un subfuntor $V\subseteq P$ es un **abierto** si para cada $\Spec B\to P$ la imagen inversa de $V$ es un abierto de $\Spec B$.
-@ Teorema. | Un funtor $P\colon\Afin\op\to\Conj$ es el de las flechas hacia un esquema si y solo si
-- Se pega | es una gavilla para la topología de Zariski.
-- Está hecho de pedazos afines | hay abiertos $U_i\subseteq P$, representados por esquemas afines, que cubren: sus imágenes inversas en cada $\Spec B$ lo cubren.
+### Los esquemas
+Hay un caso en el que el criterio sí es completo. Un subfuntor $V\subseteq P$ es un **abierto** si para cada $\Spec B\to P$ la imagen inversa de $V$ es un abierto de $\Spec B$.
+@teo +I.9.24,esquemas-son-funtores | Los esquemas son funtores | Un funtor $P\colon\Afin\op\to\Conj$ es el de las flechas hacia un esquema si y solo si
+- (i) | es una gavilla para la topología de Zariski,
+- (ii) | y hay abiertos $U_i\subseteq P$, representados por esquemas afines, que lo cubren: sus imágenes inversas en cada $\Spec B$ cubren a $\Spec B$.
 @/
 > Demostración
 + Un esquema lo cumple.
@@ -53,26 +92,24 @@ Sea $t\colon T\to P$. Los abiertos $T_i=T\times_PU_i$ cubren a $T$, y cada uno t
 ?? ¿Y si se gavillifica ese funtor? | A veces funciona. Para las familias de haces de rectas en una curva fija $P$, $T\mapsto\{\text{haces de rectas en }P\times T\}$ no es una gavilla. Pero, si $P$ es una curva proyectiva y lisa, su gavilla asociada para la topología étale sí es representable. Es el **esquema de Picard**. // La otra salida es no tomar clases, y guardar en cada $T$ la categoría completa de haces con sus isomorfismos. Eso lleva a los campos, o *stacks*, que ya no son gavillas de conjuntos.
 ? $F$ es una gavilla en los conjuntos finitos y $F(1)$ tiene 3 elementos. ¿Cuántos tiene $F(4)$? | 12 | 64 | 81 | 2 | $F(4)=F(1)^4$, y $3^4=81$. | ¿Qué cubre al conjunto de 4 puntos?
 
-## colimites-geometricos | Colímites geométricos | Cocientes geométricos | III.9 y III.10 | Cocientes que sí se portan bien.
+## colimites-geometricos | Colímites geométricos y cocientes entre grupos | Cocientes geométricos | III.9 | Cocientes que sí se portan bien.
 Con los límites no hay sorpresas. Con los colímites sí. Un objeto de $\C$ puede ser el cociente dentro de $\C$ y no serlo entre las gavillas. Cuando las dos cosas coinciden, el cociente es **geométrico**, y se puede saber qué flechas llegan a él.
 % orbitaPar | Parejas de la misma órbita | A la derecha, cada pareja $(x,y)$ con $y$ en la órbita de $x$. En azul la pareja $(x,x)$ y en rosa $(x,g\cdot x)$. | ¿Qué estropea un punto que el grupo no mueve?
 - Media vuelta | Un grupo de dos elementos. $g$ manda cada punto al opuesto. | Un círculo, y la media vuelta. Cada punto tiene un compañero, el que está enfrente.
 - El cociente | Al juntar los opuestos queda otro círculo. | Si juntamos cada punto con el de enfrente, queda otra vez un círculo, que se recorre dos veces.
 - Las parejas | Forman dos curvas separadas, una por cada elemento del grupo. | Miremos todas las parejas de puntos de la misma órbita. Forman dos curvas que nunca se tocan. Una es la del que no mueve nada, y la otra es la de la media vuelta.
-- El espejo | Hay dos puntos que el espejo no mueve, y ahí las curvas se cruzan. | Ahora cambiemos la media vuelta por un espejo. Hay dos puntos que se quedan en su lugar. Ahí las dos curvas se cruzan, y el cociente se echa a perder.
+- El espejo | Hay dos puntos que el espejo no mueve, y ahí las curvas se cruzan. | Ahora cambiemos la media vuelta por un espejo. Hay dos puntos que se quedan en su lugar. Ahí las dos curvas se cruzan, y ya no se sabe cuál elemento del grupo los movió.
 + Con el espejo, lleva a $x$ a un lugar donde las dos curvas se crucen. | Son los puntos fijos, a los $0°$ y a los $180°$.
-@ Colímite geométrico. | Sea $J$ una topología subcanónica en $\C$ y $(X_d)$ un diagrama con flechas compatibles $X_d\to X$. $X$ es un **colímite geométrico** si $\ell(X)=\Colim\ell(X_d)$ en $\gav{\C}{J}$.
-@/
-@ Teorema. | $X$ es un colímite geométrico de $(X_d)$ si y solo si
-- Cubren | la familia $X_d\to X$ es cubriente.
-- Se conectan | si $a\colon U\to X_d$ y $b\colon U\to X_{d'}$ dan la misma flecha $U\to X$, hay una cubierta de $U$ en la que $a$ y $b$ se unen con una cadena de flechas del diagrama.
-En ese caso $X$ también es el colímite en $\C$.
+@teo III.9.6 | Cuándo un colímite se conserva entre las gavillas | Sea $J$ una topología subcanónica en una categoría pequeña $\C$. Sea $(X_d)$ un diagrama de $\C$ y $X$ un objeto con flechas compatibles $X_d\to X$. En $\gav{\C}{J}$, $\ell(X)=\Colim\ell(X_d)$ si y solo si
+- (i) | la familia $(X_d\to X)$ es cubriente, y
+- (ii) | si $a\colon U\to X_d$ y $b\colon U\to X_{d'}$ dan la misma flecha $U\to X$, hay una cubierta de $U$ en cuyos pedazos $a$ y $b$ se unen con una cadena de flechas del diagrama, recorridas en cualquiera de los dos sentidos.
+En ese caso $X$ también es el colímite de $(X_d)$ en $\C$, y $\Hom(\,\cdot\,,X)$ es la gavilla asociada a la pregavilla $U\mapsto\Colim\Hom(U,X_d)$.
 @/
 > Demostración
 + El colímite, como pregavilla.
 Sea $P=\Colim y(X_d)$. Los elementos de $P(U)$ son las flechas $U\to X_d$, y dos representan lo mismo si las une una cadena de flechas del diagrama. Las $X_d\to X$ dan una flecha $\alpha\colon P\to y(X)$, y $\Colim\ell(X_d)=j^*P$. Hay que ver cuándo $j^*\alpha$ es un isomorfismo.
 + Epi y mono.
-En un topos basta con que sea epi y mono. Por la lección [9.2](#gavillificar), es epi si $\alpha$ es localmente suprayectiva, y mono si es localmente inyectiva.
+En un topos basta con que sea un epi y un mono. Por el [[II.5.6]], es un epi si y solo si $\alpha$ es localmente suprayectiva, y un mono si y solo si es localmente inyectiva.
 + Localmente suprayectiva.
 Aplicado a $\id_X$, dice que hay una cubierta de $X$ cuyas flechas se factorizan por las $X_d\to X$. Es la primera condición. Y si se cumple, basta jalarla para tenerla en cualquier $U\to X$.
 + Localmente inyectiva.
@@ -81,23 +118,135 @@ Es, palabra por palabra, la segunda condición.
 Como $\ell$ es pleno y fiel,
 = \Hom(X,Z)=\Hom(\ell(X),\ell(Z))=\Lim\Hom(\ell(X_d),\ell(Z))=\Lim\Hom(X_d,Z)
 >/
-El caso más importante es el cociente entre un grupo.
-@ Corolario. | Sea $G$ un grupo interno de $\C$ que actúa en $X$, y $p\colon X\to Q$ con $p(g\cdot x)=p(x)$. Supón que existen los productos fibrados que siguen. $Q$ es el cociente geométrico de $X$ entre $G$ si y solo si
-- La proyección cubre | $p\colon X\to Q$ es cubriente.
-- Las parejas vienen del grupo | $G\times X\to X\times_QX$, $(g,x)\mapsto(g\cdot x,x)$, es cubriente.
-^ La acción y la proyección de G por X en X, y el cociente Q | A:G×X 0 0, X 1.5 0, Q 2.9 0 | A>X g·x X c14, A>X x Y c-14 o, X>Q p S epi
-Si además la acción es libre, la segunda flecha es un isomorfismo, $G\times X\cong X\times_QX$. Entonces se dice que $X\to Q$ es un **torsor**.
+@def III.9.7 | Colímite geométrico | Sea $\C$ una categoría pequeña y $X$ el colímite en $\C$ de un diagrama $(X_d)$. Es un **colímite geométrico** si hay una topología subcanónica $J$ para la que $\ell(X)=\Colim\ell(X_d)$ en $\gav{\C}{J}$.
+@/
+@obs p288,p289 | Cómo se comprueba y para qué sirve |
+- (i) | Si las condiciones del teorema valen para una topología subcanónica, valen para todas las subcanónicas más finas. Entonces $X$ es geométrico si y solo si valen para la canónica.
+- (ii) | Si existen los productos fibrados que hacen falta, la segunda condición se puede escribir sin hablar de $U$. Dice que para cada dos índices $d$ y $d'$ son cubrientes las flechas $L\to X_d\times_XX_{d'}$, donde $L$ es el límite de una cadena del diagrama que va de $d$ a $d'$, y se toman todas las cadenas.
+- (iii) | Si $X$ es geométrico, las flechas $Y\to X$ se conocen a partir de las flechas $Y\to X_d$: se toma el colímite en cada $Y$ y se gavillifica. Para un colímite cualquiera de $\C$ no hay una fórmula así.
+@/
+### El cociente entre un grupo
+@def III.9.8 | Acciones internas y sus cocientes | Sea $\C$ una categoría localmente pequeña con productos finitos, y $G$ un grupo interno de $\C$, con multiplicación $m$ y neutro $e$.
+- (i) | Una **acción** de $G$ en un objeto $X$ es una flecha $a\colon G\times X\to X$ con $a\circ(m\times\id)=a\circ(\id\times a)$ y con $a\circ(e\times\id)$ igual a la proyección $1\times X\cong X$.
+- (ii) | Un **cociente** de $X$ entre $G$, que se escribe $G\backslash X$, es un colímite del diagrama que forman $a$ y la segunda proyección $p_2$.
+^ La acción y la proyección de G por X en X, y el cociente | A:G×X 0 0, X 1.6 0, Q:G\X 3.1 0 | A>X a X c14, A>X p_2 Y c-14 o, X>Q . S epi
+Por la [[estructuras-yoneda]], una acción es lo mismo que una acción del grupo $\Hom(Y,G)$ en el conjunto $\Hom(Y,X)$, para cada objeto $Y$, compatible con las flechas $Y'\to Y$.
+@/
+@cor III.9.9 | Cuándo el cociente es geométrico | Sea $\C$ una categoría pequeña con productos finitos, $G$ un grupo interno que actúa en $X$ y $p\colon X\to Q$ una flecha con $p\circ a=p\circ p_2$. $Q$ es un cociente geométrico de $X$ entre $G$ si y solo si hay una topología subcanónica $J$ para la que
+- (i) | $p\colon X\to Q$ es cubriente, y
+- (ii) | si dos flechas $U\rightrightarrows X$ dan la misma flecha a $Q$, hay una cubierta de $U$ en la que $U'\to U\to X\times X$ se factoriza por $(a,p_2)\colon G\times X\to X\times X$.
+Si existe $X\times_QX$, la segunda condición dice que $(a,p_2)\colon G\times X\to X\times_QX$ es cubriente. En ese caso $\Hom(\,\cdot\,,Q)$ es la gavilla asociada a $Y\mapsto\Hom(Y,G)\backslash\Hom(Y,X)$.
 @/
 > Demostración
-+ Es el teorema con el diagrama $G\times X\rightrightarrows X$.
-Dos flechas $a,b\colon U\to X$ que dan lo mismo en $Q$ son una flecha $U\to X\times_QX$. Que las una una cadena es que haya $g\colon U\to G$ con $a=g\cdot b$, porque en un grupo una cadena se reduce a un solo paso. Que eso pase en una cubierta, para todo $U$, es que $G\times X\to X\times_QX$ sea cubriente.
-+ Si la acción es libre.
-$G\times X\to X\times X$ es mono, y entonces la segunda flecha también lo es. En el topos es epi y mono, así que es un isomorfismo, y $\ell$ es pleno y fiel.
+Es el teorema con el diagrama de $a$ y $p_2$. Dos flechas $U\rightrightarrows X$ se unen con una cadena si y solo si están en la misma órbita de $\Hom(U,G)$, porque en un grupo una cadena se reduce a un solo paso. Es decir, si la pareja es la imagen de una flecha $U\to G\times X$. El colímite de la pregavilla es el conjunto de las órbitas.
 >/
-En la figura, con la media vuelta, $X\times_QX$ son dos círculos ajenos, uno por cada elemento del grupo, y todo está bien. Con el espejo también se puede cubrir a $Q$, que es un segmento. Falla la segunda condición. Alrededor de un cruce, las parejas forman una cruz, y una cruz no se puede subir ni en pedazos chicos a dos curvas separadas.
-Hay cocientes que deberían existir en geometría y no son esquemas. La solución es la de siempre: quedarse con la gavilla.
-@ Espacio algebraico. | Un **espacio algebraico** es una gavilla $P$, en los esquemas con la topología étale, que tiene una familia de flechas $X_i\to P$ con los $X_i$ esquemas, tal que para cada esquema $T\to P$ los $X_i\times_PT$ son esquemas, étales sobre $T$, y lo cubren.
+@def -,torsor | Torsor | Una acción de $G$ en $X$ es **libre** si $\Hom(Y,G)$ actúa libremente en $\Hom(Y,X)$ para todo $Y$, o sea si $(a,p_2)\colon G\times X\to X\times X$ es un mono. Si es libre y $Q$ es un cociente geométrico, se dice que $X\to Q$ es un **torsor** de $G$. En ese caso, si existe $X\times_QX$,
+= G\times X\cong X\times_QX
 @/
-Es la definición de esquema con «étale» en lugar de «abierto». El libro la da en general: se escoge una clase de flechas y una manera de cubrir, y se agregan a $\C$ los funtores que así se pueden cubrir. Por el lema de comparación, agregar esos objetos no cambia el topos.
+> Demostración de que es un iso
+La flecha $(a,p_2)\colon G\times X\to X\times_QX$ es un mono, y en el topos es también un epi. Entonces es un iso, y $\ell$ es pleno y fiel.
+>/
+En la figura, con la media vuelta, $X\times_QX$ son dos círculos ajenos, uno por cada elemento del grupo. Es un torsor. Con el espejo, $Q$ es un segmento y las parejas forman dos curvas que se cruzan. Si solo cubren los abiertos, falla la segunda condición, porque alrededor de un cruce hay una cruz, y una cruz no se puede subir ni en pedazos chicos a dos curvas separadas. Si también cubren las funciones propias y suprayectivas, la condición se cumple y el segmento es un cociente geométrico. Lo que no se arregla con ninguna topología es que la acción no es libre, así que nunca será un torsor.
+Hay otros cocientes que no son geométricos con ninguna topología.
+@ej -,cociente-no-geometrico | Un cociente que no es geométrico | Sea $k$ un campo y $\C$ la categoría de los esquemas afines de tipo finito sobre $k$. $\GG_m$ actúa en la recta $\Af^1$ con $(t,x)\mapsto tx$. El cociente en $\C$ es el punto $\Spec k$, y no es geométrico.
+@/
+> Demostración
+Una flecha de $\Af^1$ a $\Spec B$ es un homomorfismo $B\to k[x]$, y es invariante si los polinomios $p$ de la imagen cumplen $p(tx)=p(x)$ en $k[x,t,t^{-1}]$. Solo lo cumplen las constantes, así que el cociente es $\Spec k$. Los puntos 1 y 0 de $\Af^1$ dan la misma flecha $\Spec k\to\Spec k$. Si el cociente fuera geométrico, habría una cubierta de $\Spec k$ en cuyos pedazos $\Spec B$ existe $t\in B^\times$ con $1=t\cdot0$, o sea $B=0$. Pero en una topología subcanónica el esquema vacío no cubre al punto, porque hay más de una flecha del punto a la recta.
+>/
 ?? ¿Por qué $U\mapsto G(U)\backslash X(U)$ no siempre son las flechas de $U$ al cociente? | Con la media vuelta, la identidad $Q\to Q$ es una flecha al cociente. Si viniera de una órbita de flechas $Q\to X$, habría una sección continua del círculo que da dos vueltas, y no la hay. // Cerca de cada punto sí la hay. Por eso las flechas al cociente son la gavilla asociada a $U\mapsto G(U)\backslash X(U)$, y no esa pregavilla.
 ? Un grupo finito $G$ actúa libremente en $X$ y $Q$ es el cociente geométrico. ¿Qué es $X\times_QX$? | $X$ | $G\times X$ | $X\times X$ | 1 | Una pareja de puntos con la misma imagen es $(g\cdot x,x)$ para un único $g$. Es lo que muestran las dos curvas separadas de la figura. | ¿Cuántas parejas $(y,x)$ hay por cada $x$?
+
+## enriquecer | Enriquecimientos geométricos | Enriquecer | III.10 | Agregar los objetos que faltan.
+Hay espacios que no caben en una sola carta, y cocientes que deberían existir y no existen. Los dos problemas se arreglan igual. Se toman unas piezas conocidas, se hace un sitio con ellas y se agregan las gavillas que se dejan cubrir con piezas. Si se cubre con abiertos salen las variedades y los esquemas.
+% superficie | Pegar los lados de un cuadrado | Escoge cómo se pega cada par de lados y mueve la bandera. | ¿Qué superficies se pueden armar con una sola pieza?
+- Una pieza | Un cuadrado sin pegar. Es una carta. | Empecemos con un cuadrado. Es una de las piezas del sitio, y todavía no está pegado con nada.
+- Pegar igual | El lado izquierdo con el derecho. Sale un cilindro, y la bandera regresa como se fue. | Si se pega el lado izquierdo con el derecho sale un cilindro. Una bandera que da la vuelta regresa como se fue.
+- Pegar al revés | Sale una banda de Möbius. La bandera regresa volteada. | Si se pegan al revés sale una banda torcida, de un solo lado. La bandera da la vuelta y regresa volteada, como en un espejo.
+- Los dos pares | Con los dos pares iguales no queda borde. Sale una dona. | Y si también se pega el lado de arriba con el de abajo, ya no queda borde. Sale una dona.
++ Arma una superficie sin borde en la que la bandera regrese volteada. | Pega los dos pares, y al menos uno al revés. Sale una botella de Klein o un plano proyectivo.
+Las superficies sin borde no caben en una sola carta. Pero cerca de cada punto sí, también en las costuras y en las esquinas, así que cada una se puede cubrir con unos cuantos cuadrados abiertos. Lo que sigue dice que eso basta para verla como una gavilla sobre los cuadrados.
+### Una geometría, vista como gavillas
+@def -,abierto-de-una-gavilla | Abiertos de una gavilla | Sea $(\C,J)$ un sitio con $J$ subcanónica, en el que se han escogido unas flechas a las que se llama **inmersiones abiertas**. Un subobjeto $A\hookrightarrow F$ de una gavilla es **abierto** si, para cada objeto $V$ de $\C$ y cada $s\in F(V)$, la parte $A\times_F\ell(V)$ de $\ell(V)$ es una unión de subobjetos $\ell(V')$, con $V'\to V$ inmersiones abiertas.
+@/
+@prop III.10.1 | Una geometría está hecha de gavillas | Sea $\G$ una subcategoría geométrica de los espacios anillados. Sea $\C\subseteq\G$ una subcategoría plena y pequeña tal que todo objeto de $\G$ se puede cubrir con abiertos isomorfos a objetos de $\C$, y $J$ la topología de las cubiertas abiertas en $\C$.
+- (i) | El funtor $\G\to\gav{\C}{J}$ que manda $X$ a $\Hom(\,\cdot\,,X)$ es pleno y fiel.
+- (ii) | Una gavilla $F$ viene de un objeto de $\G$ si y solo si es la unión de unos subobjetos abiertos $\ell(U_i)\hookrightarrow F$, con los $U_i$ en $\C$.
+@/
+> Demostración
++ La primera.
+Sean $X$ y $Y$ en $\G$. Sea $\C'$ la subcategoría plena de $\G$ que forman los abiertos de $X$, los de $Y$ y los de los objetos de $\C$. Por la [[II.5.12]], en $\C'$ la topología de las cubiertas abiertas es subcanónica, así que $\Hom(X,Y)$ es el conjunto de los morfismos entre las gavillas que representan en $\C'$. $\C$ es densa en $\C'$, y por el [[III.1.4]] restringir a $\C$ no pierde nada.
++ Un objeto de $\G$ cumple.
+Cubre a $X$ con abiertos $U_i$ de $\C$. Para cada $V\to X$, la imagen inversa de $U_i$ es un abierto de $V$, que es unión de objetos de $\C$. Entre todas cubren a $V$.
++ Los traslapes.
+Al revés, sea $F$ como en (ii). $\ell(U_i)\times_F\ell(U_j)$ es una unión de subobjetos $\ell(V')$ de $\ell(U_i)$, con $V'$ abierto en $U_i$. Entonces lo representa un abierto $U_{ij}$ de $U_i$, y también uno $U_{ji}$ de $U_j$. Por (i), hay un iso $U_{ij}\cong U_{ji}$ en $\G$. En los traslapes triples los isos son compatibles, porque todo son partes de $F$.
++ Pegar.
+Los $U_i$, pegados en los $U_{ij}$, forman un espacio anillado $X$ que está cubierto por ellos, así que está en $\G$. En $\gav{\C}{J}$, tanto $F$ como $\Hom(\,\cdot\,,X)$ son el cociente de $\coprod\ell(U_i)$ entre la relación $\coprod\ell(U_{ij})$, por la [[III.3.4]]. Entonces son la misma gavilla.
+>/
+@ej p292 | Las variedades y los esquemas |
+- (i) | Sea $\C$ la categoría de las bolas abiertas de los $\RR^n$ con las funciones de clase $C^k$. Una variedad diferenciable de clase $C^k$ es lo mismo que una gavilla en $\C$ que se deja cubrir con bolas. Con bolas de los $\CC^n$ y funciones holomorfas salen las variedades analíticas.
+- (ii) | Sea $S$ un esquema afín y $\C$ la categoría de los esquemas afines de presentación finita sobre $S$. Los esquemas localmente de presentación finita sobre $S$ son las gavillas de Zariski en $\C$ que se dejan cubrir con objetos de $\C$. Aquí los espacios anillados de la proposición son sobre $S$, y la demostración es la misma. Es otra vez el [[esquemas-son-funtores]].
+@/
+### Fabricar una geometría nueva
+También se puede ir en el otro sentido, empezar con las piezas y obtener la geometría.
+@teo III.10.2 | Las piezas dan una geometría | Sea $\C$ una categoría pequeña y $\Z G$ un funtor fiel de $\C$ a los espacios anillados. Una flecha $f$ de $\C$ se llama **abierta** si $\Z G(f)$ es una inmersión abierta. Supón que
+- (a) | toda inmersión abierta $\Z G(U)\to\Z G(V)$ es $\Z G(f)$ para alguna $f\colon U\to V$;
+- (b) | todo abierto de $\Z G(U)$ es la unión de las imágenes de unas flechas abiertas $U_i\to U$;
+- (c) | si $V'\to V$ es abierta, una flecha $U\to V$ se factoriza por ella si y solo si la imagen de $\Z G(U)$ cae en la de $\Z G(V')$;
+- (d) | si unas flechas abiertas $U_i\to U$ cubren a $\Z G(U)$, dar una flecha $U\to V$ es dar flechas $U_i\to V$ que coinciden en cada objeto $W$ con flechas abiertas a $U_i$ y a $U_j$, iguales al seguir hasta $U$.
+Entonces
+- (i) | las familias de flechas abiertas que cubren son las cubiertas de una topología $J$ en $\C$;
+- (ii) | $J$ es subcanónica;
+- (iii) | sea $\G$ la subcategoría plena de $\gav{\C}{J}$ que forman las gavillas que son unión de subobjetos abiertos $\ell(U_i)$. El funtor $\Z G$ se extiende a una equivalencia entre $\G$ y una subcategoría geométrica $\G'$ de los espacios anillados, en la que todo objeto se puede cubrir con abiertos isomorfos a algún $\Z G(U)$.
+@/
+> Demostración
++ La topología.
+La máxima está. La transitividad es que una composición de inmersiones abiertas lo es. Para la estabilidad, sea $(V_i\to V)$ una cubierta y $U\to V$ una flecha. La imagen inversa de cada $\Z G(V_i)$ es un abierto de $\Z G(U)$, que por (b) se cubre con flechas abiertas $U'\to U$. Por (c), cada $U'\to U\to V$ se factoriza por $V_i$.
++ Es subcanónica.
+Sea $(z_v)$ una familia compatible de flechas a $V$ en una criba que contiene la cubierta $(U_i\to U)$. Por (d), las que están en los $U_i$ vienen de una única $f\colon U\to V$. Si $v\colon W\to U$ está en la criba, $W$ tiene una cubierta por flechas abiertas $W'\to W$ para las que $W'\to U$ se factoriza por algún $U_i$. Ahí $f\circ v$ coincide con $z_v$, y por (d) son iguales.
++ La subcategoría $\G'$.
+Sus objetos son los espacios anillados que se pueden cubrir con abiertos isomorfos a algún $\Z G(U)$. Un morfismo $\varphi\colon X\to Y$ está en $\G'$ si $X$ se puede cubrir con inmersiones abiertas $a_i\colon\Z G(U_i)\to X$ para las que hay inmersiones abiertas $b_i\colon\Z G(V_i)\to Y$ y flechas $f_i\colon U_i\to V_i$ de $\C$ con $\varphi\circ a_i=b_i\circ\Z G(f_i)$.
++ Los morfismos de $\G'$ se componen.
+Sean $\varphi\colon X\to Y$ y $\psi\colon Y\to Z$ en $\G'$. Cerca de un punto de $X$, $\varphi$ viene de una $f\colon U\to V$ con $b\colon\Z G(V)\to Y$, y cerca de su imagen $\psi$ viene de una $g\colon V'\to W$ con $b'\colon\Z G(V')\to Y$. Por (b) hay una flecha abierta $V_1\to V$ cuya imagen tiene al punto que interesa y cae, por medio de $b$, en la de $b'$. Entonces $\Z G(V_1)\to\Z G(V')$ es una inmersión abierta, y por (a) viene de una $V_1\to V'$. Se achica $U$ para que $f$ caiga en $V_1$, y $\psi\circ\varphi$ viene de $U\to V_1\to V'\to W$.
++ $\G'$ es geométrica y $\C$ cabe en ella.
+Las cuatro condiciones de la [[I.5.8]] son locales, y salen de (b) y (c). El funtor $\C\to\G'$ es pleno: si $\varphi\colon\Z G(U)\to\Z G(V)$ está en $\G'$, por (a) los $a_i$ y los $b_i$ vienen de $\C$, y por (d) las composiciones $U_i\to V_i\to V$ se pegan en una $f\colon U\to V$ con $\Z G(f)=\varphi$.
++ El final.
+Por la proposición, aplicada a $\C\subseteq\G'$, el funtor $X\mapsto\Hom(\,\cdot\,,X)$ es una equivalencia entre $\G'$ y $\G$.
+>/
+!! La primera condición hace falta | El libro pide nada más que $f$ sea un iso cuando $\Z G(f)$ lo es. Eso no alcanza. Sea $\C$ la categoría de los abiertos de $\RR$ con una métrica $\rho(x)\,dx^2$, con las funciones diferenciables que la conservan, y $\Z G$ el funtor que olvida la métrica. Cumple (b), (c) y (d), y si $\Z G(f)$ es un iso, $f$ también. Pero dos intervalos de longitudes distintas dan gavillas distintas y el mismo espacio anillado, así que no puede haber una equivalencia con una subcategoría geométrica: ahí dos objetos con el mismo espacio anillado son isomorfos.
+### Agregar cocientes
+Los abiertos no son la única manera de cubrir. Se escoge una clase geométrica $\mathcal M$ y una noción geométrica de cubierta (R), como en la [[II.3.1]], y se agregan las gavillas que así se dejan cubrir.
+@def III.10.3 | La categoría enriquecida | Sea $\C$ una categoría pequeña, $\mathcal M$ una clase geométrica de flechas y (R) una noción geométrica de cubierta, con $J_{\mathrm R}$ subcanónica. Las gavillas son para $J_{\mathrm R}$.
+- (i) | Un morfismo de gavillas $P'\to P$ **está en** $\mathcal M$ si, para todo objeto $X$ de $\C$ y todo $x\in P(X)$, la gavilla $P'\times_P\ell(X)$ está representada por un objeto $X'$ de $\C$ y la flecha $X'\to X$ está en $\mathcal M$.
+- (ii) | Una familia $(P_i\to P)$ de morfismos de $\mathcal M$ **cumple** (R) si, para todo $X$ y todo $x\in P(X)$, la cumplen las flechas $X_i\to X$ que representan a $P_i\times_P\ell(X)\to\ell(X)$.
+- (iii) | Una gavilla $P$ es **construible** para $(\mathcal M,\mathrm R)$ si hay objetos $X_i$ de $\C$ y una familia de morfismos $\ell(X_i)\to P$ de $\mathcal M$ que cumple (R).
+- (iv) | La **categoría enriquecida** de $\C$ por $(\mathcal M,\mathrm R)$ es la subcategoría plena $\C'\subseteq\gav{\C}{J_{\mathrm R}}$ de las gavillas construibles.
+@/
+@prop III.10.4 | Enriquecer no cambia el topos | Sea $\C'$ la categoría enriquecida de $\C$ por $(\mathcal M,\mathrm R)$, y $J'_{\mathrm R}$ la topología que (R) define en $\C'$.
+- (i) | $\C$ es densa en $\C'$ para $J'_{\mathrm R}$.
+- (ii) | La topología que $J'_{\mathrm R}$ induce en $\C$ es $J_{\mathrm R}$.
+- (iii) | La restricción $\gav{\C'}{J'_{\mathrm R}}\to\gav{\C}{J_{\mathrm R}}$ es una equivalencia de categorías.
+@/
+> Demostración
++ La topología de $\C'$.
+Los morfismos de $\mathcal M$ entre objetos de $\C'$ son otra clase geométrica. Si $P'\to P$ está en $\mathcal M$, $Q\to P$ es cualquier morfismo de $\C'$ y $(\ell(X_i)\to Q)$ cubre a $Q$, los $P'\times_P\ell(X_i)$ son representables y cubren a $P'\times_PQ$, que entonces es construible. Las condiciones de (R) se comprueban al jalar a cada objeto de $\C$.
++ Las dos primeras.
+Que $\C$ sea densa es la definición de construible. Si una familia de $\C$ cumple (R) en $\C$, también la cumple en $\C'$, por la estabilidad. Al revés, sea $S$ una criba de $\C$ en $X$ que en $\C'$ genera una cubriente. Esa contiene una familia $P_i\to\ell(X)$ de $\mathcal M$ que cumple (R). Con $x=\id_X$, los $P_i$ son representables, y las $X_i\to X$ están en $S$.
++ La tercera.
+Es el [[III.1.4]].
+>/
+@obs p299 | Tres comentarios |
+- (i) | Enriquecer dos veces es lo mismo que enriquecer una. Si $P$ está cubierta por gavillas construibles, las cubiertas de cada una dan una cubierta de $P$ por objetos de $\C$.
+- (ii) | Se piden gavillas a propósito. El libro hace la definición con pregavillas, y entonces una criba $S\in J_{\mathrm R}(X)$ sería un objeto nuevo, distinto de $X$, que en el topos es lo mismo que $X$. Con pregavillas, (i) es falso.
+- (iii) | $\C'$ puede no ser pequeña, porque se vale juntar tantas copias de un objeto como se quiera. No importa: en el lema de comparación basta con que lo sea $\C$. Si $\C$ tiene una gavilla de anillos, se extiende a $\C'$ de una única manera, y cada objeto de $\C'$ tiene su topos anillado, igual que los de $\C$.
+@/
+@def p299,espacio-algebraico | Espacio algebraico | Sea $\C$ la categoría de los esquemas de presentación finita sobre una base $S$, $\mathcal M$ la clase de los morfismos étales y (R) la propiedad de cubrir. Los objetos de la categoría enriquecida se llaman **espacios algebraicos** sobre $S$. Es decir, un espacio algebraico es una gavilla étale $P$ con una familia de flechas $X_i\to P$, con los $X_i$ esquemas, tal que para cada esquema $T\to P$ los $X_i\times_PT$ son esquemas étales sobre $T$ que lo cubren.
+@/
+Es la definición de esquema con «étale» en lugar de «abierto». Con estas piezas salen los espacios algebraicos que en otros textos se llaman cuasiseparados y localmente de presentación finita sobre $S$. Un grupo finito que actúa libremente en un esquema siempre tiene ahí un cociente, aunque no lo tenga entre los esquemas. Con las variedades diferenciables pasa algo parecido, y se puede ver con la recta.
+@ej -,toro-irracional | Un cociente que no es una variedad | Sea $\C$ la categoría de las variedades de clase $C^\infty$, de Hausdorff y con base numerable, $\mathcal M$ los difeomorfismos locales y (R) la propiedad de cubrir. Sea $\alpha$ un número irracional, $\Gamma=\ZZ+\alpha\ZZ$ y $Q$ la gavilla cociente de $\RR$ entre las traslaciones de $\Gamma$. $Q$ es construible, y ninguna variedad la representa.
+@/
+> Demostración
+Sea $T\to Q$ con $T$ una variedad. En una cubierta de $T$ se levanta a funciones $f\colon T'\to\RR$, y $T'\times_Q\RR$ son las parejas $(t,r)$ con $r-f(t)\in\Gamma$, o sea $T'\times\Gamma$. Entonces $T\times_Q\RR$ es un espacio cubriente de $T$ con fibra $\Gamma$, que es una variedad, y su proyección a $T$ es un difeomorfismo local suprayectivo. Eso dice que $\RR\to Q$ hace a $Q$ construible. Si $Q$ fuera una variedad, las fibras de $\RR\to Q$ serían cerradas. Pero la fibra del 0 es $\Gamma$, que es densa en $\RR$ y no es todo.
+>/
+Como espacio topológico, $\RR/\Gamma$ no dice nada: sus únicos abiertos son el vacío y el total. La gavilla $Q$ sí recuerda de dónde viene. Una flecha $T\to Q$ es algo que cerca de cada punto de $T$ se levanta a una función diferenciable en $\RR$, y dos de esas funciones difieren en un elemento de $\Gamma$.
+?? ¿Y si el grupo no actúa libremente? | Entonces la gavilla cociente olvida quién dejaba fijo a cada punto. Con el espejo de la figura de la lección 14.2 queda un segmento, y ya no se sabe que en los extremos había una simetría. // La salida es guardar en cada $T$ la categoría de los torsores de $G$ sobre $T$ con una flecha equivariante a $X$, en lugar del conjunto de sus clases. Eso ya no es una gavilla de conjuntos. Se le llama **campo**, o *stack*, y es el cociente $[X/G]$.
+? ¿Qué superficie sale si los lados izquierdo y derecho se pegan al revés, y el de arriba se pega igual con el de abajo? | un toro | una botella de Klein | un plano proyectivo | 1 | No le queda borde, y al dar la vuelta de izquierda a derecha la bandera regresa volteada. Un plano proyectivo tiene los dos pares al revés, y un toro, ninguno. | Ármala en la figura.
