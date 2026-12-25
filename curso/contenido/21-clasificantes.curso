@@ -1,4 +1,4 @@
-# cap-clasificantes | 21 | Topos clasificantes | Clasificantes | X | Para cada teoría geométrica hay un topos cuyos morfismos de llegada son los modelos. Adentro vive un modelo universal, y todos los demás son copias suyas.
+# cap-clasificantes | 21 | Topos clasificantes | Clasificar | X | Para cada teoría geométrica hay un topos cuyos morfismos de llegada son los modelos. Adentro vive un modelo universal, y todos los demás son copias suyas.
 ~ De una fotografía se pueden sacar muchas copias, en cualquier papel y de cualquier tamaño. Basta con guardar bien el negativo. Una teoría geométrica también tiene su negativo: un solo modelo, en un solo topos, del que salen todos los demás.
 
 ## clasificante | El topos clasificante | Topos clasificante | V.7 | El topos de una teoría.
@@ -38,7 +38,7 @@ $\id_X$ sola ya es una familia así. Al jalar por $Y\to X$, las imágenes y las 
 + Transitividad.
 Sea $(f_i\colon X_i\to X)$ una familia así, y para cada $i$, otra $(g_{ij}\colon X_{ij}\to X_i)$. La imagen de $f_i\circ g_{ij}$ es $\exists_{f_i}(\im g_{ij})$. Como $\exists_{f_i}$ es un adjunto izquierdo, conserva las uniones, y la unión sobre $j$ es $\im f_i$. La unión sobre $i$ es $X$.
 + Una sección se arma con su gráfica.
-Sea $(f_i\colon X_i\to X)$ una familia así, y $(u_i\colon X_i\to Y)$ una familia compatible: $u_i\circ p_1=u_j\circ p_2$ en $X_i\times_XX_j$. Sea $\Gamma_i\subseteq X\times Y$ la imagen de $(f_i,u_i)$, y $\Gamma$ la unión de las $\Gamma_i$. La imagen de $\Gamma\to X$ es la unión de las de las $f_i$, o sea $X$.
+Sea $(f_i\colon X_i\to X)$ una familia así, y $(u_i\colon X_i\to Y)$ una familia compatible: $u_i\circ p_1=u_j\circ p_2$ en $X_i\times_XX_j$. Sea $\Gamma_i\subseteq X\times Y$ la imagen de $(f_i,u_i)$, y $\Gamma$ la unión de las $\Gamma_i$. La imagen de $\Gamma\to X$ es la unión de las imágenes de las $f_i$, o sea $X$.
 + Es la gráfica de una flecha.
 $\Gamma\times_X\Gamma$ es la unión de los $\Gamma_i\times_X\Gamma_j$, y cada uno es la imagen de $X_i\times_XX_j$. Ahí las dos proyecciones a $Y$ coinciden. El igualador de esas proyecciones tiene entonces a todos los $\Gamma_i\times_X\Gamma_j$, y es $\Gamma\times_X\Gamma$. Por eso $\Gamma\to X$ es un mono, y como su imagen es $X$, es un isomorfismo. $\Gamma$ es la gráfica de una $u\colon X\to Y$ con $u\circ f_i=u_i$.
 + Es la única.
@@ -265,7 +265,7 @@ y por eso $k\circ h\cong\id$. Igual, $h\circ k\cong\id$.
 > Demostración
 Las matrices actúan en las columnas de $M^n$, y $e_{11}M^n\cong M$. Al revés, sea $N$ un $R'$-módulo. $x\mapsto(e_{11}x,e_{12}x,\ldots,e_{1n}x)$ va de $N$ a $(e_{11}N)^n$, y $(y_1,\ldots,y_n)\mapsto e_{11}y_1+e_{21}y_2+\cdots+e_{n1}y_n$ es su inversa, porque $\sum_ie_{i1}e_{1i}=1$ y $e_{1j}e_{i1}$ es $e_{11}$ si $i=j$ y $0$ si no. $e_{11}N$ es el igualador de $e_{11}$ y la identidad, así que todo se hace con límites finitos y operaciones. Vale en cualquier topos y se conserva con las $f^*$.
 >/
-A esto le llamó equivalencia Kiiti Morita, y de ahí se tomó el nombre.
+Kiiti Morita estudió cuándo dos anillos tienen categorías de módulos equivalentes, y de ahí se tomó el nombre.
 ### Conjuntos con $n$ elementos y torsores
 Las dos teorías de la figura son un ejemplo más interesante. La primera tiene un tipo y una relación $x\mathrel{\#}y$, que se lee «son distintos». Sus axiomas son $\top\vdash x=y\vee x\mathrel{\#}y$ y $x\mathrel{\#}x\vdash\bot$, uno que dice que hay $x_1,\ldots,x_n$ distintos entre sí, y otro que dice que entre cualesquiera $n+1$ hay dos iguales.
 @prop -,conjuntos-y-torsores | Los conjuntos con $n$ elementos y los torsores de $S_n$ |

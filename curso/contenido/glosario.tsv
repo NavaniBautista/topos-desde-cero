@@ -231,15 +231,21 @@ cartesianas	cartesian formula	fórmula cartesiana	-	-
 cartesianas	syntactically equivalent theories	teorías sintácticamente equivalentes	-	-
 clasificante	classifying topos	topos clasificante	-	3
 clasificante	universal model	modelo universal	modelo genérico	4
-clasificante	completeness	completud	-	4
+clasificante	syntactic topology	topología sintáctica	-	-
+completud	completeness	completud	-	4
 ejemplos-clasificantes	finitely presented model	modelo de presentación finita	-	-
 ejemplos-clasificantes	simplicial set	conjunto simplicial	-	-
+ejemplos-clasificantes	model presented by a formula	modelo presentado por una fórmula	-	-
 morita	Morita equivalence	equivalencia de Morita	-	-
 morita	decidable object	objeto decidible	-	-
 dualidad	complete theory	teoría completa	-	-
 demostrar-topologias	generated topology	topología generada	-	-
 tipo-pregavilla	theory of presheaf type	teoría de tipo pregavilla	-	-
-tipo-pregavilla	retract	retracto	-	-
+tipo-pregavilla	compact object	objeto compacto	-	-
+irreducibles	idempotent	idempotente	-	-
+irreducibles	retract	retracto	-	-
+irreducibles	Karoubi completion	completación de Karoubi	-	-
+irreducibles	irreducible object	objeto irreducible	-	-
+irreducibles	irreducible formula	fórmula irreducible	-	-
 cierre	toposes as bridges	los topos como puentes	-	-
 comorfismos	petit topos, gros topos	topos chico, topos grande	-	-
-tipo-pregavilla	cartesian theory	teoría cartesiana	-	-

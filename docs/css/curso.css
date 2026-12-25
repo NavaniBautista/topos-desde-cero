@@ -133,8 +133,8 @@ section :is(h2,h3):focus{outline:none}
 .parte .cual{margin:0 0 .35rem;font:700 1.12rem/1.2 var(--rm);color:var(--capt)}
 .parte h2{color:var(--tinta);font:400 clamp(2rem,4vw,3rem)/1.08 LMTitulo,var(--rm);letter-spacing:-.015em}
 .parte p{margin-top:.8rem;font-size:1.1rem;line-height:1.55}
-.fila-parcelas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.9rem}
-.fila-parcelas .parcelita{color:var(--tinta);font-size:.95rem;font-weight:600;line-height:1.25}
+.fila-parcelas{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:.9rem}
+.fila-parcelas .parcelita{color:var(--tinta);font-size:.95rem;font-weight:600;line-height:1.25;hyphens:auto}
 .fila-parcelas .parcelita>span{display:block;margin-top:.45rem}
 .fila-parcelas .parcelita>.gavilla{bottom:auto;top:42%}
 .fila-parcelas .emblema{transition:transform .22s var(--curva)}

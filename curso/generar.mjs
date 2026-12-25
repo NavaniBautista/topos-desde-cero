@@ -181,7 +181,7 @@ for(const [i,l] of lecciones.entries()){
 }
 // Emblemas enlazados a su capítulo, en cada parte y en el mapa.
 const insignia=c=>`<a href="#${c.id}" class="parcelita" data-emblema="${c.numero}" aria-label="Capítulo ${c.numero}. ${rotulo(c.titulo)}">${dibujaEmblema(c.numero-1)}${dibujaGavilla()}<span>${c.numero}. ${fmt(c.corto)}</span></a>`;
-for(const q of partesDe){const desde=capitulos.findIndex(c=>c.parte===q),v=[capitulos[desde]];for(let k=desde+1;capitulos[k]?.numero&&!capitulos[k].parte;k++)v.push(capitulos[k]);q.capitulos=v;v[0].html=v[0].html.replace(`<!--fila-${q.n}-->`,`<div class="fila-parcelas">${v.map(insignia).join('')}</div>`)}
+for(const q of partesDe){const desde=capitulos.findIndex(c=>c.parte===q),v=[capitulos[desde]];for(let k=desde+1;capitulos[k]?.numero&&!capitulos[k].parte;k++)v.push(capitulos[k]);q.capitulos=v;v[0].html=v[0].html.replace(`<!--fila-${q.n}-->`,`<div class="fila-parcelas" style="--n:${v.length}">${v.map(insignia).join('')}</div>`)}
 // Cada capítulo empieza con sus lecciones y sus teoremas con nombre, y termina con el capítulo que sigue.
 for(const c of numerados){
  const suyos=enunciados.filter(e=>e.lec.cap===c.id&&e.tipo==='teo'&&e.titulo);

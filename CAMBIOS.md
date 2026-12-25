@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.6.0
+
+Quinta y última parte de la edición formal: los 105 enunciados numerados del capítulo V del libro, con su demostración. Ya son los 415.
+
+* Los capítulos 19 a 22 se escribieron de nuevo. Tratan de las teorías y sus modelos, las reglas para demostrar, los topos clasificantes y la dualidad entre subtopos y teorías.
+* Lecciones nuevas sobre fórmulas y secuentes (19.2), modelos en gavillas y topos booleanos (19.6), la categoría de los términos (20.2), las fórmulas cartesianas (20.4), la completud del modelo universal (21.2) y las fórmulas irreducibles (22.4).
+* Las categorías sintácticas de todos los tipos de teorías, con su propiedad universal, y los dos teoremas de Caramello que reconocen a las teorías de tipo pregavilla.
+* Demostraciones de que el espectro de un anillo clasifica a sus ideales primos, la recta a los números reales y el topos de Zariski a los anillos locales.
+* Seis figuras nuevas con voz: los planos afines con pocos puntos, una función que falla en ser un campo, componer palabras, ecuaciones con a lo más una solución, la diagonal de Cantor y las funciones idempotentes.
+* Los nombres de los capítulos ya no se cortan en el teléfono.
+
 ## 1.5.0
 
 Cuarta parte de la edición formal: los 81 enunciados numerados del capítulo IV del libro, con su demostración. Ya son 310 de 415.

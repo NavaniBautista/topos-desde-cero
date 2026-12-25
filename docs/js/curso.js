@@ -215,7 +215,7 @@ const recortes={
  cuadrado:[30,0,615,353],
  collares:[14,26,625,320],
  equivariante:[0,29,635,331],
- topologia:[24,25,665,346],
+ topologia:[24,25,666,346],
  restringe:[16,19,697,341],
  pegado:[24,0,565,366],
  propiedades:[20,0,635,348],
@@ -254,7 +254,7 @@ const recortes={
  pintar4:[22,41,596,242],
  identifica:[5,21,660,284],
  desciende:[51,2,559,393],
- graficas:[5,0,682,354],
+ graficas:[5,0,683,354],
  productoGraf:[67,14,563,358],
  subgrafica:[36,29,611,274],
  omegaGraf:[36,15,651,340],
@@ -294,7 +294,7 @@ const recortes={
  planoAfin:[0,0,688,358],
  escoge:[6,0,691,307],
  cuantos:[9,30,688,328],
- viaja:[5,7,776,322],
+ viaja:[5,7,776,321],
  esCampo:[5,8,668,384],
  deduce:[26,12,651,308],
  sustituye:[8,16,691,279],
@@ -3959,9 +3959,9 @@ const m_mapa_js=(()=>{
 const RUTAS=[
  {id:'todo',nombre:'De principio a fin',texto:'Todo el curso, en orden, de los grupos a los topos clasificantes.',paradas:null},
  {id:'corta',nombre:'Tengo una tarde',texto:'Lo indispensable: qué es una gavilla, qué es un sitio, qué es un topos y qué es uno de sus puntos.',paradas:['pregavillas','pegar','lema-yoneda','cribas','topologias','gavillas-sitio','topos','subobjetos','morfismos','puntos','clasificante']},
- {id:'visual',nombre:'Quiero ver dibujos',texto:'Las figuras que más se disfrutan, de los collares y los cubrientes a las gráficas y el árbol de una demostración.',paradas:['orbitas','pegar','tallos','primos','esquemas','cubrientes','kan','etale','gavillificar','limites-topos','abelianas','clasificador','enriquecer','sobrios','continuos','subtopos','algebra-subtopos','objeto-subtopos','cuantificadores','morita','demostrar-topologias']},
- {id:'geometria',nombre:'Vengo por la geometría',texto:'De los abiertos a los esquemas, y de ahí a la topología étale, el descenso, la cohomología y los puntos.',paradas:['abiertos','pregavillas','pegar','tallos','primos','zariski','estructural','esquemas','limites-geometricos','cribas','topologias','sitio-geometrico','etale','planos','diferenciales','morfismos-esquemas','espacio-proyectivo','topologias-esquemas','gavillas-sitio','descenso','gavillas-modulos','coherentes','gavillificar','topos','modulos','abelianas','tensorial','inyectivos','cohomologia','representar','colimites-geometricos','enriquecer','morfismos','puntos','sobrios','morfismos-sitios','localizacion','abiertos-cerrados']},
- {id:'logica',nombre:'Vengo por la lógica',texto:'Del valor de verdad que cambia con el lugar a por qué demostrar es cubrir.',paradas:['pregavillas','lema-yoneda','cribas','topologias','gavillas-sitio','cribas-cerradas','topos','subobjetos','clasificador','logica-interna','teorias','interpretar','cuantificadores','geometricas','reglas','sintactica','subtopos','cerraduras','clasificante','ejemplos-clasificantes','morita','dualidad','demostrar-topologias','tipo-pregavilla','cierre']}
+ {id:'visual',nombre:'Quiero ver dibujos',texto:'Las figuras que más se disfrutan, de los collares y los cubrientes a las gráficas y el árbol de una demostración.',paradas:['orbitas','pegar','tallos','primos','esquemas','cubrientes','kan','etale','gavillificar','limites-topos','abelianas','clasificador','enriquecer','sobrios','continuos','subtopos','algebra-subtopos','objeto-subtopos','cuantificadores','cartesianas','completud','morita','demostrar-topologias','irreducibles']},
+ {id:'geometria',nombre:'Vengo por la geometría',texto:'De los abiertos a los esquemas, y de ahí a la topología étale, el descenso, la cohomología y los puntos.',paradas:['abiertos','pregavillas','pegar','tallos','primos','zariski','estructural','esquemas','limites-geometricos','cribas','topologias','sitio-geometrico','etale','planos','diferenciales','morfismos-esquemas','espacio-proyectivo','topologias-esquemas','gavillas-sitio','descenso','gavillas-modulos','coherentes','gavillificar','topos','modulos','abelianas','tensorial','inyectivos','cohomologia','representar','colimites-geometricos','enriquecer','morfismos','puntos','sobrios','morfismos-sitios','localizacion','abiertos-cerrados','modelos-gavillas']},
+ {id:'logica',nombre:'Vengo por la lógica',texto:'Del valor de verdad que cambia con el lugar a por qué demostrar es cubrir.',paradas:['pregavillas','lema-yoneda','cribas','topologias','gavillas-sitio','cribas-cerradas','topos','subobjetos','clasificador','logica-interna','teorias','formulas','interpretar','cuantificadores','geometricas','modelos-gavillas','reglas','sintactica-algebraica','sintactica','cartesianas','subtopos','cerraduras','clasificante','completud','ejemplos-clasificantes','morita','dualidad','demostrar-topologias','tipo-pregavilla','irreducibles','cierre']}
 ];
 function mapa(resuelta){
  const el=document.getElementById('mapa');if(!el)return ()=>{};

@@ -65,7 +65,7 @@ También se puede jalar un subtopos con un morfismo cualquiera. Lo que sale tien
 > Demostración
 $i^*M=(f\circ i)^*U_{\TT}$ es un $\TT'$-modelo si y solo si $f\circ i$ pasa por $\E_{\TT'}$. Eso es que $i$ pase por $f^{-1}\E_{\TT'}$ ([[IV.7.13]]).
 >/
-@ej -,donde-son-un-campo | Donde las funciones continuas son un campo | Las funciones continuas a $\RR$ forman un anillo en las gavillas de $\RR$, y no es un campo ([[campos]]). En el subtopos de la topología densa sí lo es.
+@ej -,donde-son-un-campo | Donde las funciones continuas son un campo | Las funciones continuas a $\RR$ forman un anillo en las gavillas de $\RR$, y no es un campo (lección [19.6](#modelos-gavillas)). En el subtopos de la topología densa sí lo es.
 @/
 > Demostración
 El axioma $\top\ent{x}x=0\vee\exists y\,(xy=1)$ pide ahí que, para cada función $g$ en un abierto $U$, sean densos en $U$ el lugar donde $g$ es invertible y el interior del lugar donde es cero, juntos. Siempre lo son: si un abierto no toca al primero, $g$ es cero en él, y está dentro del segundo. El axioma $0=1\vdash\bot$ se cumple porque $0\neq1$ en todo abierto que no es vacío.
@@ -121,7 +121,7 @@ No hace falta trabajar con $\C_{\TT}$. En un sitio más cómodo, cada axioma se 
 @/
 > Demostración
 + Los axiomas, vistos en el sitio.
-La teoría de los anillos conmutativos es algebraica, y la clasifica $\pre{\C}$ ([[clasificante-cartesiano]]). La de los anillos locales agrega $0=1\vdash\bot$ y $\top\ent{a}\exists y\,(ay=1)\vee\exists y\,((1-a)y=1)$. Sea $F\colon\C\to\E$ un funtor que conserva los límites finitos, y $A=F(\ZZ[a])$ el anillo que le toca. $A$ cumple el primer axioma si $F$ manda el anillo $0$ en el objeto inicial. Cumple el segundo si las imágenes de $\ZZ[a]\to\ZZ[a,\frac1a]$ y $\ZZ[a]\to\ZZ[a,\frac1{1-a}]$ son epi en conjunto.
+La teoría de los anillos conmutativos es algebraica, y la clasifica $\pre{\C}$ ([[clasificante-cartesiano]]). La de los anillos locales agrega $0=1\vdash\bot$ y $\top\ent{a}\exists y\,(ay=1)\vee\exists y\,((1-a)y=1)$. Sea $F\colon\C\to\E$ un funtor que conserva los límites finitos, y $A=F(\ZZ[a])$ el anillo que le toca. $A$ cumple el primer axioma si $F$ manda el anillo $0$ en el objeto inicial. Cumple el segundo si $F$ manda a $\ZZ[a]\to\ZZ[a,\frac1a]$ y $\ZZ[a]\to\ZZ[a,\frac1{1-a}]$ en dos flechas que son epi en conjunto.
 + La topología que generan.
 Como en el [[cumplir-es-cubrir]], el topos clasificante son las gavillas para la topología $J'$ que generan dos cubiertas: la familia vacía cubre al anillo $0$, y esa pareja cubre a $\ZZ[a]$. Al jalar la segunda, $R[\frac1r]$ y $R[\frac1{1-r}]$ cubren a $R$ para todo $r\in R$. Todas son cubiertas de Zariski.
 + Es la de Zariski.
@@ -347,6 +347,9 @@ Un modelo de $\TT_{p,J}$ en $\E$ es un funtor plano $\C\to\E$ que respeta cubier
 >/
 @cor p581,todo-topos-clasifica | Todo topos es un topos clasificante | Todo topos es el topos clasificante de alguna teoría geométrica, y de tantas como sitios lo presentan.
 @/
+> Demostración
+Todo topos es $\gav{\C}{J}$ para algún sitio, y se aplica (iv). Cada sitio que lo presenta da una teoría, con su propia signatura.
+>/
 Un topos es, a la vez, tres cosas. Es un espacio, con sus puntos y sus partes. Es un universo, donde se puede sumar, cocientar y razonar. Y es una teoría, vista desde todos sus modelos al mismo tiempo. Este curso empezó por los espacios, pasó por los universos y terminó en las teorías. Se podía haber hecho en cualquier otro orden.
 ### Hacia dónde seguir
 * **El libro.** El de Caramello y Lafforgue[@1] tiene muchos más comentarios de los que caben aquí. Con este curso ya se puede leer completo.
