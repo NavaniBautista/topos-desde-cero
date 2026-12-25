@@ -168,7 +168,7 @@ p strong,li strong{font-weight:700}
 .sumario>div:only-child{grid-column:1/-1}
 .sumario h3{font-size:1.12rem;letter-spacing:0;padding:0 0 .4rem;margin:0 0 .25rem;border-bottom:2px solid var(--cap)}
 .sumario ol{list-style:none}
-.sumario a{display:grid;grid-template-columns:3.55rem minmax(0,1fr);gap:.2rem;padding:.38rem 0;border-bottom:1px solid var(--linea);color:var(--texto);text-decoration:none;font-size:1.05rem;line-height:1.38}
+.sumario a{display:grid;grid-template-columns:3.95rem minmax(0,1fr);gap:.2rem;padding:.38rem 0;border-bottom:1px solid var(--linea);color:var(--texto);text-decoration:none;font-size:1.05rem;line-height:1.38}
 .sumario b{font:700 1em/1.38 var(--rm);color:var(--capt)}
 .capitulos-vecinos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:4.5rem 0 1rem}
 .capitulos-vecinos a{display:flex;align-items:center;gap:1rem;padding:.8rem 1rem;border-radius:12px;background:var(--caps);color:var(--tinta);text-decoration:none;min-width:0}

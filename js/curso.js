@@ -215,7 +215,7 @@ const recortes={
  cuadrado:[30,0,615,353],
  collares:[14,26,625,320],
  equivariante:[0,29,635,331],
- topologia:[24,25,665,346],
+ topologia:[24,25,666,346],
  restringe:[16,19,697,341],
  pegado:[24,0,565,366],
  propiedades:[20,0,635,348],
@@ -254,7 +254,7 @@ const recortes={
  pintar4:[22,41,596,242],
  identifica:[5,21,660,284],
  desciende:[51,2,559,393],
- graficas:[5,0,682,354],
+ graficas:[5,0,683,354],
  productoGraf:[67,14,563,358],
  subgrafica:[36,29,611,274],
  omegaGraf:[36,15,651,340],
@@ -263,12 +263,16 @@ const recortes={
  relacion:[21,15,619,326],
  sumaLinea:[0,17,656,305],
  angulo:[33,38,649,299],
+ huecos:[3,0,671,371],
  tabla:[6,0,650,335],
  donde:[47,16,639,366],
+ tensor:[0,0,672,370],
  examen:[5,17,652,320],
  dividir:[38,24,620,311],
+ espejo:[4,0,668,369],
  funtores:[21,6,622,351],
  orbitaPar:[4,24,665,314],
+ superficie:[12,3,671,372],
  vaiven:[11,74,666,313],
  esPunto:[5,13,672,328],
  sobrio:[29,0,601,342],
@@ -286,7 +290,7 @@ const recortes={
  idioma:[0,5,717,307],
  escoge:[6,0,691,307],
  cuantos:[9,30,688,328],
- viaja:[5,7,776,322],
+ viaja:[5,7,776,321],
  deduce:[26,12,651,308],
  formulasPQ:[14,6,662,331],
  cortadura:[30,18,668,320],
@@ -1797,6 +1801,98 @@ const angulo=escena({
 
 return {basta,relacion,sumaLinea,angulo};
 })();
+const m_escenas_algebra_js=(()=>{
+// Capítulos 11 a 13. Los huecos de un tetraedro, el producto tensorial de dos grupos cíclicos y un punto fijo que no sube.
+const {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,si,no,op,fase,entre,barra,veces,cifra,v}=m_dibujo_js;
+const {va,ronda}=m_flechas_js;
+const {escena}=m_guion_js;
+const {mcd,plural}=m_escenas_comun_js;
+
+// ---------- 11.4 Los huecos de un tetraedro ----------
+const TET=[[0,1,0],...[90,210,330].map(g=>[.943*Math.cos(g*Math.PI/180),-1/3,.943*Math.sin(g*Math.PI/180)])];
+const CAR=[[0,1,2],[0,1,3],[0,2,3],[1,2,3]],ARI=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],TCAR=['X','Y','T','R'];
+// Gira alrededor del eje vertical y mira un poco desde arriba. El tercer número es la cercanía.
+const mira=([x,y,z],g)=>{const a=g*Math.PI/180,X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a);return [X,y*.94-Z*.342,y*.342+Z*.94]};
+const medio=c=>[0,1,2].map(k=>c.reduce((s,i)=>s+TET[i][k],0)/c.length),frente=(c,g)=>mira(medio(c),g)[2]>0;
+const COL=[392,504,616],ren=k=>82+k*30;
+const huecos=escena({
+ tam:[676,372],controles:[barra('g','Girar',0,360,5,'N',x=>Math.round(x)+'°')],sueltos:['a'],
+ inicio:{a:[0,0,0,0],g:20,t:0,j:0},libre:{t:1,j:1},ajuste:{a:[1,0,0,0],g:45,t:1,j:1},
+ pasos:[{ms:2400,a:{t:1,j:1,g:50},ventana:{t:[0,.6],j:[.45,1]}},{ms:2100,a:{a:[0,1,0,0],g:95}},{ms:2600,a:{a:[1,1,1,0],g:165}},{ms:2600,a:{a:[1,1,1,1],g:235}}],
+ zonas:({a})=>CAR.map((c,i)=>({x:14+i*78,y:318,w:70,h:42,nombre:`La cara ${c.map(k=>k+1).join('')}, ${a[i]>.5?'rellena':'vacía'}`,puesta:a[i]>.5,parche:{a:a.map((x,k)=>k===i?(x>.5?0:1):x)},ms:420})),
+ dibuja({a,g,t,j}){
+  const P=TET.map(p=>{const q=mira(p,g);return [168+134*q[0],186-134*q[1]]}),A=a.reduce((s,x)=>s+x,0),w=veces(4,k=>entre(A-k)),n=Math.round(A);
+  const cara=(i,o)=>op(a[i]*t,`<polygon points="${CAR[i].map(k=>P[k].map(z=>Math.round(z*100)/100).join(',')).join(' ')}" fill="${C[TCAR[i]]}" opacity="${o}"/>`);
+  const lado=([x,y],k,f)=>op(fase(t,k*.08,.45+k*.08),linea([P[x],P[y]],f?C.tinta:C.suave,f?4:2.4,'none',f?'stroke-linecap="round"':'stroke-dasharray="2 7" stroke-linecap="round"'));
+  const adelante=ARI.map(e=>CAR.some(c=>e.every(k=>c.includes(k))&&frente(c,g)));
+  let c=CAR.map((q,i)=>frente(q,g)?'':cara(i,.42)).join('')+ARI.map((e,k)=>adelante[k]?'':lado(e,k,0)).join('');
+  c+=CAR.map((q,i)=>frente(q,g)?cara(i,.58):'').join('')+op(w[3]*.88,punto(168,186,42,C.Ss,C.S,2.6))+ARI.map((e,k)=>adelante[k]?lado(e,k,1):'').join('');
+  c+=P.map((p,k)=>op(fase(t,k*.08,.35+k*.08),punto(...p,13,C.tinta,C.lamina,2)+fuerte(p[0],p[1]+5,k+1,C.sobre,14.5))).join('');
+  c+=CAR.map((q,i)=>{const on=a[i]>.5,x=14+i*78;return op(t,rect(x,318,70,42,on?C[TCAR[i]+'s']:C.caja,on?C[TCAR[i]]:C.linea,on?2.6:1.7,11)+fuerte(x+35,345,q.map(k=>k+1).join(''),on?C[TCAR[i]+'t']:C.grafito,17))}).join('');
+  // Las cuatro, seis y n dimensiones. Lo que una d manda se tacha con lo que recibe la siguiente, y lo verde sobra.
+  let b=['ℝ^4','ℝ^6','ℝ^'+n].map((s,i)=>mat(COL[i],36,s,{t:27})+texto(COL[i],58,['vértices','aristas','caras'][i],C.grafito,14.5)).join('');
+  b+=[0,1].map(i=>va([COL[i],29],[COL[i+1],29],{T:'N',ra:25,rb:25,g:2.2,cabeza:9})+mat((COL[i]+COL[i+1])/2,20,'d',{t:19,color:C.Nt})).join('');
+  const caja=(i,k,o,verde)=>op(o,rect(COL[i]-32,ren(k),64,24,C.Ns,C.N,1.5,7))+op(o*verde,rect(COL[i]-32,ren(k),64,24,C.Ss,C.S,2.6,7));
+  const manda=(i,k,o)=>op(o,va([COL[i]+32,ren(k)+12],[COL[i+1]-32,ren(k)+12],{T:'N',ra:3,rb:4,g:1.9,cabeza:8}));
+  b+=veces(4,k=>caja(0,k,1,k===3?1:0)).join('')+veces(6,k=>caja(1,k,1,k<3?0:1-w[k-3])).join('')+veces(4,k=>caja(2,k+3,w[k],k===3?1:0)).join('')+veces(3,k=>manda(0,k,1)+manda(1,k+3,w[k])).join('');
+  const r=Math.min(n,3);b+=[1,3-r,n-r].map((h,i)=>rect(COL[i]-48,314,96,46,h?C.Ss:C.niebla,h?C.S:'none',2.2,13)+mat(COL[i],344,`H^${i}: ${h}`,{t:22,color:h?C.St:C.grafito})).join('');
+  return [lamina('',c+op(j,b),{w:676,h:372,desc:'Un tetraedro con algunas caras rellenas, y al lado las dimensiones de su complejo y de su cohomología'})];
+ },
+ lee({a}){const n=a.filter(x=>x>.5).length,r=Math.min(n,3),h=3-r,k=n-r;return `4 − 6 + ${n} = ${cifra(n-2)}, y también 1 − ${h} + ${k} = ${cifra(n-2)}. ${h?`${h===1?'Queda':'Quedan'} <b>${plural(h,'vuelta','vueltas')}</b> sin rellenar.`:k?'No queda ninguna vuelta, y hay <b>un hueco</b> encerrado.':'No queda ninguna vuelta ni hay huecos encerrados.'}`},
+ meta:({a})=>a.filter(x=>x>.5).length===2
+});
+
+// ---------- 12.5 El producto tensorial de dos grupos cíclicos ----------
+const tono=(k,d)=>k===0?0:d<3?.62:.2+.62*(k-1)/(d-2);
+const tensor=escena({
+ tam:[676,372],
+ controles:[barra('m','m',1,9,1,'X'),barra('n','n',1,9,1,'Y')],
+ inicio:{m:4,n:6,t:0,s:0},libre:{t:1,s:1},ajuste:{m:4,n:8,t:1,s:1},
+ pasos:[{ms:2200,a:{t:1}},{ms:2200,a:{s:1}},{ms:2200,a:{m:6,n:6}},{ms:2200,a:{m:3,n:5}}],
+ dibuja({m,n,t,s}){
+  const M=Math.round(m),N=Math.round(n),d=mcd(M,N),l=Math.min(42,276/Math.max(M,N)),x0=186-M*l/2,y0=190-N*l/2,ficha=(x,y,r,k,o=1)=>op(o,punto(x,y,r,C.caja,C.S,2.2)+op(tono(k,d),punto(x,y,r-1,C.S))+fuerte(x,y+r*.36,k,tono(k,d)>.45?C.sobre:C.St,r*1.05));
+  let c=veces(M*N,q=>{const i=q%M,j=Math.floor(q/M),k=i*j%d,u=fase(t,(i+j)/(M+N)*.6,(i+j)/(M+N)*.6+.4),x=x0+i*l,y=y0+j*l;return op(u,rect(x+1.5,y+1.5,l-3,l-3,C.caja,C.linea,1.4,5)+op(tono(k,d),rect(x+1.5,y+1.5,l-3,l-3,C.S,'none',0,5))+fuerte(x+l/2,y+l*.65,k,tono(k,d)>.45?C.sobre:k?C.St:C.suave,l*.44))}).join('');
+  c+=op(t,veces(M,i=>fuerte(x0+(i+.5)*l,y0-9,i,C.Xt,Math.min(16,l*.5))).join('')+veces(N,j=>fuerte(x0-13,y0+(j+.65)*l,j,C.Yt,Math.min(16,l*.5))).join('')+mat(x0+M*l/2,y0-30,'a',{t:21,color:C.Xt})+mat(x0-36,y0+N*l/2+6,'b',{t:21,color:C.Yt}));
+  c+=op(t,mat(508,42,`[X:ℤ/${M}] ⊗ [Y:ℤ/${N}] ≅ [S:${d>1?'ℤ/'+d:'0'}]`,{t:27}));
+  c+=op(t,d>1?punto(508,140,60,'none',C.linea,2)+ronda(d,508,140,60).map((p,k)=>ficha(...p,d>6?14:17,k)).join(''):ficha(508,140,20,0));
+  // Los números que cuentan como cero: los múltiplos de m y de n, y con ellos los de d.
+  const X=i=>364+i*24;
+  let b=linea([[X(0)-8,300],[X(12)+8,300]],C.linea,2)+veces(13,i=>i%d===0?punto(X(i),300,8.5,C.S,C.lamina,2):punto(X(i),300,4.5,C.linea)).join('')+veces(13,i=>texto(X(i),326,i,i%d===0?C.St:C.suave,13.5)).join('');
+  b+=va([X(0),291],[X(M),291],{T:'X',ra:3,rb:4,c:14+M*3.4,g:2.6,cabeza:9})+va([X(0),291],[X(N),291],{T:'Y',ra:3,rb:4,c:M===N?6+N*1.4:14+N*3.4,g:2.6,cabeza:9})+texto(508,356,'en verde, lo que cuenta como cero',C.grafito,15);
+  c+=op(s,b);
+  return [lamina('',c,{w:676,h:372,desc:'La tabla de los productos a por b, vistos módulo el máximo común divisor'})];
+ },
+ lee({m,n}){const M=Math.round(m),N=Math.round(n),d=mcd(M,N);return d===1?`El máximo común divisor de ${M} y ${N} es 1. Todos los productos cuentan como cero, y <b>ℤ/${M} ⊗ ℤ/${N} = 0</b>.`:`${v('a')} ⊗ ${v('b')} es ${v('ab')}, y solo se sabe módulo <b>${d}</b>, el máximo común divisor de ${M} y ${N}. Quedan ${plural(d,'elemento','elementos')}.`},
+ meta:({m,n})=>{const M=Math.round(m),N=Math.round(n);return M>3&&N>3&&mcd(M,N)===3}
+});
+
+// ---------- 13.4 Un punto fijo que no sube ----------
+const RX=n=>338+n*38,ENTEROS=veces(17,i=>i-8);
+const espejo=escena({
+ tam:[676,372],
+ controles:[barra('m','m',2,9,1,'X')],
+ inicio:{m:6,t:0,w:0,f:0,s:0},libre:{t:1,w:1,f:1,s:1},ajuste:{m:4,t:1,w:1,f:1,s:1},
+ pasos:[{ms:2200,a:{t:1}},{ms:2400,a:{w:1}},{ms:2000,a:{f:1}},{ms:2200,a:{s:1}}],
+ dibuja({m,t,w,f,s}){
+  const M=Math.round(m),h=M%2?0:M/2,mitad=n=>h>0&&((n%M)+M)%M===h,cero=n=>n%M===0,r=M>7?15:17;
+  const arco=(n,c,g)=>trazo(`M${RX(-n)} 58A${n*38} ${7+n*3.6} 0 0 1 ${RX(n)} 58`,c,g);
+  const bola=(x,y,n,R,T)=>punto(x,y,R,C.caja,C.suave,1.8)+T.map(([q,o])=>op(o,punto(x,y,R,C[q],C.lamina,2))).join('')+fuerte(x,y+R*.34,n,T.some(([,o])=>o>.5)?C.sobre:C.tinta,R*.98);
+  let c=op(t,linea([[14,76],[662,76]],C.linea,2)+veces(8,i=>arco(i+1,C.linea,1.7)).join('')+linea([[338,8],[338,108]],C.P,2.4,'none','stroke-dasharray="7 6"'));
+  c+=op(s,ENTEROS.filter(n=>n>0&&mitad(n)).map(n=>arco(n,C.T,3)).join(''));
+  c+=ENTEROS.map(n=>op(fase(t,Math.abs(n)*.06,Math.abs(n)*.06+.4),bola(RX(n),76,String(n).replace('-','−'),15.5,[['S',n===0?1:cero(n)?w*.42:0],['T',mitad(n)?f*(s>.5?1:.6):0]]))).join('');
+  const P=ronda(M,172,240,86);
+  c+=op(w,punto(172,240,86,'none',C.linea,2)+veces(M,a=>a>0&&a<M-a?linea([P[a],P[M-a]],C.linea,2):'').join('')+linea([[172,126],[172,358]],C.P,2.4,'none','stroke-dasharray="7 6"')+P.map((p,a)=>bola(...p,a,r,[['S',a===0?1:0],['T',a===h&&h?f:0]])).join(''));
+  const fila=(y,T,s1,x,o)=>op(o,rect(344,y,308,60,C[T+'s'],'none',0,14)+texto(362,y+36,s1,C.tinta,16.5,'start')+mat(632,y+39,x,{t:25,ancla:'end',color:C[T+'t']}));
+  c+=fila(130,'S','no se mueven en la recta','{0}',t)+fila(200,h?'T':'S','no se mueven en la rueda',h?`{0, ${h}}`:'{0}',f);
+  c+=op(s,rect(344,270,308,60,h?C.Qs:C.Ss,h?C.Q:C.S,2.4,14)+(h?no:si)(376,300,12)+fuerte(402,306,h?`el ${h} de la rueda no sube`:'todos suben',h?C.Qt:C.St,17.5,'start'));
+  return [lamina('',c,{w:676,h:372,desc:'Los enteros en una recta y enrollados en una rueda, con un espejo que cambia cada número por su negativo'})];
+ },
+ lee({m}){const M=Math.round(m);return M%2?`Módulo ${M}, el único punto de la rueda que no se mueve es el 0, y viene del 0 de la recta. <b>Todos suben.</b>`:`En la rueda no se mueven el 0 y el ${M/2}. El ${M/2} viene de ${M/2}, de −${M/2} y de otros, y el espejo los cambia de dos en dos. <b>No sube.</b>`},
+ meta:({m})=>Math.round(m)%2===1
+});
+
+return {huecos,tensor,espejo};
+})();
 const m_escenas_verdad_js=(()=>{
 // Capítulo 12. La exponencial como lista de filas y la lógica de los abiertos.
 const {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,op,fase,mezcla,cual,elige,barra,veces,junta,n2,si,no,v,entre,cifra,lista}=m_dibujo_js;
@@ -2260,6 +2356,92 @@ const escalera=escena({
 });
 
 return {diagonal,infinito,escalera};
+})();
+const m_escenas_superficies_js=(()=>{
+// Capítulo 14. Las superficies que salen al pegar los lados de un cuadrado.
+const {C,lamina,texto,fuerte,rect,punto,linea,trazo,op,fase,entre,suave,cual,elige,barra,veces,uno,cifra,n2}=m_dibujo_js;
+const {escena}=m_guion_js;
+
+const {sin,cos,abs,max,min,PI}=Math,TAU=2*PI;
+// Cada superficie es una función del cuadrado al espacio que respeta el pegado: (0,v) con (1,v), o con (1,1−v) si es al revés.
+const voltea=(g,[x,y,z])=>{const a=g*PI/180;return [x*cos(a)+z*sin(a),y,z*cos(a)-x*sin(a)]};
+const plana=(u,v)=>[1.9*(u-.5),1.9*(v-.5),0];
+const cilindro=(u,v)=>{const a=TAU*(u-.5);return [.98*sin(a),1.7*(v-.5),.98*cos(a)]};
+const mobius=(u,v)=>{const a=TAU*(u-.5),w=1.15*(v-.5),r=1+w*sin(a/2);return [r*sin(a),w*cos(a/2),r*cos(a)]};
+const dona=(u,v)=>{const a=TAU*(u-.5),b=TAU*(v-.5),r=.86+.44*cos(b);return [r*sin(a),.44*sin(b),r*cos(a)]};
+// La botella de Klein, con la costura en el asa. Al pasar por la boca se sigue del otro lado, con q al revés.
+const botella=(p,q)=>{
+ p+=.75;if(p>1){p--;q=1-q}
+ const u=PI*p,v=PI/2+TAU*(q-.5),c=cos(u),s=sin(u),d=cos(v);
+ const x=-2/15*c*(3*d-30*s+90*c**4*s-60*c**6*s+5*c*d*s);
+ const y=-1/15*s*(3*d-3*c*c*d-48*c**4*d+48*c**6*d-60*s+5*c*d*s-5*c**3*d*s-80*c**5*d*s+80*c**7*d*s);
+ return voltea(-30,[.62*(.1-x),.62*(2.1-y),.62*2/15*(3+5*c*s)*sin(v)]);
+};
+// La superficie de Boy, con la fórmula de Bryant y Kusner. El borde del cuadrado se pega con sus puntos opuestos.
+const boy=(p,q)=>{
+ const X=2*p-1,Y=2*q-1,r=max(abs(X),abs(Y)),t=Math.atan2(Y,X),pot=k=>[r**k*cos(k*t),r**k*sin(k*t)],[z3,z6,z1,z5]=[3,6,1,5].map(pot),R5=Math.sqrt(5);
+ const D=[z6[0]+R5*z3[0]-1,z6[1]+R5*z3[1]],n=D[0]**2+D[1]**2,entreD=([a,b])=>[(a*D[0]+b*D[1])/n,(b*D[0]-a*D[1])/n];
+ const a=-1.5*entreD([z1[0]-z5[0],z1[1]-z5[1]])[1],b=-1.5*entreD([z1[0]+z5[0],z1[1]+z5[1]])[0],c=entreD([1+z6[0],z6[1]])[1]-.5,m=a*a+b*b+c*c;
+ return voltea(270,[.98*a/m,-.98*(c/m+.78),.98*b/m]);
+};
+const gira=f=>(u,v)=>{const [x,y,z]=f(v,u);return [y,x,z]},refleja=f=>(u,v)=>{const [x,y,z]=f(v,u);return [-x,y,z]};
+const FORMA=[[plana,gira(cilindro),gira(mobius)],[cilindro,dona,refleja(botella)],[mobius,botella,boy]];
+const NOMBRE=[['un cuadrado','un cilindro','una banda de Möbius'],['un cilindro','una dona','una botella de Klein'],['una banda de Möbius','una botella de Klein','un plano proyectivo']];
+const X0=34,Y0=26,L=236,CX=496,CY=196,R=112;
+const dos=x=>Math.round(x).toString(16).padStart(2,'0'),tinte=(a,b,k)=>'#'+[1,3,5].map(i=>{const x=parseInt(a.slice(i,i+2),16),y=parseInt(b.slice(i,i+2),16);return dos(x+(y-x)*k)}).join('');
+// Por dónde pasea la bandera: por un lado que voltea, si lo hay. Se desvanece al llegar a la orilla y aparece del otro lado.
+const paseo=(H,V,s)=>{
+ if(!H&&!V)return {u:.5+.3*s,v:.5,mu:1,mv:1,o:1};
+ const alto=H!==2&&(V===2||!H),z=.5+s,w=z>1?z-1:z,m=(alto?V:H)===2&&z>1?-1:1,o=Math.min(z>1?fase(w,0,.1):1,1-(alto?fase(w,.68,.77):fase(w,.8,.88)));
+ return alto?{u:.5,v:w,mu:m,mv:1,o:z>1&&w>.45?1:o}:{u:w,v:.5,mu:1,mv:m,o};
+};
+const media=(a,b,T,o)=>{const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],d=Math.hypot(b[0]-a[0],b[1]-a[1]),x=(b[0]-a[0])/d,y=(b[1]-a[1])/d,f=(s,t)=>`${(m[0]+x*s-y*t).toFixed(1)} ${(m[1]+y*s+x*t).toFixed(1)}`;return op(o,linea([a,b],C[T],5)+trazo(`M${f(12,0)}L${f(-9,12)}L${f(-9,-12)}Z`,C.lamina,2,C[T]))};
+const superficie=escena({
+ tam:[684,392],
+ controles:[elige('h','Izquierda y derecha',['sueltos','igual','al revés'],'X'),elige('v','Arriba y abajo',['sueltos','igual','al revés'],'Y'),barra('s','Paseo',0,1,.02,'S',x=>Math.round(x*100)+' %'),barra('g','Girar',-180,180,5,'N',x=>cifra(x)+'°')],
+ inicio:{h:uno(0,3),v:uno(0,3),s:0,g:-16,t:0},libre:{t:1},ajuste:{h:uno(2,3),v:uno(0,3),s:.2,g:20,t:1},
+ pasos:[{ms:2000,a:{t:1}},{ms:3600,a:{h:uno(1,3),g:14,s:u=>suave((u-.5)/.5)},ventana:{h:[0,.45],g:[0,.45]}},{ms:3600,a:{h:uno(2,3),g:24,s:u=>suave((u-.5)/.5)},ventana:{h:[0,.45],g:[0,.45]}},{ms:3600,a:{h:uno(1,3),v:uno(1,3),g:8,s:u=>suave((u-.5)/.5)},ventana:{h:[0,.45],v:[0,.45],g:[0,.45]}}],
+ dibuja({h,v,s,g,t}){
+  const H=cual(h),V=cual(v),B=paseo(H,V,s),usa=[];h.forEach((a,i)=>v.forEach((b,j)=>{if(a*b>.004)usa.push([a*b,FORMA[i][j]])}));
+  const fina=h[2]*v[2]>.004,NU=fina?30:24,NV=fina?30:16;
+  const ang=g*PI/180,cg=cos(ang),sg=sin(ang),en=(a,b)=>{let x=0,y=0,z=0;for(const [w,f] of usa){const p=f(a,b);x+=w*p[0];y+=w*p[1];z+=w*p[2]}const X=x*cg+z*sg,Z=z*cg-x*sg;return [CX+R*X,CY-R*(y*.91-Z*.41),R*(y*.41+Z*.91)]};
+  const n1=x=>x.toFixed(1),camino=ps=>'M'+ps.map(p=>n1(p[0])+' '+n1(p[1])).join('L'),P=veces(NU+1,i=>veces(NV+1,j=>en(i/NU,j/NV))),cosas=[],hondo=[];
+  for(let i=0;i<NU;i++){hondo.push([]);for(let j=0;j<NV;j++){
+   const a=P[i][j],b=P[i+1][j],c=P[i+1][j+1],d=P[i][j+1],p=[0,1,2].map(k=>c[k]-a[k]),q=[0,1,2].map(k=>d[k]-b[k]);
+   const nx=p[1]*q[2]-p[2]*q[1],ny=p[2]*q[0]-p[0]*q[2],nz=p[0]*q[1]-p[1]*q[0],n=Math.hypot(nx,ny,nz)||1,T=nz<0?'X':'Y',luz=abs(.86*nz+.3*ny+.4*nx)/n,z=(a[2]+b[2]+c[2]+d[2])/4;
+   hondo[i][j]=z;const f=tinte(C[T+'s'],C[T],.03+.5*(1-min(1,luz))**1.4);
+   cosas.push([z,`<path d="${camino([a,b,c,d])}Z" fill="${f}" stroke="${tinte(f,C[T],.3)}" stroke-width=".8" stroke-linejoin="round"/>`]);
+  }}
+  // Lo que va pintado sobre la superficie se dibuja justo después del pedazo en el que cae.
+  const z0=(...ps)=>max(...ps.flatMap(([a,b])=>[[-1,-1],[1,-1],[-1,1],[1,1]].map(([x,y])=>hondo[entre(Math.floor(a*NU+x*.3),0,NU-1)][entre(Math.floor(b*NV+y*.3),0,NV-1)])));
+  const hilo=(qs,T,w,mas=.02)=>{const ps=qs.map(q=>en(...q));for(let i=1;i<ps.length;i++){cosas.push([z0(qs[i-1],qs[i])+mas,`<path d="${camino([ps[i-1],ps[i]])}" stroke="${C[T]}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`])}};
+  for(const a of [0,1])hilo(veces(NV+1,j=>[a,j/NV]),'X',4);
+  for(const b of [0,1])hilo(veces(NU+1,i=>[i/NU,b]),'Y',4);
+  // La huella de la bandera, y la bandera.
+  const k=max(1,Math.ceil(s*48)),tramos=veces(k+1,i=>paseo(H,V,s*i/k)).reduce((r,p)=>{const a=r.at(-1),q=a.at(-1);if(q&&abs(q.u-p.u)+abs(q.v-p.v)>.5)r.push([p]);else a.push(p);return r},[[]]).map(r=>r.map(p=>[p.u,p.v]));
+  if(s>.01)tramos.forEach(r=>hilo(r,'S',3.2,.03));
+  const pon=(a,b)=>[B.u+a*B.mu,B.v+b*B.mv],asta=.26,ancho=.17,alta=.13,M=5,tela=(i,j)=>pon(ancho*i/M,asta-alta*(j/M+.5*i/M*(1-2*j/M)));
+  if(B.o>.02){
+   const z=B.o<1?` opacity="${n2(B.o)}"`:'';
+   for(let i=0;i<M;i++)for(let j=0;j<M;j++){const e=[tela(i,j),tela(i+1,j),tela(i+1,j+1),tela(i,j+1)];cosas.push([z0(...e)+.04,`<path d="${camino(e.map(q=>en(...q)))}Z" fill="${C.S}" stroke="${C.S}" stroke-width="1"${z}/>`])}
+   for(let j=0;j<6;j++){const a=pon(0,asta*j/6),b=pon(0,asta*(j+1)/6);cosas.push([z0(a,b)+.05,`<path d="${camino([en(...a),en(...b)])}" stroke="${C.S}" stroke-width="4" stroke-linecap="round"${z}/>`])}
+  }
+  cosas.sort((a,b)=>a[0]-b[0]);
+  // El cuadrado, con las flechas que dicen cómo se pega.
+  const Q=(a,b)=>[X0+a*L,Y0+(1-b)*L],raya='stroke-dasharray="8 7"',par=(w,a,b,c,d,T)=>op(w[0],linea([a,b],C.suave,2.6,'none',raya)+linea([c,d],C.suave,2.6,'none',raya))+media(a,b,T,1-w[0])+media(c,d,T,w[1])+media(d,c,T,w[2]);
+  let c=rect(X0,Y0,L,L,C.Xs,'none',0,0,'opacity=".6"')+par(h,Q(0,0),Q(0,1),Q(1,0),Q(1,1),'X')+par(v,Q(0,0),Q(1,0),Q(0,1),Q(1,1),'Y');
+  if(s>.01)c+=tramos.map(r=>linea(r.map(p=>Q(...p)),C.S,3,'none','stroke-dasharray="3 7" stroke-linecap="round"')).join('');
+  c+=op(B.o,linea([Q(...pon(0,0)),Q(...pon(0,asta))],C.S,4.6,'none','stroke-linecap="round"')+`<path d="${camino([tela(0,0),tela(M,0),tela(0,M)].map(q=>Q(...q)))}Z" fill="${C.S}"/>`+punto(...Q(B.u,B.v),5.5,C.S,C.lamina,2));
+  c=op(t,c)+op(fase(t,.35,1),cosas.map(x=>x[1]).join(''));
+  const m=X0+L/2,volt=H===2||V===2,n=!H+!V;
+  c+=op(t,fuerte(m,302,NOMBRE[H][V],C.tinta,21)+texto(m,332,n?`con ${n===1?'dos':'cuatro'} lados sueltos`:'sin borde',C.grafito,16)+texto(m,358,n===2?'la bandera no da la vuelta':'la bandera regresa '+(volt?'volteada':'igual'),C.grafito,16));
+  return [lamina('',c,{w:684,h:392,desc:'Un cuadrado con sus lados por pegar, y la superficie que resulta, con una bandera que la recorre'})];
+ },
+ lee({h,v}){const H=cual(h),V=cual(v);return !H&&!V?'Un cuadrado abierto, sin pegar. Es <b>una carta</b>, un objeto del sitio.':`Sale <b>${NOMBRE[H][V]}</b>. ${H&&V?`En cada lado pegado se juntan dos medios pedazos, y las esquinas se juntan ${H===2&&V===2?'de dos en dos':'las cuatro en un punto'}. Ahí también cabe una carta.`:'En el lado pegado cada punto junta dos medios pedazos, y también ahí cabe una carta.'}`},
+ meta:({h,v})=>cual(h)>0&&cual(v)>0&&(cual(h)===2||cual(v)===2)
+});
+
+return {superficie};
 })();
 const m_escenas_modulos_js=(()=>{
 // Capítulo 8, segunda parte. Un campo que deriva funciones y un módulo repartido en los primos.
@@ -2867,10 +3049,12 @@ const {jalarCubierta,raices,saltos,tangente}=m_escenas_geometria_js;
 const {parejas,cerradura,banda,vueltas,pintar4,identifica}=m_escenas_gavillas_js;
 const {graficas,productoGraf,subgrafica,omegaGraf,pruebas,cierra}=m_escenas_graficas_js;
 const {basta,relacion,sumaLinea,angulo}=m_escenas_topos_js;
+const {huecos,tensor,espejo}=m_escenas_algebra_js;
 const {tabla,donde}=m_escenas_verdad_js;
 const {examen,dividir,funtores,orbitaPar}=m_escenas_giraud_js;
 const {vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar}=m_escenas_morfismos_js;
 const {diagonal,infinito,escalera}=m_escenas_esquemas_js;
+const {superficie}=m_escenas_superficies_js;
 const {derivada,columnas,desciende}=m_escenas_modulos_js;
 const {jalaAbierto,sombra,escalonada}=m_escenas_puentes_js;
 const {subGraf,abreCierra,sobreG}=m_escenas_subtopos_js;
@@ -2887,9 +3071,9 @@ const completas={
  jalarCubierta,raices,saltos,tangente,diagonal,infinito,escalera,
  parejas,cerradura,banda,derivada,columnas,vueltas,pintar4,identifica,desciende,
  graficas,productoGraf,subgrafica,omegaGraf,pruebas,
- basta,relacion,sumaLinea,angulo,
- tabla,donde,
- examen,dividir,funtores,orbitaPar,
+ basta,relacion,sumaLinea,angulo,huecos,
+ tabla,donde,tensor,
+ examen,dividir,espejo,funtores,orbitaPar,superficie,
  vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar,
  jalaAbierto,sombra,escalonada,
  subGraf,cierra,abreCierra,sobreG,
@@ -3463,8 +3647,8 @@ const m_mapa_js=(()=>{
 const RUTAS=[
  {id:'todo',nombre:'De principio a fin',texto:'Todo el curso, en orden, de los grupos a los topos clasificantes.',paradas:null},
  {id:'corta',nombre:'Tengo una tarde',texto:'Lo indispensable: qué es una gavilla, qué es un sitio, qué es un topos y qué es uno de sus puntos.',paradas:['pregavillas','pegar','lema-yoneda','cribas','topologias','gavillas-sitio','topos','subobjetos','morfismos','puntos','clasificante']},
- {id:'visual',nombre:'Quiero ver dibujos',texto:'Las figuras que más se disfrutan, de los collares y los cubrientes a las gráficas y el árbol de una demostración.',paradas:['orbitas','pegar','tallos','primos','esquemas','cubrientes','kan','etale','gavillificar','limites-topos','clasificador','sobrios','subtopos','cuantificadores','morita','demostrar-topologias']},
- {id:'geometria',nombre:'Vengo por la geometría',texto:'De los abiertos a los esquemas, y de ahí a la topología étale, el descenso, la cohomología y los puntos.',paradas:['abiertos','pregavillas','pegar','tallos','primos','zariski','estructural','esquemas','cribas','topologias','sitio-geometrico','etale','planos','espacio-proyectivo','topologias-esquemas','gavillas-sitio','descenso','gavillas-modulos','coherentes','gavillificar','topos','modulos','inyectivos','representar','colimites-geometricos','morfismos','puntos','sobrios','localizacion']},
+ {id:'visual',nombre:'Quiero ver dibujos',texto:'Las figuras que más se disfrutan, de los collares y los cubrientes a las gráficas y el árbol de una demostración.',paradas:['orbitas','pegar','tallos','primos','esquemas','cubrientes','kan','etale','gavillificar','limites-topos','abelianas','clasificador','enriquecer','sobrios','subtopos','cuantificadores','morita','demostrar-topologias']},
+ {id:'geometria',nombre:'Vengo por la geometría',texto:'De los abiertos a los esquemas, y de ahí a la topología étale, el descenso, la cohomología y los puntos.',paradas:['abiertos','pregavillas','pegar','tallos','primos','zariski','estructural','esquemas','limites-geometricos','cribas','topologias','sitio-geometrico','etale','planos','diferenciales','morfismos-esquemas','espacio-proyectivo','topologias-esquemas','gavillas-sitio','descenso','gavillas-modulos','coherentes','gavillificar','topos','modulos','abelianas','tensorial','inyectivos','cohomologia','representar','colimites-geometricos','enriquecer','morfismos','puntos','sobrios','localizacion']},
  {id:'logica',nombre:'Vengo por la lógica',texto:'Del valor de verdad que cambia con el lugar a por qué demostrar es cubrir.',paradas:['pregavillas','lema-yoneda','cribas','topologias','gavillas-sitio','cribas-cerradas','topos','subobjetos','clasificador','logica-interna','teorias','interpretar','cuantificadores','geometricas','reglas','sintactica','clasificante','ejemplos-clasificantes','morita','dualidad','demostrar-topologias','tipo-pregavilla','cierre']}
 ];
 function mapa(resuelta){
