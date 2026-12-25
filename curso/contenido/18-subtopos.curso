@@ -1,7 +1,7 @@
 # cap-subtopos | 18 | Subtopos y localización | Subtopos | R | Un topos tiene partes, y se pueden unir, intersectar y quitar. También se le puede mirar por encima de uno de sus objetos. Las dos operaciones se leen en el sitio.
 ~ Si a una red le cierras más los hilos, pasan menos peces. Con las gavillas ocurre algo así: mientras más cosas se consideren cubiertas, menos gavillas quedan. Cada manera de apretar la red es una parte del topos.
 
-## subtopos | Subtopos | Subtopos | IV.7 | Las partes de un topos.
+## subtopos | Subtopos y topologías | Subtopos | IV.7 | Las partes de un topos.
 Una parte de un conjunto se describe diciendo qué elementos se quedan. Una parte de un topos, diciendo qué gavillas se quedan.
 % subGraf | Las cuatro partes del topos de las gráficas | Pulsa la tabla para cambiar las flechas de $F$. A la derecha está su gavilla asociada. | ¿Qué gráficas siguen siendo gavillas cuando se cubre más?
 - La topología trivial | No se pide nada. Todas las gráficas se quedan. | Esta gráfica tiene dos vértices y dos flechas. Con la topología trivial no se le pide nada, y se queda como está.
@@ -9,42 +9,111 @@ Una parte de un conjunto se describe diciendo qué elementos se quedan. Una part
 - El vacío cubre al vértice | Solo puede haber un vértice, y las flechas se vuelven lazos. | También se puede pedir que la familia vacía cubra a los vértices. Entonces todos se vuelven uno solo, y las flechas quedan como lazos.
 - El vacío cubre todo | Queda una sola gavilla. | Y si la familia vacía lo cubre todo, solo queda una gavilla. Es el topos trivial.
 + Con la segunda topología, arma una gráfica que ya sea una gavilla. | Una flecha por cada pareja, y también de cada vértice a sí mismo.
-@ Subtopos. | Un morfismo de topos $i\colon\E'\to\E$ es un **encaje** si $i_*$ es pleno y fiel. Un **subtopos** de $\E$ es un encaje $\E'\hookrightarrow\E$, y dos encajes son el mismo subtopos si hay una equivalencia entre sus topos que conmuta con ellos.
+@def IV.7.1 | Encaje y subtopos | Sea $\E$ un topos.
+- (i) | Un morfismo de topos $i\colon\E'\to\E$ es un **encaje** si $i_*$ es pleno y fiel. Se escribe $\E'\hookrightarrow\E$.
+- (ii) | Dos encajes $\E_1\hookrightarrow\E$ y $\E_2\hookrightarrow\E$ son **equivalentes** si hay una equivalencia de topos $\E_1\simeq\E_2$ que conmuta con ellos, salvo isomorfismo.
+- (iii) | Un **subtopos** de $\E$ es una clase de encajes equivalentes.
 @/
-Si $J\subseteq K$, toda $K$-gavilla es una $J$-gavilla, y $\gav{\C}{K}\to\gav{\C}{J}$ es un encaje. No hay más.
-@ Teorema. | Los subtopos de $\gav{\C}{J}$ corresponden uno a uno con las topologías $K$ en $\C$ que contienen a $J$. El orden se invierte: a más cubiertas, menos gavillas.
+@obs p395,p396,p397,encajes | Cómo se comportan los encajes | Sea $\E$ un topos.
+- (i) | La composición de dos encajes es un encaje.
+- (ii) | Sean $i_1\colon\E_1\hookrightarrow\E$ e $i_2\colon\E_2\hookrightarrow\E$ dos encajes. Si $h\colon\E_1\to\E_2$ cumple $i_2\circ h\cong i_1$, $h$ es un encaje. Entre dos morfismos así hay un único isomorfismo compatible con los de $i_2\circ h\cong i_1$.
+- (iii) | Una equivalencia entre dos topos da una biyección entre sus subtopos.
+- (iv) | Si $J\subseteq K$ son dos topologías en $\C$, la inclusión de las $K$-gavillas en las $J$-gavillas es un encaje $\gav{\C}{K}\hookrightarrow\gav{\C}{J}$.
 @/
 > Demostración
-+ De un morfismo sale una topología.
-Sea $f\colon\E'\to\gav{\C}{J}$ un morfismo cualquiera. Para una criba $S$ de $X$, $f^*j^*S\to f^*\ell(X)$ es mono. Sea $K(X)$ el conjunto de las $S$ para las que es un isomorfismo. Contiene a $J(X)$ y a la criba máxima, y es estable porque $f^*j^*$ conserva pullbacks. Falta la transitividad. Sea $S\in K(X)$ y $S'$ con $h^*S'\in K(U)$ para toda $h\in S$. Entonces cada $f^*\ell(U)\to f^*\ell(X)$, con $h\in S$, pasa por $f^*j^*S'$. Como esas flechas son una familia epimorfa, $f^*j^*S'$ es todo $f^*\ell(X)$.
-+ $f$ pasa por $\gav{\C}{K}$.
-Si $S\in K(X)$, $\Hom(S,f_*E)=\Hom(f^*j^*S,E)\cong\Hom(f^*\ell(X),E)=f_*E(X)$. Es decir, $f_*E$ es una $K$-gavilla. Entonces $f$ se factoriza por un morfismo $g\colon\E'\to\gav{\C}{K}$.
-+ $g^*$ detecta isomorfismos.
-Sea $A\subseteq B$ un mono de $K$-gavillas con $g^*A=g^*B$. Para $x\in B(X)$, la criba $S=\{h\mid h^*x\in A\}$ es el pullback de $A$ por $x$, así que $f^*j^*S\cong f^*\ell(X)$ y $S\in K(X)$. Como $A$ es una $K$-gavilla, $x\in A(X)$. Entonces $A=B$. Si $u\colon A\to B$ no es mono, se aplica lo mismo primero a la diagonal $A\to A\times_BA$, y resulta que sí lo era.
-+ Si $f$ es un encaje, $g$ es una equivalencia.
-$g_*$ es pleno y fiel, o sea que $g^*g_*\cong\id$. Entonces $g^*$ convierte a $F\to g_*g^*F$ en un isomorfismo, y por el paso anterior ya lo era.
-+ Topologías distintas dan subtopos distintos.
-$K$ se recupera de su topos: $S\in K(X)$ si y solo si $S$ e $y(X)$ tienen la misma $K$-gavilla asociada (lección [9.3](#canonico)).
+La composición de funtores plenos y fieles es plena y fiel. De ahí salen (i) y (iii). En (iv), la inclusión es plena y fiel, y su adjunto izquierdo es gavillificar para $K$, que conserva los límites finitos.
+En (ii), $i_{2*}h_*\cong i_{1*}$ es pleno y fiel, e $i_{2*}$ también, así que $h_*$ lo es. Si $h'$ es otro, el isomorfismo $i_{2*}h_*\cong i_{2*}h'_*$ viene de un único isomorfismo $h_*\cong h'_*$, y con él, de uno entre $h$ y $h'$ ([[determina-un-morfismo]]).
 >/
-| El subtopos | Las cubiertas |
-| todo $\gav{\C}{J}$ | las de $J$ |
-| las gavillas en $Y$, si $Y\subseteq X$ | los $U_i$ cubren a $U$ si $U\cap Y\subseteq\bigcup U_i$ |
-| las gavillas para la topología densa | los $U_i$ cubren a $U$ si su unión es densa en $U$ |
-| el topos trivial | la familia vacía cubre todo |
-Con $X=\RR$, el tercero no viene de ningún $Y\subseteq\RR$, porque no es trivial y no tiene puntos (lección [15.2](#puntos)). Un espacio tiene más partes de las que se ven en él.
-De la prueba sale algo más. En los primeros tres pasos $f$ es cualquier morfismo.
-@ Corolario (la imagen de un morfismo). | Todo morfismo de topos se factoriza, de manera única, como
-= \E'\xrightarrow{\;g\;}\im f\xrightarrow{\;i\;}\E
-donde $i$ es un encaje y $g$ es una **sobreyección**, un morfismo cuyo $g^*$ detecta isomorfismos.
+Se escribe $\E_1\le\E_2$ si el encaje $\E_1\hookrightarrow\E$ pasa por $\E_2\hookrightarrow\E$. Es un orden: si además $\E_2\le\E_1$, por (ii) los dos morfismos son inversos, y los subtopos son el mismo.
+### La topología de un morfismo
+@lema IV.7.3 | La topología de un morfismo | Sea $\C$ una categoría pequeña y $f\colon\E'\to\pre{\C}$ un morfismo de topos. Para una criba $S$ en $X$ son equivalentes:
+- (1) | Para todo objeto $F$ de $\E'$, la función $f_*F(X)\to\Lim_{(U\to X)\in S}f_*F(U)$ es biyectiva.
+- (2) | $\Colim_{(U\to X)\in S}f^*y(U)\to f^*y(X)$ es un isomorfismo de $\E'$.
+- (3) | $f^*$ convierte la inclusión $S\hookrightarrow y(X)$ en un isomorfismo.
+Las cribas que las cumplen son las cubrientes de una topología en $\C$, que se escribe $J_f$.
 @/
 > Demostración
-+ Existe.
-Es la factorización por $\gav{\C}{K}$.
++ (2) y (3) son lo mismo.
+$S=\Colim_{(U\to X)\in S}y(U)$ por el [[I.10.4]], y $f^*$ conserva los colímites.
++ (1) y (3) son lo mismo.
+La función de (1) es $\Hom(y(X),f_*F)\to\Hom(S,f_*F)$, que por adjunción es $\Hom(f^*y(X),F)\to\Hom(f^*S,F)$. Por Yoneda en $\E'$, es biyectiva para toda $F$ si y solo si $f^*S\to f^*y(X)$ es un isomorfismo.
++ Es una topología.
+La criba máxima cumple (3). Si $S$ la cumple y $h\colon X'\to X$, también $h^*S$, porque $h^*S=S\times_{y(X)}y(X')$ y $f^*$ conserva los límites finitos. Falta la transitividad. Sea $S\in J_f(X)$, y sea $S'$ una criba en $X$ con $h^*S'\in J_f(U)$ para toda $h\colon U\to X$ en $S$. Entonces $f^*y(U)\cong f^*(h^*S')\to f^*y(X)$ pasa por $f^*S'$. Por (2), esas flechas son epi en conjunto. Así que el mono $f^*S'\to f^*y(X)$ es epi, y es un isomorfismo ([[III.3.1]]).
+>/
+Si $f$ llega a $\gav{\C}{J}$, se le aplica el lema a $\E'\to\gav{\C}{J}\hookrightarrow\pre{\C}$, y la topología se escribe igual. Las cubrientes de $J_f$ son entonces las cribas $S$ para las que $f^*$ convierte a $j^*S\hookrightarrow\ell(X)$ en un isomorfismo. Por el [[III.5.3]], $J\subseteq J_f$.
+### Morfismos sobreyectivos
+@def IV.7.4 | Morfismo sobreyectivo | Un morfismo de topos $f\colon\E'\to\E$ es **sobreyectivo** si cumple estas condiciones, que son equivalentes:
+- (A) | $f^*$ es fiel.
+- (B) | $f^*$ es **conservativo**: si $f^*(u)$ es un isomorfismo, $u$ también lo es.
+- (C) | La unidad $F\to f_*f^*F$ es mono, para todo objeto $F$ de $\E$.
+@/
+> Demostración
++ (A) y (C) son lo mismo.
+Componer con la unidad es la función $\Hom(G,F)\to\Hom(G,f_*f^*F)\cong\Hom(f^*G,f^*F)$, que es aplicar $f^*$. Es inyectiva para todo $G$ si y solo si la unidad es mono.
++ De (B) a (A).
+Sean $u,v\colon G\rightrightarrows F$ con $f^*(u)=f^*(v)$, y sea $K\hookrightarrow G$ su igualador. $f^*$ conserva los igualadores, así que convierte a $K\hookrightarrow G$ en un isomorfismo. Por (B), $K=G$, y $u=v$.
++ De (A) a (B), si $u$ es mono.
+Sea $u\colon G\hookrightarrow F$ un mono con $f^*(u)$ isomorfismo. Sean $\chi_G,\chi_F\colon F\rightrightarrows\Omega$ las funciones características de $G$ y de $F$ ([[III.6.4]]). $\chi_G\circ u=\chi_F\circ u$, y al aplicar $f^*$ queda $f^*(\chi_G)=f^*(\chi_F)$, porque $f^*(u)$ es un isomorfismo. Por (A), $\chi_G=\chi_F$, y $G=F$.
++ De (A) a (B), para toda $u$.
+Si $f^*(u)$ es un isomorfismo, $f^*$ convierte la diagonal $G\to G\times_FG$ en un isomorfismo. La diagonal es mono, y por el paso anterior ya era un isomorfismo. Eso dice que $u$ es mono, y se vuelve a aplicar el paso anterior.
+>/
+Un conjunto $P$ de puntos de $\E$ da un morfismo $\Conj/P\to\E$ que mira a la vez todas las fibras. Es sobreyectivo exactamente cuando esas fibras alcanzan para reconocer los isomorfismos, como en la [[suficientes-puntos]].
+@prop IV.7.5 | La imagen de un morfismo | Sea $f\colon\E'\to\E$ un morfismo de topos.
+- (i) | $f$ se factoriza como sigue, con $p$ sobreyectivo e $i$ un encaje.
+= \E'\xrightarrow{\;p\;}\im f\xrightarrow{\;i\;}\E
+- (ii) | La factorización es única salvo un único isomorfismo. El subtopos $\im f$ se llama la **imagen** de $f$.
+- (iii) | Si $\E=\gav{\C}{J}$, $\im f$ es $\gav{\C}{J_f}$.
+@/
+> Demostración
++ $f$ pasa por $\gav{\C}{J_f}$.
+Sea $\E=\gav{\C}{J}$ y $K=J_f$. Por (1) del lema, toda $f_*F$ es una $K$-gavilla. Sea $i$ el encaje de $\gav{\C}{K}$ en $\E$. Entonces $f_*=i_*p_*$ para un funtor $p_*$, que tiene como adjunto izquierdo a $p^*=f^*i_*$:
+= \Hom(f^*i_*G,F)\cong\Hom(i_*G,i_*p_*F)\cong\Hom(G,p_*F)
+$p^*$ conserva los límites finitos, porque $i_*$ y $f^*$ los conservan. Así que $p$ es un morfismo de topos.
++ $p$ es sobreyectivo.
+Sean $A\subseteq B$ dos $K$-gavillas con $p^*A=p^*B$, y $x\in B(X)$. La criba $S=\{h\mid h^*x\in A\}$ es, como pregavilla, $y(X)\times_BA$. Entonces $f^*j^*S\cong f^*\ell(X)$, y $S\in K(X)$. Como $A$ es una $K$-gavilla, $x\in A(X)$. Por lo tanto $A=B$. Para una flecha que no es mono se usa la diagonal, como en la definición.
++ Un encaje sobreyectivo es una equivalencia.
+Sea $q$ las dos cosas. Como $q_*$ es pleno y fiel, $q^*q_*\cong\id$ ([[I.8.2]]). Por la [[reglas-adjuntos]], $q^*$ convierte la unidad $F\to q_*q^*F$ en un isomorfismo. Como $q^*$ es conservativo, ya lo era.
 + Es única.
-Si $f=i\circ g$, donde $i$ es el encaje de una topología $K'$ y $g$ es una sobreyección, entonces $S\in K(X)$ si y solo si $g^*i^*$ convierte a $j^*S\to\ell(X)$ en un isomorfismo. Como $g^*$ los detecta, eso pasa si y solo si $S\in K'(X)$.
+Sea $f\cong i'\circ p'$ otra factorización. Por los dos primeros pasos, $i'$ se factoriza por el encaje de $\gav{\C}{K'}$, con $K'=J_{i'}$, y un morfismo sobreyectivo. Ese morfismo es un encaje por la [[encajes]], así que es una equivalencia. Se puede suponer entonces que $i'$ es el encaje de $\gav{\C}{K'}$. Una criba $S$ está en $J_f$ si y solo si $p'^*i'^*$ convierte a $j^*S\to\ell(X)$ en un isomorfismo. Como $p'^*$ es conservativo, eso pasa si y solo si $i'^*$ ya lo hace, o sea si $S\in K'$, por el [[III.5.3]]. Entonces $K'=K$. Y de $i_*p_*\cong i_*p'_*$ sale un único isomorfismo $p\cong p'$.
 >/
-Por ejemplo, para un conjunto $P$ de puntos de $\E$ hay un morfismo $\Conj/P\to\E$, que mira a la vez todas las fibras. $P$ basta para detectar isomorfismos exactamente cuando ese morfismo es una sobreyección.
-Otro ejemplo sale de un funtor $\rho\colon\C\to\D$ y una topología $J$ en $\C$. Dan un morfismo $\gav{\C}{J}\to\pre{\D}$ (lección [17.2](#comorfismos)). Su imagen es $\gav{\D}{K}$, donde $S$ cubre a $Y$ si, para toda $d\colon\rho(X)\to Y$, las $u\colon U\to X$ con $d\circ\rho(u)\in S$ cubren a $X$. A esa $K$ se le llama topología **coinducida**. Es la más fina de $\D$ con la que $\rho$ es un comorfismo de sitios.
+### Todos los subtopos
+@teo IV.7.2 | Los subtopos son las topologías más finas | Sea $\E=\gav{\C}{J}$.
+- (i) | $K\mapsto\gav{\C}{K}$ es una biyección entre las topologías $K$ en $\C$ que contienen a $J$ y los subtopos de $\E$.
+- (ii) | A un subtopos $i\colon\E'\hookrightarrow\E$ le toca la topología $J_i$. En ella, $S$ cubre a $X$ si y solo si $i_*F(X)\to\Lim_{(U\to X)\in S}i_*F(U)$ es biyectiva para todo objeto $F$ de $\E'$.
+- (iii) | La biyección invierte el orden: $K_1\subseteq K_2$ si y solo si $\gav{\C}{K_2}\le\gav{\C}{K_1}$.
+@/
+> Demostración
++ Todo subtopos viene de una topología.
+Sea $i$ un encaje. Por la proposición, se factoriza por el encaje de $\gav{\C}{J_i}$ y un morfismo sobreyectivo $p$. Por la [[encajes]], $p$ también es un encaje, y entonces es una equivalencia. Así que el subtopos es $\gav{\C}{J_i}$.
++ Topologías distintas dan subtopos distintos.
+Si $i$ es el encaje de $\gav{\C}{K}$, $i^*$ es gavillificar para $K$, y $J_i=K$ por el [[III.5.3]]. La condición de (ii) es la (1) del [[IV.7.3]].
++ El orden.
+Si $K_1\subseteq K_2$, toda $K_2$-gavilla es una $K_1$-gavilla, y el encaje de $\gav{\C}{K_2}$ pasa por $\gav{\C}{K_1}$. Al revés, si pasa, toda $K_2$-gavilla es una $K_1$-gavilla. Las cribas de $K_1$ cumplen entonces la condición de (ii) con todas las $K_2$-gavillas, y están en $K_2$.
+>/
+En particular, los subtopos de un topos forman un conjunto. Con otro sitio para el mismo topos cambian las topologías, pero el orden que forman las que contienen a la dada es el mismo.
+| El subtopos de $\gav{\C}{J}$ | Las cubiertas |
+| todo $\gav{\C}{J}$ | las de $J$ |
+| las gavillas en $Y$, si $\C=\Oc(X)$ y $Y\subseteq X$ | los $U_k$ cubren a $U$ si $U\cap Y\subseteq\bigcup U_k$ |
+| las gavillas para la topología densa de $X$ | los $U_k$ cubren a $U$ si su unión es densa en $U$ |
+| el **topos trivial**, donde todo objeto es terminal | la familia vacía cubre a todo objeto |
+@prop p398,p399,partes-de-un-espacio | Las partes de un espacio | Sea $X$ un espacio.
+- (i) | Si $Y\subseteq X$ tiene la topología del subespacio, la inclusión da un encaje $\E_Y\hookrightarrow\E_X$, con las cubiertas del segundo renglón de la tabla.
+- (ii) | Si $X=\RR$, el subtopos de la topología densa no es $\E_Y$ para ninguna parte $Y$.
+@/
+> Demostración
++ Es un encaje.
+Los abiertos de $Y$ son los $U\cap Y$, e $i_*F(U)=F(U\cap Y)$. Una flecha $i_*F\to i_*G$ da una función $F(U\cap Y)\to G(U\cap Y)$ por cada $U$. Si $U\cap Y=U'\cap Y$, las de $U$, $U\cap U'$ y $U'$ son la misma, por la naturalidad. Entonces viene de una única flecha $F\to G$.
++ Sus cubiertas.
+Por (ii) del teorema, los $U_k\subseteq U$ cubren a $U$ si y solo si $F(U\cap Y)\cong\Lim F(U_k\cap Y)$ para toda gavilla $F$ en $Y$, donde el límite toma en cuenta a los abiertos contenidos en algún $U_k$. Si los $U_k\cap Y$ cubren a $U\cap Y$, eso se cumple. Si su unión $W$ es más chica, no lo cumple la gavilla $\Hom(\,\cdot\,,W)$, que es vacía en $U\cap Y$ y tiene un elemento en cada $U_k\cap Y$.
++ El de la topología densa.
+No es trivial y no tiene puntos ([[topos-sin-puntos]]). En cambio, si $Y$ no es vacía, cada $y\in Y$ da un punto de $\E_Y$.
+>/
+Un espacio tiene, entonces, más partes de las que se ven en él.
+@obs -,imagen-coinducida | La imagen de un comorfismo de sitios | Si $\rho\colon(\C,J)\to(\D,K)$ es un comorfismo de sitios, la imagen del morfismo $\gav{\C}{J}\to\gav{\D}{K}$ que da es $\gav{\D}{\rho_*J}$, con la topología coinducida de la [[IV.5.4]].
+@/
+> Demostración
+La imagen inversa manda a $S\hookrightarrow y(D)$ en $j^*\rho^*S\hookrightarrow j^*\rho^*y(D)$. Es un isomorfismo si y solo si toda $d\colon\rho(X)\to D$ está en $\rho^*S$ al pasar a una cubierta de $X$, y eso es que $S$ esté en $\rho_*J$.
+>/
 ?? ¿Por qué el topos de las gráficas solo tiene cuatro partes? | $V$ tiene dos cribas, la vacía y la máxima. $E$ tiene cinco: la vacía, la de una punta, la de la otra, la de las dos y la máxima. Si una sola punta cubriera a $E$, al jalar por la otra quedaría la vacía, y el vacío cubriría a $V$ y también a $E$. // Si el vacío no cubre a $V$, quedan dos opciones: que las dos puntas cubran a $E$ o que no. Si el vacío cubre a $V$, otra vez dos: que solo lo máximo cubra a $E$, o que todo lo cubra.
 ? $\C$ es el orden $0\to1\to2$, con la topología trivial. ¿Cuántos subtopos tiene $\pre{\C}$? | 3 | 4 | 8 | 2 | Son tantos como topologías, y en un orden finito hay una por cada parte del conjunto de objetos, $2^3$. | La cuenta está en la lección 6.5.
 
@@ -56,176 +125,412 @@ Hay otra manera de dar un subtopos, sin hablar de sitios. Se dice, para cada par
 - Tres reglas | Agranda, hacerlo dos veces no cambia nada, y respeta intersecciones. | Cumple tres reglas. Nunca quita nada, hacerlo dos veces es lo mismo que hacerlo una, y respeta las intersecciones.
 - Otro operador | Este agrega todos los vértices y ninguna flecha. | Este otro agrega todos los vértices. También cumple las reglas, y le toca otro subtopos.
 + Con $\neg\neg$, escoge una parte densa que no sea toda la gráfica. | Todos los vértices, y que falte al menos una flecha.
-@ Operador de cerradura. | En un topos $\E$, asocia a cada subobjeto $A\subseteq F$ otro subobjeto $\overline A\subseteq F$ de modo que
-= A\subseteq\overline A\qquad\overline{\overline A}=\overline A\qquad\overline{A\cap B}=\overline A\cap\overline B
-y que sea natural: $u^{-1}(\overline A)=\overline{u^{-1}(A)}$ para toda $u\colon F'\to F$.
-- $A$ es **densa** en $F$ | si $\overline A=F$.
-- $A$ es **cerrada** en $F$ | si $\overline A=A$.
+@def IV.7.6 | Operador de cerradura | Sea $\E$ un topos y $\Omega$ su clasificador de subobjetos.
+- (i) | Un **operador de cerradura** de $\E$, o **topología de Lawvere y Tierney**, es una flecha $p\colon\Omega\to\Omega$ con $p\circ p=p$, $p\circ\top=\top$ y $p\circ{\wedge}={\wedge}\circ(p\times p)$.
+- (ii) | Para dos operadores, $p\le q$ quiere decir que $p\circ q=p=q\circ p$.
 @/
-Como los subobjetos de $F$ son las flechas $F\to\Omega$, por Yoneda un operador así es lo mismo que una flecha $\Omega\to\Omega$. Por eso también se le llama **topología de Lawvere y Tierney**.
-@ Teorema. | Sea $\E=\gav{\C}{J}$. Los operadores de cerradura de $\E$ corresponden uno a uno con las topologías $K\supseteq J$, y por lo tanto con los subtopos de $\E$:
-= x\in\overline A\iff\{h\mid h^*x\in A\}\in K(X)\qquad\qquad S\in K(X)\iff\overline{j^*S}=\ell(X)
-@/
-> Demostración
-+ De una topología sale un operador.
-Sea $x\in F(X)$. Decimos que $x\in\overline A$ si $x$ está en $A$ al pasar a una cubierta de $K$. La estabilidad dice que $\overline A$ es una subpregavilla. La transitividad dice que es una gavilla y que $\overline{\overline A}=\overline A$. Y una intersección de dos cribas cubre si y solo si las dos cubren. La naturalidad es inmediata.
-+ De un operador sale una topología.
-$K$ contiene a $J$. Es estable, por la naturalidad. Para la transitividad, sean $S\in K(X)$ y $S'$ con $h^*S'\in K(U)$ para toda $h\in S$, y sea $B=\overline{j^*S'}$. Si $h\in S$, $\ell(h)^{-1}(B)=\overline{j^*h^*S'}$ es todo, así que $\ell(h)$ cae en $B$. Entonces $j^*S\subseteq B$, y $\ell(X)=\overline{j^*S}\subseteq\overline B=B$.
-+ De $K$ al operador y de regreso.
-$\overline{j^*S}=\ell(X)$ quiere decir que las $h$ con $\ell(h)\in j^*S$ forman una criba de $K$. Esas son las $h$ con $h^*S\in J(U)$. Por transitividad, forman una criba de $K$ si y solo si $S\in K(X)$.
-+ Del operador a $K$ y de regreso.
-Sea $x\colon\ell(X)\to F$ y $S=\{h\mid h^*x\in A\}$. Entonces $j^*S=x^{-1}(A)$. Se tiene $S\in K(X)$ si y solo si $\overline{x^{-1}(A)}=\ell(X)$. Por la naturalidad eso es $x^{-1}(\overline A)=\ell(X)$, o sea $x\in\overline A$.
->/
-Las gavillas del subtopos también se reconocen sin mencionar el sitio.
-@ Proposición. | $F$ está en el subtopos si y solo si toda flecha $A\to F$ definida en una parte densa $A\subseteq B$ se extiende de manera única a $B$.
+Los subobjetos de $F$ son las flechas $F\to\Omega$. Entonces una flecha $p\colon\Omega\to\Omega$ es lo mismo que una manera de asociar a cada subobjeto $A\subseteq F$ otro subobjeto de $F$, que se escribe $p(A)$ o $\overline A$, natural en $F$.
+@obs p408,p409,cerradura-en-partes | Los operadores, vistos en las partes | Sean $p$ y $q$ dos flechas $\Omega\to\Omega$.
+- (i) | $p$ es un operador de cerradura si y solo si, para todo objeto $F$ y todas las partes $A,B\subseteq F$,
+= A\subseteq\overline A\qquad\overline{\overline A}=\overline A\qquad\overline{A\wedge B}=\overline A\wedge\overline B
+La naturalidad dice además que $u^{-1}(\overline A)=\overline{u^{-1}(A)}$ para toda flecha $u\colon F'\to F$.
+- (ii) | Si $p$ y $q$ son operadores de cerradura, $p\le q$ si y solo si $q(A)\subseteq p(A)$ para toda parte $A$. En particular, $\le$ es un orden.
 @/
 > Demostración
-+ De ida.
-Sea $u\colon A\to F$ y $x\in B(X)$. Como $A$ es densa, $S=\{h\mid h^*x\in A\}$ está en $K(X)$. Los $u(h^*x)$ forman una familia compatible, y su única amalgama es el valor que debe tener $x$. Esos valores son naturales, por unicidad.
-+ De regreso.
-Si $S\in K(X)$, $j^*S$ es densa en $\ell(X)$. Que toda $j^*S\to F$ se extienda de manera única dice que $F(X)\cong\Hom(S,F)$.
++ Las condiciones.
+La segunda y la tercera son $p\circ p=p$ y $p\circ{\wedge}={\wedge}\circ(p\times p)$. La igualdad $p\circ\top=\top$ dice que $\overline F=F$ para todo $F$. Si $A\subseteq\overline A$ siempre, con $A=F$ sale $\overline F=F$. Al revés, sea $a\colon A\hookrightarrow F$. $a^{-1}(\overline A)$ es la cerradura de $A$ como parte de $A$, que es todo $A$. Entonces $A\subseteq\overline A$.
++ El orden.
+Si $p\circ q=p$, $q(A)\subseteq p(q(A))=p(A)$. Al revés, supón que $q(A)\subseteq p(A)$ siempre. Un operador respeta la contención, porque respeta las intersecciones. De $A\subseteq q(A)\subseteq p(A)$ sale $p(A)\subseteq p(q(A))\subseteq p(p(A))=p(A)$, y de $p(A)\subseteq q(p(A))\subseteq p(p(A))=p(A)$, $q(p(A))=p(A)$.
 >/
-### Negar dos veces
-@ Proposición. | $\overline A=\neg\neg A$ es un operador de cerradura. $A$ es densa si y solo si toca a toda parte de $F$ que no es vacía. En ese subtopos la lógica es clásica: $A\cup\neg A=F$ siempre.
+@def -,densa-y-cerrada | Partes densas y partes cerradas | Sea $A\subseteq F$ un subobjeto y $A\mapsto\overline A$ un operador de cerradura. $A$ es **densa** en $F$ si $\overline A=F$, y **cerrada** en $F$ si $\overline A=A$.
+@/
+@teo IV.7.7 | Los subtopos son los operadores de cerradura | Sea $\E$ un topos.
+- (i) | Si $i\colon\E'\hookrightarrow\E$ es un subtopos, $\overline A=F\times_{i_*i^*F}i_*i^*A$ es un operador de cerradura, que se escribe $p_{\E'}$.
+- (ii) | $\E'\mapsto p_{\E'}$ es una biyección entre los subtopos de $\E$ y sus operadores de cerradura. Respeta el orden en los dos sentidos.
+- (iii) | Si $\E=\gav{\C}{J}$, a un operador le toca el subtopos de la topología $K$ tal que
+= S\in K(X)\iff\overline{j^*S}=\ell(X)
+y en términos de $K$, $x\in F(X)$ está en $\overline A$ si y solo si $\{h\mid h^*x\in A\}\in K(X)$.
 @/
 > Demostración
 + Es un operador.
-Ya sabemos que $A\subseteq\neg\neg A$ y que $\neg\neg\neg A=\neg A$ (lección [12.2](#subobjetos)). La naturalidad sale de que $\neg$ viene de una flecha $\Omega\to\Omega$. Falta que $C=\neg\neg A\cap\neg\neg B$ esté en $\neg\neg(A\cap B)$. Sea $D=C\cap\neg(A\cap B)$. $D\cap A$ no toca a $B$ y está en $\neg\neg B$, así que es vacía. Entonces $D\subseteq\neg A$, y como está en $\neg\neg A$, $D=\emptyset$.
-+ Las densas.
-$\neg\neg A=F$ si y solo si $\neg A=\emptyset$. Y $\neg A$ es la parte más grande que no toca a $A$.
-+ La lógica.
-$\neg(A\cup\neg A)=\neg A\cap\neg\neg A=\emptyset$, así que $A\cup\neg A$ es densa. La unión en el subtopos es la cerradura de la unión, y es todo.
+$i_*i^*$ conserva los límites finitos. Entonces respeta las intersecciones, y para $u\colon F'\to F$,
+= u^{-1}(\overline A)=F'\times_{i_*i^*F}i_*i^*A=F'\times_{i_*i^*F'}i_*i^*(u^{-1}A)=\overline{u^{-1}(A)}
+$A\subseteq\overline A$ porque la unidad es natural. Y como $i^*i_*\cong\id$, $i^*\overline A=i^*F\times_{i^*F}i^*A=i^*A$, así que $\overline{\overline A}=\overline A$.
++ Cómo se ve en el sitio.
+De $i^*\overline A=i^*A$ sale que $A$ es densa en $F$ si y solo si $i^*A=i^*F$. Sea $x\colon\ell(X)\to F$ y $S=\{h\mid h^*x\in A\}$, de modo que $x^{-1}(A)=j^*S$. $x$ está en $\overline A$ si y solo si $x^{-1}(\overline A)=\overline{j^*S}$ es todo $\ell(X)$, o sea si $i^*j^*S=i^*\ell(X)$. Por el [[III.5.3]], eso es $S\in K(X)$, donde $K$ es la topología de $\E'$.
++ De un operador sale una topología.
+Sea $K(X)$ el conjunto de las cribas $S$ con $\overline{j^*S}=\ell(X)$. Contiene a $J(X)$, y es estable por la naturalidad. Para la transitividad, sean $S\in K(X)$ y $S'$ con $h^*S'\in K(U)$ para toda $h\colon U\to X$ en $S$, y sea $B=\overline{j^*S'}$. Si $h\in S$, $\ell(h)^{-1}(B)=\overline{j^*h^*S'}$ es todo $\ell(U)$, así que $\ell(h)$ cae en $B$. Entonces $j^*S\subseteq B$, y $\ell(X)=\overline{j^*S}\subseteq\overline B=B$.
++ Las dos cosas son inversas.
+Por el segundo paso, con $x=\id$, la topología del operador $p_{\E'}$ es la de $\E'$. Al revés, sea $p$ un operador, $K$ su topología y $\E'$ el subtopos de $K$. Con la $S$ del segundo paso, $x$ está en $p(A)$ si y solo si $x^{-1}(p(A))=p(j^*S)$ es todo, es decir si $S\in K(X)$, y eso es que $x$ esté en $p_{\E'}(A)$.
++ El orden.
+Por el [[IV.7.2]], $\E'\le\E''$ si y solo si la topología de $\E'$ contiene a la de $\E''$. Por (iii), eso pasa si y solo si $p_{\E''}(A)\subseteq p_{\E'}(A)$ para toda parte $A$, que es $p_{\E'}\le p_{\E''}$.
 >/
-En los abiertos de un espacio, $\neg\neg$ da la topología densa. En las gráficas da el segundo subtopos de la figura anterior.
-?? ¿Qué tiene de especial $\neg\neg$ entre los operadores que dejan cerrado al vacío? | Es el más grande. Si $\overline\emptyset=\emptyset$, entonces $\overline A\cap\overline{\neg A}=\overline{A\cap\neg A}=\emptyset$. Así $\overline A$ no toca a $\neg A$, y $\overline A\subseteq\neg\neg A$. // Un subtopos es **denso** si su operador deja cerrado al vacío. Entonces el de $\neg\neg$ es el subtopos denso más chico. En los espacios no existe algo así: los racionales y los irracionales son densos en $\RR$ y no se tocan.
+Los objetos del subtopos también se reconocen sin mencionar el sitio.
+@prop -,gavillas-del-subtopos | Las gavillas de un subtopos | Sea $i\colon\E'\hookrightarrow\E$ un subtopos, con su operador de cerradura. Un objeto $F$ de $\E$ está en $\E'$, es decir $F\cong i_*i^*F$, si y solo si toda flecha $A\to F$ definida en una parte densa $A\subseteq B$ se extiende de manera única a $B$.
+@/
+> Demostración
++ De ida.
+Si $A$ es densa en $B$, $i^*A=i^*B$. Entonces $\Hom(B,i_*i^*F)\cong\Hom(i^*B,i^*F)=\Hom(i^*A,i^*F)\cong\Hom(A,i_*i^*F)$.
++ De regreso.
+Sea $\E=\gav{\C}{J}$ y $K$ la topología de $\E'$. Si $S\in K(X)$, $j^*S$ es densa en $\ell(X)$, y la condición dice que $F(X)\cong\Hom(S,F)$. Así que $F$ es una $K$-gavilla.
+>/
+### Negar dos veces
+@prop -,negar-dos-veces | La doble negación | En todo topos, $\overline A=\neg\neg A$ es un operador de cerradura. $A$ es densa en $F$ si y solo si $A\wedge B\neq\emptyset$ para toda parte $B$ de $F$ que no es vacía. El subtopos que le toca es booleano.
+@/
+> Demostración
++ Es un operador.
+La naturalidad es la [[imagen-inversa-logica]]. $A$ y $\neg A$ son ajenas, así que $A\subseteq\neg\neg A$. Negar invierte la contención, y de ahí $\neg\neg\neg A\subseteq\neg A$. La otra contención es la de antes, con $\neg A$ en lugar de $A$. Entonces $\neg\neg\neg A=\neg A$, y cerrar dos veces es cerrar una.
++ Respeta las intersecciones.
+$\neg\neg(A\wedge B)\subseteq\neg\neg A\wedge\neg\neg B$ porque respeta la contención. Para la otra, sea $D=\neg\neg A\wedge\neg\neg B\wedge\neg(A\wedge B)$. La parte $D\wedge A$ es ajena a $B$ y está contenida en $\neg\neg B$, así que es vacía. Entonces $D\subseteq\neg A$, y como también $D\subseteq\neg\neg A$, $D=\emptyset$.
++ Las densas.
+$\neg\neg A=F$ si y solo si $\neg A=\emptyset$, y $\neg A$ es la parte más grande ajena a $A$.
++ Es booleano.
+Si $F$ está en el subtopos, sus partes ahí son las cerradas, y la unión es la cerradura de la unión. Si $A$ es cerrada, $\neg A$ también, porque $\neg\neg\neg A=\neg A$. Y $\neg(A\vee\neg A)=\neg A\wedge\neg\neg A=\emptyset$, así que la cerradura de $A\vee\neg A$ es $F$.
+>/
+En los abiertos de un espacio, $\neg\neg$ da la topología densa. En las gráficas da el segundo subtopos de la primera figura de este capítulo.
+?? ¿Qué tiene de especial $\neg\neg$ entre los operadores que dejan cerrado al vacío? | Es el que más agrega. Si $\overline\emptyset=\emptyset$, entonces $\overline A\wedge\overline{\neg A}=\overline{A\wedge\neg A}=\emptyset$. Así $\overline A$ es ajena a $\neg A$, y $\overline A\subseteq\neg\neg A$. // Un subtopos es **denso** si su operador deja cerrado al vacío. Entonces el de $\neg\neg$ es el subtopos denso más chico. En los espacios no existe algo así: los racionales y los irracionales son densos en $\RR$ y no se tocan.
 ? ¿Cuál de estas reglas **no** es un operador de cerradura en las gráficas? | agregar las flechas con las dos puntas en $A$ | agregar todos los vértices | agregar los vértices a los que llega una flecha que sale de $A$ | 2 | No es natural. Sea $F'\subseteq F$ un vértice que no está en $A$ y al que llega una flecha desde $A$. En $F$ se agrega. Pero dentro de $F'$ la parte es vacía y no se le agrega nada. | ¿Cuál cambia si solo se mira un pedazo de la gráfica?
 
-## algebra-subtopos | El álgebra de los subtopos | Álgebra | IV.7 y IV.8 | Unir, intersectar y quitar.
-Los subtopos de un topos están ordenados, y se puede calcular con ellos casi como con las partes de un conjunto. Cuando $\C$ es un orden finito, la lección [6.5](#generar) dice que los subtopos de $\pre{\C}$ son exactamente las partes del conjunto de objetos.
-% abreCierra | Abiertos y cerrados en un orden | Pulsa los objetos para escoger un subtopos. | ¿Qué partes son abiertas y cuáles cerradas?
-- Siete objetos en orden | Todavía no hay ninguno escogido. Es el subtopos trivial. | Este orden tiene siete objetos. Cada manera de escoger algunos es un subtopos. Son ciento veintiocho.
-- Un subtopos abierto | Con cada objeto están todos los que tiene debajo. | Este es abierto. Con cada objeto están todos los que quedan debajo de él.
-- Un subtopos cerrado | Con cada objeto están todos los que tiene arriba. | Este es cerrado, que es lo contrario. Con cada objeto están los que quedan arriba.
-- Ninguna de las dos | Hay un hueco entre los dos escogidos. | Y este no es ninguna de las dos cosas. Entre los dos objetos escogidos hay uno que falta.
-+ Escoge uno que no sea abierto ni cerrado, pero sí localmente cerrado. | Lo que queda al intersectar uno abierto con uno cerrado. Por ejemplo, solo el objeto 2.
-@ Proposición. | Sean $\E_i$ los subtopos de $\gav{\C}{J}$ que les tocan a las topologías $K_i\supseteq J$.
-- La unión $\bigvee\E_i$ | le toca a la intersección $\bigcap K_i$.
-- La intersección $\bigwedge\E_i$ | le toca a la topología que generan todas las $K_i$. Sus gavillas son las que están en todos los $\E_i$.
+## algebra-subtopos | El álgebra de los subtopos | Álgebra | IV.7 | Unir, intersectar y quitar.
+Los subtopos de un topos están ordenados, y se puede calcular con ellos casi como con las partes de un conjunto. El *casi* importa.
+% partes | Cuentas con las partes de una recta | Escoge dos subtopos de $\E_\RR$ y qué hacer con ellos. El polvo dibuja una parte que no tiene ningún punto. | ¿Se calcula con los subtopos igual que con las partes de un conjunto?
+- Dos partes de la recta | $\X A$ es un intervalo cerrado, y $\Y B$, uno abierto. | Aquí hay dos partes de la recta. Una es un intervalo cerrado, y la otra, un intervalo abierto.
+- Unir, intersectar y quitar | Con intervalos sale lo mismo que con conjuntos de puntos. | Se pueden unir, intersectar o quitar. Con intervalos sale lo mismo que con los conjuntos de puntos.
+- Una parte sin puntos | Es la de la topología densa. No contiene a ningún punto, y no es vacía. | Pero hay partes que no se ven así. Esta es la de la topología densa. No tiene ningún punto, y sin embargo no es vacía.
+- Quitarla no cambia nada | $\X A\setminus\Y B=\X A$ | Si a toda la recta le quitas esa parte, queda otra vez toda la recta.
++ Encuentra dos partes que no tienen puntos en común y aun así se intersectan. | Una es la parte densa. La otra, cualquiera que tenga un intervalo.
+@prop IV.7.8 | La unión de subtopos | Sea $\E$ un topos.
+- (i) | Toda familia $(\E_i)$ de subtopos de $\E$ tiene un supremo, que se escribe $\bigvee\E_i$: un subtopos $\E'$ cumple $\bigvee\E_i\le\E'$ si y solo si $\E_i\le\E'$ para toda $i$.
+- (ii) | Si $\E=\gav{\C}{J}$ y $\E_i$ es el subtopos de $K_i\supseteq J$, $\bigvee\E_i$ es el de la topología $\bigcap K_i$.
 @/
 > Demostración
-+ Son el supremo y el ínfimo.
-La correspondencia entre subtopos y topologías invierte el orden, y las dos descripciones dan el ínfimo y el supremo de las topologías.
-+ Las gavillas de la intersección.
-Sea $F$ una gavilla para todas las $K_i$. Hay una topología más fina para la que $F$ es gavilla (lección [9.3](#canonico)), que contiene a todas las $K_i$, y entonces también a la que generan.
+$\bigcap K_i$ es una topología, y es la más grande de las que están contenidas en todas las $K_i$ ([[topologia-generada]]). La biyección del [[IV.7.2]] invierte el orden.
 >/
-También se puede quitar un subtopos de otro.
-@ Teorema. | Dados dos subtopos $\E_1$ y $\E_2$, hay uno más chico entre los $\E'$ con $\E_2\le\E'\vee\E_1$. Se llama la **diferencia** $\E_2\setminus\E_1$.
+Para unas partes $Y_i$ de un espacio $X$, $\bigvee\E_{Y_i}=\E_{\bigcup Y_i}$. En efecto, los $U_k$ cubren a $U\cap Y_i$ para toda $i$ si y solo si cubren a $U\cap\bigcup Y_i$.
+@lema IV.7.10 | La topología más fina para una pregavilla | Sea $P$ una pregavilla en una categoría pequeña $\C$. Las cribas $S$ en $X$ tales que, para toda $h\colon X'\to X$, la función
+= P(X')\to\Lim_{(U\to X')\in h^*S}P(U)
+es biyectiva son las cubrientes de una topología $J_P$ en $\C$. Es la más fina para la que $P$ es una gavilla. Para una familia $(P_i)$ de pregavillas, la más fina para la que todas son gavillas es $\bigcap J_{P_i}$.
 @/
 > Demostración
-+ La topología.
-Hay que encontrar la $K$ más grande con $K\cap K_1\subseteq K_2$. Sea $K(X)$ el conjunto de las cribas $S$ tales que, para toda $h\colon U\to X$, toda $T\supseteq h^*S$ que esté en $K_1$ está también en $K_2$.
+Que es una topología se probó en la demostración del [[II.5.10]]. $P$ es una gavilla para una topología $J$ si y solo si las cribas de $J$ cumplen la condición, porque con cada $S$ también están las $h^*S$. Es decir, si y solo si $J\subseteq J_P$. De ahí sale lo demás.
+>/
+@prop IV.7.9 | La intersección de subtopos | Sea $\E$ un topos.
+- (i) | Toda familia $(\E_i)$ de subtopos de $\E$ tiene un ínfimo, que se escribe $\bigwedge\E_i$: un subtopos $\E'$ cumple $\E'\le\bigwedge\E_i$ si y solo si $\E'\le\E_i$ para toda $i$.
+- (ii) | Si $\E=\gav{\C}{J}$ y $\E_i$ es el subtopos de $K_i\supseteq J$, $\bigwedge\E_i$ es el de la topología que generan $J$ y todas las $K_i$. Una gavilla $F$ de $\E$ está en $\bigwedge\E_i$ si y solo si está en cada $\E_i$.
+@/
+> Demostración
+La topología que generan es la más chica de las que las contienen, y la biyección del [[IV.7.2]] invierte el orden. Si $F$ es una gavilla para $J$ y para cada $K_i$, por el lema $J_F$ contiene a todas, y entonces contiene a la que generan. Así que $F$ también es una gavilla para esa. El regreso es inmediato.
+>/
+### Quitar un subtopos
+@teo IV.7.11 | La diferencia de dos subtopos | Sean $\E_1$ y $\E_2$ dos subtopos de un topos $\E$.
+- (i) | Hay un subtopos $\E_2\setminus\E_1$, la **diferencia**, tal que para todo subtopos $\E'$ de $\E$,
+= \E_2\le\E'\vee\E_1\iff\E_2\setminus\E_1\le\E'
+Es decir, $\E_2\mapsto\E_2\setminus\E_1$ es el adjunto izquierdo de $\E'\mapsto\E'\vee\E_1$.
+- (ii) | Si $\E=\gav{\C}{J}$ y $\E_1$, $\E_2$ son los subtopos de $K_1$, $K_2\supseteq J$, la diferencia es el de la topología $(K_1\Rightarrow K_2)$, en la que una criba $S$ en $X$ cubre si cumple (C).
+- (C) | Para toda $h\colon X'\to X$, si una criba $T\supseteq h^*S$ en $X'$ está en $K_1$ y es $K_2$-cerrada, es la criba máxima.
+@/
+> Demostración
++ Otra manera de decir (C).
+Equivale a que toda criba $T\supseteq h^*S$ que esté en $K_1$ esté en $K_2$. Si esto se cumple y además $T$ es $K_2$-cerrada, es máxima, porque una criba cerrada que cubre lo es. Al revés, sea $T\supseteq h^*S$ en $K_1$, y sea $\overline T=\{k\mid k^*T\in K_2\}$ su cerradura para $K_2$ ([[cerradura-criba]]). Contiene a $T$, así que también está en $K_1$. Por (C) es máxima, y entonces $T=\id^*T\in K_2$.
 + Es una topología.
-Tiene a las máximas y es estable. Para la transitividad, sean $S\in K(X)$ y $S'$ con $k^*S'\in K$ para toda $k\in S$. Por la estabilidad basta revisar una $T\supseteq S'$ con $T\in K_1(X)$. Sea $\overline T=\{k\mid k^*T\in K_2\}$. Contiene a $T$, así que está en $K_1$. Si $k\in S$, $k^*T$ contiene a $k^*S'$ y está en $K_1$, y entonces está en $K_2$. O sea $S\subseteq\overline T$. Como $S\in K(X)$, $\overline T\in K_2(X)$, y por transitividad $T\in K_2(X)$.
-+ Es la más grande.
-Si $S\in K\cap K_1$, se toma $T=S$, y $S\in K_2$. Al revés, sea $K'$ con $K'\cap K_1\subseteq K_2$. Si $S\in K'$ y $T\supseteq h^*S$ está en $K_1$, también está en $K'$, y entonces en $K_2$. Así $K'\subseteq K$.
+Contiene a $K_2$, y por lo tanto a $J$. Es estable, por la forma de la condición. Para la transitividad, sea $S$ cubriente y sea $S'$ una criba con $k^*S'$ cubriente para toda $k\in S$. Por la estabilidad basta revisar una $T\supseteq S'$ que esté en $K_1(X)$. Sea $\overline T$ como antes, que está en $K_1$. Si $k\in S$, $k^*T$ contiene a $k^*S'$ y está en $K_1$, así que está en $K_2$. O sea $S\subseteq\overline T$. Como $S$ es cubriente, $\overline T\in K_2(X)$, y por transitividad $T\in K_2(X)$.
++ Tiene la propiedad.
+Por el [[IV.7.2]] y la [[IV.7.8]], (i) dice que, para toda topología $K'\supseteq J$, $K'\cap K_1\subseteq K_2$ si y solo si $K'\subseteq(K_1\Rightarrow K_2)$. Si $S$ está en $(K_1\Rightarrow K_2)$ y en $K_1$, con $T=S$ sale $S\in K_2$. Eso da el regreso. De ida, sea $S\in K'(X)$ y $T\supseteq h^*S$ en $K_1$. $T$ también está en $K'$, y entonces está en $K_2$.
 >/
-@ Corolario. | $\E'\vee\bigwedge\E_i=\bigwedge(\E'\vee\E_i)$, y la intersección se distribuye sobre las uniones finitas.
+@obs p418,restar-dos-veces | Restar y volver a restar | A $\E\setminus\E_1$ se le llama el **complemento** de $\E_1$ en $\E$.
+- (i) | $\E_2\setminus(\E_2\setminus\E_1)\le\E_1$. Puede no haber igualdad.
+- (ii) | Si $Y_1$ y $Y_2$ son partes de un espacio, $\E_{Y_2}\setminus\E_{Y_1}\le\E_{Y_2\setminus Y_1}$. También puede no haber igualdad.
 @/
 > Demostración
-+ La unión con $\E'$ es un adjunto derecho.
-El teorema dice que $\E_2\setminus\E'\le\E_1\iff\E_2\le\E_1\vee\E'$. Los adjuntos derechos conservan ínfimos.
-+ La otra ley.
-Es consecuencia de la primera, como en cualquier retículo: $(\E'\wedge\E_1)\vee(\E'\wedge\E_2)=\E'\wedge(\E'\vee\E_2)\wedge(\E_1\vee\E')\wedge(\E_1\vee\E_2)=\E'\wedge(\E_1\vee\E_2)$.
++ Las desigualdades.
+$\E_2\le(\E_2\setminus\E_1)\vee\E_1$, por el teorema con $\E'=\E_2\setminus\E_1$. Otra vez por el teorema, eso es (i). De $Y_2\subseteq(Y_2\setminus Y_1)\cup Y_1$ sale $\E_{Y_2}\le\E_{Y_2\setminus Y_1}\vee\E_{Y_1}$, que es (ii).
++ No siempre son iguales.
+Para (i), sirve la parte densa de la recta, que está en el recuadro de más abajo. Para (ii), sea $X=\Spec\ZZ$ y $Y_1$ el conjunto de sus puntos cerrados. Dos abiertos con los mismos puntos cerrados son iguales, así que $\E_{Y_1}=\E_X$, y $\E_X\setminus\E_{Y_1}$ es trivial. Pero $X\setminus Y_1$ tiene un punto, el genérico.
 >/
-### Abiertos y cerrados
-Sea $U\subseteq1$ un subobjeto del terminal de $\E$. Hay dos subtopos que le tocan.
-@ Subtopos abierto y cerrado. | Decimos que $X$ está dentro de $U$ si $U(X)\neq\emptyset$.
-- El **abierto** $\E_U$ | Su operador es $\overline A=(U\Rightarrow A)$. Agrega lo que está en $A$ al restringirlo a $U$. En el sitio, $S$ cubre a $X$ si $h^*S\in J$ para toda $h\colon Y\to X$ con $Y$ dentro de $U$.
-- El **cerrado** | Su operador es $\overline A=A\cup(F\times U)$. Agrega todo lo que está dentro de $U$. En el sitio, $S$ cubre a $X$ si $S$, junto con las $h\colon Y\to X$ con $Y$ dentro de $U$, cubre a $X$ en $J$.
-@/
-Los dos son operadores de cerradura. El primero respeta intersecciones por ser un adjunto derecho, y el segundo, porque la unión se distribuye.
-@ Proposición. | $\E_U$ y el cerrado son complementos: su unión es $\E$ y su intersección es trivial. Entonces cada uno es la diferencia de $\E$ con el otro. Las gavillas del cerrado son las $F$ con $F\times U\cong U$.
+@cor IV.7.12 | Las leyes | Sean $\E'$, $\E_1,\dots,\E_n$ y $(\E_i)$ subtopos de un topos $\E$.
+- (i) | $\E'\vee\bigwedge\E_i=\bigwedge(\E'\vee\E_i)$ y $\bigl(\bigvee\E_i\bigr)\setminus\E'=\bigvee(\E_i\setminus\E')$.
+- (ii) | $\E'\wedge(\E_1\vee\dots\vee\E_n)=(\E'\wedge\E_1)\vee\dots\vee(\E'\wedge\E_n)$.
+- (iii) | Si $\E_1\vee\E_2=\E$ y $\E_1\wedge\E_2$ es trivial, entonces $\E_2=\E\setminus\E_1$ y $\E_1=\E\setminus\E_2$.
 @/
 > Demostración
-+ Las gavillas del cerrado.
-En un $B$ dentro de $U$, la parte vacía es densa. Entonces una gavilla $F$ de este subtopos tiene una sola flecha $B\to F$, y $F\times U\cong U$. Al revés, si $F\times U\cong U$ y $A$ es densa en $B$, $B=A\cup(B\times U)$. Como hay una sola flecha $B\times U\to F$, toda $A\to F$ se extiende de una sola manera.
-+ La unión.
-Sea $S$ cubriente para las dos topologías, y sea $R$ la criba que forman $S$ y las $h$ que salen de dentro de $U$. Por la segunda, $R\in J(X)$. Si $k\in S$, $k^*S$ es máxima, y si $k$ sale de dentro de $U$, $k^*S\in J$ por la primera. Por transitividad $S\in J(X)$.
-+ La intersección.
-Para la segunda topología, si $X$ está dentro de $U$ la criba vacía lo cubre. Para la primera, a todo $X$ lo cubren las flechas que salen de dentro de $U$. Entonces, para las dos juntas, la criba vacía cubre a todo $X$.
-+ Los complementos son únicos.
-Sean $\E_1\vee\E_2=\E$ y $\E_1\wedge\E_2$ trivial. Entonces $\E\setminus\E_1\le\E_2$. Y $\E_2=\E_2\wedge(\E_1\vee(\E\setminus\E_1))=\E_2\wedge(\E\setminus\E_1)$, así que son iguales.
++ La primera.
+$\E'\vee(\,\cdot\,)$ tiene adjunto izquierdo, y conserva los ínfimos. $(\,\cdot\,)\setminus\E'$ tiene adjunto derecho, y conserva los supremos.
++ La segunda.
+Basta con dos. Por (i), $(\E'\wedge\E_1)\vee(\E'\wedge\E_2)$ es la intersección de $(\E'\wedge\E_1)\vee\E'=\E'$ con $(\E'\wedge\E_1)\vee\E_2=(\E'\vee\E_2)\wedge(\E_1\vee\E_2)$. Eso es $\E'\wedge(\E_1\vee\E_2)$.
++ La tercera.
+De $\E\le\E_2\vee\E_1$ sale $\E\setminus\E_1\le\E_2$. Además $\E=(\E\setminus\E_1)\vee\E_1$, y por (ii), $\E_2=(\E_2\wedge(\E\setminus\E_1))\vee(\E_2\wedge\E_1)=\E_2\wedge(\E\setminus\E_1)$. Entonces $\E_2\le\E\setminus\E_1$. La otra igualdad es la misma, con los papeles cambiados.
 >/
-Para las gavillas en un espacio $X$, el abierto es el topos de $U$ y el cerrado es el topos de $X\setminus U$. A la intersección de uno abierto y uno cerrado se le dice **localmente cerrada**.
+Visto de cabeza, el orden de los subtopos es un marco, como los de la [[II.2.3]]. Es el orden de las topologías que contienen a $J$, y $(K_1\Rightarrow K_2)$ es su implicación. A un orden con estas leyes se le llama **álgebra de co-Heyting**. La ley (ii) no vale para familias infinitas. La parte densa de $\RR$ tiene intersección trivial con cada punto, y la unión de todos los puntos es $\E_\RR$.
 ### Jalar un subtopos
 Una función jala cada parte de su destino. Un morfismo de topos hace lo mismo con los subtopos.
-@ Proposición. | Sea $f\colon\E'\to\E$ un morfismo de topos y $\E_1$ un subtopos de $\E$. Hay un único subtopos $f^{-1}\E_1$ de $\E'$ tal que un morfismo $g\colon\E''\to\E'$ pasa por $f^{-1}\E_1$ si y solo si $f\circ g$ pasa por $\E_1$.
+@prop IV.7.13 | La imagen inversa de un subtopos | Sea $f\colon\E'\to\E$ un morfismo de topos y $\E_1$ un subtopos de $\E$.
+- (i) | Hay un único subtopos $f^{-1}\E_1$ de $\E'$ tal que un morfismo $g\colon\E''\to\E'$ pasa por $f^{-1}\E_1$ si y solo si $f\circ g$ pasa por $\E_1$.
+- (ii) | Supón que $\E=\gav{\C}{J}$ y $\E'=\gav{\D}{K}$, que $f$ viene de un morfismo de sitios $\rho\colon(\C,J)\to(\D,K)$ y que $\E_1$ es el subtopos de $J_1\supseteq J$. Entonces $f^{-1}\E_1$ es el de la topología $K_1$ más chica que contiene a $K$ y para la que $\rho$ manda las familias $J_1$-cubrientes en cubrientes.
 @/
 > Demostración
 + Cuándo se pasa por un subtopos.
-Sea $\E=\gav{\C}{J}$ y sea $K$ la topología de $\E_1$. Por la prueba de la lección [18.1](#subtopos), un morfismo $h\colon\E''\to\E$ pasa por $\E_1$ si y solo si $h^*$ convierte en isomorfismos a los monos $j^*S\to\ell(X)$ con $S\in K(X)$.
-+ La topología que se necesita.
-Sea $\E'=\gav{\D}{L}$. Cada $S\in K(X)$ da un mono de $\E'$, el de $A=f^*(j^*S)$ en $B=f^*\ell(X)$. A cada $x\in B(Y)$ le toca la criba $S_x=\{h\mid h^*x\in A\}$. Sea $L_1$ la topología que generan $L$ y todas esas cribas. El subtopos que se busca es $\gav{\D}{L_1}$.
-+ Cumple.
-$f\circ g$ pasa por $\E_1$ si y solo si $g^*A=g^*B$ para todos esos monos. Como $j^*S_x$ es el pullback de $A$ por $x\colon\ell(Y)\to B$, y entre todas las $x$ cubren a $B$, eso quiere decir que $g^*$ convierte en isomorfismo a cada $j^*S_x\to\ell(Y)$. Las cribas a las que eso les pasa forman una topología que contiene a $L$. Entonces lo que se pide es que contenga a $L_1$, o sea que $g$ pase por $\gav{\D}{L_1}$.
-+ Es único.
-Si dos subtopos cumplen la condición, cada uno pasa por el otro, y son iguales.
+Un morfismo $h\colon\E''\to\gav{\C}{J}$ pasa por $\gav{\C}{J_1}$ si y solo si $J_1\subseteq J_h$, con la topología del [[IV.7.3]]. Si $h$ pasa, $h^*$ convierte en isomorfismos a los $j^*S\to\ell(X)$ con $S\in J_1$, porque gavillificar para $J_1$ ya lo hace. Al revés, $h$ siempre pasa por $\gav{\C}{J_h}$, y si $J_1\subseteq J_h$, este está contenido en $\gav{\C}{J_1}$.
++ Con familias.
+Sea $(X_i\to X)$ una familia que genera a $S$. $S\in J_h$ si y solo si las flechas $h^*\ell(X_i)\to h^*\ell(X)$ son epi en conjunto, porque $h^*j^*S$ es la unión de sus imágenes.
++ El caso de (ii).
+$(f\circ g)^*\ell(X)=g^*\ell(\rho(X))$. Por los dos pasos anteriores, $f\circ g$ pasa por $\E_1$ si y solo si las imágenes por $\rho$ de las familias $J_1$-cubrientes generan cribas de $J_g$. Como $J_g$ es una topología que contiene a $K$, eso pasa si y solo si $K_1\subseteq J_g$, o sea si $g$ pasa por $\gav{\D}{K_1}$.
++ El caso general.
+Todo morfismo de topos viene de uno de sitios ([[todo-morfismo-viene-de-sitios]]). Y si dos subtopos cumplen la condición de (i), cada uno pasa por el otro, y son el mismo.
 >/
-De la condición salen dos reglas sin hacer cuentas: $f^{-1}(\E_1\wedge\E_2)=f^{-1}\E_1\wedge f^{-1}\E_2$, y $(f\circ g)^{-1}=g^{-1}f^{-1}$. Con los abiertos y los cerrados pasa lo que uno espera. Un morfismo $h$ pasa por el abierto de $U$ si $h^*U=1$, y por el cerrado si $h^*U=\emptyset$. Entonces $f^{-1}$ manda el abierto de $U$ en el de $f^*U$, y el cerrado en el cerrado.
-!! Quitar dos veces puede no regresar | Sea $\E$ el topos de $\RR$ y $\E_1$ el de la topología densa. Entonces $\E\setminus\E_1=\E$: al quitar algo sin puntos no se nota ninguna diferencia. Y al quitar otra vez, $\E\setminus(\E\setminus\E_1)$ es el topos trivial, que no es $\E_1$.
+@obs p421,reglas-subtopos | Reglas de la imagen inversa | Sean $g\colon\E''\to\E'$ y $f\colon\E'\to\E$ dos morfismos de topos.
+- (i) | $f^{-1}$ respeta el orden, y $f^{-1}\bigwedge\E_i=\bigwedge f^{-1}\E_i$. Con las uniones se tiene $\bigvee f^{-1}\E_i\le f^{-1}\bigvee\E_i$.
+- (ii) | $(f\circ g)^{-1}=g^{-1}\circ f^{-1}$.
+- (iii) | Si $f$ es el encaje de un subtopos $\E'$, $f^{-1}\E_1$, visto como subtopos de $\E$, es $\E'\wedge\E_1$.
+@/
+> Demostración
+Todo sale de la condición de (i) en la proposición, que dice qué morfismos pasan por la imagen inversa. $f\circ g$ pasa por $\bigwedge\E_i$ si y solo si pasa por cada $\E_i$. Si $\E_i\le\E_k$, $f^{-1}\E_i\le f^{-1}\E_k$, y con $\bigvee\E_i$ en lugar de $\E_k$ sale la desigualdad. En (iii), un subtopos de $\E'$ está contenido en $f^{-1}\E_1$ si y solo si, como subtopos de $\E$, está contenido en $\E_1$.
+>/
+!! Quitar dos veces puede no regresar | Sea $\E=\E_\RR$ y $\E_1$ el subtopos de la topología densa. Entonces $\E\setminus\E_1=\E$: al quitar algo sin puntos no se nota ninguna diferencia. Y al quitar otra vez, $\E\setminus(\E\setminus\E_1)$ es el topos trivial, que no es $\E_1$.
 ?? ¿Por qué $\E\setminus\E_1=\E$ en el recuadro anterior? | Sea $K$ una topología cuya intersección con la densa es la de siempre. Si $S\in K(U)$ y su unión $W$ no fuera $U$, sea $x\in U\setminus W$. El abierto $U\setminus\{x\}$ contiene a $W$, así que también cubre para $K$, y es denso en $U$. Pero no cubre en la topología de siempre, porque falta $x$. // Entonces $K$ es la de siempre, y el único $\E'$ con $\E\le\E'\vee\E_1$ es $\E$.
-? $X$ es un espacio, $U$ un abierto y $Z=X\setminus U$. ¿Qué gavillas de $X$ están en el subtopos cerrado de $Z$? | las que tienen un solo elemento en cada abierto contenido en $U$ | las que son vacías en $U$ | todas | 0 | Son las $F$ con $F\times U\cong U$. Fuera de $Z$ no guardan ningún dato, y un conjunto de un elemento es lo que se tiene cuando no hay nada que decir. | ¿Qué quiere decir $F\times U\cong U$?
+? ¿Cuál de estas igualdades **no** vale para todos los subtopos? | $\E'\wedge(\E_1\vee\E_2)=(\E'\wedge\E_1)\vee(\E'\wedge\E_2)$ | $\E\setminus(\E\setminus\E_1)=\E_1$ | $(\E_1\vee\E_2)\setminus\E'=(\E_1\setminus\E')\vee(\E_2\setminus\E')$ | 1 | Solo se tiene $\E\setminus(\E\setminus\E_1)\le\E_1$. Falla con la parte densa de la recta. Las otras dos son leyes del corolario. | Prueba con una parte que no tiene puntos.
 
-## localizacion | Localización | Localización | IV.8 | Mirar sobre un objeto.
-En lugar de quedarse con unas gavillas, se pueden mirar todas por encima de una. Sus objetos son las flechas que llegan a ella.
+## localizacion | Localización de un topos | Localización | IV.8 | Mirar sobre un objeto.
+En lugar de quedarse con unas gavillas, se pueden mirar todas por encima de una. Los objetos de $\E/F$ son las flechas $G\to F$ que llegan a $F$, y sus flechas, las que conmutan con ellas ([[I.10.1]]).
 % sobreG | Una gráfica pintada con otra | Pulsa un vértice de $H$ para cambiar a cuál de $G$ va. | ¿Qué es un objeto del topos sobre $G$?
 - Una gráfica | $H$ es un ciclo de seis flechas. | Esta gráfica es un ciclo de seis flechas.
 - La base | $G$ es un ciclo de tres. | Y esta otra, un ciclo de tres. Va a ser la base.
 - Un objeto sobre $G$ | Es una flecha $H\to G$. Pinta cada pieza de $H$ con la de $G$ que le toca. | Un objeto sobre la base es una gráfica con una flecha hacia ella. Es como pintar cada pieza con el color de la pieza a la que va.
 - Una pintura que no sirve | Hay flechas de $H$ que no van a ninguna flecha de $G$. | No cualquier pintura sirve. Aquí hay flechas que irían de un color al que no sigue, y en la base no hay ninguna así.
 + Pinta a $H$ para que las seis flechas estén bien. | Después del 1 va el 2, después el 3 y después otra vez el 1.
-@ La categoría sobre un objeto. | Si $F$ es un objeto de $\E$, los objetos de $\E/F$ son las flechas $G\to F$, y sus flechas son las $G\to G'$ que conmutan con ellas.
-@/
-@ Teorema. | $\E/F$ es un topos. Si $\E=\gav{\C}{J}$, es el de las gavillas en $\el F$, donde una familia $(X_i,s_i)\to(X,s)$ cubre si $(X_i\to X)$ cubre.
+@prop IV.8.1 | Un topos sobre uno de sus objetos | Sea $\E$ un topos.
+- (i) | Si $F$ es un objeto de $\E$, $\E/F$ es un topos.
+- (ii) | Sea $\E=\gav{\C}{J}$, $P$ una pregavilla en $\C$ y $F=j^*P$ su gavilla asociada. $\E/F$ es equivalente a la categoría de las gavillas en $\el P$, con la topología en la que $(X_i,x_i)\to(X,x)$ cubre si $(X_i\to X)$ cubre en $\C$.
+- (iii) | En particular, $\pre{\C}/P$ es equivalente a la categoría de las pregavillas en $\el P$.
 @/
 > Demostración
 + Con las pregavillas.
-A $p\colon G\to F$ se le asocia $(X,s)\mapsto p_X^{-1}(s)$, los elementos de $G(X)$ que van a $s$. Al revés, a una pregavilla $Q$ en $\el F$ se le asocia $X\mapsto\coprod_{s\in F(X)}Q(X,s)$, con su proyección a $F$. Son inversas.
-+ Con las gavillas.
-Sea $S$ una criba cubriente de $X$. Una familia compatible de $G$ en $S$ da una de $F$, que se pega en un único $s\in F(X)$. Entonces es una familia compatible de $Q$ sobre $(X,s)$. Pegar la de $G$ es lo mismo que pegar la de $Q$, y $G$ es una gavilla si y solo si $Q$ lo es.
+A $p\colon G\to P$ se le asocia $Q(X,x)=p_X^{-1}(x)$, los elementos de $G(X)$ que van a $x$. Al revés, a una pregavilla $Q$ en $\el P$ se le asocia $X\mapsto\coprod_{x\in P(X)}Q(X,x)$, con su proyección a $P$. Las dos cosas son inversas, y eso es (iii).
++ Con las gavillas, si $P=F$.
+Sea $S\in J(X)$. Una familia compatible de $G$ en $S$ da una de $F$, que se pega en un único $s\in F(X)$. Entonces es una familia compatible de $Q$ sobre $(X,s)$. Pegar la de $G$ es lo mismo que pegar la de $Q$, así que $G$ es una gavilla si y solo si $Q$ lo es.
++ Con las gavillas, para cualquier $P$.
+El funtor $\el P\to\el F$, que manda $(X,x)$ en $(X,[x])$, cumple las hipótesis del [[comparacion-general]]. Es denso, porque todo $s\in F(X)$ viene de elementos de $P$ en una cubierta de $X$. Es localmente pleno, porque si $g^*[x]=[x']$, entonces $g^*x$ y $x'$ coinciden en una cubierta. Y es fiel. La topología que le toca a $\el P$ es la del enunciado.
++ (i) sale de (ii).
+Todo topos es de la forma $\gav{\C}{J}$, y se puede tomar $P=F$.
 >/
-Al pasar de $\E$ a $\E/F$ se dice que $\E$ se **localiza** en $F$. Para las gavillas en un espacio, localizar en un abierto $U$ da las gavillas en $U$.
-@ Proposición. | Una flecha $f\colon F'\to F$ de $\E$ da un morfismo de topos $\E/F'\to\E/F$ con tres funtores
+@def IV.8.2 | Localización | Las **localizaciones** de un topos $\E$ son los topos equivalentes a $\E/F$, para algún objeto $F$ de $\E$.
+@/
+Por ejemplo, para un espacio $X$ y un abierto $U$, $\E_X/U$ son las gavillas en $\Oc(U)$, es decir $\E_U$.
+### Los tres funtores
+@prop IV.8.3 | El morfismo entre dos localizaciones | Sea $f\colon F_2\to F_1$ una flecha de un topos $\E$. El funtor $f^*\colon\E/F_1\to\E/F_2$, que manda $G\to F_1$ en $G\times_{F_1}F_2\to F_2$, conserva todos los límites y todos los colímites. Tiene un adjunto de cada lado,
 = f_!\ \dashv\ f^*\ \dashv\ f_*
-$f^*$ es el pullback por $f$, y $f_!$ es componer con $f$.
+y $f_!$ es componer con $f$. En particular $(f^*,f_*)$ es un morfismo de topos $\E/F_2\to\E/F_1$, que también se escribe $f$.
 @/
 > Demostración
-+ El de la izquierda.
-Una flecha de $G\to F'\to F$ hacia $E\to F$ es, por la propiedad universal del pullback, una flecha de $G$ hacia $E\times_FF'$ sobre $F'$.
-+ El de la derecha.
-Los colímites de $\E$ son universales, así que $f^*$ los conserva. Por el corolario de la lección [13.1](#separantes) tiene adjunto derecho.
++ El adjunto izquierdo.
+Una flecha de $G\to F_2\to F_1$ hacia $H\to F_1$ es, por la propiedad universal del producto fibrado, una flecha de $G$ hacia $H\times_{F_1}F_2$ sobre $F_2$. Por tener un adjunto izquierdo, $f^*$ conserva los límites.
++ El adjunto derecho.
+$f^*$ conserva los colímites, por la [[III.4.1]]. Entonces tiene un adjunto derecho, por el [[III.7.5]].
 >/
-Un morfismo cuya imagen inversa tiene también un adjunto izquierdo se llama **esencial**. Si $F=1$, el morfismo $\pi\colon\E/F'\to\E$ tiene $\pi^*E=E\times F'$, y $\pi_*(G\to F')$ es el objeto de las secciones de $G\to F'$.
-@ Proposición. | $\pi\colon\E/F\to\E$ es un encaje si y solo si $F$ es un subobjeto del terminal. En ese caso es el subtopos abierto $\E_F$.
+@obs p426,morfismos-localizados | Componer, y el caso del terminal | 
+- (i) | Si $g\colon F_3\to F_2$ es otra flecha, el morfismo de $f\circ g$ es isomorfo a la composición de los de $f$ y $g$, porque $(H\times_{F_1}F_2)\times_{F_2}F_3\cong H\times_{F_1}F_3$.
+- (ii) | Con $F_1=1$ queda un morfismo $\pi\colon\E/F\to\E$. Su imagen inversa es $\pi^*E=E\times F$, y $\pi_*(G\to F)$ es el objeto de las secciones de $G\to F$.
+@/
+@def IV.8.4 | Morfismo esencial | Un morfismo de topos $f\colon\E'\to\E$ es **esencial** si $f^*$ tiene también un adjunto izquierdo $f_!\colon\E'\to\E$.
+@/
+Por el [[III.7.5]], $f$ es esencial si y solo si $f^*$ conserva todos los límites. Los morfismos entre localizaciones lo son. También el morfismo $\pre{\C}\to\pre{\D}$ que da un funtor $\C\to\D$, por el [[I.10.8]].
+### Los tres funtores en un sitio
+@lema IV.8.5 | Sobre dos objetos del sitio | Sea $\E=\gav{\C}{J}$ y $x\colon X_2\to X_1$ una flecha de $\C$ con la que existen todos los productos fibrados $X\times_{X_1}X_2$. Sea $f=\ell(x)$. En $\C/X_1$ y en $\C/X_2$ se ponen las topologías que induce $J$, y entonces $\E/\ell(X_1)$ y $\E/\ell(X_2)$ son sus topos de gavillas.
+- (i) | El funtor $\rho\colon\C/X_1\to\C/X_2$, que manda $X$ en $X\times_{X_1}X_2$, es un morfismo de sitios. El morfismo de topos que da es $f$.
+- (ii) | $f^*\circ\ell\cong\ell\circ\rho$, y para una gavilla $F$ en $\C/X_1$, $f^*F=\Colim_{(X,s)\in\el F}\ell(X\times_{X_1}X_2)$.
+- (iii) | $f_*G=G\circ\rho$, o sea $f_*G(X)=G(X\times_{X_1}X_2)$.
+- (iv) | $f_!\circ\ell\cong\ell\circ x_!$, donde $x_!\colon\C/X_2\to\C/X_1$ es componer con $x$, y para una gavilla $G$ en $\C/X_2$, $f_!G=\Colim_{(X,s)\in\el G}\ell(x_!X)$.
 @/
 > Demostración
-+ Cuándo es un encaje.
-En $\pi_!\dashv\pi^*\dashv\pi_*$, $\pi_*$ es pleno y fiel si y solo si lo es $\pi_!$: las flechas $\pi^*\pi_*\to\id$ y $\id\to\pi^*\pi_!$ se corresponden por adjunción, y una es un isomorfismo si y solo si la otra lo es. La segunda es $G\to G\times F$ sobre $F$. Con $G=F$ es la diagonal, que es un isomorfismo solo si $F\to1$ es mono. Y si $F\to1$ es mono, $G\times F\cong G$ para toda $G\to F$.
-+ Es el abierto.
-$\pi^*$ convierte a $j^*S\to\ell(X)$ en un isomorfismo si y solo si $j^*S\times F=\ell(X)\times F$. Es decir, si toda $h\colon Y\to X$ con $F(Y)\neq\emptyset$ está localmente en $S$.
++ Un comorfismo.
+$x_!$ es adjunto izquierdo de $\rho$, por la propiedad universal del producto fibrado. Una criba en un objeto de $\C/X_2$ es lo mismo que una criba en su imagen por $x_!$, y una cubre si y solo si cubre la otra. Entonces $x_!$ es un comorfismo de sitios. Por el [[IV.6.1]], $\rho$ es un morfismo de sitios, y los dos dan el mismo morfismo de topos.
++ Es el morfismo de $f$.
+La imagen inversa de un comorfismo es componer y gavillificar, y aquí $F\circ x_!$ ya es una gavilla. Por la [[IV.8.1]], a $H\to\ell(X_1)$ le toca la gavilla $F$ que a $u\colon U\to X_1$ le asocia los $s\in H(U)$ que van a $[u]$. A $H\times_{\ell(X_1)}\ell(X_2)$ le toca la que a $v\colon U\to X_2$ le asocia los $s\in H(U)$ que van a $[x\circ v]$. Esa es $F\circ x_!$.
++ Las fórmulas.
+(iii) es la imagen directa de un morfismo de sitios. En (ii), $f^*$ extiende a $\ell\circ\rho$ y conserva el colímite $F=\Colim_{\el F}\ell(X)$ ([[III.5.2]]). En (iv), para $v\colon U\to X_2$ se tiene $\Hom(f_!\ell(v),F)\cong\Hom(\ell(v),f^*F)=F(x\circ v)=\Hom(\ell(x\circ v),F)$, y $f_!$ conserva los colímites.
 >/
-@ Proposición. | Los puntos de $\E/F$ son las parejas $(p,x)$, donde $p$ es un punto de $\E$ y $x\in p^*F$.
+@cor IV.8.6 | Las fórmulas en general | Sea $p\colon P_2\to P_1$ una flecha de pregavillas en un sitio $(\C,J)$, y $f=j^*p\colon F_2\to F_1$. Los objetos de $\E/F_1$ y de $\E/F_2$ se ven como gavillas en $\el{P_1}$ y en $\el{P_2}$.
+- (i) | $f^*F$ es la gavilla $(X,x)\mapsto F(X,p(x))$.
+- (ii) | $f_*G(X,x)=\Lim G(X',x')$, donde el límite recorre las flechas $u\colon X'\to X$ con un $x'\in P_2(X')$ tal que $p(x')=u^*x$.
+- (iii) | $f_!G$ es la gavilla asociada a $(X,x)\mapsto\coprod G(X,x')$, donde la suma recorre los $x'\in P_2(X)$ con $p(x')=x$.
+@/
+> Demostración
++ La imagen inversa.
+Sea $q\colon\el{P_2}\to\el{P_1}$ el funtor $q(X,x)=(X,p(x))$. Las cribas en $(X,x)$ y en $(X,p(x))$ son las cribas en $X$, y cubren a la vez. Entonces $q$ es un comorfismo de sitios y $F\circ q$ es una gavilla si $F$ lo es. Por la cuenta del lema, el morfismo de topos que da es $f$.
++ La imagen directa.
+Es la extensión de Kan derecha por $q$ ([[IV.5.2]]), y (ii) es su fórmula.
++ El adjunto izquierdo.
+Es la extensión de Kan izquierda por $q$, gavillificada. Su fórmula ([[I.10.6]]) es un colímite de los $G(X',x')$, sobre las flechas $u\colon X\to X'$ con $u^*p(x')=x$. Cada una de ellas recibe una única flecha de una con $u=\id$, la de $(X,u^*x')$. Entonces el colímite es la suma de (iii).
+>/
+El libro escribe (i) y (iii) como colímites más grandes. Son iguales a estos, porque en cada pedazo del diagrama hay un objeto del que salen todos los demás.
+### Los puntos de una localización
+@prop -,puntos-de-una-localizacion | Los puntos de una localización | Los puntos de $\E/F$ son las parejas $(p,x)$, donde $p$ es un punto de $\E$ y $x\in p^*F$.
 @/
 > Demostración
 + De una pareja a un punto.
-A $G\to F$ se le asocia la fibra de $p^*G\to p^*F$ sobre $x$. En los conjuntos, tomar la fibra conserva colímites y límites finitos de los objetos sobre $p^*F$.
+A $G\to F$ se le asocia la fibra de $p^*G\to p^*F$ sobre $x$. En los conjuntos, tomar la fibra conserva los colímites y los límites finitos de los objetos sobre $p^*F$.
 + De un punto a una pareja.
-Sea $q$ un punto de $\E/F$ y $p=\pi\circ q$. La diagonal $F\to F\times F$ es una flecha del terminal de $\E/F$ a $\pi^*F$. Su imagen por $q^*$ es un elemento $x$ de $q^*\pi^*F=p^*F$. Todo $G\to F$ es el pullback de $\pi^*G\to\pi^*F$ por la diagonal, y entonces $q^*(G\to F)$ es la fibra de $p^*G$ sobre $x$.
+Sea $q$ un punto de $\E/F$ y $p=\pi\circ q$. La diagonal $F\to F\times F$ es una flecha del terminal de $\E/F$ a $\pi^*F$. Su imagen por $q^*$ es un elemento $x$ de $q^*\pi^*F=p^*F$. Todo $G\to F$ es el producto fibrado de $\pi^*G\to\pi^*F$ y la diagonal, y entonces $q^*(G\to F)$ es la fibra de $p^*G$ sobre $x$.
 >/
-Para una gavilla $F$ en un espacio $X$, los puntos de su topos localizado son los gérmenes de $F$. Es el topos del espacio étalé de $F$ (lección [2.5](#tallos)). Así, cada objeto de un topos es también un topos sobre él, que se extiende como las hojas de una cubierta.
-### El objeto de los subtopos
-Las partes de $F$ son las flechas $F\to\Omega$ (lección [12.3](#clasificador)). Los subtopos de $\E/F$ también son las flechas hacia un objeto.
-@ Proposición. | En todo topos $\E$ hay un objeto $\Theta$ tal que los subtopos de $\E/F$ corresponden, de manera natural en $F$, a las flechas $F\to\Theta$.
+@prop -,localizar-es-etale | El espacio étalé es una localización | Sea $F$ una gavilla en un espacio $X$, y $E_F$ su espacio étalé. Entonces $\E_X/F\simeq\E_{E_F}$.
+@/
+> Demostración
+Por la [[IV.8.1]], $\E_X/F$ son las gavillas en $\el F$, que es el orden de las parejas $(U,s)$ con $s\in F(U)$. A $(U,s)$ le toca la lámina $\{s_x\mid x\in U\}$, que es un abierto de $E_F$. Una lámina está contenida en otra si y solo si $s$ es la restricción de la otra sección, y unas láminas cubren a otra cuando sus abiertos la cubren. Las láminas son una base de $E_F$, y se aplica el [[III.1.5]].
+>/
+Sus puntos son los gérmenes de $F$, como dice la proposición anterior. Así, cada objeto de un topos es también un topos sobre él, que se extiende como las hojas de una cubierta.
+?? Sea $H$ un subgrupo de $G$. ¿Qué topos es $BG$ sobre $G/H$? | Una flecha equivariante $X\to G/H$ queda decidida por su fibra sobre la clase de $H$, y en esa fibra actúa $H$. Se recupera a $X$ moviendo la fibra con los elementos de $G$. Entonces $BG/(G/H)\simeq BH$. // Con $H$ trivial, $BG$ sobre $G$ es $\Conj$. El único punto de $BG$ es una localización. Es como una cubierta universal que ya no tiene nada que cubrir.
+? $G$ es la gráfica de tres vértices y tres flechas de la figura. ¿Cuántos puntos tiene el topos de las gráficas sobre $G$? | 2 | 3 | 6 | 2 | Son las parejas de un punto y un elemento de su fibra. El punto que ve los vértices tiene tres, y el que ve las flechas, otros tres. | El topos de las gráficas tiene dos puntos.
+
+## abiertos-cerrados | Subtopos abiertos y subtopos cerrados | Abiertos y cerrados | IV.8 | Lo de adentro y lo de afuera.
+Un abierto de un espacio da dos partes, él mismo y lo que queda fuera. En un topos pasa lo mismo con cada subobjeto del terminal.
+% abreCierra | Abiertos y cerrados en un orden | Pulsa los objetos para escoger un subtopos. | ¿Qué partes son abiertas y cuáles cerradas?
+- Siete objetos en orden | Todavía no hay ninguno escogido. Es el subtopos trivial. | Este orden tiene siete objetos. Cada manera de escoger algunos es un subtopos. Son ciento veintiocho.
+- Un subtopos abierto | Con cada objeto están todos los que tiene debajo. | Este es abierto. Con cada objeto están todos los que quedan debajo de él.
+- Un subtopos cerrado | Con cada objeto están todos los que tiene arriba. | Este es cerrado, que es lo contrario. Con cada objeto están los que quedan arriba.
+- Ninguna de las dos | Hay un hueco entre los dos escogidos. | Y este no es ninguna de las dos cosas. Entre los dos objetos escogidos hay uno que falta.
++ Escoge uno que no sea abierto ni cerrado, pero sí localmente cerrado. | Lo que queda al intersectar uno abierto con uno cerrado. Por ejemplo, solo el objeto 2.
+@lema IV.8.7 | Cuándo una localización es un encaje | Sea $f\colon F_2\to F_1$ una flecha de un topos $\E$. El morfismo $\E/F_2\to\E/F_1$ es un encaje si y solo si $f$ es mono.
+@/
+> Demostración
+$f_*$ es pleno y fiel si y solo si lo es $f_!$ ([[I.8.2]]), que es componer con $f$. Siempre es fiel. Es pleno si toda flecha $G\to G'$ que conmuta con las flechas a $F_1$ conmuta con las flechas a $F_2$. Si $f$ es mono, eso se cumple. Al revés, si $a,b\colon G\rightrightarrows F_2$ tienen $f\circ a=f\circ b$, la identidad de $G$ es una flecha de $a$ a $b$ sobre $F_1$. Si $f_!$ es pleno, también lo es sobre $F_2$, y $a=b$.
+>/
+@def IV.8.8 | Subtopos abierto | Un subtopos de $\E$ es **abierto** si también es una localización de $\E$. Por el lema, son los subtopos $\E_U=\E/U$, donde $U$ es un objeto **subterminal**, es decir un subobjeto del terminal $1$.
+@/
+Los objetos subterminales de $\E_X$ son los abiertos de $X$ ([[abiertos-subterminales]]), y el subtopos abierto que le toca a $U$ es $\E_U$, las gavillas en $U$. De ahí el nombre.
+@lema IV.8.9 | La topología de un subtopos abierto | Sea $\E=\gav{\C}{J}$, $U$ un objeto subterminal y $J_U\supseteq J$ la topología de $\E_U$. Se dice que un objeto $Y$ de $\C$ está **dentro de** $U$ si $U(Y)\neq\emptyset$.
+- (i) | Una familia $(X_i\to X)$ es $J_U$-cubriente si y solo si cumple (1), o (2), que es equivalente.
+- (1) | Las flechas $\ell(X_i)\times U\to\ell(X)\times U$ son epi en conjunto.
+- (2) | Para toda $h\colon Y\to X$ con $Y$ dentro de $U$ hay una familia $J$-cubriente $(Y_k\to Y)$ tal que cada $Y_k\to Y\to X$ pasa por alguna $X_i\to X$.
+- (ii) | Sea $P$ una pregavilla con $j^*P=U$. Una gavilla $F$ de $\E$ está en $\E_U$ si y solo si, para todo $X$, la función $F(X)\to\Lim F(Y)$ es biyectiva, donde el límite recorre las flechas $h\colon Y\to X$ con un elemento de $P(Y)$.
+@/
+> Demostración
++ Las cubiertas.
+El encaje es $\pi\colon\E/U\to\E$, con $\pi^*E=E\times U$. Una familia es $J_U$-cubriente si y solo si $\pi^*$ la vuelve epi en conjunto, y eso es (1).
++ (1) y (2) son lo mismo.
+Un elemento de $\ell(X)\times U$ en $Y$ es un elemento de $\ell(X)(Y)$, con la condición de que $Y$ esté dentro de $U$. En una cubierta viene de una flecha $h\colon Y\to X$. (1) dice que, en otra cubierta, $h$ y una flecha que pasa por algún $X_i$ dan el mismo elemento de $\ell(X)$. Pero entonces coinciden en una cubierta todavía más fina, y eso es (2).
++ Las gavillas.
+$F$ está en $\E_U$ si y solo si $F\to\pi_*\pi^*F$ es un isomorfismo. Para todo $E$,
+= \Hom(E,\pi_*\pi^*F)\cong\Hom_{\E/U}(E\times U,F\times U)\cong\Hom(E\times U,F)
+Con $E=\ell(X)$ queda la función $F(X)\to\Hom(\ell(X)\times U,F)$. Como $\ell(X)\times U=j^*(y(X)\times P)$, el conjunto de la derecha es el límite del enunciado, por el [[I.10.4]].
+>/
+Si $\C$ tiene productos finitos y $U=\ell(P)$ para un objeto $P$ de $\C$, la condición de (ii) es que $F(X)\to F(X\times P)$ sea biyectiva.
+@prop IV.8.10 | El álgebra de los abiertos | Sean $U$, $U_1,\dots,U_n$ y $(U_i)$ objetos subterminales de un topos $\E$, y $f\colon\E'\to\E$ un morfismo de topos.
+- (i) | $\bigvee\E_{U_i}=\E_V$, donde $V=\bigvee U_i$.
+- (ii) | $\E_{U_1}\wedge\dots\wedge\E_{U_n}=\E_V$, donde $V=U_1\wedge\dots\wedge U_n$.
+- (iii) | $f^{-1}(\E_U)=\E'_{f^*U}$.
+- (iv) | $f$ pasa por $\E_U$ si y solo si $f^*U\to1$ es un isomorfismo.
+@/
+> Demostración
++ La cuarta.
+Si $f=\pi\circ g$, $f^*U=g^*(U\times U\to U)$. Como $U\times U=U$, es la imagen del terminal de $\E/U$, que es el terminal. Al revés, supón que $f^*U=1$. Si $S\in J_U(X)$, $j^*S\times U=\ell(X)\times U$, y al aplicar $f^*$ queda $f^*j^*S=f^*\ell(X)$. Entonces $J_U\subseteq J_f$, y $f$ pasa por $\E_U$, como en el primer paso de la [[IV.7.13]].
++ La tercera.
+$f\circ g$ pasa por $\E_U$ si y solo si $g^*f^*U=1$, o sea si $g$ pasa por $\E'_{f^*U}$.
++ La segunda.
+$f$ pasa por todos los $\E_{U_k}$ si y solo si $f^*U_k=1$ para todo $k$. Eso es $f^*V=1$, porque $f^*$ conserva las intersecciones finitas.
++ La primera.
+$S\in J_{U_i}(X)$ si y solo si $\ell(X)\times U_i\subseteq j^*S$. Eso pasa para toda $i$ si y solo si $\ell(X)\times V\subseteq j^*S$, porque el producto con $\ell(X)$ conserva las uniones. Entonces $\bigcap J_{U_i}=J_V$, y se aplica la [[IV.7.8]].
+>/
+### Lo que queda fuera
+@def IV.8.11 | Subtopos cerrado | Un subtopos de $\E$ es **cerrado** si es el complemento $\E_U^c=\E\setminus\E_U$ de un subtopos abierto.
+@/
+@lema IV.8.13 | La topología de un subtopos cerrado | Sea $\E=\gav{\C}{J}$ y $U$ un objeto subterminal de $\E$.
+- (i) | Hay una topología $J_U^c\supseteq J$ en la que una familia $(X_i\to X)$ cubre si y solo si cumple (1), o (2), que es equivalente.
+- (1) | Las flechas $\ell(X_i)\to\ell(X)$, junto con $\ell(X)\times U\to\ell(X)$, son epi en conjunto.
+- (2) | Las flechas $X_i\to X$, junto con todas las $Y\to X$ con $Y$ dentro de $U$, forman una familia $J$-cubriente.
+- (ii) | $J_U\cap J_U^c=J$.
+- (iii) | Una gavilla $F$ de $\E$ es una $J_U^c$-gavilla si y solo si $F\times U\to U$ es un isomorfismo. Es decir, si $F(X)$ tiene un solo elemento siempre que $X$ está dentro de $U$.
+- (iv) | Si $F$ es a la vez una $J_U$-gavilla y una $J_U^c$-gavilla, es el terminal de $\E$.
+@/
+> Demostración
++ La topología.
+Para $A\subseteq F$, sea $\overline A=A\vee(F\times U)$. Es un operador de cerradura. Es natural, porque la imagen inversa conserva las uniones. Contiene a $A$, y cerrar otra vez no agrega nada. Respeta las intersecciones, porque la unión se distribuye sobre ellas. Sea $J_U^c$ su topología, la del [[IV.7.7]]. La criba que genera la familia está en ella si $j^*S\vee(\ell(X)\times U)=\ell(X)$, y eso es (1).
++ (1) y (2) son lo mismo.
+$\ell(X)\times U$ es la unión de las imágenes de las $\ell(Y)\to\ell(X)$ con $Y$ dentro de $U$. Entonces (1) dice que las flechas de (2) son epi en conjunto en $\E$, o sea que cubren ([[III.5.3]]).
++ (ii).
+Si $S$ está en las dos, $\ell(X)\times U\subseteq j^*S$ y $j^*S\vee(\ell(X)\times U)=\ell(X)$. Entonces $j^*S=\ell(X)$, y $S\in J(X)$.
++ (iii), de ida.
+Si $X$ está dentro de $U$, por (2) la familia vacía es $J_U^c$-cubriente. Entonces una $J_U^c$-gavilla tiene un solo elemento en $X$.
++ (iii), de regreso.
+Supón que $F(X)$ tiene un solo elemento si $X$ está dentro de $U$. Sea $S\in J_U^c(X)$, y sea $R$ la criba que forman $S$ y las $Y\to X$ con $Y$ dentro de $U$, que está en $J(X)$. Una familia compatible en $S$ se extiende a $R$ de una sola manera, con el único elemento de cada $F(Y)$. Como $F$ es una $J$-gavilla, hay una única amalgama.
++ (iv).
+Por el lema anterior con $P=U$, $F(X)$ es el límite de los $F(Y)$ con $Y$ dentro de $U$. Por (iii), todos tienen un solo elemento, y entonces $F(X)$ también.
+>/
+@prop IV.8.12 | Un abierto y su cerrado | Sea $U$ un objeto subterminal de un topos $\E$.
+- (i) | $\E_U\vee\E_U^c=\E$, y $\E_U\wedge\E_U^c$ es el subtopos trivial.
+- (ii) | $\E\setminus\E_U^c=\E_U$.
+@/
+> Demostración
+Sea $\E=\gav{\C}{J}$ y sea $\E'$ el subtopos de $J_U^c$. Por (ii) del lema y la [[IV.7.8]], $\E_U\vee\E'=\E$. Por (iv) y la [[IV.7.9]], todo objeto de $\E_U\wedge\E'$ es terminal. Entonces, por (iii) del [[IV.7.12]], $\E'=\E\setminus\E_U=\E_U^c$ y $\E_U=\E\setminus\E'$.
+>/
+@cor IV.8.14 | El cerrado, en el sitio | Sea $\E=\gav{\C}{J}$. El subtopos cerrado $\E_U^c$ es el de la topología $J_U^c$ del lema.
+@/
+> Demostración
+Se vio en la prueba anterior.
+>/
+@cor IV.8.15 | El álgebra de los cerrados | Sean $U$, $U_1,\dots,U_n$ y $(U_i)$ objetos subterminales de un topos $\E$, y $f\colon\E'\to\E$ un morfismo de topos.
+- (i) | $\bigwedge\E_{U_i}^c=\E_V^c$, donde $V=\bigvee U_i$.
+- (ii) | $\E_{U_1}^c\vee\dots\vee\E_{U_n}^c=\E_V^c$, donde $V=U_1\wedge\dots\wedge U_n$.
+- (iii) | $f^{-1}(\E_U^c)$ es el complemento cerrado de $\E'_{f^*U}$ en $\E'$.
+- (iv) | $f$ pasa por $\E_U^c$ si y solo si $f^*U$ es el objeto inicial de $\E'$.
+@/
+> Demostración
++ La cuarta.
+$f$ pasa por $\E_U^c$ si y solo si $J_U^c\subseteq J_f$. Si $f^*U=\emptyset$ y $S\in J_U^c(X)$, al aplicar $f^*$ a $j^*S\vee(\ell(X)\times U)=\ell(X)$ queda $f^*j^*S=f^*\ell(X)$. Al revés, si $X$ está dentro de $U$, la criba vacía está en $J_U^c(X)\subseteq J_f(X)$, y $f^*\ell(X)=\emptyset$. Las $\ell(X)\to U$ con $X$ dentro de $U$ son epi en conjunto, y entonces $f^*U=\emptyset$.
++ La tercera y la primera.
+$f\circ g$ pasa por $\E_U^c$ si y solo si $g^*(f^*U)=\emptyset$, y es (iii). Para (i), $f$ pasa por todos los $\E_{U_i}^c$ si y solo si $f^*U_i=\emptyset$ para toda $i$, o sea si $f^*V=\bigvee f^*U_i=\emptyset$.
++ La segunda.
+$S$ está en todas las $J_{U_k}^c$ si y solo si $j^*S\vee(\ell(X)\times U_k)=\ell(X)$ para todo $k$. Por la ley distributiva, eso es $j^*S\vee(\ell(X)\times V)=\ell(X)$. Se aplica la [[IV.7.8]].
+>/
+Los operadores de cerradura también se escriben fácil. El del cerrado es $\overline A=A\vee(F\times U)$, que agrega todo lo que está dentro de $U$. El del abierto es $\overline A=(F\times U\Rightarrow A)$, que agrega lo que está en $A$ al restringirlo a $U$.
+### Subtopos localmente cerrados
+@def p444,localmente-cerrado | Subtopos localmente cerrado | Un subtopos de $\E$ es **localmente cerrado** si es de la forma $\E_U\wedge\E_V^c$, con $U$ y $V$ objetos subterminales.
+@/
+@obs p444,reglas-localmente-cerrados | Reglas de los subtopos localmente cerrados | Sea $f\colon\E'\to\E$ un morfismo de topos.
+- (i) | $f$ pasa por $\E_U\wedge\E_V^c$ si y solo si $f^*U=1$ y $f^*V=\emptyset$.
+- (ii) | La intersección de $\E_{U_1}\wedge\E_{V_1}^c,\dots,\E_{U_n}\wedge\E_{V_n}^c$ es $\E_U\wedge\E_V^c$, con $U=U_1\wedge\dots\wedge U_n$ y $V=V_1\vee\dots\vee V_n$.
+- (iii) | La imagen inversa de un subtopos localmente cerrado es localmente cerrada, la que dan $f^*U$ y $f^*V$.
+@/
+> Demostración
+Son la [[IV.8.10]] y el [[IV.8.15]] juntos, con la [[reglas-subtopos]].
+>/
+@prop p415,p420,p438,partes-localmente-cerradas | Las partes localmente cerradas de un espacio | Sea $X$ un espacio.
+- (i) | Si $U$ es abierto y $Z=X\setminus U$, el complemento cerrado de $\E_U$ en $\E_X$ es $\E_Z$.
+- (ii) | Si $Y_1,\dots,Y_n$ son intersecciones de un abierto y un cerrado, $\E_{Y_1}\wedge\dots\wedge\E_{Y_n}=\E_{Y_1\cap\dots\cap Y_n}$.
+- (iii) | Si $Y_1\subseteq Y_2$, y si $Y_1$ y $Y_2\setminus Y_1$ son como en (ii), $\E_{Y_2}\setminus\E_{Y_1}=\E_{Y_2\setminus Y_1}$ y $\E_{Y_2}\setminus\E_{Y_2\setminus Y_1}=\E_{Y_1}$.
+@/
+> Demostración
++ Los cerrados.
+Por el [[IV.8.14]], unos abiertos $W_k$ cubren a $W$ para el subtopos cerrado si, junto con $W\cap U$, cubren a $W$. Eso es $W\cap Z\subseteq\bigcup W_k$, como en la [[partes-de-un-espacio]].
++ Un abierto y un cerrado.
+Sean $U$ y $V$ abiertos y $Z=X\setminus V$. Por la [[reglas-subtopos]], $\E_U\wedge\E_Z$ es la imagen inversa de $\E_Z$ en $\E_U$. Por el [[IV.8.15]], es el cerrado de $\E_U$ que le toca a $U\cap V$. Por (i), aplicado al espacio $U$, es $\E_{U\setminus V}=\E_{U\cap Z}$.
++ La intersección.
+Si $Y_k=U_k\cap Z_k$, la intersección es $\E_U\wedge\E_Z$, con $U=\bigcap U_k$ y $Z=\bigcap Z_k$, y se aplica el paso anterior.
++ La resta.
+$\E_{Y_1}\vee\E_{Y_2\setminus Y_1}=\E_{Y_2}$, y por (ii) la intersección es $\E_\emptyset$, que es trivial. Se aplica (iii) del [[IV.7.12]] en $\E_{Y_2}$.
+>/
+?? ¿Cuáles subtopos son abiertos y cerrados al mismo tiempo? | Sea $\E_U=\E_V^c$. Entonces $\E_U\wedge\E_V$ es trivial y $\E_U\vee\E_V=\E$. Por la proposición de los abiertos, $U\wedge V=\emptyset$ y $U\vee V=1$. // El terminal se parte en dos, y con él todo el topos: $\E\simeq\E/U\times\E/V$. En un espacio conexo solo pasa con el vacío y con todo.
+? $X$ es un espacio, $U$ un abierto y $Z=X\setminus U$. ¿Qué gavillas de $X$ están en el subtopos cerrado de $Z$? | las que tienen un solo elemento en cada abierto contenido en $U$ | las que son vacías en $U$ | todas | 0 | Son las $F$ con $F\times U\cong U$. Fuera de $Z$ no guardan ningún dato, y un conjunto de un elemento es lo que se tiene cuando no hay nada que decir. | ¿Qué quiere decir $F\times U\cong U$?
+
+## objeto-subtopos | El objeto de los subtopos y el de las transformaciones | El objeto $\Theta$ | IV.8 | Dos colecciones que también son objetos.
+Las partes de $F$ son las flechas $F\to\Omega$ ([[III.6.4]]). Los subtopos de $\E/F$ también son las flechas de $F$ hacia un objeto.
+% theta | Los subtopos de las gráficas sobre $F$ | Pulsa los vértices y las flechas de $F$ para escoger cuáles se quedan. | ¿Hay un objeto que guarde a todos los subtopos?
+- Las piezas que se quedan | Cualquier selección sirve. Una flecha se puede quedar sin sus puntas. | Para dar un subtopos de las gráficas sobre efe se dice qué piezas se quedan. Cualquier selección sirve. Una flecha se puede quedar aunque sus puntas se vayan.
+- El objeto $\Theta$ | Tiene dos vértices y ocho flechas. | Este objeto guarda todas las respuestas. Tiene dos vértices, el del sí y el del no, y ocho flechas.
+- La flecha $F\to\Theta$ | Cada flecha de $F$ va a la que dice si se quedan su origen, su destino y ella. | Cada pieza de efe va a su respuesta. De una flecha hay que decir si se quedan su origen, su destino y ella misma.
+- Un subtopos abierto | Solo puede usar cinco de las ocho flechas, las de $\Omega$. | Si con cada flecha se quedan sus dos puntas, el subtopos es abierto. Solo puede usar cinco de las ocho flechas. Esas cinco forman el clasificador de las partes.
++ Haz que las seis flechas de $F$ vayan a seis flechas distintas de $\Theta$. | Por ejemplo, quédate con los vértices 3, 4 y 5, y con las flechas $1\to2$ y $2\to3$.
+@lema IV.8.16 | Jalar un subtopos entre dos localizaciones | Sea $\E=\gav{\C}{J}$, $f\colon F_2\to F_1$ una flecha de $\E$ y $\E_1$ un subtopos de $\E/F_1$, el de una topología $K_1$ en $\el{F_1}$. Su imagen inversa por $\E/F_2\to\E/F_1$ es el subtopos de la topología $K_2$ en $\el{F_2}$ que sigue, donde las cribas en $(X,s)$ y en $(X,f(s))$ se ven como cribas en $X$.
+= S\in K_2(X,s)\iff S\in K_1(X,f(s))
+$K_2$ es la topología que induce $K_1$ por medio del funtor $\el{F_2}\to\el{F_1}$, como en la [[IV.4.11]].
+@/
+> Demostración
++ Es una topología.
+Las cribas en $(X,s)$ y en $(X,f(s))$ son las mismas y se jalan igual, así que $K_2$ hereda los axiomas de $K_1$.
++ Es la de la imagen inversa.
+Sea $g\colon\E'\to\E/F_2$ un morfismo de topos. Como en la [[IV.7.13]], $f\circ g$ pasa por $\E_1$ si y solo si $g^*f^*$ convierte en isomorfismo a $j^*S\hookrightarrow\ell(X)$, para cada $S\in K_1(X,t)$ y cada $t\in F_1(X)$. A $f^*\ell(X,t)=\ell(X)\times_{F_1}F_2$ lo cubren los $\ell(X',s)$, donde $u\colon X'\to X$ y $s\in F_2(X')$ cumplen $f(s)=u^*t$. Al jalar $j^*S$ a cada uno queda $u^*S$, que está en $K_1(X',u^*t)=K_2(X',s)$. Entonces la condición es que esas $u^*S$ estén en $J_g$. Con $u=\id$ aparecen todas las cribas de $K_2$, así que equivale a $K_2\subseteq J_g$, o sea a que $g$ pase por el subtopos de $K_2$.
++ Es la inducida.
+Sea $q\colon\el{F_2}\to\el{F_1}$. La inducida es la más fina para la que son gavillas todas las $G\circ q$, con $G$ una $K_1$-gavilla ([[topologia-inducida]]). $K_2$ cumple eso. Y si una criba $S$ en $(X,s)$ cumple, junto con sus imágenes inversas, la condición de gavilla para todas las $G\circ q$, la cumple como criba en $(X,f(s))$ para todas las $G$. Por el [[IV.7.2]], está en $K_1(X,f(s))$.
+>/
+@teo IV.8.17 | El objeto de los subtopos | Sea $\E$ un topos. A cada objeto $F$ se le asocia el conjunto de los subtopos de $\E/F$, y a cada flecha $f\colon F'\to F$, la imagen inversa $f^{-1}$. Este funtor $\E\op\to\Conj$ es representable. Hay un objeto $\Theta$ de $\E$ y una biyección, natural en $F$, entre los subtopos de $\E/F$ y las flechas $F\to\Theta$.
 @/
 > Demostración
 + El objeto.
@@ -235,8 +540,44 @@ Sea $S\in J(X)$ y $K\in\Theta(X)$. Como $u^*S$ cubre, por estabilidad y transiti
 + Es una gavilla: existencia.
 Sean $K_h$ compatibles, una por cada $h\in S$. Se define $K(u)$ con las $R$ tales que $v^*R\in K_{u\circ v}(\id)$ para toda $v\in u^*S$. Tiene a la criba máxima y a las de $J$, y es estable. Para la transitividad, sean $R\in K(u)$ y $R'$ con $r^*R'\in K(u\circ r)$ para toda $r\in R$. Si $v\in u^*S$, la criba $v^*R$ está en $K_{u\circ v}(\id)$. Y para cada $t\in v^*R$, la criba $t^*v^*R'$ está en $K_{u\circ v\circ t}(\id)=K_{u\circ v}(t)$. Por la transitividad de $K_{u\circ v}$, también $v^*R'$ está, y $R'\in K(u)$. Además $K|_h=K_h$ si $h\in S$, porque todo lo que sigue de $h$ también está en $S$.
 + Las flechas hacia $\Theta$.
-Los subtopos de $\E/F$ son las topologías de $\el F$ que contienen a la de $J$. Como $(\el F)/(X,s)=\C/X$, una de esas topologías da un elemento $K_s\in\Theta(X)$ por cada $s\in F(X)$, de manera natural. Al revés, de una flecha $s\mapsto K_s$ sale la topología en la que $R$ cubre a $(X,s)$ si $R\in K_s(\id)$. Componer con una flecha $F'\to F$ es jalar el subtopos a $\E/F'$ (lección [18.3](#algebra-subtopos)), porque en $(X,s')$ se agregan las mismas cribas que en la imagen de $s'$.
+Los subtopos de $\E/F$ son las topologías de $\el F$ que contienen a la de $J$. Como $(\el F)/(X,s)=\C/X$, una de esas topologías da un elemento $K_s\in\Theta(X)$ por cada $s\in F(X)$, de manera natural. Al revés, de una flecha $s\mapsto K_s$ sale la topología en la que $R$ cubre a $(X,s)$ si $R\in K_s(\id)$. Las dos cosas son inversas.
++ Es natural en $F$.
+Es el lema: jalar por $f\colon F'\to F$ el subtopos de $K$ da el de la topología con las mismas cribas en $(X,s)$ que $K$ en $(X,f(s))$. A esa le toca la flecha $s\mapsto K_{f(s)}$, que es componer con $f$.
 >/
-$\Omega$ está dentro de $\Theta$ de dos maneras. A cada parte de $F$ se le puede asociar el subtopos abierto de $\E/F$ que le toca, o el cerrado. El libro escribe $\Omega_T$ en lugar de $\Theta$.
-?? Sea $H$ un subgrupo de $G$. ¿Qué topos es $BG$ sobre $G/H$? | Una flecha equivariante $X\to G/H$ queda decidida por su fibra sobre la clase de $H$, y en esa fibra actúa $H$. Se recupera a $X$ moviendo la fibra con los elementos de $G$. Entonces $BG/(G/H)\simeq BH$. // Con $H$ trivial, $BG$ sobre $G$ es $\Conj$. El único punto de $BG$ es una localización. Es como una cubierta universal que ya no tiene nada que cubrir.
-? $G$ es la gráfica de tres vértices y tres flechas de la figura. ¿Cuántos puntos tiene el topos de las gráficas sobre $G$? | 2 | 3 | 6 | 2 | Son las parejas de un punto y un elemento de su fibra. El punto que ve los vértices tiene tres, y el que ve las flechas, otros tres. | El topos de las gráficas tiene dos puntos.
+El libro escribe $\Omega_T$ en lugar de $\Theta$.
+@obs p448,omega-en-theta | Los valores de verdad, de dos maneras | Hay dos monos $\Omega\hookrightarrow\Theta$. Uno le asocia a una parte $U\subseteq F$ el subtopos abierto $\E/U$ de $\E/F$, y el otro, su complemento cerrado.
+@/
+> Demostración
+Las partes de $F$ son los objetos subterminales de $\E/F$. Por (iii) de la [[IV.8.10]] y del [[IV.8.15]], las dos asociaciones son naturales en $F$, y por Yoneda son flechas $\Omega\to\Theta$. Son monos, porque $U$ se recupera: por (iv) de la proposición, el abierto de $V$ está contenido en el de $U$ si y solo si $V\subseteq U$. Y un cerrado determina al abierto que lo da, por la [[IV.8.12]].
+>/
+@ej -,theta-de-graficas | El de las gráficas | En el topos de las gráficas, $\Theta$ tiene dos vértices y ocho flechas. Un subtopos de las gráficas sobre $F$ es lo mismo que una parte cualquiera del conjunto de las piezas de $F$, donde las piezas son los vértices y las flechas. Es abierto si con cada flecha están sus puntas, y cerrado si con cada vértice están las flechas que lo tocan.
+@/
+> Demostración
+$\C/V$ tiene un solo objeto, y $\C/E$ es el orden de tres elementos en el que $o$ y $d$ están debajo de $\id$. Por la [[topologias-orden]], sus topologías son las partes del conjunto de objetos, que son dos y ocho. Restringir por $o$ es preguntar si $o$ está en la parte. Entonces una flecha $F\to\Theta$ dice de cada vértice y de cada flecha si está o no está, sin más condición. Por el [[IV.8.9]], al abierto de una subgráfica $U$ le toca la parte que forman las piezas de $U$. A su complemento cerrado le tocan las demás.
+>/
+### Las transformaciones naturales también forman un objeto
+@prop IV.8.18 | El objeto de las transformaciones | Sea $\E$ un topos, $\C$ una categoría pequeña y $\rho_1,\rho_2,\rho_3$ funtores $\C\to\E$. Para un objeto $F$ de $\E$, $\rho_i\times F$ es el funtor $\C\to\E/F$ que manda $X$ en $\rho_i(X)\times F\to F$.
+- (i) | La pregavilla que a $F$ le asocia el conjunto de las transformaciones naturales $\rho_1\times F\to\rho_2\times F$ es representable, por un objeto $\HOM(\rho_1,\rho_2)$ de $\E$.
+- (ii) | Componer transformaciones es una flecha $\HOM(\rho_1,\rho_2)\times\HOM(\rho_2,\rho_3)\to\HOM(\rho_1,\rho_3)$ de $\E$.
+- (iii) | Esa composición es asociativa.
+- (iv) | Las transformaciones identidad forman una flecha $\id_\rho\colon1\to\HOM(\rho,\rho)$, que es neutra para la composición.
+- (v) | En particular, $\End(\rho)=\HOM(\rho,\rho)$ es un monoide interno de $\E$. Sus elementos invertibles forman un grupo interno $\Aut(\rho)$, que representa a la pregavilla $F\mapsto\Aut(\rho\times F)$.
+@/
+> Demostración
++ El objeto.
+Una flecha $\rho_1(X)\times F\to\rho_2(X)\times F$ sobre $F$ es una flecha $\rho_1(X)\times F\to\rho_2(X)$, y esa es una flecha $F\to\rho_2(X)^{\rho_1(X)}$, porque en un topos todo objeto es exponenciable ([[III.5.4]]). Una familia de flechas así es natural si, para cada $u\colon X\to Y$, son iguales las dos flechas $F\rightrightarrows\rho_2(Y)^{\rho_1(X)}$, la que primero cambia a $\rho_1$ y la que cambia a $\rho_2$ al final. Entonces el objeto es el igualador de
+= \prod_X\rho_2(X)^{\rho_1(X)}\rightrightarrows\prod_{u\colon X\to Y}\rho_2(Y)^{\rho_1(X)}
+que existe porque $\C$ es pequeña.
++ Las operaciones.
+Componer transformaciones y tomar la identidad son naturales en $F$. Por Yoneda son flechas de $\E$, y las igualdades de (iii) y (iv) se comprueban en cada $F$, donde son evidentes.
++ El grupo.
+$\Aut(\rho)$ es la parte de $\End(\rho)\times\End(\rho)$ de las parejas $(a,b)$ con $b\circ a=\id$ y $a\circ b=\id$. Es un límite finito, y representa a los automorfismos.
+>/
+@obs p452,p453,automorfismos-de-un-morfismo | Los automorfismos de un morfismo | Sean $f_1,f_2\colon\E\to\E'$ dos morfismos de topos, con $\E'=\gav{\C}{J}$. Se escribe $\HOM(f_1,f_2)$ para el objeto de las transformaciones entre $f_1^*\circ\ell$ y $f_2^*\circ\ell$. Una flecha $F\to\HOM(f_1,f_2)$ es lo mismo que una transformación entre las dos composiciones $\E/F\to\E\rightrightarrows\E'$. En particular, $\End(f)$ es un monoide interno de $\E$ y $\Aut(f)$ es un grupo interno.
+@/
+> Demostración
+Por el [[IV.3.4]], una transformación entre dos morfismos hacia $\gav{\C}{J}$ es lo mismo que una transformación entre los funtores $\C\to\E/F$ que les tocan. Y a la composición de $f_i$ con $\pi\colon\E/F\to\E$ le toca $(f_i^*\circ\ell)\times F$.
+>/
+Por ejemplo, si $p\colon\Conj\to BG$ es el punto de $BG$, $p^*$ olvida la acción, y $\Aut(p)$ es el grupo $G$, por el [[I.5.6]]. El topos recuerda al grupo.
+?? ¿Dónde están, en el $\Theta$ de las gráficas, los cuatro subtopos de la primera figura de este capítulo? | $\E/1=\E$, así que los subtopos de $\E$ son las flechas $1\to\Theta$. En las gráficas, $1$ es un vértice con un lazo, y esas flechas son los lazos de $\Theta$. Hay dos en cada vértice. // Las otras cuatro flechas de $\Theta$ no vienen de ningún subtopos de todo el topos. Solo se ven al localizar.
+? ¿Quién es $\Theta$ en el topos $\Conj$? | un conjunto de un elemento | un conjunto de dos elementos | no existe, porque hay demasiados subtopos | 1 | $\Conj/F$ son las familias de conjuntos indexadas por $F$, y sus subtopos son las partes de $F$: se escoge qué índices se quedan. Las partes de $F$ son las flechas de $F$ a un conjunto de dos elementos. | ¿Cuántos subtopos tiene $\Conj$?

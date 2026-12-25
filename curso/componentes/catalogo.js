@@ -8,7 +8,7 @@ import {caras,hilos,armar,kan,transversal} from './escenas/limites.js';
 import {criba,jalar,axiomas,juzga,indivisibles} from './escenas/cribas.js';
 import {jalarCubierta,raices,saltos,tangente} from './escenas/geometria.js';
 import {parejas,cerradura,banda,vueltas,pintar4,identifica} from './escenas/gavillas.js';
-import {graficas,productoGraf,subgrafica,omegaGraf,pruebas,cierra} from './escenas/graficas.js';
+import {graficas,productoGraf,subgrafica,omegaGraf,pruebas,cierra,theta} from './escenas/graficas.js';
 import {basta,relacion,sumaLinea,angulo} from './escenas/topos.js';
 import {huecos,tensor,espejo} from './escenas/algebra.js';
 import {tabla,donde} from './escenas/verdad.js';
@@ -18,7 +18,7 @@ import {diagonal,infinito,escalera} from './escenas/esquemas.js';
 import {superficie} from './escenas/superficies.js';
 import {derivada,columnas,desciende} from './escenas/modulos.js';
 import {jalaAbierto,engorda,sombra,escalonada} from './escenas/puentes.js';
-import {subGraf,abreCierra,sobreG} from './escenas/subtopos.js';
+import {subGraf,partes,abreCierra,sobreG} from './escenas/subtopos.js';
 import {idioma,escoge,cuantos,viaja,deduce,formulasPQ} from './escenas/logica.js';
 import {cortadura,reindexa,ordenes,cubo,arbolPrueba,patron,puente} from './escenas/clasifica.js';
 
@@ -37,7 +37,7 @@ const completas={
  examen,dividir,espejo,funtores,orbitaPar,superficie,
  vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar,
  jalaAbierto,engorda,sombra,escalonada,
- subGraf,cierra,abreCierra,sobreG,
+ subGraf,cierra,partes,sobreG,abreCierra,theta,
  idioma,escoge,cuantos,viaja,
  deduce,formulasPQ,
  cortadura,reindexa,ordenes,

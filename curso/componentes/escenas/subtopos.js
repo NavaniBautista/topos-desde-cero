@@ -1,4 +1,4 @@
-// Capítulo 18. Los subtopos de las gráficas, abiertos y cerrados, y mirar sobre un objeto.
+// Capítulo 18. Los subtopos de las gráficas, los de una recta, abiertos y cerrados, y mirar sobre un objeto.
 import {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,op,fase,mezcla,cual,elige,barra,veces,junta,n2,uno,si,no,v,entre,cifra,lista,juicio} from '../dibujo.js';
 import {va,vuelve,obj,ronda,enGrados} from '../flechas.js';
 import {escena} from '../guion.js';
@@ -37,7 +37,40 @@ export const subGraf=escena({
  meta:({j,m})=>cual(j)===1&&m.every(x=>red(x)===1)
 });
 
-// ---------- 18.3 Abiertos y cerrados ----------
+// ---------- 18.3 Cuentas con las partes de una recta ----------
+// La recta se corta en 5 puntos y 6 pedazos. De cada pedazo una parte guarda nada (0), solo el polvo de la topología densa (1) o todo (2).
+const CORTE=[204,256,308,412,516],BORDE=[114,...CORTE,634];
+const PARTE=[{n:'un cerrado',c:[0,2,2,2,0,0],p:[1,1,1,1,0]},{n:'un abierto',c:[0,0,0,2,2,0],p:[0,0,0,1,0]},{n:'dos puntos',c:[0,0,0,0,0,0],p:[0,1,0,1,0]},{n:'la parte densa',c:[1,1,1,1,1,1],p:[0,0,0,0,0]},{n:'toda la recta',c:[2,2,2,2,2,2],p:[1,1,1,1,1]}];
+const CUENTA=[{n:'unir',s:'∨',c:Math.max,p:(x,y)=>x|y},{n:'intersectar',s:'∧',c:Math.min,p:(x,y)=>x&y},{n:'quitar',s:'∖',c:(x,y)=>x===1&&y===1?0:y===2?0:x,p:(x,y)=>x&(1-y)}];
+const opera=(k,A,B)=>({c:A.c.map((x,i)=>CUENTA[k].c(x,B.c[i])),p:A.p.map((x,i)=>CUENTA[k].p(x,B.p[i]))});
+const conPuntos=Q=>Q.p.some(Boolean)||Q.c.includes(2),hay=Q=>conPuntos(Q)||Q.c.includes(1);
+// Varias partes a la vez, cada una con su peso: así una se convierte en otra.
+function pintaParte(y,W,T,o=1){
+ const s=i=>W.reduce((q,[w,P])=>q+(P.c[i]===2?w:0),0),d=i=>W.reduce((q,[w,P])=>q+(P.c[i]===1?w:0),0),z=i=>W.reduce((q,[w,P])=>q+(P.p[i]&&!(P.c[i]===2&&P.c[i+1]===2)?w:0),0),h=i=>W.reduce((q,[w,P])=>q+(!P.p[i]&&(P.c[i]===2||P.c[i+1]===2)?w:0),0);
+ return op(o,linea([[102,y],[646,y]],C.suave,1.7)+trazo(`M108 ${y-6}l-8 6l8 6M640 ${y-6}l8 6l-8 6`,C.suave,1.7)
+  +veces(6,i=>op(d(i),veces(Math.round((BORDE[i+1]-BORDE[i])/13),k=>{const x=BORDE[i]+6.5+k*13;return punto(x,y+[-7,5,-2,8,-5,2][k%6],2.1,C[T])+(x+6<BORDE[6]?punto(x+6,y+[3,-6,7,-3,6,-8][k%6],1.6,C[T]):'')}).join(''))).join('')
+  +veces(6,i=>op(s(i),rect(BORDE[i]-.5,y-5,BORDE[i+1]-BORDE[i]+1,10,C[T]))).join('')
+  +CORTE.map((x,i)=>op(h(i),punto(x,y,7.5,C.lamina,C[T],3))+op(z(i),punto(x,y,8.5,C[T],C.lamina,2))).join(''));
+}
+export const partes=escena({
+ tam:[680,330],
+ controles:[elige('a','A',PARTE.map(q=>q.n),'X'),elige('b','B',PARTE.map(q=>q.n),'Y'),elige('o','La cuenta',CUENTA.map(q=>q.n),'S')],
+ inicio:{a:uno(0,5),b:uno(1,5),o:uno(0,3),t:0,r:0,j:0},libre:{t:1,r:1,j:1},ajuste:{a:uno(0,5),b:uno(1,5),o:uno(2,3),t:1,r:1,j:1},
+ pasos:[{ms:1700,a:{t:1}},{ms:1900,a:{r:1,j:1}},{ms:1900,a:{a:()=>uno(0,5),b:uno(3,5),o:uno(1,3)},ventana:{b:[0,.6],o:[.4,1]}},{ms:1900,a:{a:uno(4,5),o:uno(2,3)}}],
+ dibuja({a,b,o,t,r,j}){
+  const Wa=a.map((w,i)=>[w,PARTE[i]]).filter(q=>q[0]>.01),Wb=b.map((w,i)=>[w,PARTE[i]]).filter(q=>q[0]>.01),k=cual(o);
+  const Wr=o.flatMap((w,m)=>w>.01?Wa.flatMap(([x,P])=>Wb.map(([y,Q])=>[w*x*y,opera(m,P,Q)])):[]),R=opera(k,PARTE[cual(a)],PARTE[cual(b)]);
+  let c=op(fase(t,0,.4),mat(56,63,'A',{t:27,color:C.Xt}))+pintaParte(54,Wa,'X',fase(t,.1,.6))+op(fase(t,.4,.8),mat(56,131,'B',{t:27,color:C.Yt}))+pintaParte(122,Wb,'Y',fase(t,.5,1));
+  c+=op(r,rect(14,164,652,96,C.Ss,'none',0,18)+CUENTA.map((q,m)=>op(o[m],mat(56,220,`A ${q.s} B`,{t:22,color:C.St}))).join('')+pintaParte(212,Wr,'S'));
+  c+=op(j,juicio(120,294,conPuntos(R)?1:0,'tiene puntos')+juicio(300,294,hay(R)?1:0,'no es la parte vacía'));
+  return [lamina('',c,{w:680,h:330,desc:'Tres rectas: en las dos primeras están las partes A y B, y en la tercera el resultado de la cuenta'})];
+ },
+ lee({a,b,o,r}){const A=PARTE[cual(a)],B=PARTE[cual(b)],k=cual(o),R=opera(k,A,B),polvo=R.c.includes(1);
+  return r<.5?`${v('A')} es ${A.n} y ${v('B')} es ${B.n}.`:!hay(R)?'No queda nada. Es el subtopos trivial.':!conPuntos(R)?(k===1&&cual(a)!==cual(b)?`${v('A')} y ${v('B')} <b>se intersectan, y no tienen ningún punto en común</b>.`:'Lo que queda no tiene ningún punto, y no es vacío.'):k===2&&A.c.every((x,i)=>x===R.c[i])&&A.p.every((x,i)=>x===R.p[i])&&B.c.includes(1)?`A ${v('A')} se le quitó algo y <b>no cambió nada</b>.`:polvo?'Donde se ve el polvo no hay puntos, pero hay algo.':'Sale lo mismo que con los conjuntos de puntos.'},
+ meta:({a,b,o})=>{const R=opera(1,PARTE[cual(a)],PARTE[cual(b)]);return cual(o)===1&&cual(a)!==cual(b)&&hay(R)&&!conPuntos(R)}
+});
+
+// ---------- 18.5 Abiertos y cerrados ----------
 const AR=[[238,54],[126,158],[350,158],[66,268],[186,268],[290,268],[410,268]],PA=[null,0,0,1,1,2,2],baja=(a,b)=>{while(b!==null&&b!==a)b=PA[b];return b===a}; // b está abajo de a
 const en7=Y=>veces(7,i=>i).filter(i=>Y[i]>.5);
 const abi=Y=>en7(Y).every(a=>veces(7,b=>b).every(b=>!baja(a,b)||Y[b]>.5)),cer=Y=>abi(Y.map(x=>x>.5?0:1)),con=Y=>en7(Y).every(a=>en7(Y).every(b=>!baja(a,b)||veces(7,c=>c).every(c=>!(baja(a,c)&&baja(c,b))||Y[c]>.5)));

@@ -164,21 +164,33 @@ diaconescu	Diaconescu's equivalence	equivalencia de Diaconescu	-	-
 puntos-pregavillas	ind-object	ind-objeto	-	-
 puntos-pregavillas	Cantor set	conjunto de Cantor	-	-
 morfismos-sitios	morphism of sites	morfismo de sitios	-	-
+continuos	continuous functor	funtor continuo	-	-
+continuos	induced topology	topología inducida	-	-
 comorfismos	comorphism of sites	comorfismo de sitios	-	-
 comorfismos	covering-lifting property	levantar cubiertas	-	-
+comorfismos	coinduced topology	topología coinducida	-	-
 dualidad-sitios	comma category	categoría coma	-	-
 subtopos	subtopos	subtopos	-	4
 subtopos	geometric embedding	encaje de topos	-	-
-subtopos	geometric surjection	sobreyección de topos	-	-
+subtopos	surjective geometric morphism	morfismo sobreyectivo de topos	-	-
+subtopos	conservative functor	funtor conservativo	-	-
+subtopos	image of a geometric morphism	imagen de un morfismo de topos	-	-
+subtopos	degenerate topos	topos trivial	topos degenerado	-
 cerraduras	closure operator	operador de cerradura	operador de clausura	-
 cerraduras	Lawvere–Tierney topology	topología de Lawvere y Tierney	-	-
 cerraduras	dense subobject	subobjeto denso	-	-
-algebra-subtopos	open subtopos	subtopos abierto	-	-
-algebra-subtopos	closed subtopos	subtopos cerrado	-	-
-algebra-subtopos	locally closed	localmente cerrado	-	-
+cerraduras	double negation topology	topología de la doble negación	-	-
+algebra-subtopos	difference of subtoposes	diferencia de subtopos	-	-
+algebra-subtopos	co-Heyting algebra	álgebra de co-Heyting	-	-
 localizacion	slice topos	topos sobre un objeto	-	-
 localizacion	localization of a topos	localización de un topos	-	-
 localizacion	essential morphism	morfismo esencial	-	-
+abiertos-cerrados	subterminal object	objeto subterminal	-	-
+abiertos-cerrados	open subtopos	subtopos abierto	-	-
+abiertos-cerrados	closed subtopos	subtopos cerrado	-	-
+abiertos-cerrados	locally closed subtopos	subtopos localmente cerrado	-	-
+objeto-subtopos	object of subtoposes	objeto de los subtopos	-	-
+objeto-subtopos	internal automorphism group	grupo interno de automorfismos	-	-
 teorias	signature	signatura	lenguaje	4
 teorias	sort	tipo	-	4
 teorias	sequent	secuente	-	4
@@ -211,6 +223,5 @@ tipo-pregavilla	theory of presheaf type	teoría de tipo pregavilla	-	-
 tipo-pregavilla	retract	retracto	-	-
 cierre	toposes as bridges	los topos como puentes	-	-
 comorfismos	petit topos, gros topos	topos chico, topos grande	-	-
-subtopos	coinduced topology	topología coinducida	-	-
 geometricas	Morleyization	morleyización	-	-
 tipo-pregavilla	cartesian theory	teoría cartesiana	-	-

@@ -169,3 +169,31 @@ export const cierra=escena({
  lee({j,a}){const J=cual(j),b=cierraG(J,a),n=b.filter((x,m)=>x&&!(a[m]>.5)).length;return ['Este operador no agrega nada. Le toca el topos completo.','Agrega las flechas que tienen las dos puntas en '+v('A')+'. Le toca el subtopos donde una flecha se conoce por sus puntas.','Agrega todos los vértices y ninguna flecha. Le toca el subtopos de las gráficas de un solo vértice.','Agrega todo. Le toca el subtopos trivial.'][J]+(n?` Aquí agregó ${plural(n,'pieza','piezas')}.`:'')},
  meta:({j,a})=>cual(j)===1&&!a.every(x=>x>.5)&&cierraG(1,a).every(Boolean)
 });
+
+// ---------- 18.6 El objeto de los subtopos ----------
+const NT=[478,184],ST=[618,184],suelta=(a,m)=>a.map((x,i)=>i===m?(x>.5?0:1):x);
+// A dónde va la flecha k: si se quedan su origen, su destino y ella.
+const aTheta=(a,k)=>{const [i,j]=EG[k];return [a[i],a[j],a[6+k]].map(x=>x>.5?1:0)};
+const cuantas=(a,q)=>EG.filter((_,k)=>aTheta(a,k).every((x,i)=>x===q[i])).length;
+const OCHO=[[0,0,0],[0,0,1],[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1]];
+export const theta=escena({
+ tam:[704,366],controles:[],sueltos:['a'],
+ inicio:{a:[1,1,0,0,1,0,1,1,0,0,0,1],t:0,w:0,f:0,j:0},libre:{t:1,w:1,f:1,j:1},ajuste:{a:[1,1,0,1,0,0,1,1,0,0,0,0],t:1,w:1,f:1,j:1},
+ pasos:[{ms:1700,a:{t:1}},{ms:1700,a:{w:1}},{ms:1900,a:{f:1,j:1}},{ms:1800,a:{a:[1,1,0,1,0,1,1,0,1,0,0,1]}}],
+ zonas:({a})=>[...PG.map((q,i)=>({x:q[0],y:q[1],r:22,nombre:`Vértice ${i+1}, ${a[i]>.5?'se queda':'se va'}`,puesta:a[i]>.5,parche:{a:suelta(a,i)},ms:260})),
+  ...EG.map(([i,j],k)=>({x:i===j?PG[i][0]+20:(PG[i][0]+PG[j][0])/2,y:i===j?PG[i][1]+44:(PG[i][1]+PG[j][1])/2,r:24,nombre:`Flecha de ${i+1} a ${j+1}, ${a[6+k]>.5?'se queda':'se va'}`,puesta:a[6+k]>.5,parche:{a:suelta(a,6+k)},ms:260}))],
+ dibuja({a,t,w,f,j}){
+  const ab=EG.every((_,k)=>{const [x,y,z]=aTheta(a,k);return !z||(x&&y)}),ce=EG.every((_,k)=>{const [x,y,z]=aTheta(a,k);return z||(!x&&!y)});
+  let c=pintaG(m=>a[m]>.5?'S':'N',{t,raya:m=>!(a[m]>.5)});
+  c+=op(w,rect(398,14,298,340,C.niebla,'none',0,20)+mat(426,48,'Θ',{t:29})+va([362,184],[394,184],{T:'Z',ra:0,rb:0,g:3.6}));
+  const donde=([x,y,z])=>x===y?[(x?ST[0]+53:NT[0]-53),184+(z?-34:34)]:[548,x?184+(z?28:66):184-(z?28:66)];
+  c+=op(w,OCHO.map(q=>{const [x,y,z]=q,n=cuantas(a,q),e={T:z?'S':'N',g:z?4:2.8,guion:!z,u:w,o:f>.5&&!n?.36:1},P=x?ST:NT,Q=y?ST:NT;return x===y?vuelve(P,x?(z?33:-33):(z?147:213),{r:20,R:18,...e}):va(P,Q,{c:z?22:60,ra:21,rb:22,...e})}).join('')
+   +punto(...NT,20,C.caja,C.suave,2.4,'stroke-dasharray="6 5"')+texto(NT[0],NT[1]+6,'no',C.grafito,16,'middle','font-weight="650"')+punto(...ST,20,C.S,C.lamina,2.4)+texto(ST[0],ST[1]+6,'sí',C.sobre,16,'middle','font-weight="650"'));
+  c+=op(f,OCHO.map(q=>{const n=cuantas(a,q),[x,y]=donde(q);return punto(x,y,12,n?(q[2]?C.S:C.N):C.caja,n?C.lamina:C.linea,2)+fuerte(x,y+5.5,n,n?C.sobre:C.suave,15)}).join(''));
+  c+=op(j,juicio(446,322,ab?1:0,'abierto')+juicio(574,322,ce?1:0,'cerrado'));
+  return [lamina('',c,{w:704,h:366,desc:'Una gráfica con unas piezas escogidas, y la gráfica de las respuestas, con dos vértices y ocho flechas'})];
+ },
+ lee({a,f}){const n=OCHO.filter(q=>cuantas(a,q)).length,ab=EG.every((_,k)=>{const [x,y,z]=aTheta(a,k);return !z||(x&&y)}),ce=EG.every((_,k)=>{const [x,y,z]=aTheta(a,k);return z||(!x&&!y)});
+  return f<.5?`Se quedan ${a.slice(0,6).filter(x=>x>.5).length} vértices y ${plural(a.slice(6).filter(x=>x>.5).length,'flecha','flechas')}.`:(n===6?'Las seis flechas dan <b>seis respuestas distintas</b>. ':`Las seis flechas usan ${plural(n,'flecha','flechas')} de ${v('Θ')}. `)+(ab&&ce?'El subtopos es abierto y cerrado.':ab?'El subtopos es abierto: con cada flecha están sus dos puntas.':ce?'El subtopos es cerrado: con cada vértice están las flechas que lo tocan.':'El subtopos no es abierto ni cerrado.')},
+ meta:({a})=>OCHO.filter(q=>cuantas(a,q)).length===6
+});

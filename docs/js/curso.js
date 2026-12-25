@@ -1681,7 +1681,35 @@ const cierra=escena({
  meta:({j,a})=>cual(j)===1&&!a.every(x=>x>.5)&&cierraG(1,a).every(Boolean)
 });
 
-return {graficas,productoGraf,subgrafica,omegaGraf,pruebas,cierra};
+// ---------- 18.6 El objeto de los subtopos ----------
+const NT=[478,184],ST=[618,184],suelta=(a,m)=>a.map((x,i)=>i===m?(x>.5?0:1):x);
+// A dónde va la flecha k: si se quedan su origen, su destino y ella.
+const aTheta=(a,k)=>{const [i,j]=EG[k];return [a[i],a[j],a[6+k]].map(x=>x>.5?1:0)};
+const cuantas=(a,q)=>EG.filter((_,k)=>aTheta(a,k).every((x,i)=>x===q[i])).length;
+const OCHO=[[0,0,0],[0,0,1],[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1]];
+const theta=escena({
+ tam:[704,366],controles:[],sueltos:['a'],
+ inicio:{a:[1,1,0,0,1,0,1,1,0,0,0,1],t:0,w:0,f:0,j:0},libre:{t:1,w:1,f:1,j:1},ajuste:{a:[1,1,0,1,0,0,1,1,0,0,0,0],t:1,w:1,f:1,j:1},
+ pasos:[{ms:1700,a:{t:1}},{ms:1700,a:{w:1}},{ms:1900,a:{f:1,j:1}},{ms:1800,a:{a:[1,1,0,1,0,1,1,0,1,0,0,1]}}],
+ zonas:({a})=>[...PG.map((q,i)=>({x:q[0],y:q[1],r:22,nombre:`Vértice ${i+1}, ${a[i]>.5?'se queda':'se va'}`,puesta:a[i]>.5,parche:{a:suelta(a,i)},ms:260})),
+  ...EG.map(([i,j],k)=>({x:i===j?PG[i][0]+20:(PG[i][0]+PG[j][0])/2,y:i===j?PG[i][1]+44:(PG[i][1]+PG[j][1])/2,r:24,nombre:`Flecha de ${i+1} a ${j+1}, ${a[6+k]>.5?'se queda':'se va'}`,puesta:a[6+k]>.5,parche:{a:suelta(a,6+k)},ms:260}))],
+ dibuja({a,t,w,f,j}){
+  const ab=EG.every((_,k)=>{const [x,y,z]=aTheta(a,k);return !z||(x&&y)}),ce=EG.every((_,k)=>{const [x,y,z]=aTheta(a,k);return z||(!x&&!y)});
+  let c=pintaG(m=>a[m]>.5?'S':'N',{t,raya:m=>!(a[m]>.5)});
+  c+=op(w,rect(398,14,298,340,C.niebla,'none',0,20)+mat(426,48,'Θ',{t:29})+va([362,184],[394,184],{T:'Z',ra:0,rb:0,g:3.6}));
+  const donde=([x,y,z])=>x===y?[(x?ST[0]+53:NT[0]-53),184+(z?-34:34)]:[548,x?184+(z?28:66):184-(z?28:66)];
+  c+=op(w,OCHO.map(q=>{const [x,y,z]=q,n=cuantas(a,q),e={T:z?'S':'N',g:z?4:2.8,guion:!z,u:w,o:f>.5&&!n?.36:1},P=x?ST:NT,Q=y?ST:NT;return x===y?vuelve(P,x?(z?33:-33):(z?147:213),{r:20,R:18,...e}):va(P,Q,{c:z?22:60,ra:21,rb:22,...e})}).join('')
+   +punto(...NT,20,C.caja,C.suave,2.4,'stroke-dasharray="6 5"')+texto(NT[0],NT[1]+6,'no',C.grafito,16,'middle','font-weight="650"')+punto(...ST,20,C.S,C.lamina,2.4)+texto(ST[0],ST[1]+6,'sí',C.sobre,16,'middle','font-weight="650"'));
+  c+=op(f,OCHO.map(q=>{const n=cuantas(a,q),[x,y]=donde(q);return punto(x,y,12,n?(q[2]?C.S:C.N):C.caja,n?C.lamina:C.linea,2)+fuerte(x,y+5.5,n,n?C.sobre:C.suave,15)}).join(''));
+  c+=op(j,juicio(446,322,ab?1:0,'abierto')+juicio(574,322,ce?1:0,'cerrado'));
+  return [lamina('',c,{w:704,h:366,desc:'Una gráfica con unas piezas escogidas, y la gráfica de las respuestas, con dos vértices y ocho flechas'})];
+ },
+ lee({a,f}){const n=OCHO.filter(q=>cuantas(a,q)).length,ab=EG.every((_,k)=>{const [x,y,z]=aTheta(a,k);return !z||(x&&y)}),ce=EG.every((_,k)=>{const [x,y,z]=aTheta(a,k);return z||(!x&&!y)});
+  return f<.5?`Se quedan ${a.slice(0,6).filter(x=>x>.5).length} vértices y ${plural(a.slice(6).filter(x=>x>.5).length,'flecha','flechas')}.`:(n===6?'Las seis flechas dan <b>seis respuestas distintas</b>. ':`Las seis flechas usan ${plural(n,'flecha','flechas')} de ${v('Θ')}. `)+(ab&&ce?'El subtopos es abierto y cerrado.':ab?'El subtopos es abierto: con cada flecha están sus dos puntas.':ce?'El subtopos es cerrado: con cada vértice están las flechas que lo tocan.':'El subtopos no es abierto ni cerrado.')},
+ meta:({a})=>OCHO.filter(q=>cuantas(a,q)).length===6
+});
+
+return {graficas,productoGraf,subgrafica,omegaGraf,pruebas,cierra,theta};
 })();
 const m_escenas_topos_js=(()=>{
 // Capítulos 10 y 11. Un sitio más chico, relaciones de equivalencia, sumas que se jalan y el ángulo que no cierra.
@@ -2643,7 +2671,7 @@ const escalonada=escena({
 return {jalaAbierto,sombra,engorda,escalonada};
 })();
 const m_escenas_subtopos_js=(()=>{
-// Capítulo 18. Los subtopos de las gráficas, abiertos y cerrados, y mirar sobre un objeto.
+// Capítulo 18. Los subtopos de las gráficas, los de una recta, abiertos y cerrados, y mirar sobre un objeto.
 const {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,op,fase,mezcla,cual,elige,barra,veces,junta,n2,uno,si,no,v,entre,cifra,lista,juicio}=m_dibujo_js;
 const {va,vuelve,obj,ronda,enGrados}=m_flechas_js;
 const {escena}=m_guion_js;
@@ -2682,7 +2710,40 @@ const subGraf=escena({
  meta:({j,m})=>cual(j)===1&&m.every(x=>red(x)===1)
 });
 
-// ---------- 18.3 Abiertos y cerrados ----------
+// ---------- 18.3 Cuentas con las partes de una recta ----------
+// La recta se corta en 5 puntos y 6 pedazos. De cada pedazo una parte guarda nada (0), solo el polvo de la topología densa (1) o todo (2).
+const CORTE=[204,256,308,412,516],BORDE=[114,...CORTE,634];
+const PARTE=[{n:'un cerrado',c:[0,2,2,2,0,0],p:[1,1,1,1,0]},{n:'un abierto',c:[0,0,0,2,2,0],p:[0,0,0,1,0]},{n:'dos puntos',c:[0,0,0,0,0,0],p:[0,1,0,1,0]},{n:'la parte densa',c:[1,1,1,1,1,1],p:[0,0,0,0,0]},{n:'toda la recta',c:[2,2,2,2,2,2],p:[1,1,1,1,1]}];
+const CUENTA=[{n:'unir',s:'∨',c:Math.max,p:(x,y)=>x|y},{n:'intersectar',s:'∧',c:Math.min,p:(x,y)=>x&y},{n:'quitar',s:'∖',c:(x,y)=>x===1&&y===1?0:y===2?0:x,p:(x,y)=>x&(1-y)}];
+const opera=(k,A,B)=>({c:A.c.map((x,i)=>CUENTA[k].c(x,B.c[i])),p:A.p.map((x,i)=>CUENTA[k].p(x,B.p[i]))});
+const conPuntos=Q=>Q.p.some(Boolean)||Q.c.includes(2),hay=Q=>conPuntos(Q)||Q.c.includes(1);
+// Varias partes a la vez, cada una con su peso: así una se convierte en otra.
+function pintaParte(y,W,T,o=1){
+ const s=i=>W.reduce((q,[w,P])=>q+(P.c[i]===2?w:0),0),d=i=>W.reduce((q,[w,P])=>q+(P.c[i]===1?w:0),0),z=i=>W.reduce((q,[w,P])=>q+(P.p[i]&&!(P.c[i]===2&&P.c[i+1]===2)?w:0),0),h=i=>W.reduce((q,[w,P])=>q+(!P.p[i]&&(P.c[i]===2||P.c[i+1]===2)?w:0),0);
+ return op(o,linea([[102,y],[646,y]],C.suave,1.7)+trazo(`M108 ${y-6}l-8 6l8 6M640 ${y-6}l8 6l-8 6`,C.suave,1.7)
+  +veces(6,i=>op(d(i),veces(Math.round((BORDE[i+1]-BORDE[i])/13),k=>{const x=BORDE[i]+6.5+k*13;return punto(x,y+[-7,5,-2,8,-5,2][k%6],2.1,C[T])+(x+6<BORDE[6]?punto(x+6,y+[3,-6,7,-3,6,-8][k%6],1.6,C[T]):'')}).join(''))).join('')
+  +veces(6,i=>op(s(i),rect(BORDE[i]-.5,y-5,BORDE[i+1]-BORDE[i]+1,10,C[T]))).join('')
+  +CORTE.map((x,i)=>op(h(i),punto(x,y,7.5,C.lamina,C[T],3))+op(z(i),punto(x,y,8.5,C[T],C.lamina,2))).join(''));
+}
+const partes=escena({
+ tam:[680,330],
+ controles:[elige('a','A',PARTE.map(q=>q.n),'X'),elige('b','B',PARTE.map(q=>q.n),'Y'),elige('o','La cuenta',CUENTA.map(q=>q.n),'S')],
+ inicio:{a:uno(0,5),b:uno(1,5),o:uno(0,3),t:0,r:0,j:0},libre:{t:1,r:1,j:1},ajuste:{a:uno(0,5),b:uno(1,5),o:uno(2,3),t:1,r:1,j:1},
+ pasos:[{ms:1700,a:{t:1}},{ms:1900,a:{r:1,j:1}},{ms:1900,a:{a:()=>uno(0,5),b:uno(3,5),o:uno(1,3)},ventana:{b:[0,.6],o:[.4,1]}},{ms:1900,a:{a:uno(4,5),o:uno(2,3)}}],
+ dibuja({a,b,o,t,r,j}){
+  const Wa=a.map((w,i)=>[w,PARTE[i]]).filter(q=>q[0]>.01),Wb=b.map((w,i)=>[w,PARTE[i]]).filter(q=>q[0]>.01),k=cual(o);
+  const Wr=o.flatMap((w,m)=>w>.01?Wa.flatMap(([x,P])=>Wb.map(([y,Q])=>[w*x*y,opera(m,P,Q)])):[]),R=opera(k,PARTE[cual(a)],PARTE[cual(b)]);
+  let c=op(fase(t,0,.4),mat(56,63,'A',{t:27,color:C.Xt}))+pintaParte(54,Wa,'X',fase(t,.1,.6))+op(fase(t,.4,.8),mat(56,131,'B',{t:27,color:C.Yt}))+pintaParte(122,Wb,'Y',fase(t,.5,1));
+  c+=op(r,rect(14,164,652,96,C.Ss,'none',0,18)+CUENTA.map((q,m)=>op(o[m],mat(56,220,`A ${q.s} B`,{t:22,color:C.St}))).join('')+pintaParte(212,Wr,'S'));
+  c+=op(j,juicio(120,294,conPuntos(R)?1:0,'tiene puntos')+juicio(300,294,hay(R)?1:0,'no es la parte vacía'));
+  return [lamina('',c,{w:680,h:330,desc:'Tres rectas: en las dos primeras están las partes A y B, y en la tercera el resultado de la cuenta'})];
+ },
+ lee({a,b,o,r}){const A=PARTE[cual(a)],B=PARTE[cual(b)],k=cual(o),R=opera(k,A,B),polvo=R.c.includes(1);
+  return r<.5?`${v('A')} es ${A.n} y ${v('B')} es ${B.n}.`:!hay(R)?'No queda nada. Es el subtopos trivial.':!conPuntos(R)?(k===1&&cual(a)!==cual(b)?`${v('A')} y ${v('B')} <b>se intersectan, y no tienen ningún punto en común</b>.`:'Lo que queda no tiene ningún punto, y no es vacío.'):k===2&&A.c.every((x,i)=>x===R.c[i])&&A.p.every((x,i)=>x===R.p[i])&&B.c.includes(1)?`A ${v('A')} se le quitó algo y <b>no cambió nada</b>.`:polvo?'Donde se ve el polvo no hay puntos, pero hay algo.':'Sale lo mismo que con los conjuntos de puntos.'},
+ meta:({a,b,o})=>{const R=opera(1,PARTE[cual(a)],PARTE[cual(b)]);return cual(o)===1&&cual(a)!==cual(b)&&hay(R)&&!conPuntos(R)}
+});
+
+// ---------- 18.5 Abiertos y cerrados ----------
 const AR=[[238,54],[126,158],[350,158],[66,268],[186,268],[290,268],[410,268]],PA=[null,0,0,1,1,2,2],baja=(a,b)=>{while(b!==null&&b!==a)b=PA[b];return b===a}; // b está abajo de a
 const en7=Y=>veces(7,i=>i).filter(i=>Y[i]>.5);
 const abi=Y=>en7(Y).every(a=>veces(7,b=>b).every(b=>!baja(a,b)||Y[b]>.5)),cer=Y=>abi(Y.map(x=>x>.5?0:1)),con=Y=>en7(Y).every(a=>en7(Y).every(b=>!baja(a,b)||veces(7,c=>c).every(c=>!(baja(a,c)&&baja(c,b))||Y[c]>.5)));
@@ -2724,7 +2785,7 @@ const sobreG=escena({
  meta:({k})=>veces(6,i=>vale(k,i)).every(Boolean)
 });
 
-return {subGraf,abreCierra,sobreG};
+return {subGraf,partes,abreCierra,sobreG};
 })();
 const m_escenas_logica_js=(()=>{
 // Capítulos 19 y 20. Lenguajes, fórmulas, cuantificadores y demostraciones.
@@ -3082,7 +3143,7 @@ const {caras,hilos,armar,kan,transversal}=m_escenas_limites_js;
 const {criba,jalar,axiomas,juzga,indivisibles}=m_escenas_cribas_js;
 const {jalarCubierta,raices,saltos,tangente}=m_escenas_geometria_js;
 const {parejas,cerradura,banda,vueltas,pintar4,identifica}=m_escenas_gavillas_js;
-const {graficas,productoGraf,subgrafica,omegaGraf,pruebas,cierra}=m_escenas_graficas_js;
+const {graficas,productoGraf,subgrafica,omegaGraf,pruebas,cierra,theta}=m_escenas_graficas_js;
 const {basta,relacion,sumaLinea,angulo}=m_escenas_topos_js;
 const {huecos,tensor,espejo}=m_escenas_algebra_js;
 const {tabla,donde}=m_escenas_verdad_js;
@@ -3092,7 +3153,7 @@ const {diagonal,infinito,escalera}=m_escenas_esquemas_js;
 const {superficie}=m_escenas_superficies_js;
 const {derivada,columnas,desciende}=m_escenas_modulos_js;
 const {jalaAbierto,engorda,sombra,escalonada}=m_escenas_puentes_js;
-const {subGraf,abreCierra,sobreG}=m_escenas_subtopos_js;
+const {subGraf,partes,abreCierra,sobreG}=m_escenas_subtopos_js;
 const {idioma,escoge,cuantos,viaja,deduce,formulasPQ}=m_escenas_logica_js;
 const {cortadura,reindexa,ordenes,cubo,arbolPrueba,patron,puente}=m_escenas_clasifica_js;
 
@@ -3111,7 +3172,7 @@ const completas={
  examen,dividir,espejo,funtores,orbitaPar,superficie,
  vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar,
  jalaAbierto,engorda,sombra,escalonada,
- subGraf,cierra,abreCierra,sobreG,
+ subGraf,cierra,partes,sobreG,abreCierra,theta,
  idioma,escoge,cuantos,viaja,
  deduce,formulasPQ,
  cortadura,reindexa,ordenes,
@@ -3682,9 +3743,9 @@ const m_mapa_js=(()=>{
 const RUTAS=[
  {id:'todo',nombre:'De principio a fin',texto:'Todo el curso, en orden, de los grupos a los topos clasificantes.',paradas:null},
  {id:'corta',nombre:'Tengo una tarde',texto:'Lo indispensable: qué es una gavilla, qué es un sitio, qué es un topos y qué es uno de sus puntos.',paradas:['pregavillas','pegar','lema-yoneda','cribas','topologias','gavillas-sitio','topos','subobjetos','morfismos','puntos','clasificante']},
- {id:'visual',nombre:'Quiero ver dibujos',texto:'Las figuras que más se disfrutan, de los collares y los cubrientes a las gráficas y el árbol de una demostración.',paradas:['orbitas','pegar','tallos','primos','esquemas','cubrientes','kan','etale','gavillificar','limites-topos','abelianas','clasificador','enriquecer','sobrios','subtopos','cuantificadores','morita','demostrar-topologias']},
- {id:'geometria',nombre:'Vengo por la geometría',texto:'De los abiertos a los esquemas, y de ahí a la topología étale, el descenso, la cohomología y los puntos.',paradas:['abiertos','pregavillas','pegar','tallos','primos','zariski','estructural','esquemas','limites-geometricos','cribas','topologias','sitio-geometrico','etale','planos','diferenciales','morfismos-esquemas','espacio-proyectivo','topologias-esquemas','gavillas-sitio','descenso','gavillas-modulos','coherentes','gavillificar','topos','modulos','abelianas','tensorial','inyectivos','cohomologia','representar','colimites-geometricos','enriquecer','morfismos','puntos','sobrios','localizacion']},
- {id:'logica',nombre:'Vengo por la lógica',texto:'Del valor de verdad que cambia con el lugar a por qué demostrar es cubrir.',paradas:['pregavillas','lema-yoneda','cribas','topologias','gavillas-sitio','cribas-cerradas','topos','subobjetos','clasificador','logica-interna','teorias','interpretar','cuantificadores','geometricas','reglas','sintactica','clasificante','ejemplos-clasificantes','morita','dualidad','demostrar-topologias','tipo-pregavilla','cierre']}
+ {id:'visual',nombre:'Quiero ver dibujos',texto:'Las figuras que más se disfrutan, de los collares y los cubrientes a las gráficas y el árbol de una demostración.',paradas:['orbitas','pegar','tallos','primos','esquemas','cubrientes','kan','etale','gavillificar','limites-topos','abelianas','clasificador','enriquecer','sobrios','continuos','subtopos','algebra-subtopos','objeto-subtopos','cuantificadores','morita','demostrar-topologias']},
+ {id:'geometria',nombre:'Vengo por la geometría',texto:'De los abiertos a los esquemas, y de ahí a la topología étale, el descenso, la cohomología y los puntos.',paradas:['abiertos','pregavillas','pegar','tallos','primos','zariski','estructural','esquemas','limites-geometricos','cribas','topologias','sitio-geometrico','etale','planos','diferenciales','morfismos-esquemas','espacio-proyectivo','topologias-esquemas','gavillas-sitio','descenso','gavillas-modulos','coherentes','gavillificar','topos','modulos','abelianas','tensorial','inyectivos','cohomologia','representar','colimites-geometricos','enriquecer','morfismos','puntos','sobrios','morfismos-sitios','localizacion','abiertos-cerrados']},
+ {id:'logica',nombre:'Vengo por la lógica',texto:'Del valor de verdad que cambia con el lugar a por qué demostrar es cubrir.',paradas:['pregavillas','lema-yoneda','cribas','topologias','gavillas-sitio','cribas-cerradas','topos','subobjetos','clasificador','logica-interna','teorias','interpretar','cuantificadores','geometricas','reglas','sintactica','subtopos','cerraduras','clasificante','ejemplos-clasificantes','morita','dualidad','demostrar-topologias','tipo-pregavilla','cierre']}
 ];
 function mapa(resuelta){
  const el=document.getElementById('mapa');if(!el)return ()=>{};
