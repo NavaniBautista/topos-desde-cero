@@ -13,7 +13,7 @@ Conviene tener a la mano un topos que se pueda dibujar completo. Toma un sitio c
 + Cambia la tabla para que las tres flechas formen un solo ciclo por los tres vértices. | Cada vértice tiene que ser origen de una flecha y destino de otra, y al seguirlas se pasa por los tres.
 @def III.1.1 | Topos | Un **topos**[@2,5] es una categoría equivalente a la categoría $\gav{\C}{J}$ de las gavillas en algún sitio $(\C,J)$, con $\C$ pequeña. También se le dice **topos de Grothendieck**.
 @/
-Las flechas de un topos son las transformaciones naturales. En las gráficas son las funciones que mandan vértices a vértices y flechas a flechas, y respetan el origen y el destino. El lema de Yoneda también se puede dibujar. $y(V)$ es un punto solo, y $y(E)$ es una flecha con sus dos puntas. Una flecha de gráficas $y(E)\to F$ es lo mismo que escoger una flecha de $F$.
+Las flechas de un topos son las transformaciones naturales. En las gráficas son las funciones que mandan vértices a vértices y flechas a flechas, y respetan el origen y el destino. El lema de Yoneda también se puede dibujar. $\yo(V)$ es un punto solo, y $\yo(E)$ es una flecha con sus dos puntas. Una flecha de gráficas $\yo(E)\to F$ es lo mismo que escoger una flecha de $F$.
 Ya conocemos varios topos.
 | El topos | Un sitio que lo da | Un objeto es |
 | $\Conj$ | un objeto y su identidad | un conjunto |
@@ -116,11 +116,11 @@ Sea $F_E(S)=\Hom_G(S,E)$ y sea $f\colon S'\to S$ una flecha de $\mathcal O_G$, q
 + Es pleno y fiel.
 Sea $\tau\colon F_E\to F_{E'}$ una flecha de gavillas. Cada $e\in E$ es $x(s)$ para alguna $x\colon S\to E$ con $S$ en $\mathcal O_G$, por ejemplo la de su órbita. Sea $u(e)=\tau(x)(s)$. Si también $e=x'(s')$, en la órbita de $(s,s')$ en $S\times S'$ las dos flechas hacia $E$ son iguales, y como $\tau$ es natural, $\tau(x)(s)=\tau(x')(s')$. Entonces $u\colon E\to E'$ está bien definida, es equivariante, y $\tau$ es componer con $u$. No hay otra opción para $u$.
 + De una gavilla a un conjunto con acción.
-Sea $F$ una gavilla atómica. Si $H'\subseteq H$ son subgrupos abiertos, la proyección $G/H'\to G/H$ da una función inyectiva $F(G/H)\to F(G/H')$. Sea $E$ la unión de todos los $F(G/H)$, es decir, su colímite. Para cada $a\in G$ hay una biyección $\Z\rho_a\colon G/aHa^{-1}\to G/H$ que manda $x\,aHa^{-1}$ a $xaH$. Con las $\Z\rho_a^*\colon F(G/H)\to F(G/aHa^{-1})$ el grupo $G$ actúa en $E$. Los elementos de $F(G/H)$ quedan fijos por $H$, así que la acción es continua.
+Sea $F$ una gavilla atómica. Si $H'\subseteq H$ son subgrupos abiertos, la proyección $G/H'\to G/H$ da una función inyectiva $F(G/H)\to F(G/H')$. Sea $E$ la unión de todos los $F(G/H)$, es decir, su colímite. Para cada $a\in G$ hay una biyección $\rho_a\colon G/aHa^{-1}\to G/H$ que manda $x\,aHa^{-1}$ a $xaH$. Con las $\rho_a^*\colon F(G/H)\to F(G/aHa^{-1})$ el grupo $G$ actúa en $E$. Los elementos de $F(G/H)$ quedan fijos por $H$, así que la acción es continua.
 + Los puntos fijos.
 Veamos que $E^H=F(G/H)$. Sea $e\in E^H$, que viene de un $y\in F(G/H')$ con $H'\subseteq H$, y sea $f\colon G/H'\to G/H$ la proyección. Una flecha $g\colon G/K\to G/H'$ con $g(K)=aH'$ manda $y$ a un elemento $g^*y$ que en $E$ es $a\cdot e$. Si $h(K)=bH'$ y $f\circ g=f\circ h$, entonces $b=ac$ con $c\in H$, y $b\cdot e=a\cdot(c\cdot e)=a\cdot e$. Por lo tanto $g^*y=h^*y$. Otra vez por la [[gavillas-atomicas]], $y$ viene de un elemento de $F(G/H)$.
 + El funtor llega a todas las gavillas.
-Toda flecha de $\mathcal O_G$ es una proyección seguida de una $\Z\rho_a$. Las biyecciones $F(G/H)\cong E^H$ son compatibles con las dos, así que $F\cong F_E$.
+Toda flecha de $\mathcal O_G$ es una proyección seguida de una $\rho_a$. Las biyecciones $F(G/H)\cong E^H$ son compatibles con las dos, así que $F\cong F_E$.
 >/
 Si $G$ es discreto, el objeto $G$ solo ya es denso en $\mathcal O_G$, porque $G\to G/H$ cubre. Sus endomorfismos son las multiplicaciones por la derecha, la topología que se le induce es la trivial, y el lema de comparación devuelve las acciones como pregavillas en $G$.
 Falta la demostración que quedó pendiente en la lección [7.2](#etale).
@@ -152,7 +152,7 @@ En un topos existen todos los límites y todos los colímites. Los límites se c
 - (ii) | Si $\E=\gav{\C}{J}$ y $(F_i)$ es un diagrama de gavillas, para todo objeto $X$ de $\C$ se tiene $(\Lim F_i)(X)=\Lim F_i(X)$.
 @/
 > Demostración
-El límite de unas gavillas, hecho objeto por objeto, es una gavilla: $\Hom(y(X),\,\cdot\,)$ y $\Hom(S,\,\cdot\,)$ conservan límites, así que si las funciones $F_i(X)\to\Hom(S,F_i)$ son biyectivas, la del límite también. Tiene la propiedad universal entre las pregavillas, y con más razón entre las gavillas.
+El límite de unas gavillas, hecho objeto por objeto, es una gavilla: $\Hom(\yo(X),\est)$ y $\Hom(S,\est)$ conservan límites, así que si las funciones $F_i(X)\to\Hom(S,F_i)$ son biyectivas, la del límite también. Tiene la propiedad universal entre las pregavillas, y con más razón entre las gavillas.
 >/
 @prop III.2.4 | Los colímites de un topos |
 - (i) | Todo topos $\E$ es una categoría cocompleta. Para toda forma $I$, el funtor de los diagramas constantes tiene un adjunto izquierdo $\Colim_I$.
@@ -180,7 +180,7 @@ Con productos se puede decir qué es un grupo sin hablar de elementos.
 - (iv) | Un **anillo interno** es un objeto $A$ con una estructura de grupo abeliano interno $(A,+,0,-)$ y una de monoide interno $(A,\cdot,1)$, en las que el producto se distribuye sobre la suma: como flechas $A\times A\times A\to A$, $p_1\cdot(p_2+p_3)=p_1\cdot p_2+p_1\cdot p_3$ y $(p_1+p_2)\cdot p_3=p_1\cdot p_3+p_2\cdot p_3$. Es **conmutativo** si lo es el monoide $(A,\cdot,1)$.
 ^ La asociatividad: multiplicar los dos primeros o los dos últimos da lo mismo | A:M×M×M 0 0, B:M×M 1.9 0, C:M×M 0 1, D:M 1.9 1 | A>B m×{id} X, A>C {id}×m Y o, B>D m X, C>D m Y o
 ^ El neutro: multiplicar por él a la izquierda o a la derecha no cambia nada | A:1×M 0 0, B:M×M 1.5 0, C:M×1 3 0, D:M 1.5 1 | A>B e×{id} P, C>B {id}×e P o, B>D m X, A>D ∼ N o, C>D ∼ N
-Un **morfismo** de monoides internos es una flecha $\Z\rho\colon M\to M'$ con $\Z\rho\circ m=m'\circ(\Z\rho\times\Z\rho)$ y $\Z\rho\circ e=e'$. Los morfismos de grupos internos son los de monoides, y los de anillos internos son los que lo son para las dos estructuras.
+Un **morfismo** de monoides internos es una flecha $\rho\colon M\to M'$ con $\rho\circ m=m'\circ(\rho\times\rho)$ y $\rho\circ e=e'$. Los morfismos de grupos internos son los de monoides, y los de anillos internos son los que lo son para las dos estructuras.
 @/
 @prop p207,estructuras-yoneda | Las estructuras internas, vistas desde cada objeto |
 - (i) | Dar a $M$ una estructura de monoide interno es dar a cada conjunto $\Hom(E,M)$ una estructura de monoide, de manera que componer con cada flecha $E'\to E$ sea un homomorfismo. Lo mismo vale para los grupos, los anillos y sus versiones conmutativas.
@@ -188,7 +188,7 @@ Un **morfismo** de monoides internos es una flecha $\Z\rho\colon M\to M'$ con $\
 @/
 > Demostración
 + Por Yoneda.
-$\Hom(E,M\times M)=\Hom(E,M)\times\Hom(E,M)$. Una operación en cada $\Hom(E,M)$, compatible con las flechas, es una transformación natural de $\Hom(\,\cdot\,,M\times M)$ a $\Hom(\,\cdot\,,M)$, o sea una flecha $m\colon M\times M\to M$. Lo mismo con $e$ y con $i$. Dos flechas son iguales si y solo si lo son las transformaciones, así que las leyes valen para $m$ si y solo si valen en cada $\Hom(E,M)$.
+$\Hom(E,M\times M)=\Hom(E,M)\times\Hom(E,M)$. Una operación en cada $\Hom(E,M)$, compatible con las flechas, es una transformación natural de $\Hom(\est,M\times M)$ a $\Hom(\est,M)$, o sea una flecha $m\colon M\times M\to M$. Lo mismo con $e$ y con $i$. Dos flechas son iguales si y solo si lo son las transformaciones, así que las leyes valen para $m$ si y solo si valen en cada $\Hom(E,M)$.
 + En un sitio.
 Los productos se calculan objeto por objeto. Una flecha $m\colon G\times G\to G$ es una operación en cada $G(X)$, compatible con las restricciones, y las leyes se comprueban en cada $G(X)$.
 >/

@@ -103,13 +103,13 @@ En particular, una flecha $P\to F$ entre dos gavillas es un epi si y solo si tod
 ? ¿Cómo se calcula el producto de dos gavillas? | objeto por objeto, sin más | objeto por objeto, y luego se gavillifica | no siempre existe | 0 | $(F\times G)(X)=F(X)\times G(X)$ ya es una gavilla. Los límites no necesitan corrección. Los colímites sí. | ¿El producto es un límite o un colímite?
 
 ## canonico | El funtor canónico y las topologías subcanónicas | El funtor canónico | II.5 | Los objetos del sitio, dentro del topos.
-Cada objeto $X$ de $\C$ da una pregavilla $y(X)$, y al gavillificar, una gavilla. Es la manera en que el sitio entra al topos.
+Cada objeto $X$ de $\C$ da una pregavilla $\yo(X)$, y al gavillificar, una gavilla. Es la manera en que el sitio entra al topos.
 @def II.5.7 | Funtor canónico | Sea $(\C,J)$ un sitio. Su **funtor canónico** es la composición
-= \ell\colon\C\xrightarrow{\;y\;}\pre{\C}\xrightarrow{\;j^*\;}\gav{\C}{J},\qquad\ell(X)=j^*y(X)
+= \ell\colon\C\xrightarrow{\;y\;}\pre{\C}\xrightarrow{\;j^*\;}\gav{\C}{J},\qquad\ell(X)=j^*\yo(X)
 @/
 @obs p187 | Lo que conserva el funtor canónico |
-- (i) | $\ell$ conserva los límites finitos que existan en $\C$, porque $y$ y $j^*$ los conservan.
-- (ii) | En general no conserva los colímites, porque $y$ no los conserva.
+- (i) | $\ell$ conserva los límites finitos que existan en $\C$, porque $\yo$ y $j^*$ los conservan.
+- (ii) | En general no conserva los colímites, porque $\yo$ no los conserva.
 - (iii) | Un funtor $\Z\rho\colon\C\to\D$ hacia una categoría localmente pequeña da un funtor $\D\to\gav{\C}{J}$, que manda $Y$ a la gavilla asociada a $X\mapsto\Hom(\Z\rho(X),Y)$. También conserva los límites finitos.
 @/
 Puede confundir flechas, y eso depende de la topología.
@@ -125,7 +125,7 @@ Puede confundir flechas, y eso depende de la topología.
 = \ell(X)=\Colim_{(U\to X)\in S}\ell(U)
 @/
 > Demostración
-La primera es la adjunción y Yoneda, $\Hom(j^*y(X),F)\cong\Hom(y(X),F)\cong F(X)$. Con ella, una flecha de $\Colim_S\ell(U)$ a $F$ es un elemento de $\Lim_SF(U)$, que es $F(X)$ porque $F$ es una gavilla. Las dos gavillas de (ii) representan al mismo funtor.
+La primera es la adjunción y Yoneda, $\Hom(j^*\yo(X),F)\cong\Hom(\yo(X),F)\cong F(X)$. Con ella, una flecha de $\Colim_S\ell(U)$ a $F$ es un elemento de $\Lim_SF(U)$, que es $F(X)$ porque $F$ es una gavilla. Las dos gavillas de (ii) representan al mismo funtor.
 >/
 @prop -,cubrir-es-ser-epi | Cubrir es ser epi en el topos | Sea $S$ una criba en $X$. Entonces $S\in J(X)$ si y solo si la familia $\ell(U)\to\ell(X)$, con $U\to X$ en $S$, es **epi** en conjunto. Y para dos flechas $a,b\colon U\rightrightarrows X$, $\ell(a)=\ell(b)$ si y solo si $a$ y $b$ coinciden en una criba cubriente de $U$.
 @/
@@ -133,25 +133,25 @@ La primera es la adjunción y Yoneda, $\Hom(j^*y(X),F)\cong\Hom(y(X),F)\cong F(X
 + Si $S$ cubre.
 Es la parte (ii) del lema.
 + Si la familia es epi.
-Entonces $S\to y(X)$ es localmente suprayectiva, por el [[II.5.6]]. Aplicado a $\id_X\in y(X)(X)$, hay una $R\in J(X)$ con $p^*(\id_X)=p\in S$ para toda $p\in R$. O sea $R\subseteq S$, y $S$ cubre.
+Entonces $S\to \yo(X)$ es localmente suprayectiva, por el [[II.5.6]]. Aplicado a $\id_X\in \yo(X)(X)$, hay una $R\in J(X)$ con $p^*(\id_X)=p\in S$ para toda $p\in R$. O sea $R\subseteq S$, y $S$ cubre.
 + La igualdad de flechas.
-Es que dos elementos de $y(X)(U)$ dan lo mismo en $j^*y(X)$ si y solo si coinciden localmente.
+Es que dos elementos de $\yo(X)(U)$ dan lo mismo en $j^*\yo(X)$ si y solo si coinciden localmente.
 >/
 La primera parte se puede leer al revés: **la topología se recupera del topos**. Cubrir es ser epi después de aplicar $\ell$.
 @prop II.5.8 | Cuándo el sitio cabe completo en su topos | Sea $(\C,J)$ un sitio. Son equivalentes:
 - (1) | El funtor canónico $\ell\colon\C\to\gav{\C}{J}$ es pleno y fiel.
-- (2) | Para todo objeto $X$ de $\C$, la pregavilla $y(X)=\Hom(\,\cdot\,,X)$ es una $J$-gavilla.
+- (2) | Para todo objeto $X$ de $\C$, la pregavilla $\yo(X)=\Hom(\est,X)$ es una $J$-gavilla.
 - (3) | Para toda criba cubriente $S\in J(X)$ y toda flecha $f\colon X'\to X$, en la categoría $\C$ se tiene
 = X'=\Colim_{(U'\to X')\in f^*S}U'
 Una topología con estas propiedades se llama **subcanónica**[@3]. En ese caso $\ell=y$.
 @/
 > Demostración
 + De (2) a (1).
-Si $y(X)$ es una gavilla, $\ell(X)=y(X)$, e $y$ es pleno y fiel.
+Si $\yo(X)$ es una gavilla, $\ell(X)=\yo(X)$, e $\yo$ es pleno y fiel.
 + De (1) a (2).
-Por el lema, $\Hom(\ell(U),\ell(X))\cong\ell(X)(U)$. Que $\ell$ sea pleno y fiel dice que $y(X)(U)\to\ell(X)(U)$ es una biyección para todo $U$, o sea que $y(X)\cong j^*y(X)$ es una gavilla.
+Por el lema, $\Hom(\ell(U),\ell(X))\cong\ell(X)(U)$. Que $\ell$ sea pleno y fiel dice que $\yo(X)(U)\to\ell(X)(U)$ es una biyección para todo $U$, o sea que $\yo(X)\cong j^*\yo(X)$ es una gavilla.
 + (2) y (3) son lo mismo.
-$y(Y)$ es una gavilla si, para cada criba cubriente $S$ de cada objeto $X'$, las familias compatibles en $S$ con valores en $\Hom(\,\cdot\,,Y)$ vienen de una única flecha $X'\to Y$. Esas familias son los conos bajo el diagrama de los $U'$ hacia $Y$. Que pase para todo $Y$ es la propiedad universal del colímite. Las cribas $f^*S$ son cubrientes, y con $f=\id$ aparecen todas.
+$\yo(Y)$ es una gavilla si, para cada criba cubriente $S$ de cada objeto $X'$, las familias compatibles en $S$ con valores en $\Hom(\est,Y)$ vienen de una única flecha $X'\to Y$. Esas familias son los conos bajo el diagrama de los $U'$ hacia $Y$. Que pase para todo $Y$ es la propiedad universal del colímite. Las cribas $f^*S$ son cubrientes, y con $f=\id$ aparecen todas.
 >/
 @cor II.5.10 | La topología canónica | Sea $\C$ una categoría pequeña.
 - (i) | Las cribas $S$ en $X$ tales que $X'=\Colim_{f^*S}U'$ en $\C$, para toda $f\colon X'\to X$, son las cubrientes de una topología $J_c$ en $\C$. Se llama la topología **canónica**[@2,3].
@@ -165,11 +165,11 @@ Sean $S\in J_F(X)$ y $S'$ con $h^*S'\in J_F$ para toda $h\in S$. Si $x,y\in F(X)
 + Transitividad, existencia.
 Sea $(x_p)_{p\in S'}$ compatible. Para cada $h\in S$, la familia $(x_{h\circ q})_{q\in h^*S'}$ tiene una amalgama $z_h$. Por unicidad, las $z_h$ son compatibles en $S$, y tienen una amalgama $x$. Hay que ver que $p^*x=x_p$ para $p\in S'$. Si $q\in p^*S$, entonces $p\circ q$ está en $S$ y en $S'$, y $q^*p^*x=z_{p\circ q}=x_{p\circ q}=q^*x_p$. Como $p^*S\in J_F$, se sigue $p^*x=x_p$. Lo mismo vale para cada $h^*S'$, así que $S'\in J_F(X)$.
 + La canónica.
-$J_F$ es la topología más fina para la que $F$ es una gavilla. La intersección de las $J_{y(Y)}$, con $Y$ en $\C$, es una topología, y es la más fina para la que todas las $y(Y)$ son gavillas. Como una flecha $f^*S\to y(Y)$ es un cono bajo el diagrama de $f^*S$ hacia $Y$, es la $J_c$ del enunciado.
+$J_F$ es la topología más fina para la que $F$ es una gavilla. La intersección de las $J_{\yo(Y)}$, con $Y$ en $\C$, es una topología, y es la más fina para la que todas las $\yo(Y)$ son gavillas. Como una flecha $f^*S\to \yo(Y)$ es un cono bajo el diagrama de $f^*S$ hacia $Y$, es la $J_c$ del enunciado.
 >/
 !! Con una topología que no es subcanónica se pierde información | Un objeto del sitio puede volverse irreconocible en el topos. A veces es justo lo que se busca. En la lógica, dos fórmulas que la teoría demuestra equivalentes se confunden al entrar al topos clasificante.
-?? Toda gavilla $F$ es un colímite de las $\ell(X)$. ¿Por qué? | Como pregavilla, $F\cong\Colim_{\el F}y(X)$ (lección [5.3](#elementos)). El funtor $j^*$ es adjunto izquierdo, así que conserva ese colímite, y $j^*F=F$. Entonces $F\cong\Colim_{\el F}\ell(X)$. // En particular, si dos flechas $F\rightrightarrows G$ son distintas, alguna $\ell(X)\to F$ las distingue. Los objetos del sitio alcanzan para probarlo todo.
-? Si $J$ es subcanónica, ¿qué se puede decir de $\ell$? | es pleno y fiel | es una equivalencia | conserva coproductos | 0 | $\ell(X)=y(X)$, y el encaje de Yoneda es pleno y fiel. No es una equivalencia, porque en el topos hay muchos más objetos. | ¿Qué funtor es $\ell$ cuando las representables ya son gavillas?
+?? Toda gavilla $F$ es un colímite de las $\ell(X)$. ¿Por qué? | Como pregavilla, $F\cong\Colim_{\el F}\yo(X)$ (lección [5.3](#elementos)). El funtor $j^*$ es adjunto izquierdo, así que conserva ese colímite, y $j^*F=F$. Entonces $F\cong\Colim_{\el F}\ell(X)$. // En particular, si dos flechas $F\rightrightarrows G$ son distintas, alguna $\ell(X)\to F$ las distingue. Los objetos del sitio alcanzan para probarlo todo.
+? Si $J$ es subcanónica, ¿qué se puede decir de $\ell$? | es pleno y fiel | es una equivalencia | conserva coproductos | 0 | $\ell(X)=\yo(X)$, y el encaje de Yoneda es pleno y fiel. No es una equivalencia, porque en el topos hay muchos más objetos. | ¿Qué funtor es $\ell$ cuando las representables ya son gavillas?
 
 ## subcanonicas | Ejemplos de topologías subcanónicas | Subcanónicas | II.5 | Una flecha se puede dar por pedazos.
 Que una topología sea subcanónica quiere decir que una flecha $X\to Y$ se puede dar en los pedazos de una cubierta de $X$. Casi todas las topologías de la geometría lo cumplen, y con cada una se aprende algo.
@@ -184,7 +184,7 @@ Que una topología sea subcanónica quiere decir que una flecha $X\to Y$ se pued
 > Demostración
 Por la [[II.5.8]], es el [[II.4.4]].
 >/
-La topología densa, en la que basta que la unión de los abiertos sea densa en $X$, casi nunca es subcanónica: una función continua en un abierto denso no siempre se extiende. Si $Y$ es un espacio separado, la extensión, cuando existe, es única. Eso dice que $\Hom(\,\cdot\,,Y)$ es una pregavilla separada para la topología densa.
+La topología densa, en la que basta que la unión de los abiertos sea densa en $X$, casi nunca es subcanónica: una función continua en un abierto denso no siempre se extiende. Si $Y$ es un espacio separado, la extensión, cuando existe, es única. Eso dice que $\Hom(\est,Y)$ es una pregavilla separada para la topología densa.
 @prop II.5.12 | Las categorías geométricas | Sea $\G$ una subcategoría geométrica de los espacios anillados y $\C$ una subcategoría plena de $\G$, pequeña, que con cada objeto tiene a sus abiertos. La topología de las cubiertas abiertas en $\C$ es subcanónica.
 @/
 > Demostración
@@ -214,13 +214,13 @@ Un coigualador es un epimorfismo estricto con una sola pareja. Todo epimorfismo 
 @prop II.5.16 | La topología atómica | Sea $\C$ una categoría pequeña y codirigida. Su topología atómica es subcanónica si y solo si toda flecha de $\C$ es un epimorfismo estricto.
 @/
 > Demostración
-Por la [[gavillas-atomicas]], $y(Z)$ es una gavilla si y solo si, para cada $f\colon X\to Y$, componer con $f$ identifica a $\Hom(Y,Z)$ con las $g\colon X\to Z$ que cumplen $g\circ p=g\circ q$ siempre que $f\circ p=f\circ q$. Que pase para todo $Z$ dice que $f$ es un epimorfismo estricto.
+Por la [[gavillas-atomicas]], $\yo(Z)$ es una gavilla si y solo si, para cada $f\colon X\to Y$, componer con $f$ identifica a $\Hom(Y,Z)$ con las $g\colon X\to Z$ que cumplen $g\circ p=g\circ q$ siempre que $f\circ p=f\circ q$. Que pase para todo $Z$ dice que $f$ es un epimorfismo estricto.
 >/
 ### Los sitios de la geometría
 @cor II.5.17 | Los sitios geométricos | Sea $\C$ una categoría pequeña, $\mathcal M$ una clase geométrica de flechas y (R) una noción geométrica de cubierta. La topología $J_{\mathrm R}$ es subcanónica si y solo si, para todos los objetos $X$ y $Y$ y toda familia $(U_i\to X)$ de $\mathcal M$ que cumple (R), dar una flecha $X\to Y$ es lo mismo que dar flechas $f_i\colon U_i\to Y$ tales que las dos composiciones de $U_i\times_XU_j$ a $Y$ son iguales para todas las $i$ y $j$.
 @/
 > Demostración
-Por la [[gavilla-con-productos]], la condición dice que cada $y(Y)$ cumple la condición de gavilla para las cribas que generan las familias con la propiedad (R). Falta pasar a una criba cubriente cualquiera $S$, que contiene a una de esas, $S_0$. Una familia compatible en $S$ se restringe a $S_0$ y da una única flecha $x\colon X\to Y$. Para $p\colon U\to X$ en $S$, la familia $p^*S_0$ también contiene una que cumple (R), y en ella $x\circ p$ y el valor en $p$ coinciden. Por la unicidad, son iguales.
+Por la [[gavilla-con-productos]], la condición dice que cada $\yo(Y)$ cumple la condición de gavilla para las cribas que generan las familias con la propiedad (R). Falta pasar a una criba cubriente cualquiera $S$, que contiene a una de esas, $S_0$. Una familia compatible en $S$ se restringe a $S_0$ y da una única flecha $x\colon X\to Y$. Para $p\colon U\to X$ en $S$, la familia $p^*S_0$ también contiene una que cumple (R), y en ella $x\circ p$ y el valor en $p$ coinciden. Por la unicidad, son iguales.
 >/
 En las variedades, la topología de las sumersiones es la de siempre, por la observación de la lección [7.1](#sitio-geometrico). Entonces también es subcanónica: para dar un morfismo $X\to Y$ basta darlo en una familia de sumersiones que cubran a $X$, si coincide en los $U_i\times_XU_j$.
 @cor II.5.18 | Los esquemas |

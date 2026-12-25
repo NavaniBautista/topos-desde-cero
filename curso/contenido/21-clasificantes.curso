@@ -42,7 +42,7 @@ Sea $(f_i\colon X_i\to X)$ una familia así, y $(u_i\colon X_i\to Y)$ una famili
 + Es la gráfica de una flecha.
 $\Gamma\times_X\Gamma$ es la unión de los $\Gamma_i\times_X\Gamma_j$, y cada uno es la imagen de $X_i\times_XX_j$. Ahí las dos proyecciones a $Y$ coinciden. El igualador de esas proyecciones tiene entonces a todos los $\Gamma_i\times_X\Gamma_j$, y es $\Gamma\times_X\Gamma$. Por eso $\Gamma\to X$ es un mono, y como su imagen es $X$, es un isomorfismo. $\Gamma$ es la gráfica de una $u\colon X\to Y$ con $u\circ f_i=u_i$.
 + Es la única.
-Si $u'$ también cumple $u'\circ f_i=u_i$, el igualador de $u$ y $u'$ contiene a las imágenes de las $f_i$, y es $X$. Por lo tanto $\Hom(\,\cdot\,,Y)$ es una gavilla.
+Si $u'$ también cumple $u'\circ f_i=u_i$, el igualador de $u$ y $u'$ contiene a las imágenes de las $f_i$, y es $X$. Por lo tanto $\Hom(\est,Y)$ es una gavilla.
 >/
 @def V.7.2 | Las topologías sintácticas | Sea $\TT$ una teoría geométrica, coherente, regular o cartesiana, y $\C_{\TT}$ su categoría sintáctica de ese tipo. Su **topología sintáctica** $J_{\TT}$ es la que sigue. Una criba en $\{\vec x\mid\varphi\}$ cubre si tiene unas flechas $\theta_i\colon\{\vec x_i\mid\varphi_i\}\to\{\vec x\mid\varphi\}$ para las que $\TT$ demuestra, con la lógica de ese tipo, el secuente de la tabla.
 | La teoría es | Las flechas son | El secuente |
@@ -164,7 +164,7 @@ Cada función $s\colon\{1,\ldots,m\}\to\{1,\ldots,n\}$ da una flecha $X^n\to X^m
 @/
 En la teoría de los grupos, $\top$ en el contexto $x_1,\ldots,x_n$ presenta al grupo libre con $n$ generadores, y $x^2=1$ presenta al grupo de dos elementos.
 @prop -,modelos-presentados | Los modelos presentados de una teoría cartesiana | Sea $\TT$ una teoría cartesiana.
-- (i) | Para cada objeto $\{\vec x\mid\varphi\}$ de $\C_{\TT}^{\text{cart}}$, el funtor $\Hom(\{\vec x\mid\varphi\},\,\cdot\,)\colon\C_{\TT}^{\text{cart}}\to\Conj$ es un modelo $K_\varphi$, y está presentado por $\varphi$.
+- (i) | Para cada objeto $\{\vec x\mid\varphi\}$ de $\C_{\TT}^{\text{cart}}$, el funtor $\Hom(\{\vec x\mid\varphi\},\est)\colon\C_{\TT}^{\text{cart}}\to\Conj$ es un modelo $K_\varphi$, y está presentado por $\varphi$.
 - (ii) | $\{\vec x\mid\varphi\}\mapsto K_\varphi$ es una equivalencia de $(\C_{\TT}^{\text{cart}})\op$ en la categoría $\K$ de los modelos que están presentados por una fórmula de Horn.
 @/
 > Demostración
@@ -178,7 +178,7 @@ El encaje de Yoneda es plenamente fiel, y dos modelos presentados por la misma f
 y el modelo universal es el que a cada $K$ de $\K$ le asocia el propio $K$: para cada tipo $A$, $U_{\TT}A$ es el funtor $K\mapsto KA$.
 @/
 > Demostración
-La primera equivalencia es la [[V.7.6]], porque $J_{\TT}$ es la topología trivial. La segunda es la [[modelos-presentados]]. $U_{\TT}A$ es la pregavilla $\Hom(\,\cdot\,,\{x\mid\top\})$, y en el objeto $\{\vec x\mid\varphi\}$ vale $\Hom(\{\vec x\mid\varphi\},\{x\mid\top\})=K_\varphi A$.
+La primera equivalencia es la [[V.7.6]], porque $J_{\TT}$ es la topología trivial. La segunda es la [[modelos-presentados]]. $U_{\TT}A$ es la pregavilla $\Hom(\est,\{x\mid\top\})$, y en el objeto $\{\vec x\mid\varphi\}$ vale $\Hom(\{\vec x\mid\varphi\},\{x\mid\top\})=K_\varphi A$.
 >/
 Si $\TT$ es algebraica, una fórmula de Horn es una lista finita de ecuaciones. Los modelos que presenta son los de **presentación finita**: los que se dan con una lista finita de generadores y otra de ecuaciones.
 @ej -,clasifica-objetos | Los objetos | El topos que clasifica los objetos es $[\mathbf{Fin},\Conj]$, donde $\mathbf{Fin}$ es la categoría de los conjuntos finitos. El objeto universal es la inclusión $\mathbf{Fin}\hookrightarrow\Conj$.

@@ -17,7 +17,7 @@ para cada $f\colon U'\to U$. Es lo mismo que una flecha de pregavillas $S\to F$,
 @def II.4.1 | Gavilla en un sitio | Sea $(\C,J)$ un sitio.
 - (i) | Una pregavilla $F$ en $\C$ es una **gavilla** para la topología $J$, o una $J$-gavilla, si para cada objeto $X$ y cada criba cubriente $S\in J(X)$ la función
 = F(X)\longrightarrow\Lim_{(U\to X)\in S}F(U)
-es biyectiva. Es decir, si cada familia compatible en $S$ viene de un único $s\in F(X)$, con $s_p=p^*(s)$ para toda $p\in S$. Dicho con flechas, si restringir a $S\subseteq y(X)$ es una biyección $F(X)\cong\Hom(y(X),F)\to\Hom(S,F)$.
+es biyectiva. Es decir, si cada familia compatible en $S$ viene de un único $s\in F(X)$, con $s_p=p^*(s)$ para toda $p\in S$. Dicho con flechas, si restringir a $S\subseteq \yo(X)$ es una biyección $F(X)\cong\Hom(\yo(X),F)\to\Hom(S,F)$.
 - (ii) | Un morfismo de gavillas es una transformación natural. Las $J$-gavillas forman una subcategoría plena $\gav{\C}{J}$ de $\pre{\C}$.
 Si esa función solo es inyectiva, $F$ es **separada**.
 @/
@@ -26,7 +26,7 @@ Si esa función solo es inyectiva, $F$ es **separada**.
 - (ii) | Toda pregavilla en $\C$ es una $J$-gavilla si y solo si $J$ es la topología trivial, en la que solo cubren las cribas máximas.
 @/
 > Demostración
-La primera es la definición. Si solo cubren las cribas máximas no hay nada que pedir, porque $\Hom(y(X),F)\cong F(X)$. Al revés, supón que toda pregavilla es una gavilla y sea $S\in J(X)$. Como $S$ es una gavilla, $\id\colon S\to S$ se extiende a una flecha $r\colon y(X)\to S$. La composición $y(X)\to S\subseteq y(X)$ coincide con $\id$ en $S$, y como $y(X)$ es una gavilla, es $\id$. Entonces $S=y(X)$.
+La primera es la definición. Si solo cubren las cribas máximas no hay nada que pedir, porque $\Hom(\yo(X),F)\cong F(X)$. Al revés, supón que toda pregavilla es una gavilla y sea $S\in J(X)$. Como $S$ es una gavilla, $\id\colon S\to S$ se extiende a una flecha $r\colon \yo(X)\to S$. La composición $\yo(X)\to S\subseteq \yo(X)$ coincide con $\id$ en $S$, y como $\yo(X)$ es una gavilla, es $\id$. Entonces $S=\yo(X)$.
 >/
 La definición no menciona ningún producto fibrado. Pero cuando los hay, se recupera la condición conocida.
 @prop p159,gavilla-con-productos | La condición con productos fibrados | Sea $S$ la criba que genera una familia $p_i\colon U_i\to X$, y supón que existen los productos fibrados $U_{ij}=U_i\times_XU_j$. Para toda pregavilla $F$, $\Hom(S,F)$ es el igualador de
@@ -69,8 +69,8 @@ Si $C$ es un conjunto con la topología en la que todo es abierto, son las funci
 Sean $f_i\colon U_i\to Y$ morfismos que coinciden en las intersecciones. Las funciones continuas se pegan en una $f\colon X\to Y$. Para cada abierto $V$ de $Y$, los homomorfismos $\Oc_Y(V)\to\Oc_X(U_i\cap f^{-1}(V))$ se pegan en uno hacia $\Oc_X(f^{-1}(V))$, porque $\Oc_X$ es una gavilla. El morfismo que resulta está en $\G$ por la parte (iii) de la [[I.5.8]]. La parte (ii) dice que cada $\Oc_X$ es una gavilla.
 >/
 En los esquemas, (ii) es un caso de (i), porque $\Oc_X(X)=\Hom(X,\Af^1)$. Lo mismo pasa con las variedades diferenciables y con las analíticas, con $\RR$ y con $\CC$.
-?? Un límite de gavillas, calculado objeto por objeto, ¿es una gavilla? | Sí. $\Hom(y(X),\,\cdot\,)$ y $\Hom(S,\,\cdot\,)$ conservan límites. Si para cada $F_i$ la función $\Hom(y(X),F_i)\to\Hom(S,F_i)$ es biyectiva, también lo es la que resulta en el límite. // Con los colímites no pasa. La unión ajena de dos gavillas, hecha objeto por objeto, no es gavilla: en dos abiertos ajenos se puede tomar una sección de cada una, y la pareja no viene de ninguna de las dos. Por eso hace falta gavillificar.
-? En la topología trivial, ¿cuáles pregavillas son gavillas? | ninguna | todas | solo las representables | 1 | La única criba cubriente es la máxima, que es $y(X)$, y la condición es $F(X)\cong\Hom(y(X),F)$. Es el lema de Yoneda. | ¿Qué cribas cubren en la topología trivial?
+?? Un límite de gavillas, calculado objeto por objeto, ¿es una gavilla? | Sí. $\Hom(\yo(X),\est)$ y $\Hom(S,\est)$ conservan límites. Si para cada $F_i$ la función $\Hom(\yo(X),F_i)\to\Hom(S,F_i)$ es biyectiva, también lo es la que resulta en el límite. // Con los colímites no pasa. La unión ajena de dos gavillas, hecha objeto por objeto, no es gavilla: en dos abiertos ajenos se puede tomar una sección de cada una, y la pareja no viene de ninguna de las dos. Por eso hace falta gavillificar.
+? En la topología trivial, ¿cuáles pregavillas son gavillas? | ninguna | todas | solo las representables | 1 | La única criba cubriente es la máxima, que es $\yo(X)$, y la condición es $F(X)\cong\Hom(\yo(X),F)$. Es el lema de Yoneda. | ¿Qué cribas cubren en la topología trivial?
 
 ## cribas-cerradas | Cribas cerradas | Cerradas | II.4
 En la lección [6.2](#imagen-inversa) las cribas formaron una pregavilla $\Omega$. ¿Es una gavilla? No siempre. A veces dos cribas distintas dicen lo mismo en cada pedazo de una cubierta. El arreglo es quedarse con una de ellas, la que ya tiene adentro todo lo que cubre.

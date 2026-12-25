@@ -17,7 +17,7 @@ natural en $X$ y en $Y$. $\Z L$ es el **adjunto izquierdo** y $\Z R$, el **derec
 De otra manera: $\Z R(Y)$ representa al funtor $X\mapsto\Hom(\Z L(X),Y)$, y $\Z L(X)$ representa al funtor $Y\mapsto\Hom(X,\Z R(Y))$. Por eso $\Z L$ tiene adjunto derecho si y solo si el primero de esos funtores es representable para cada $Y$.
 @/
 @prop p73 | Órbitas y puntos fijos | Sea $\mathrm{triv}\colon\Conj\to BG$ el funtor que a un conjunto le pone la acción que no mueve a nadie. Entonces
-= G\backslash(\,\cdot\,)\ \dashv\ \mathrm{triv}\ \dashv\ (\,\cdot\,)^G
+= G\backslash(\est)\ \dashv\ \mathrm{triv}\ \dashv\ (\est)^G
 @/
 > Demostración
 + Órbitas a la izquierda.
@@ -50,7 +50,7 @@ Una transformación $\Z{L_1}\to\Z{L_2}$ es una familia natural de funciones $\Ho
 + Es Yoneda.
 Para cada $Y$ hay isomorfismos naturales en $X$,
 = \Hom(X,\Z R(Y))\cong\Hom(\Z L(X),Y)\cong\Hom(X,\Z{R'}(Y))
-Entonces $y(\Z R(Y))\cong y(\Z{R'}(Y))$, y por el corolario de la lección [4.2](#lema-yoneda), $\Z R(Y)\cong\Z{R'}(Y)$. Como todo es natural en $Y$, es un isomorfismo de funtores.
+Entonces $\yo(\Z R(Y))\cong \yo(\Z{R'}(Y))$, y por el corolario de la lección [4.2](#lema-yoneda), $\Z R(Y)\cong\Z{R'}(Y)$. Como todo es natural en $Y$, es un isomorfismo de funtores.
 >/
 @lema I.8.2 | Cuándo un adjunto es pleno y fiel | Sea $\Z L\dashv\Z R$. El funtor $\Z L$ es pleno y fiel si y solo si la unidad $\eta\colon\id\to\Z{RL}$ es un isomorfismo. El funtor $\Z R$ es pleno y fiel si y solo si la counidad $\varepsilon\colon\Z{LR}\to\id$ es un isomorfismo. Si $\Z H\dashv\Z F\dashv\Z G$, entonces $\Z H$ es pleno y fiel si y solo si $\Z G$ lo es.
 @/
@@ -61,7 +61,7 @@ La composición $\Hom(X,X')\to\Hom(\Z L(X),\Z L(X'))\cong\Hom(X,\Z{RL}(X'))$ es 
 Si $\Z H\dashv\Z F\dashv\Z G$, entonces $\Z{FH}\dashv\Z{FG}$, y $\id\dashv\id$. Por la regla (iv), la unidad $\id\to\Z{FH}$ corresponde a la counidad $\Z{FG}\to\id$, y una es un isomorfismo si y solo si lo es la otra.
 >/
 | Izquierdo | Derecho | Qué dice |
-| $A\times(\,\cdot\,)$, en los conjuntos | $(\,\cdot\,)^A$ | una función de dos variables es una función que da funciones |
+| $A\times(\est)$, en los conjuntos | $(\est)^A$ | una función de dos variables es una función que da funciones |
 | el monoide libre en un conjunto $S$ | olvidar la operación | un homomorfismo desde las palabras es una función desde las letras |
 | el módulo libre, o el anillo de polinomios | olvidar la estructura | se decide a dónde va cada variable, y nada más |
 | la gavilla asociada | ver a una gavilla como pregavilla | una flecha hacia una gavilla no distingue a $F$ de $\widetilde F$ |
@@ -130,10 +130,10 @@ $X\times Y$ es el producto fibrado de $X\to1\leftarrow Y$. El igualador de $f,g\
 > Demostración
 Las restricciones de los $F_i$ inducen funciones entre los límites, y con ellas $X\mapsto\Lim F_i(X)$ es una pregavilla. Un cono de pregavillas sobre los $F_i$ es, en cada objeto $X$, un cono de conjuntos, y las flechas que da la propiedad universal en cada $X$ son naturales por su unicidad. Con los colímites es igual.
 >/
-@cor I.9.13 | Los límites se ven desde Yoneda | Sea $\Z D\colon I\to\C$ un diagrama. Un objeto $X$ de $\C$ es el límite de $\Z D$ si y solo si $y(X)$ es el límite de $y\circ\Z D$ en $\pre{\C}$. En particular, $y$ conserva todos los límites que existen en $\C$. Los colímites casi nunca los conserva.
+@cor I.9.13 | Los límites se ven desde Yoneda | Sea $\Z D\colon I\to\C$ un diagrama. Un objeto $X$ de $\C$ es el límite de $\Z D$ si y solo si $\yo(X)$ es el límite de $\yo\circ\Z D$ en $\pre{\C}$. En particular, $\yo$ conserva todos los límites que existen en $\C$. Los colímites casi nunca los conserva.
 @/
 > Demostración
-$(\Lim y(\Z D(i)))(T)=\Lim\Hom(T,\Z D(i))$ es el conjunto de los conos que salen de $T$. Que $X$ sea el límite de $\Z D$ quiere decir que $y(X)$ es isomorfo a esa pregavilla.
+$(\Lim \yo(\Z D(i)))(T)=\Lim\Hom(T,\Z D(i))$ es el conjunto de los conos que salen de $T$. Que $X$ sea el límite de $\Z D$ quiere decir que $\yo(X)$ es isomorfo a esa pregavilla.
 >/
 ### Funtores y límites
 @def I.9.7,I.9.6 | Conservar un límite | Sea $\Z F\colon\C\to\D$ un funtor y $\Z D\colon I\to\C$ un diagrama con límite. Al aplicar $\Z F$ a su cono se obtiene un cono sobre $\Z F\circ\Z D$, y si este también tiene límite hay una única flecha de comparación $\Z F(\Lim\Z D)\to\Lim\Z F\circ\Z D$. El funtor **conserva** el límite si $\Z F(\Lim\Z D)$, con ese cono, es el límite de $\Z F\circ\Z D$, es decir, si la comparación es un isomorfismo. Con los colímites, la comparación va al revés, $\Colim\Z F\circ\Z D\to\Z F(\Colim\Z D)$.
@@ -209,18 +209,18 @@ Sean $p\colon Y\to S$ y $q\colon X\to S'$. Una flecha de $(Y,s\circ p)$ a $(X,q)
 @def I.10.3 | Categoría de los elementos | Sea $\C$ localmente pequeña y $F$ una pregavilla en $\C$. Su **categoría de elementos** $\el F$ es la de las flechas $y\downarrow F$. O sea, tiene
 - como objetos | las parejas $(X,s)$ con $X$ en $\C$ y $s\in F(X)$.
 - como flechas | de $(Y,t)$ a $(X,s)$, las $\X f\colon Y\to X$ de $\C$ con $\X f^*(s)=t$.
-Por Yoneda, $(X,s)$ es lo mismo que una flecha $s\colon y(X)\to F$. También se escribe $\C/F$. Si $F$ está representada por $S$, es la rebanada $\C/S$. Un morfismo $\alpha\colon F\to G$ da un funtor $\el F\to\el G$, $(X,s)\mapsto(X,\alpha_X(s))$.
+Por Yoneda, $(X,s)$ es lo mismo que una flecha $\T s\colon \yo(X)\to F$. También se escribe $\C/F$. Si $F$ está representada por $S$, es la rebanada $\C/S$. Un morfismo $\alpha\colon F\to G$ da un funtor $\el F\to\el G$, $(X,s)\mapsto(X,\alpha_X(s))$.
 @/
 @teo I.10.4 | Toda pregavilla es un colímite de representables | Sea $\C$ una categoría pequeña. Toda pregavilla $F$ en $\C$ es el colímite de las piezas que tiene,
-= F\cong\Colim_{(X,s)\in\el F}y(X)
+= F\cong\Colim_{(X,s)\in\el F}\yo(X)
 @/
 > Demostración
 + Hay un cono.
-Cada objeto $(X,s)$ trae su flecha $s\colon y(X)\to F$. Si $f\colon(Y,t)\to(X,s)$, entonces $s\circ y(f)=t$, porque las dos corresponden a $f^*(s)=t$. Es un cono bajo el diagrama.
+Cada objeto $(X,s)$ trae su flecha $\T s\colon \yo(X)\to F$. Si $f\colon(Y,t)\to(X,s)$, entonces $\T s\circ \yo(f)=\T t$, porque las dos corresponden a $f^*(s)=t$. Es un cono bajo el diagrama.
 + Es el universal.
-Sea $G$ otra pregavilla con un cono: una flecha $\gamma_{(X,s)}\colon y(X)\to G$ por cada elemento. Por Yoneda es un elemento $\beta_X(s)\in G(X)$. Entonces el cono es, por cada $X$, una función $\beta_X\colon F(X)\to G(X)$.
+Sea $G$ otra pregavilla con un cono: una flecha $\gamma_{(X,s)}\colon \yo(X)\to G$ por cada elemento. Por Yoneda es un elemento $\beta_X(s)\in G(X)$. Entonces el cono es, por cada $X$, una función $\beta_X\colon F(X)\to G(X)$.
 + La condición de cono es la naturalidad.
-Para $f\colon Y\to X$ y $s\in F(X)$, el cono pide que $\gamma_{(X,s)}\circ y(f)=\gamma_{(Y,f^*(s))}$. En elementos, $f^*(\beta_X(s))=\beta_Y(f^*(s))$. Eso es que $\beta\colon F\to G$ sea natural.
+Para $f\colon Y\to X$ y $s\in F(X)$, el cono pide que $\gamma_{(X,s)}\circ \yo(f)=\gamma_{(Y,f^*(s))}$. En elementos, $f^*(\beta_X(s))=\beta_Y(f^*(s))$. Eso es que $\beta\colon F\to G$ sea natural.
 + Conclusión.
 Los conos hacia $G$ corresponden uno a uno con las flechas $F\to G$. Esa es la propiedad universal del colímite.
 >/
@@ -230,7 +230,7 @@ El teorema se puede leer como una descripción de $\pre{\C}$: es lo que se obtie
 | un conjunto con acción de $G$ | copias de $G$, una por elemento | todo $X$ es un cociente de una unión ajena de copias de $G$ |
 | una pregavilla en un espacio | abiertos, uno por cada sección | $F$ se arma pegando los dominios de sus secciones |
 La última fila es el espacio étalé de la lección [2.5](#tallos), visto de otro modo.
-?? ¿Qué dice el teorema cuando $F=y(X)$? | Sus elementos son las flechas $a\colon U\to X$, y $\el F$ es la rebanada $\C/X$. Tiene un objeto terminal, $\id_X$. // El colímite de un diagrama cuya forma tiene objeto terminal es el valor en ese objeto, así que el teorema dice $y(X)\cong y(X)$. Todo en orden.
+?? ¿Qué dice el teorema cuando $F=\yo(X)$? | Sus elementos son las flechas $a\colon U\to X$, y $\el F$ es la rebanada $\C/X$. Tiene un objeto terminal, $\id_X$. // El colímite de un diagrama cuya forma tiene objeto terminal es el valor en ese objeto, así que el teorema dice $\yo(X)\cong \yo(X)$. Todo en orden.
 ? Una gráfica tiene 5 vértices y 8 aristas. ¿Cuántos objetos tiene su categoría de elementos? | 8 | 13 | 40 | 1 | Un objeto es un vértice o una arista, es decir, una pareja $(X,s)$ con $X$ cualquiera de los dos objetos de la categoría. $5+8=13$. | Suma los elementos de $F$ en cada objeto de $\C$.
 
 ## kan | Extensiones de Kan | Kan | I.10
@@ -265,31 +265,31 @@ Las categorías $\rho\downarrow Y$ y $Y\downarrow\rho$ son pequeñas, porque $\C
 Con $\E=\Conj$ y las categorías opuestas se obtiene el caso de las pregavillas, que es el que más se usa.
 @teo +I.10.8 | Extensiones de Kan de pregavillas | El funtor $\Z\rho^*\colon\pre{\D}\to\pre{\C}$ tiene adjuntos de los dos lados.
 = \Z\rho_!\ \dashv\ \Z\rho^*\ \dashv\ \Z\rho_*
-- La izquierda | $\displaystyle\Z\rho_!F\cong\Colim_{(X,s)\in\el F}y(\Z\rho(X))$. En particular $\Z\rho_!(y(X))\cong y(\Z\rho(X))$.
-- La derecha | $\Z\rho_*F(Y)=\Hom_{\pre{\C}}(\Z\rho^*y(Y),F)$.
+- La izquierda | $\displaystyle\Z\rho_!F\cong\Colim_{(X,s)\in\el F}\yo(\Z\rho(X))$. En particular $\Z\rho_!(\yo(X))\cong \yo(\Z\rho(X))$.
+- La derecha | $\Z\rho_*F(Y)=\Hom_{\pre{\C}}(\Z\rho^*\yo(Y),F)$.
 Si $\Z\rho$ es pleno y fiel, $\Z\rho^*\Z\rho_!F\cong F\cong\Z\rho^*\Z\rho_*F$. Entonces sí son extensiones.
 @/
 > Demostración
 Son un caso particular del corolario, pero se pueden construir otra vez con lo que ya sabemos de las pregavillas.
 + La derecha está forzada.
-Si existe un adjunto derecho, por Yoneda y la adjunción tiene que ser $\rho_*F(Y)\cong\Hom(y(Y),\rho_*F)\cong\Hom(\rho^*y(Y),F)$. Tomemos eso como definición. Es una pregavilla en $\D$.
+Si existe un adjunto derecho, por Yoneda y la adjunción tiene que ser $\rho_*F(Y)\cong\Hom(\yo(Y),\rho_*F)\cong\Hom(\rho^*\yo(Y),F)$. Tomemos eso como definición. Es una pregavilla en $\D$.
 + Y cumple.
-Hay que ver que $\Hom(\rho^*G,F)\cong\Hom(G,\rho_*F)$ para toda $G$. Para $G=y(Y)$ es Yoneda. Una $G$ cualquiera es un colímite de representables. $\rho^*$ conserva colímites, porque se calculan objeto por objeto. Entonces los dos lados convierten ese colímite en un límite de los mismos conjuntos, y son isomorfos.
+Hay que ver que $\Hom(\rho^*G,F)\cong\Hom(G,\rho_*F)$ para toda $G$. Para $G=\yo(Y)$ es Yoneda. Una $G$ cualquiera es un colímite de representables. $\rho^*$ conserva colímites, porque se calculan objeto por objeto. Entonces los dos lados convierten ese colímite en un límite de los mismos conjuntos, y son isomorfos.
 + La izquierda.
 Se define $\rho_!F$ con la fórmula del colímite. Para toda $G$ en $\pre{\D}$,
-= \Hom(\rho_!F,G)\cong\Lim_{(X,s)}\Hom(y(\rho X),G)\cong\Lim_{(X,s)}G(\rho X)\cong\Lim_{(X,s)}\Hom(y(X),\rho^*G)\cong\Hom(F,\rho^*G)
-La última igualdad es el teorema de la lección anterior. Si $F=y(X)$, entonces $\Hom(\rho_!y(X),G)\cong G(\rho X)\cong\Hom(y(\rho X),G)$, y por Yoneda $\rho_!y(X)\cong y(\rho X)$.
+= \Hom(\rho_!F,G)\cong\Lim_{(X,s)}\Hom(\yo(\rho X),G)\cong\Lim_{(X,s)}G(\rho X)\cong\Lim_{(X,s)}\Hom(\yo(X),\rho^*G)\cong\Hom(F,\rho^*G)
+La última igualdad es el teorema de la lección anterior. Si $F=\yo(X)$, entonces $\Hom(\rho_!\yo(X),G)\cong G(\rho X)\cong\Hom(\yo(\rho X),G)$, y por Yoneda $\rho_!\yo(X)\cong \yo(\rho X)$.
 + Si $\rho$ es pleno y fiel.
-$\rho^*y(\rho X)=\Hom(\rho(\cdot),\rho X)\cong y(X)$, así que $\rho^*\rho_!y(X)\cong y(X)$. Los dos funtores conservan colímites, y entonces $\rho^*\rho_!F\cong F$ para toda $F$. Del otro lado, $\rho^*\rho_*F(X)=\Hom(\rho^*y(\rho X),F)\cong\Hom(y(X),F)\cong F(X)$.
+$\rho^*\yo(\rho X)=\Hom(\rho(\est),\rho X)\cong \yo(X)$, así que $\rho^*\rho_!\yo(X)\cong \yo(X)$. Los dos funtores conservan colímites, y entonces $\rho^*\rho_!F\cong F$ para toda $F$. Del otro lado, $\rho^*\rho_*F(X)=\Hom(\rho^*\yo(\rho X),F)\cong\Hom(\yo(X),F)\cong F(X)$.
 >/
 El mismo argumento, sin $\D$, da la propiedad universal de las pregavillas.
-@teo - | La propiedad universal de las pregavillas | Sea $\C$ una categoría pequeña, $\E$ una categoría cocompleta y localmente pequeña, y $\Z A\colon\C\to\E$ un funtor. Existe, salvo isomorfismo, un único funtor $\Z A_!\colon\pre{\C}\to\E$ que conserva colímites y cumple $\Z A_!\circ y\cong\Z A$. Tiene adjunto derecho, $E\mapsto\Hom(\Z A(\,\cdot\,),E)$.
+@teo - | La propiedad universal de las pregavillas | Sea $\C$ una categoría pequeña, $\E$ una categoría cocompleta y localmente pequeña, y $\Z A\colon\C\to\E$ un funtor. Existe, salvo isomorfismo, un único funtor $\Z A_!\colon\pre{\C}\to\E$ que conserva colímites y cumple $\Z A_!\circ \yo\cong\Z A$. Tiene adjunto derecho, $E\mapsto\Hom(\Z A(\est),E)$.
 @/
 > Demostración
 + Unicidad.
-Si conserva colímites, tiene que mandar $F\cong\Colim y(X)$ a $\Colim_{\el F}\Z A(X)$.
+Si conserva colímites, tiene que mandar $F\cong\Colim \yo(X)$ a $\Colim_{\el F}\Z A(X)$.
 + Existencia.
-Se define así, y la cuenta de antes da $\Hom(\Z A_!F,E)\cong\Lim_{\el F}\Hom(\Z A(X),E)\cong\Hom(F,\Hom(\Z A(\cdot),E))$. Es un adjunto izquierdo, y por eso conserva colímites.
+Se define así, y la cuenta de antes da $\Hom(\Z A_!F,E)\cong\Lim_{\el F}\Hom(\Z A(X),E)\cong\Hom(F,\Hom(\Z A(\est),E))$. Es un adjunto izquierdo, y por eso conserva colímites.
 >/
 @cor I.10.7 | Los adjuntos son extensiones de Kan | Sea $\Z\rho\colon\C\to\D$ un funtor entre categorías pequeñas.
 - (i) | Si $\Z\rho$ tiene adjunto derecho $\Z G\colon\D\to\C$, componer con $\Z G$ es la extensión de Kan por la izquierda: $\Z\rho_!\Z H\cong\Z H\circ\Z G$ para todo $\Z H\colon\C\to\E$. En particular, $\Z G$ es la extensión por la izquierda de $\id_{\C}$ a lo largo de $\Z\rho$.

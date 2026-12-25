@@ -168,7 +168,7 @@ Por la dualidad, todo topos clasificante es un subtopos de uno de pregavillas. E
 Los modelos en los conjuntos son los puntos de $\E_{\TT}\simeq\pre{\C}$ ([[V.7.1]]), y esos puntos son los objetos de $\Ind(\C\op)$ ([[IV.3.8]]).
 >/
 Entonces los modelos en los conjuntos se arman con colímites filtrantes de unos cuantos. Hay una manera de reconocer a esos cuantos sin mencionar a $\C$.
-@def V.9.5 | Objetos compactos | Sea $\C$ una categoría localmente pequeña que tiene todos los colímites filtrantes pequeños. Un objeto $X$ es **compacto** si el funtor $\Hom(X,\,\cdot\,)\colon\C\to\Conj$ los conserva.
+@def V.9.5 | Objetos compactos | Sea $\C$ una categoría localmente pequeña que tiene todos los colímites filtrantes pequeños. Un objeto $X$ es **compacto** si el funtor $\Hom(X,\est)\colon\C\to\Conj$ los conserva.
 @/
 Es decir, toda flecha de $X$ a un colímite filtrante $\Colim X_i$ pasa por alguno de los $X_i$. Y si dos flechas $X\rightrightarrows X_i$ dan la misma en el colímite, ya son la misma al llegar a algún $X_j$.
 @lema V.9.6 | Colímites filtrantes de modelos | Sea $\TT$ una teoría geométrica de signatura $\Sigma$, y $\E$ un topos.
@@ -203,25 +203,25 @@ Un modelo presentado por una fórmula es de presentación finita, por (ii) del [
 - (ii) | Un idempotente $e\colon X\to X$ **se parte** si es $i\circ r$ para algún retracto. $\C$ es **completa en el sentido de Karoubi** si todos sus idempotentes se parten.
 @/
 Las ecuaciones $r\circ i=\id_R$ e $i\circ r=e$ se conservan con cualquier funtor, así que todo funtor conserva los retractos. Si $e$ se parte, $R$ es el igualador de $e$ y $\id_X$, y también su coigualador. Por eso, si $\C$ tiene límites finitos, todo idempotente se parte.
-@lema V.9.8 | Los objetos compactos de los ind-objetos | Sea $\C$ una categoría esencialmente pequeña. Los objetos compactos de $\Ind(\C)$ son los retractos de los representables $y(X)$.
+@lema V.9.8 | Los objetos compactos de los ind-objetos | Sea $\C$ una categoría esencialmente pequeña. Los objetos compactos de $\Ind(\C)$ son los retractos de los representables $\yo(X)$.
 @/
 > Demostración
 + Los colímites filtrantes de $\Ind(\C)$.
 Son los de $\pre{\C}$, porque los ind-objetos son los funtores planos $\C\op\to\Conj$, y un colímite filtrante de funtores planos es plano ([[IV.3.6]]).
 + Los retractos son compactos.
-$\Hom(y(X),P)=P(X)$, y tomar el valor en $X$ conserva todos los colímites. Si $R$ es un retracto de $y(X)$, $\Hom(R,P)$ es el igualador de dos funciones de $P(X)$ en sí mismo, y los colímites filtrantes conmutan con los igualadores ([[II.5.4]]).
+$\Hom(\yo(X),P)=P(X)$, y tomar el valor en $X$ conserva todos los colímites. Si $R$ es un retracto de $\yo(X)$, $\Hom(R,P)$ es el igualador de dos funciones de $P(X)$ en sí mismo, y los colímites filtrantes conmutan con los igualadores ([[II.5.4]]).
 + Los compactos son retractos.
-Sea $K=\Colim y(X_i)$ un colímite filtrante. Si $K$ es compacto, $\id_K\colon K\to\Colim y(X_i)$ pasa por algún $y(X_i)$. Entonces $K\to y(X_i)\to K$ es la identidad.
+Sea $K=\Colim \yo(X_i)$ un colímite filtrante. Si $K$ es compacto, $\id_K\colon K\to\Colim \yo(X_i)$ pasa por algún $\yo(X_i)$. Entonces $K\to \yo(X_i)\to K$ es la identidad.
 >/
 @prop p595,completacion-de-karoubi | La completación de Karoubi | Sea $\C$ una categoría esencialmente pequeña. Se escribe $\mathrm{Kar}(\C)$ para la subcategoría plena de $\pre{\C}$ que forman los retractos de los representables.
 - (i) | $\mathrm{Kar}(\C)$ es completa en el sentido de Karoubi, y $\C\to\mathrm{Kar}(\C)$ es una equivalencia si y solo si $\C$ lo es.
-- (ii) | Si $R$ es el retracto de $y(X)$ que le toca a un idempotente $e\colon X\to X$, para toda pregavilla $P$ se tiene $\Hom(R,P)=\{s\in P(X)\mid P(e)(s)=s\}$.
+- (ii) | Si $R$ es el retracto de $\yo(X)$ que le toca a un idempotente $e\colon X\to X$, para toda pregavilla $P$ se tiene $\Hom(R,P)=\{s\in P(X)\mid P(e)(s)=s\}$.
 - (iii) | Restringir a $\C$ da una equivalencia $\pre{\mathrm{Kar}(\C)}\simeq\pre{\C}$.
 - (iv) | $\mathrm{Kar}(\C\op)\simeq\mathrm{Kar}(\C)\op$.
 @/
 > Demostración
 + La primera.
-En las pregavillas todo idempotente se parte, y un retracto de un retracto es un retracto. Por Yoneda, los idempotentes de $y(X)$ son los de $X$. Si se parten en $\C$, cada retracto de $y(X)$ es representable.
+En las pregavillas todo idempotente se parte, y un retracto de un retracto es un retracto. Por Yoneda, los idempotentes de $\yo(X)$ son los de $X$. Si se parten en $\C$, cada retracto de $\yo(X)$ es representable.
 + La segunda y la tercera.
 (ii) es que $R$ es el coigualador de $e$ y la identidad. Entonces una pregavilla $P$ en $\C$ se extiende a $\mathrm{Kar}(\C)$ con $R\mapsto\Hom(R,P)$. Y toda pregavilla $Q$ en $\mathrm{Kar}(\C)$ es de esas, porque conserva los retractos: $Q(R)$ es la parte de $Q(X)$ que $Q(e)$ deja fija.
 + La cuarta.
@@ -285,7 +285,7 @@ Sea $\C_{\TT}^{\text{irr}}$ la subcategoría plena de las fórmulas irreducibles
 + La primera.
 Para $\C_{\TT}^{\text{irr}}$ es el [[V.9.12]]. $\E_{\TT}$ también es $\pre{(\K_{\TT}\op)}$, por el [[V.9.9]]. Con la topología trivial todos los objetos son irreducibles, y $\K_{\TT}\op$ es completa en el sentido de Karoubi, así que se aplica el mismo lema.
 + La segunda.
-En $[\K_{\TT},\Conj]$, $\ell\{\vec x\mid\varphi\}$ es el funtor $\Hom(M_\varphi,\,\cdot\,)$, y por el [[V.9.14]] es también $K\mapsto K\varphi(\vec x)$. Eso es lo que se pide, cuando $N$ está en $\K_{\TT}$. Todo modelo $N$ es un colímite filtrante de modelos de $\K_{\TT}$. $\Hom(M_\varphi,\,\cdot\,)$ conserva ese colímite porque $M_\varphi$ es compacto, y $N\mapsto N\varphi(\vec x)$ también, por el [[V.9.6]].
+En $[\K_{\TT},\Conj]$, $\ell\{\vec x\mid\varphi\}$ es el funtor $\Hom(M_\varphi,\est)$, y por el [[V.9.14]] es también $K\mapsto K\varphi(\vec x)$. Eso es lo que se pide, cuando $N$ está en $\K_{\TT}$. Todo modelo $N$ es un colímite filtrante de modelos de $\K_{\TT}$. $\Hom(M_\varphi,\est)$ conserva ese colímite porque $M_\varphi$ es compacto, y $N\mapsto N\varphi(\vec x)$ también, por el [[V.9.6]].
 >/
 Entonces en una teoría de tipo pregavilla todo modelo de presentación finita está presentado por una fórmula. Y se puede reconocer a estas teorías comparando lo que dicen con lo que pasa en sus modelos chicos.
 @teo V.9.15 | Un criterio con modelos (Caramello) | Sea $\TT$ una teoría geométrica de signatura $\Sigma$, y $\K_{\TT}$ la categoría de sus modelos de presentación finita en los conjuntos. $\TT$ es de tipo pregavilla si y solo si cumple las tres condiciones que siguen.
@@ -299,13 +299,13 @@ Por la completud, un secuente es demostrable si y solo si lo cumple $U_{\TT}$, y
 + Bastan: las fórmulas son objetos de $[\K_{\TT},\Conj]$.
 Por (2), $\K_{\TT}$ es esencialmente pequeña. A cada $\{\vec x\mid\varphi\}$ se le asocia el funtor $K\mapsto K\varphi(\vec x)$. Si dos fórmulas funcionales dan lo mismo en todos los $K$, son demostrablemente equivalentes por (1). Si se tiene una transformación natural de $K\varphi$ en $K\psi$, sus gráficas son unas $P_K$. Por (3) vienen de una fórmula $\theta$, que es demostrablemente funcional por (1). Entonces $\C_{\TT}^{\text{geo}}$ es una subcategoría plena de $[\K_{\TT},\Conj]$.
 + Bastan: son un sitio para ese topos.
-Por (2), entre esos objetos están los representables $\Hom(K,\,\cdot\,)$, que forman una familia separante. Una familia de flechas cubre en $J_{\TT}$ si $\TT$ demuestra cierto secuente. Por (1), eso es que en cada $K$ llegue a todos los elementos, o sea que sea epi en conjunto. Por el teorema de Giraud ([[III.8.10]]), $[\K_{\TT},\Conj]\simeq\gav{(\C_{\TT}^{\text{geo}})}{J_{\TT}}=\E_{\TT}$.
+Por (2), entre esos objetos están los representables $\Hom(K,\est)$, que forman una familia separante. Una familia de flechas cubre en $J_{\TT}$ si $\TT$ demuestra cierto secuente. Por (1), eso es que en cada $K$ llegue a todos los elementos, o sea que sea epi en conjunto. Por el teorema de Giraud ([[III.8.10]]), $[\K_{\TT},\Conj]\simeq\gav{(\C_{\TT}^{\text{geo}})}{J_{\TT}}=\E_{\TT}$.
 >/
 @prop p591,campos-no-pregavilla | Los campos | La teoría de los campos no es de tipo pregavilla.
 @/
 > Demostración
 + $\QQ$ es de presentación finita.
-Los homomorfismos de campos conservan la característica, así que en un diagrama filtrante de campos todos tienen la misma, y es la del colímite. Si es cero, $\QQ$ tiene exactamente un homomorfismo a cada uno, y si no, ninguno. Entonces $\Hom(\QQ,\,\cdot\,)$ conserva los colímites filtrantes.
+Los homomorfismos de campos conservan la característica, así que en un diagrama filtrante de campos todos tienen la misma, y es la del colímite. Si es cero, $\QQ$ tiene exactamente un homomorfismo a cada uno, y si no, ninguno. Entonces $\Hom(\QQ,\est)$ conserva los colímites filtrantes.
 + Habría una fórmula que dice «característica cero».
 Si la teoría fuera de tipo pregavilla, $\QQ$ estaría presentado por una fórmula geométrica $\varphi(\vec x)$. La fórmula $\exists\vec x\,\varphi$ se cumpliría en los campos de característica cero y en ningún otro.
 + No la hay.

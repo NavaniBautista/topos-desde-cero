@@ -13,7 +13,7 @@ El sitio de la figura es otra vez el de los conjuntos finitos. Ahí ser gavilla 
 @cor III.9.1 | Un representable es una gavilla | Sea $\C$ una categoría pequeña. Si un funtor $P\colon\C\op\to\Conj$ es representable, es una gavilla para la topología canónica de $\C$, y por lo tanto para toda topología subcanónica.
 @/
 > Demostración
-La topología canónica es la más fina para la que los $\Hom(\,\cdot\,,X)$ son gavillas, por el [[II.5.10]].
+La topología canónica es la más fina para la que los $\Hom(\est,X)$ son gavillas, por el [[II.5.10]].
 >/
 @obs p279,p280 | Cómo se usa |
 - (i) | La topología canónica casi siempre es difícil de describir. Conviene usar una subcanónica que se entienda bien y que sea fina. En los esquemas de presentación finita sobre una base se usa la fppf.
@@ -103,11 +103,11 @@ Con los límites no hay sorpresas. Con los colímites sí. Un objeto de $\C$ pue
 @teo III.9.6 | Cuándo un colímite se conserva entre las gavillas | Sea $J$ una topología subcanónica en una categoría pequeña $\C$. Sea $(X_d)$ un diagrama de $\C$ y $X$ un objeto con flechas compatibles $X_d\to X$. En $\gav{\C}{J}$, $\ell(X)=\Colim\ell(X_d)$ si y solo si
 - (i) | la familia $(X_d\to X)$ es cubriente, y
 - (ii) | si $a\colon U\to X_d$ y $b\colon U\to X_{d'}$ dan la misma flecha $U\to X$, hay una cubierta de $U$ en cuyos pedazos $a$ y $b$ se unen con una cadena de flechas del diagrama, recorridas en cualquiera de los dos sentidos.
-En ese caso $X$ también es el colímite de $(X_d)$ en $\C$, y $\Hom(\,\cdot\,,X)$ es la gavilla asociada a la pregavilla $U\mapsto\Colim\Hom(U,X_d)$.
+En ese caso $X$ también es el colímite de $(X_d)$ en $\C$, y $\Hom(\est,X)$ es la gavilla asociada a la pregavilla $U\mapsto\Colim\Hom(U,X_d)$.
 @/
 > Demostración
 + El colímite, como pregavilla.
-Sea $P=\Colim y(X_d)$. Los elementos de $P(U)$ son las flechas $U\to X_d$, y dos representan lo mismo si las une una cadena de flechas del diagrama. Las $X_d\to X$ dan una flecha $\alpha\colon P\to y(X)$, y $\Colim\ell(X_d)=j^*P$. Hay que ver cuándo $j^*\alpha$ es un isomorfismo.
+Sea $P=\Colim \yo(X_d)$. Los elementos de $P(U)$ son las flechas $U\to X_d$, y dos representan lo mismo si las une una cadena de flechas del diagrama. Las $X_d\to X$ dan una flecha $\alpha\colon P\to \yo(X)$, y $\Colim\ell(X_d)=j^*P$. Hay que ver cuándo $j^*\alpha$ es un isomorfismo.
 + Epi y mono.
 En un topos basta con que sea un epi y un mono. Por el [[II.5.6]], es un epi si y solo si $\alpha$ es localmente suprayectiva, y un mono si y solo si es localmente inyectiva.
 + Localmente suprayectiva.
@@ -135,7 +135,7 @@ Por la [[estructuras-yoneda]], una acción es lo mismo que una acción del grupo
 @cor III.9.9 | Cuándo el cociente es geométrico | Sea $\C$ una categoría pequeña con productos finitos, $G$ un grupo interno que actúa en $X$ y $p\colon X\to Q$ una flecha con $p\circ a=p\circ p_2$. $Q$ es un cociente geométrico de $X$ entre $G$ si y solo si hay una topología subcanónica $J$ para la que
 - (i) | $p\colon X\to Q$ es cubriente, y
 - (ii) | si dos flechas $U\rightrightarrows X$ dan la misma flecha a $Q$, hay una cubierta de $U$ en la que $U'\to U\to X\times X$ se factoriza por $(a,p_2)\colon G\times X\to X\times X$.
-Si existe $X\times_QX$, la segunda condición dice que $(a,p_2)\colon G\times X\to X\times_QX$ es cubriente. En ese caso $\Hom(\,\cdot\,,Q)$ es la gavilla asociada a $Y\mapsto\Hom(Y,G)\backslash\Hom(Y,X)$.
+Si existe $X\times_QX$, la segunda condición dice que $(a,p_2)\colon G\times X\to X\times_QX$ es cubriente. En ese caso $\Hom(\est,Q)$ es la gavilla asociada a $Y\mapsto\Hom(Y,G)\backslash\Hom(Y,X)$.
 @/
 > Demostración
 Es el teorema con el diagrama de $a$ y $p_2$. Dos flechas $U\rightrightarrows X$ se unen con una cadena si y solo si están en la misma órbita de $\Hom(U,G)$, porque en un grupo una cadena se reduce a un solo paso. Es decir, si la pareja es la imagen de una flecha $U\to G\times X$. El colímite de la pregavilla es el conjunto de las órbitas.
@@ -169,7 +169,7 @@ Las superficies sin borde no caben en una sola carta. Pero cerca de cada punto s
 @def -,abierto-de-una-gavilla | Abiertos de una gavilla | Sea $(\C,J)$ un sitio con $J$ subcanónica, en el que se han escogido unas flechas a las que se llama **inmersiones abiertas**. Un subobjeto $A\hookrightarrow F$ de una gavilla es **abierto** si, para cada objeto $V$ de $\C$ y cada $s\in F(V)$, la parte $A\times_F\ell(V)$ de $\ell(V)$ es una unión de subobjetos $\ell(V')$, con $V'\to V$ inmersiones abiertas.
 @/
 @prop III.10.1 | Una geometría está hecha de gavillas | Sea $\G$ una subcategoría geométrica de los espacios anillados. Sea $\C\subseteq\G$ una subcategoría plena y pequeña tal que todo objeto de $\G$ se puede cubrir con abiertos isomorfos a objetos de $\C$, y $J$ la topología de las cubiertas abiertas en $\C$.
-- (i) | El funtor $\G\to\gav{\C}{J}$ que manda $X$ a $\Hom(\,\cdot\,,X)$ es pleno y fiel.
+- (i) | El funtor $\G\to\gav{\C}{J}$ que manda $X$ a $\Hom(\est,X)$ es pleno y fiel.
 - (ii) | Una gavilla $F$ viene de un objeto de $\G$ si y solo si es la unión de unos subobjetos abiertos $\ell(U_i)\hookrightarrow F$, con los $U_i$ en $\C$.
 @/
 > Demostración
@@ -180,7 +180,7 @@ Cubre a $X$ con abiertos $U_i$ de $\C$. Para cada $V\to X$, la imagen inversa de
 + Los traslapes.
 Al revés, sea $F$ como en (ii). $\ell(U_i)\times_F\ell(U_j)$ es una unión de subobjetos $\ell(V')$ de $\ell(U_i)$, con $V'$ abierto en $U_i$. Entonces lo representa un abierto $U_{ij}$ de $U_i$, y también uno $U_{ji}$ de $U_j$. Por (i), hay un iso $U_{ij}\cong U_{ji}$ en $\G$. En los traslapes triples los isos son compatibles, porque todo son partes de $F$.
 + Pegar.
-Los $U_i$, pegados en los $U_{ij}$, forman un espacio anillado $X$ que está cubierto por ellos, así que está en $\G$. En $\gav{\C}{J}$, tanto $F$ como $\Hom(\,\cdot\,,X)$ son el cociente de $\coprod\ell(U_i)$ entre la relación $\coprod\ell(U_{ij})$, por la [[III.3.4]]. Entonces son la misma gavilla.
+Los $U_i$, pegados en los $U_{ij}$, forman un espacio anillado $X$ que está cubierto por ellos, así que está en $\G$. En $\gav{\C}{J}$, tanto $F$ como $\Hom(\est,X)$ son el cociente de $\coprod\ell(U_i)$ entre la relación $\coprod\ell(U_{ij})$, por la [[III.3.4]]. Entonces son la misma gavilla.
 >/
 @ej p292 | Las variedades y los esquemas |
 - (i) | Sea $\C$ la categoría de las bolas abiertas de los $\RR^n$ con las funciones de clase $C^k$. Una variedad diferenciable de clase $C^k$ es lo mismo que una gavilla en $\C$ que se deja cubrir con bolas. Con bolas de los $\CC^n$ y funciones holomorfas salen las variedades analíticas.
@@ -210,7 +210,7 @@ Sean $\varphi\colon X\to Y$ y $\psi\colon Y\to Z$ en $\G'$. Cerca de un punto de
 + $\G'$ es geométrica y $\C$ cabe en ella.
 Las cuatro condiciones de la [[I.5.8]] son locales, y salen de (b) y (c). El funtor $\C\to\G'$ es pleno: si $\varphi\colon\Z G(U)\to\Z G(V)$ está en $\G'$, por (a) los $a_i$ y los $b_i$ vienen de $\C$, y por (d) las composiciones $U_i\to V_i\to V$ se pegan en una $f\colon U\to V$ con $\Z G(f)=\varphi$.
 + El final.
-Por la proposición, aplicada a $\C\subseteq\G'$, el funtor $X\mapsto\Hom(\,\cdot\,,X)$ es una equivalencia entre $\G'$ y $\G$.
+Por la proposición, aplicada a $\C\subseteq\G'$, el funtor $X\mapsto\Hom(\est,X)$ es una equivalencia entre $\G'$ y $\G$.
 >/
 !! La primera condición hace falta | El libro pide nada más que $f$ sea un iso cuando $\Z G(f)$ lo es. Eso no alcanza. Sea $\C$ la categoría de los abiertos de $\RR$ con una métrica $\rho(x)\,dx^2$, con las funciones diferenciables que la conservan, y $\Z G$ el funtor que olvida la métrica. Cumple (b), (c) y (d), y si $\Z G(f)$ es un iso, $f$ también. Pero dos intervalos de longitudes distintas dan gavillas distintas y el mismo espacio anillado, así que no puede haber una equivalencia con una subcategoría geométrica: ahí dos objetos con el mismo espacio anillado son isomorfos.
 ### Agregar cocientes

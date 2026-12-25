@@ -1,17 +1,17 @@
 // Biblioteca de dibujo. Todo devuelve texto SVG, así la misma función sirve al construir la página y al animarla.
-// Regla del curso: el color dice qué papel juega cada flecha.
-//   X azul, la primera flecha (f)      Y rosa, la segunda (g)       R morado, la compuesta (azul con rosa)
-//   T naranja, la tercera (h) y las transformaciones                S verde, la única que existe
-//   P dorado, las identidades          Z cian, los funtores         Q rojo, lo que falla       N gris, lo demás
+// Regla del curso: el color dice qué clase de cosa es cada signo.
+//   K magenta, las categorías     X azul, las flechas     N gris, los objetos     Z rojo, los funtores     T morado, las transformaciones naturales
+// Si en un dibujo hay varias flechas: X azul la primera, Y turquesa la segunda, R azul marino la compuesta.
+//   S verde, la única que existe     P dorado, lo que se señala     Q naranja, lo que falla
 
 const dia={papel:'#ffffff',lamina:'#fcfbfe',tinta:'#1f1838',grafito:'#4a4460',suave:'#6f6886',linea:'#d9d4e6',niebla:'#f3f1f8',caja:'#ffffff',borde:'#1f1838',sobre:'#ffffff',
- X:'#1267e8',Y:'#e4007c',R:'#7a2ff2',T:'#f26a00',S:'#0a9d4f',P:'#e8a400',Z:'#0699b5',Q:'#dc2626',N:'#6f6886',
- Xt:'#0b4fb8',Yt:'#b8005f',Rt:'#5f1fd0',Tt:'#a94600',St:'#05713a',Pt:'#855a00',Zt:'#046579',Qt:'#b01c1c',Nt:'#3f3a56',
- Xs:'#e0ebff',Ys:'#ffe0ef',Rs:'#ece2ff',Ts:'#ffe8d4',Ss:'#d9f5e4',Ps:'#fff1c7',Zs:'#d6f3f8',Qs:'#fde3e1',Ns:'#efedf5'};
+ X:'#1257ea',Y:'#0a9fb7',R:'#26358f',T:'#7a2ff2',S:'#0a9d4f',P:'#e8a400',Z:'#e0161f',Q:'#f26a00',N:'#7a7a86',K:'#dd1291',
+ Xt:'#0f47cc',Yt:'#04687c',Rt:'#1d2a78',Tt:'#5f1fd0',St:'#05713a',Pt:'#855a00',Zt:'#c20d17',Qt:'#a94600',Nt:'#6e6e7b',Kt:'#bf007d',
+ Xs:'#e0ebff',Ys:'#d6f3f8',Rs:'#e1e5f6',Ts:'#ece2ff',Ss:'#d9f5e4',Ps:'#fff1c7',Zs:'#fde3e1',Qs:'#ffe8d4',Ns:'#eeeef2',Ks:'#ffe0f1'};
 const noche={papel:'#17132a',lamina:'#1c1733',tinta:'#f2effa',grafito:'#c0b9d6',suave:'#9f97ba',linea:'#40395f',niebla:'#262042',caja:'#241e3f',borde:'#ddd7ee',sobre:'#17132a',
- X:'#6aa8ff',Y:'#ff6bb3',R:'#b794ff',T:'#ff9d4d',S:'#4fdb8b',P:'#ffc93d',Z:'#3fd0e8',Q:'#ff7b74',N:'#a59dc0',
- Xt:'#93c0ff',Yt:'#ff94c8',Rt:'#cbb2ff',Tt:'#ffb478',St:'#7ae6a8',Pt:'#ffd76b',Zt:'#74dff1',Qt:'#ff9f99',Nt:'#cbc4de',
- Xs:'#1a305a',Ys:'#4c1c3f',Rs:'#35235f',Ts:'#482a18',Ss:'#143c30',Ps:'#42361a',Zs:'#123d4c',Qs:'#48212b',Ns:'#2b2547'};
+ X:'#6aa8ff',Y:'#3fd0e8',R:'#8f9dff',T:'#b794ff',S:'#4fdb8b',P:'#ffc93d',Z:'#ff6a66',Q:'#ff9d4d',N:'#a3a3b3',K:'#ff6bc0',
+ Xt:'#93c0ff',Yt:'#74dff1',Rt:'#aeb8ff',Tt:'#cbb2ff',St:'#7ae6a8',Pt:'#ffd76b',Zt:'#ff8f8a',Qt:'#ffb478',Nt:'#c4c4d0',Kt:'#ff92d0',
+ Xs:'#1a305a',Ys:'#123d4c',Rs:'#262f63',Ts:'#35235f',Ss:'#143c30',Ps:'#42361a',Zs:'#48212b',Qs:'#482a18',Ns:'#2b2b3a',Ks:'#4c1c3f'};
 export const C={...dia};
 export const pintar=oscuro=>Object.assign(C,oscuro?noche:dia);
 // Dibuja con otra paleta y la devuelve. Las cartas de la tabla siempre van impresas sobre papel claro.

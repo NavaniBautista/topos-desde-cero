@@ -2,7 +2,7 @@
 ~ ¿Cómo se describe una función continua con valores en un espacio? Basta decir, para cada pedazo del espacio, quiénes caen en él. Con un topos se hace lo mismo, y el trabajo está en decir qué respuestas son coherentes.
 
 ## planos-funtores | Funtores planos | Funtores planos | IV.3 | Cuándo un funtor da un morfismo.
-Sea $f\colon\E\to\pre{\C}$ un morfismo de topos. Como toda pregavilla es un colímite de objetos de $\C$, a $f^*$ lo decide el funtor $\rho(X)=f^*y(X)$, de $\C$ a $\E$. ¿Qué funtores $\rho$ aparecen así? Empecemos con un caso que se puede dibujar. $\C$ son los pedazos de un intervalo, partido en mitades una y otra vez, y $\E$ es $\Conj$.
+Sea $f\colon\E\to\pre{\C}$ un morfismo de topos. Como toda pregavilla es un colímite de objetos de $\C$, a $f^*$ lo decide el funtor $\rho(X)=f^*\yo(X)$, de $\C$ a $\E$. ¿Qué funtores $\rho$ aparecen así? Empecemos con un caso que se puede dibujar. $\C$ son los pedazos de un intervalo, partido en mitades una y otra vez, y $\E$ es $\Conj$.
 % filtro | Quedarse con unos pedazos | Pulsa los pedazos para escogerlos. Cada uno cabe en el que tiene arriba. | ¿Cuándo unos pedazos señalan un lugar?
 - Solo el completo | Dice que el lugar está en el intervalo, y nada más. | Escoger un pedazo es decir que ahí está lo que buscamos. Con el intervalo completo casi no hemos dicho nada.
 - Cada vez más chicos | Si está en un pedazo, está en todos los que lo contienen. | Aquí hay tres pedazos, cada uno adentro del anterior. Cuando se escoge uno, también se tienen que escoger los que lo contienen.
@@ -10,19 +10,19 @@ Sea $f\colon\E\to\pre{\C}$ un morfismo de topos. Como toda pregavilla es un col�
 - Faltan los de en medio | El pedazo chico está escogido y los que lo contienen no. | Y aquí falta algo. El pedazo chico está escogido, pero los que lo contienen no.
 + Escoge cuatro pedazos que sí señalen un lugar. | Uno de cada tamaño, cada uno dentro del anterior.
 ### Extender un funtor a las pregavillas
-@prop IV.3.1 | Un funtor se extiende a las pregavillas | Sea $\C$ una categoría pequeña y $\rho\colon\C\to\E$ un funtor a un topos, o a cualquier categoría cocompleta y localmente pequeña. Hay un funtor $\widehat\rho\colon\pre{\C}\to\E$, único salvo un único isomorfismo, que conserva los colímites y cumple $\widehat\rho\circ y\cong\rho$:
+@prop IV.3.1 | Un funtor se extiende a las pregavillas | Sea $\C$ una categoría pequeña y $\rho\colon\C\to\E$ un funtor a un topos, o a cualquier categoría cocompleta y localmente pequeña. Hay un funtor $\widehat\rho\colon\pre{\C}\to\E$, único salvo un único isomorfismo, que conserva los colímites y cumple $\widehat\rho\circ \yo\cong\rho$:
 = \widehat\rho(P)=\Colim_{(X,p)\in\el P}\rho(X)
 Tiene un adjunto derecho, $\rho_*\colon\E\to\pre{\C}$, con $\rho_*E(X)=\Hom(\rho(X),E)$.
 @/
 > Demostración
-Toda pregavilla es el colímite de los $y(X)$ sobre $\el P$, de donde salen la fórmula y la unicidad. Una flecha $\widehat\rho(P)\to E$ es una familia compatible de flechas $\rho(X)\to E$, una por cada $p\in P(X)$. Es lo mismo que una flecha $P\to\rho_*E$. Entonces $\widehat\rho\dashv\rho_*$, y $\widehat\rho$ conserva los colímites.
+Toda pregavilla es el colímite de los $\yo(X)$ sobre $\el P$, de donde salen la fórmula y la unicidad. Una flecha $\widehat\rho(P)\to E$ es una familia compatible de flechas $\rho(X)\to E$, una por cada $p\in P(X)$. Es lo mismo que una flecha $P\to\rho_*E$. Entonces $\widehat\rho\dashv\rho_*$, y $\widehat\rho$ conserva los colímites.
 >/
 Para que $\widehat\rho$ sea la imagen inversa de un morfismo de topos solo le puede faltar una cosa.
 @def IV.3.3 | Funtores planos y funtores que respetan cubiertas | Sea $\C$ una categoría pequeña y $\rho\colon\C\to\E$ un funtor a un topos.
 - (i) | $\rho$ es **plano** si $\widehat\rho\colon\pre{\C}\to\E$ conserva los límites finitos.
 - (ii) | Si $\C$ tiene una topología $J$, $\rho$ **respeta cubiertas** si manda toda familia $J$-cubriente $(X_i\to X)$ en una familia $(\rho(X_i)\to\rho(X))$ que es epi en conjunto.
 @/
-Así, los morfismos $\E\to\pre{\C}$ son los funtores planos $\C\to\E$. El nombre viene de los módulos. $\widehat\rho(P)$ se construye igual que un producto tensorial, y $M$ es plano cuando $M\otimes(\,\cdot\,)$ conserva los límites finitos.
+Así, los morfismos $\E\to\pre{\C}$ son los funtores planos $\C\to\E$. El nombre viene de los módulos. $\widehat\rho(P)$ se construye igual que un producto tensorial, y $M$ es plano cuando $M\otimes(\est)$ conserva los límites finitos.
 ### Cómo se comprueba
 La definición no se puede comprobar pregavilla por pregavilla, porque hay demasiadas. Las condiciones que siguen sí. Un **elemento** de $\rho(X)$ sobre $E$ es una flecha $s\colon E\to\rho(X)$, y **localmente** quiere decir después de componer con cada flecha de una familia $(E_i\to E)$ epi en conjunto.
 @lema IV.4.4 | Las flechas del topos, vistas en el sitio | Sean $D$ y $D'$ dos objetos de un sitio $(\D,K)$.
@@ -30,7 +30,7 @@ La definición no se puede comprobar pregavilla por pregavilla, porque hay demas
 - (ii) | Si dos flechas $D\rightrightarrows D'$ dan la misma flecha $\ell(D)\to\ell(D')$, hay una familia cubriente $(D_i\to D)$ con la que sus composiciones son iguales.
 @/
 > Demostración
-$\Hom(\ell(D),\ell(D'))$ es el conjunto $j^*y(D')(D)$. La flecha $y(D')\to j^*y(D')$ se vuelve un iso al gavillificar, así que por el [[II.5.6]] es localmente suprayectiva y localmente inyectiva. Es lo que dicen (i) y (ii).
+$\Hom(\ell(D),\ell(D'))$ es el conjunto $j^*\yo(D')(D)$. La flecha $\yo(D')\to j^*\yo(D')$ se vuelve un iso al gavillificar, así que por el [[II.5.6]] es localmente suprayectiva y localmente inyectiva. Es lo que dicen (i) y (ii).
 >/
 @prop IV.3.9 | Tres maneras de decir que un funtor es plano | Sea $\C$ una categoría pequeña y $\rho\colon\C\to\E$ un funtor a un topos. Son equivalentes:
 - (A) | $\rho$ es plano.
@@ -52,7 +52,7 @@ Dado $(p\otimes s,q\otimes t)$, por (B2) hay un $w$ del que vienen $s$ y $t$, y 
 + (B) implica (A): los igualadores.
 Sea $K\subseteq P$ el igualador de $f,g\colon P\to Q$. $\widehat\rho(K)\to\widehat\rho(P)$ es un mono, porque el testigo de una igualdad en $P$ también sirve en $K$. Si $f(p)\otimes s=g(p)\otimes s$, hay $w$, $a$ y $a'$ con $\rho(a)w=s=\rho(a')w$ y $a^*f(p)=a'^*g(p)$. Por (B3) se puede suponer $a=a'$. Entonces $a^*p\in K(W)$ y $p\otimes s=a^*p\otimes w$.
 + (A) implica (B).
-$\widehat\rho$ de una pregavilla $P$ está cubierto por los $\rho(W)$, uno por cada $p\in P(W)$. Con $P=1$, que $\widehat\rho(1)=1$ es (B1). Con $P=y(X)\times y(Y)$, que $\widehat\rho(P)=\rho(X)\times\rho(Y)$ da (B2). Con el igualador de $y(a)$ y $y(b)$ sale (B3).
+$\widehat\rho$ de una pregavilla $P$ está cubierto por los $\rho(W)$, uno por cada $p\in P(W)$. Con $P=1$, que $\widehat\rho(1)=1$ es (B1). Con $P=\yo(X)\times \yo(Y)$, que $\widehat\rho(P)=\rho(X)\times\rho(Y)$ da (B2). Con el igualador de $\yo(a)$ y $\yo(b)$ sale (B3).
 + (B) implica (C).
 Sea $E=\ell(D)$ y $(E_i\to\ell(D))$ la familia que da (B). A cada $E_i$ lo cubren flechas $\ell(D')\to E_i$. Por el [[IV.4.4]], las composiciones $\ell(D')\to\ell(D)$ vienen de $\D$ después de pasar a una cubierta $D''\to D'$. Todas esas flechas $D''\to D$ son epi en conjunto en $\E$, y por el [[III.5.3]] cubren a $D$.
 + (C) implica (B).
@@ -68,7 +68,7 @@ A todo objeto $E$ de $\E$ lo cubren flechas $\ell(D)\to E$, y $\ell$ manda famil
 - (B3′) | $\rho(Z)\to Z'$, donde $Z$ es el igualador de dos flechas $a,b\colon X\rightrightarrows Y$ de $\C$ y $Z'$ es el de $\rho(a)$ y $\rho(b)$.
 @/
 > Demostración
-Si $\rho$ es plano, $\rho=\widehat\rho\circ y$, y los dos conservan los límites finitos. Si lo que se tiene es (B1′), (B2′) y (B3′), se cumple (B). Para (B1) se toma $W=1$. Para (B2), $W=X\times Y$: el producto fibrado de $E\to\rho(X)\times\rho(Y)$ con el epi $\rho(W)\to\rho(X)\times\rho(Y)$ es un $E'$ con un epi $E'\to E$ y un elemento de $\rho(W)$. Para (B3), $W=Z$.
+Si $\rho$ es plano, $\rho=\widehat\rho\circ \yo$, y los dos conservan los límites finitos. Si lo que se tiene es (B1′), (B2′) y (B3′), se cumple (B). Para (B1) se toma $W=1$. Para (B2), $W=X\times Y$: el producto fibrado de $E\to\rho(X)\times\rho(Y)$ con el epi $\rho(W)\to\rho(X)\times\rho(Y)$ es un $E'$ con un epi $E'\to E$ y un elemento de $\rho(W)$. Para (B3), $W=Z$.
 >/
 !! No basta con los productos | En el libro este corolario dice «productos finitos». Hacen falta también los igualadores. El funtor $\rho\colon\Conj_{\mathrm{fin}}\to\Conj$ que manda $\emptyset$ en $\emptyset$ y a cualquier otro conjunto finito en un conjunto de un punto conserva los productos finitos. Pero el igualador de las dos flechas de $1$ a $2$ es vacío, y sus imágenes son la misma flecha. $\rho$ no es plano.
 Si $\C$ es un orden y $\E=\Conj$, por (B2) cada $\rho(X)$ tiene a lo más un elemento. Entonces $\rho$ es una familia de pedazos no vacía, que tiene a los que contienen a uno suyo, y en la que siempre hay uno que cabe en cualesquiera dos. Se le llama **filtro**, y es lo que se arma en la figura.
@@ -92,7 +92,7 @@ Dos marcas en una columna violan (B2), porque ningún pedazo cabe en los dos cua
 $f^*j^*$ conserva colímites y extiende a $\rho$. Entonces $\widehat\rho\cong f^*j^*$, que conserva los límites finitos, y $\rho$ es plano. Si $(X_i\to X)$ es cubriente, $(\ell(X_i)\to\ell(X))$ es epi en conjunto, y $f^*$ conserva esas familias.
 + De un funtor así sale un morfismo.
 Sea $\rho_*$ el adjunto derecho de $\widehat\rho$. Falta ver que $\rho_*E$ es una gavilla. Si $S$ es una criba cubriente de $X$, $\widehat\rho(S)\to\rho(X)$ es un mono, porque $\rho$ es plano, y es un epi, porque $\rho$ respeta cubiertas. Es un isomorfismo, y por lo tanto
-= \Hom(y(X),\rho_*E)=\Hom(\rho(X),E)\cong\Hom(\widehat\rho(S),E)=\Hom(S,\rho_*E)
+= \Hom(\yo(X),\rho_*E)=\Hom(\rho(X),E)\cong\Hom(\widehat\rho(S),E)=\Hom(S,\rho_*E)
 Así $\rho_*$ llega a $\gav{\C}{J}$. Su adjunto izquierdo ahí es $\widehat\rho\circ j_*$, que conserva los límites finitos porque $\widehat\rho$ y $j_*$ los conservan.
 + Uno deshace al otro.
 $\Hom(f^*\ell(X),E)=\Hom(\ell(X),\rho_*E)=\Hom(\rho(X),E)$ para todo $E$, así que $f^*\ell\cong\rho$. Y a $f^*$ lo decide lo que pasa en los $\ell(X)$, porque toda gavilla es un colímite de ellos.
@@ -135,22 +135,22 @@ Es el teorema de Diaconescu con $\E=\Conj$. En los conjuntos, una familia de fun
 >/
 @lema IV.3.6 | Planos hacia los conjuntos | Sea $\C$ una categoría pequeña y $\rho\colon\C\to\Conj$ un funtor. Son equivalentes:
 - (A) | $\rho$ es plano.
-- (B) | En $[\C,\Conj]$, $\rho$ es un colímite filtrante de funtores de la forma $\Hom(X,\,\cdot\,)$.
+- (B) | En $[\C,\Conj]$, $\rho$ es un colímite filtrante de funtores de la forma $\Hom(X,\est)$.
 - (C) | La opuesta de la categoría $\el\rho$ de los elementos de $\rho$ es filtrante. Es decir, hay algún elemento, de cada dos elementos hay uno del que vienen los dos, y si dos flechas $a,b\colon X\to Y$ mandan $s\in\rho(X)$ al mismo lugar, hay un elemento $w\in\rho(W)$ y una $c\colon W\to X$ con $\rho(c)w=s$ y $a\circ c=b\circ c$.
 @/
 > Demostración
 + (A) y (C).
 (C) son las condiciones (B1), (B2) y (B3) de la [[IV.3.9]], sin la palabra «localmente».
 + (C) implica (B).
-Todo $\rho$ es el colímite de los $\Hom(X,\,\cdot\,)$ sobre las parejas $(X,s)$ con $s\in\rho(X)$, y el diagrama tiene la forma de $(\el\rho)\op$.
+Todo $\rho$ es el colímite de los $\Hom(X,\est)$ sobre las parejas $(X,s)$ con $s\in\rho(X)$, y el diagrama tiene la forma de $(\el\rho)\op$.
 + (B) implica (A).
-El funtor $\Hom(X,\,\cdot\,)$ es plano, porque su extensión es $P\mapsto P(X)$. Un colímite filtrante de funtores planos es plano, porque en los conjuntos los colímites filtrantes conmutan con los límites finitos ([[II.5.4]]).
+El funtor $\Hom(X,\est)$ es plano, porque su extensión es $P\mapsto P(X)$. Un colímite filtrante de funtores planos es plano, porque en los conjuntos los colímites filtrantes conmutan con los límites finitos ([[II.5.4]]).
 >/
 @def IV.3.7,p332 | Ind-objetos y pro-objetos | Sea $\C$ una categoría pequeña.
 - (i) | La categoría $\Ind(\C)$ de los **ind-objetos** de $\C$ es la subcategoría plena de $\pre{\C}$ que forman los colímites filtrantes de representables. El funtor de Yoneda se factoriza por ella, $\C\hookrightarrow\Ind(\C)\hookrightarrow\pre{\C}$.
 - (ii) | La categoría de los **pro-objetos** de $\C$ es $\mathrm{Pro}(\C)=\Ind(\C\op)\op$.
 @/
-@teo IV.3.8 | Los puntos de un topos de pregavillas | Sea $\C$ una categoría pequeña. $p\mapsto p^*\circ y$ es una equivalencia entre $\pt(\pre{\C})$ y $\Ind(\C\op)$.
+@teo IV.3.8 | Los puntos de un topos de pregavillas | Sea $\C$ una categoría pequeña. $p\mapsto p^*\circ \yo$ es una equivalencia entre $\pt(\pre{\C})$ y $\Ind(\C\op)$.
 @/
 > Demostración
 Es el [[IV.3.5]] con la topología trivial, y la equivalencia entre (A) y (B) en el lema.

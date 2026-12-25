@@ -24,7 +24,7 @@ Para construir exponenciales en un topos hacen falta dos lemas que sirven en muc
 = F\cong\Colim_{(X,x)\in\el F}\ell(X)
 @/
 > Demostración
-Entre las pregavillas, $F$ es el colímite de los $y(X)$, por el [[I.10.4]]. El funtor $j^*$ conserva los colímites, manda $y(X)$ a $\ell(X)$ y no cambia a $F$.
+Entre las pregavillas, $F$ es el colímite de los $\yo(X)$, por el [[I.10.4]]. El funtor $j^*$ conserva los colímites, manda $\yo(X)$ a $\ell(X)$ y no cambia a $F$.
 >/
 @lema III.5.3 | Cubrir, dicho en el topos | Sea $(\C,J)$ un sitio y $(U_i\to X)$ una familia de flechas de $\C$ que genera la criba $S$. Son equivalentes:
 - (A) | La familia cubre a $X$, o sea $S\in J(X)$.
@@ -53,15 +53,15 @@ donde $F|_X$ es la restricción de $F$ a los objetos sobre $X$, la pregavilla $(
 @/
 > Demostración
 + No hay otra opción.
-Si $H^F$ existe, $H^F(X)\cong\Hom(\ell(X),H^F)\cong\Hom(\ell(X)\times F,H)$. Tomemos eso como definición. Como $j^*$ conserva productos finitos y $H$ es una gavilla, es lo mismo que el conjunto de las flechas de pregavillas $y(X)\times F\to H$.
+Si $H^F$ existe, $H^F(X)\cong\Hom(\ell(X),H^F)\cong\Hom(\ell(X)\times F,H)$. Tomemos eso como definición. Como $j^*$ conserva productos finitos y $H$ es una gavilla, es lo mismo que el conjunto de las flechas de pregavillas $\yo(X)\times F\to H$.
 + La otra fórmula.
-Una flecha $y(X)\times F\to H$ da, por cada $u\colon U\to X$, una función $F(U)\to H(U)$, compatible con las restricciones. Es justo una flecha $F|_X\to H|_X$.
+Una flecha $\yo(X)\times F\to H$ da, por cada $u\colon U\to X$, una función $F(U)\to H(U)$, compatible con las restricciones. Es justo una flecha $F|_X\to H|_X$.
 + Es una gavilla.
-Sea $S\in J(X)$. Por el [[III.5.3]], $\ell(X)$ es el colímite de los $\ell(U)$ con $U\to X$ en $S$. El funtor $(\,\cdot\,)\times F$ conserva los colímites, por la [[III.4.1]]. Entonces
+Sea $S\in J(X)$. Por el [[III.5.3]], $\ell(X)$ es el colímite de los $\ell(U)$ con $U\to X$ en $S$. El funtor $(\est)\times F$ conserva los colímites, por la [[III.4.1]]. Entonces
 = H^F(X)=\Hom(\ell(X)\times F,H)\cong\Lim_{(U\to X)\in S}\Hom(\ell(U)\times F,H)=\Lim_{(U\to X)\in S}H^F(U)
 que es el conjunto de las familias compatibles de $H^F$ en $S$.
 + La biyección para todo $Y$.
-Para $Y=\ell(X)$ es la definición. Toda gavilla $Y$ es un colímite de gavillas $\ell(X)$, por el [[III.5.2]], y los dos lados convierten los colímites en $Y$ en límites. El derecho lo hace porque $F\times(\,\cdot\,)$ los conserva.
+Para $Y=\ell(X)$ es la definición. Toda gavilla $Y$ es un colímite de gavillas $\ell(X)$, por el [[III.5.2]], y los dos lados convierten los colímites en $Y$ en límites. El derecho lo hace porque $F\times(\est)$ los conserva.
 >/
 Así, una sección de $H^F$ en $X$ es un morfismo de $F$ a $H$ que **solo está definido sobre $X$**. Las secciones globales son los morfismos de siempre, $\Hom(1,H^F)=\Hom(F,H)$.
 | El topos | $Z^X$ es |
@@ -70,7 +70,7 @@ Así, una sección de $H^F$ en $X$ es un morfismo de $F$ a $H$ que **solo está 
 | las gráficas | tiene por vértices todas las funciones entre los vértices de $X$ y los de $Z$ |
 | las gavillas en un espacio | en $U$, los morfismos de $X|_U$ a $Z|_U$ |
 El segundo renglón ya lo usamos. Los collares de la lección [1.2](#orbitas) son la exponencial de colores a la rueda, con $G$ girándolos.
-?? ¿Por qué no todos los espacios topológicos tienen exponencial? | Si $X$ la tuviera, $X\times(\,\cdot\,)$ sería un adjunto izquierdo y conservaría los cocientes. Con $X=\QQ$ eso falla: hay cocientes que dejan de serlo al multiplicar por $\QQ$. // Una salida es meter los espacios en un topos, el de las gavillas en un sitio de espacios. Ahí el espacio de las funciones siempre existe, aunque a veces no sea un espacio sino una gavilla.
+?? ¿Por qué no todos los espacios topológicos tienen exponencial? | Si $X$ la tuviera, $X\times(\est)$ sería un adjunto izquierdo y conservaría los cocientes. Con $X=\QQ$ eso falla: hay cocientes que dejan de serlo al multiplicar por $\QQ$. // Una salida es meter los espacios en un topos, el de las gavillas en un sitio de espacios. Ahí el espacio de las funciones siempre existe, aunque a veces no sea un espacio sino una gavilla.
 ? En $BG$, ¿cuándo una función $f\in Z^X$ es un punto fijo de la acción? | cuando es constante | cuando es equivariante | cuando es biyectiva | 1 | $g\cdot f=f$ dice $g\cdot f(g^{-1}\cdot x)=f(x)$, o sea $g\cdot f(y)=f(g\cdot y)$. Es el caso particular $\Hom(1,Z^X)=\Hom(X,Z)$. | Escribe $g\cdot f=f$ con la fórmula de la tabla.
 
 ## subobjetos | El marco de los subobjetos | Subobjetos | III.6 | Las partes de un objeto.
@@ -111,7 +111,7 @@ Si $x\in A(X)$ y en una cubierta cada $u^*x$ está en algún $B_i(U)$, entonces 
 >/
 En un marco siempre se puede implicar y negar.
 @def p245,implicacion | Implicación y negación | Sean $A$ y $B$ subobjetos de $F$. El subobjeto más chico de $F$ es $\emptyset\hookrightarrow F$.
-- (i) | La **implicación** $A\Rightarrow B$ es el subobjeto más grande $C$ con $C\wedge A\subseteq B$. O sea que $A\Rightarrow(\,\cdot\,)$ es el adjunto derecho de $A\wedge(\,\cdot\,)$:
+- (i) | La **implicación** $A\Rightarrow B$ es el subobjeto más grande $C$ con $C\wedge A\subseteq B$. O sea que $A\Rightarrow(\est)$ es el adjunto derecho de $A\wedge(\est)$:
 = C\subseteq(A\Rightarrow B)\iff C\wedge A\subseteq B
 - (ii) | La **negación** $\neg A$ es $A\Rightarrow\emptyset$, el subobjeto más grande ajeno a $A$.
 Un marco con estas operaciones se llama **álgebra de Heyting**[@11].
@@ -167,7 +167,7 @@ Una parte $A$ de un conjunto $X$ es lo mismo que una función de $X$ a $\{\text{
 @teo III.6.4 | El clasificador de subobjetos | Sea $\E$ un topos.
 - (i) | El funtor $\E\op\to\Conj$ que manda $F$ a $\Sub(F)$ y cada flecha a su imagen inversa es representable. Hay un objeto $\Omega$ con biyecciones naturales $\Sub(F)\cong\Hom(F,\Omega)$.
 - (ii) | Si $\E=\gav{\C}{J}$, $\Omega$ es la gavilla $\Omega_J$ de las cribas cerradas.
-Dicho con diagramas, hay una flecha $\S{\top}\colon1\to\Omega$, que se lee **verdadero**, tal que cada subobjeto $A\hookrightarrow F$ tiene una única $\Z{\chi_A}\colon F\to\Omega$ para la que el cuadrado es cartesiano. En el sitio, $\S{\top}$ es la criba máxima. $\Omega$ es el **clasificador de subobjetos**[@3], y $\Z{\chi_A}$, la **función característica** de $A$.
+Dicho con diagramas, hay una flecha $\S{\top}\colon1\to\Omega$, que se lee **verdadero**, tal que cada subobjeto $A\hookrightarrow F$ tiene una única $\chi_A\colon F\to\Omega$ para la que el cuadrado es cartesiano. En el sitio, $\S{\top}$ es la criba máxima. $\Omega$ es el **clasificador de subobjetos**[@3], y $\chi_A$, la **función característica** de $A$.
 ^ El subobjeto A es la imagen inversa de verdadero | A:A 0 0, B:1 1.4 0, D:F 0 1, E:Ω 1.4 1 | A>B ., A>D . . mono, B>E ⊤ S, D>E χ_A Z o, esquina A 1 1
 @/
 > Demostración
@@ -188,15 +188,15 @@ Un valor de verdad no es una palabra, es una criba. Dice **dónde** es cierto.
 | las gráficas | dos vértices y cinco flechas, los de la figura |
 | los conjuntos que cambian una vez, $A\to B$ | tres respuestas al principio: «sí», «después» y «nunca», y dos al final |
 | las gavillas en un espacio | en $U$, los abiertos contenidos en $U$ |
-@lema III.6.5 | Las partes de un objeto del sitio | Sea $(\C,J)$ un sitio y $X$ un objeto de $\C$. Los subobjetos de $\ell(X)$ corresponden uno a uno a las cribas cerradas en $X$. A $G\hookrightarrow\ell(X)$ le toca la criba $G\times_{\ell(X)}y(X)$, y a una criba cerrada $S$ le toca $j^*S\hookrightarrow\ell(X)$.
+@lema III.6.5 | Las partes de un objeto del sitio | Sea $(\C,J)$ un sitio y $X$ un objeto de $\C$. Los subobjetos de $\ell(X)$ corresponden uno a uno a las cribas cerradas en $X$. A $G\hookrightarrow\ell(X)$ le toca la criba $G\times_{\ell(X)}\yo(X)$, y a una criba cerrada $S$ le toca $j^*S\hookrightarrow\ell(X)$.
 @/
 > Demostración
-Por el teorema y por Yoneda, $\Sub(\ell(X))\cong\Hom(\ell(X),\Omega_J)\cong\Omega_J(X)$. A $G$ le toca la criba $\chi_G$ en la sección $\id_X$, que son las $u\colon U\to X$ que caen en $G$, o sea $G\times_{\ell(X)}y(X)$. Si $S$ es esa criba, $j^*S=G\times_{\ell(X)}\ell(X)=G$, porque $j^*$ conserva los productos fibrados.
+Por el teorema y por Yoneda, $\Sub(\ell(X))\cong\Hom(\ell(X),\Omega_J)\cong\Omega_J(X)$. A $G$ le toca la criba $\chi_G$ en la sección $\id_X$, que son las $u\colon U\to X$ que caen en $G$, o sea $G\times_{\ell(X)}\yo(X)$. Si $S$ es esa criba, $j^*S=G\times_{\ell(X)}\ell(X)=G$, porque $j^*$ conserva los productos fibrados.
 >/
 @lema III.6.6 | Las partes de un colímite | Sea $(F_i)$ un diagrama en un topos. Entonces $\Sub(\Colim F_i)\cong\Lim\Sub(F_i)$. Es decir, un subobjeto del colímite es una familia de subobjetos $A_i\subseteq F_i$ tal que $u^{-1}(A_j)=A_i$ para cada flecha $u\colon F_i\to F_j$ del diagrama.
 @/
 > Demostración
-$\Sub(\,\cdot\,)$ es $\Hom(\,\cdot\,,\Omega)$, que convierte los colímites en límites.
+$\Sub(\est)$ es $\Hom(\est,\Omega)$, que convierte los colímites en límites.
 >/
 @cor III.6.7 | Las tablas de verdad de un topos | Sea $\Omega$ el clasificador de un topos. Las operaciones entre subobjetos son flechas
 = {\wedge},\,{\vee},\,{\Rightarrow}\,\colon\,\Omega\times\Omega\to\Omega\qquad\neg\colon\Omega\to\Omega
@@ -289,7 +289,7 @@ A una flecha $\varphi\colon M\times E\to N$ le toca la flecha $E\to\HOM(M,N)$ qu
 >/
 ### El producto tensorial
 @prop III.5.7 | El producto tensorial en un topos | Sea $\E$ un topos, $A$ un anillo interno y $M$ un $A$-módulo.
-- (i) | El funtor $\HOM_A(M,\,\cdot\,)\colon\Mod_A\to\Ab_\E$ tiene un adjunto izquierdo $L\mapsto M\otimes L$. Si $A$ es conmutativo, $\HOM_A(M,\,\cdot\,)\colon\Mod_A\to\Mod_A$ tiene un adjunto izquierdo $L\mapsto M\otimes_AL$:
+- (i) | El funtor $\HOM_A(M,\est)\colon\Mod_A\to\Ab_\E$ tiene un adjunto izquierdo $L\mapsto M\otimes L$. Si $A$ es conmutativo, $\HOM_A(M,\est)\colon\Mod_A\to\Mod_A$ tiene un adjunto izquierdo $L\mapsto M\otimes_AL$:
 = \Hom_A(M\otimes_AL,N)\cong\Hom_A(L,\HOM_A(M,N))
 - (ii) | Si $\E=\gav{\C}{J}$, son las gavillas asociadas a las pregavillas $X\mapsto M(X)\otimes L(X)$ y $X\mapsto M(X)\otimes_{A(X)}L(X)$.
 @/
@@ -298,7 +298,7 @@ Un morfismo $L\to\HOM_A(M,N)$ es una flecha $M\times L\to N$ que es lineal en el
 >/
 @obs p242 | Lo que hereda el producto tensorial | Sea $A$ un anillo conmutativo interno de un topos.
 - (i) | $M\otimes_AL$ depende de manera funtorial de $M$ y de $L$, y $M\otimes_AL\cong L\otimes_AM$.
-- (ii) | $M\otimes_A(\,\cdot\,)$ conserva los colímites, porque es un adjunto izquierdo. En particular se reparte sobre las sumas $\bigoplus$.
+- (ii) | $M\otimes_A(\est)$ conserva los colímites, porque es un adjunto izquierdo. En particular se reparte sobre las sumas $\bigoplus$.
 @/
 !! Aquí sí hay que gavillificar | Sea $T$ la gavilla de las secciones localmente constantes de la banda de Möbius, sobre el círculo: en cada arco vale $\RR$, y al dar la vuelta cambia de signo. $T(S^1)=0$, porque una sección tendría que ser igual a su negativo. La pregavilla $U\mapsto T(U)\otimes T(U)$ vale $0$ en $S^1$. Pero en $T\otimes T$ los signos se cancelan, así que es la gavilla constante $\RR$, y sus secciones globales son $\RR$.
 ?? ¿Por qué $\QQ\otimes\ZZ/n=0$? | Porque en $\QQ$ siempre se puede dividir entre $n$. Si $q=nr$, entonces $q\otimes a=nr\otimes a=r\otimes na=0$. // Es la misma cuenta de la figura, llevada al extremo. En un factor todo es múltiplo de $n$, y en el otro los múltiplos de $n$ son cero.

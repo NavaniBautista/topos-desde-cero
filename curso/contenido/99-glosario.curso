@@ -14,7 +14,7 @@ Los símbolos del curso, en el orden en que aparecen. La última columna lleva a
 | $\C\op$ | La categoría opuesta, con las flechas al revés | [[I.5.4]] |
 | $\pre{\C}$ | Las pregavillas en $\C$ | [[I.5.5]] |
 | $h^*s$ | La restricción de $s\in F(X)$ por una flecha $h\colon U\to X$ | [[I.5.5]] |
-| $y(X)$ | La pregavilla que representa $X$ | [[I.7.3]] |
+| $\yo(X)$ | La pregavilla que representa $X$ | [[I.7.3]] |
 | $\Z L\dashv\Z R$ | $\Z L$ es adjunto izquierdo de $\Z R$ | [[I.8.1]] |
 | $\Lim$, $\Colim$ | Los límites y los colímites | [[I.9.2]] |
 | $X\times_SY$, $X\sqcup_ZY$ | El producto fibrado y la suma amalgamada | [[I.9.5]] |
@@ -42,7 +42,7 @@ Los símbolos del curso, en el orden en que aparecen. La última columna lleva a
 | $\Mod_{\Oc}$ | Los módulos sobre una gavilla de anillos | [[II.4.7]] |
 | $F^+$ | El primer paso para volver gavilla a $F$ | [[II.5.3]] |
 | $j_*$, $j^*$ | La inclusión de las gavillas en las pregavillas, y la gavilla asociada | [[II.5.5]] |
-| $\ell(X)$ | La gavilla asociada a $y(X)$ | [[II.5.7]] |
+| $\ell(X)$ | La gavilla asociada a $\yo(X)$ | [[II.5.7]] |
 ### Topos
 | Símbolo | Qué es | Dónde |
 | $1$, $\emptyset$ | El objeto terminal y el inicial | [[terminal-inicial]] |

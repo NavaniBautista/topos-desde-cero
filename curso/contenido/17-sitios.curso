@@ -19,7 +19,7 @@ Una función continua $f\colon X\to Y$ da un funtor entre los abiertos, que va a
 - (iv) | Si $K\subseteq J$, la identidad es un morfismo de sitios $(\C,K)\to(\C,J)$. Su morfismo de topos es $\gav{\C}{J}\to\gav{\C}{K}$, ver una $J$-gavilla como $K$-gavilla.
 @/
 > Demostración
-(i), (ii) y (iii) son inmediatas de la definición, porque toda gavilla es un colímite de objetos $\ell(X)$. En (iv), la imagen inversa es gavillificar para $J$, que conserva colímites y límites finitos, y manda $j_K^*y(X)$ en $j_J^*y(X)$.
+(i), (ii) y (iii) son inmediatas de la definición, porque toda gavilla es un colímite de objetos $\ell(X)$. En (iv), la imagen inversa es gavillificar para $J$, que conserva colímites y límites finitos, y manda $j_K^*\yo(X)$ en $j_J^*\yo(X)$.
 >/
 : Los símbolos del libro. | Al par $(f^*,f_*)$ de un morfismo de sitios el libro lo escribe $(\rho_!,\rho^!)$, para recordar que la imagen inversa va en el sentido de $\rho$ y la directa en el contrario. Aquí $f^*$ siempre es la imagen inversa y $f_*$, la directa.
 ### Cómo se reconoce
@@ -39,7 +39,7 @@ Por la [[IV.3.9]], basta revisar (B1), (B2) y (B3) en los objetos $\ell(D)$, con
 Por Yoneda,
 = f_*G(X)=\Hom(\ell(X),f_*G)=\Hom(f^*\ell(X),G)=\Hom(\ell(\rho(X)),G)=G(\rho(X))
 + La imagen inversa.
-$F$ es el colímite de los $\ell(X)$ sobre $\el F$. Entonces $f^*F$ es el colímite de los $\ell(\rho(X))$, que es la gavilla asociada al colímite de las pregavillas $y(\rho(X))$. Ese colímite es la extensión de Kan izquierda de $F$, y en $D$ vale lo que dice la fórmula ([[I.10.8]]).
+$F$ es el colímite de los $\ell(X)$ sobre $\el F$. Entonces $f^*F$ es el colímite de los $\ell(\rho(X))$, que es la gavilla asociada al colímite de las pregavillas $\yo(\rho(X))$. Ese colímite es la extensión de Kan izquierda de $F$, y en $D$ vale lo que dice la fórmula ([[I.10.8]]).
 >/
 @cor IV.4.5 | Si hay límites finitos | Sean $(\C,J)$ y $(\D,K)$ dos sitios, y supón que $\C$ tiene límites finitos. Un funtor $\rho\colon\C\to\D$ es un morfismo de sitios si y solo si manda cubiertas en cubiertas y $\ell\circ\rho$ conserva los límites finitos. Para lo segundo bastan estas tres condiciones.
 - (C1′) | Todo $D$ tiene, localmente, una flecha $D_i\to\rho(1)$.
@@ -118,7 +118,7 @@ Se toma $\Phi=j^*\circ\rho_!\circ j_*$. Es el adjunto izquierdo de $G\mapsto G\c
 - (B) | La extensión de Kan $\rho_!$ pasa a las gavillas: hay un funtor $\Phi\colon\gav{\C}{J}\to\gav{\D}{K}$ con $\Phi\circ j^*\cong j^*\circ\rho_!$.
 @/
 > Demostración de que son equivalentes
-Si se cumple (A), $\Hom(\Phi j^*P,G)=\Hom(j^*P,G\circ\rho)=\Hom(P,G\circ\rho)=\Hom(j^*\rho_!P,G)$. Si se cumple (B) y $u\colon P\to P'$ se vuelve un isomorfismo al gavillificar, $j^*\rho_!u$ también lo es, y entonces componer con $u$ da $\Hom(P',G\circ\rho)\cong\Hom(P,G\circ\rho)$. Con $P=S$ una criba cubriente y $P'=y(X)$, eso dice que $G\circ\rho$ es una gavilla.
+Si se cumple (A), $\Hom(\Phi j^*P,G)=\Hom(j^*P,G\circ\rho)=\Hom(P,G\circ\rho)=\Hom(j^*\rho_!P,G)$. Si se cumple (B) y $u\colon P\to P'$ se vuelve un isomorfismo al gavillificar, $j^*\rho_!u$ también lo es, y entonces componer con $u$ da $\Hom(P',G\circ\rho)\cong\Hom(P,G\circ\rho)$. Con $P=S$ una criba cubriente y $P'=\yo(X)$, eso dice que $G\circ\rho$ es una gavilla.
 >/
 Todo morfismo de sitios es continuo. La diferencia es que a un funtor continuo no se le pide nada sobre los límites finitos. Hay una manera de reconocerlo sin salir de los sitios.
 @prop IV.4.10 | Cuándo un funtor es continuo | Sean $(\C,J)$ y $(\D,K)$ dos sitios. Un funtor $\rho\colon\C\to\D$ es continuo si y solo si toda criba $J$-cubriente $S$ de todo objeto $X$ cumple estas condiciones, que son equivalentes[@4].
@@ -128,9 +128,9 @@ Una cadena que une a $v$ con $v'$ en $V'\to V$ son unos objetos de $S$ con flech
 @/
 > Demostración
 + Continuo y (A).
-Una criba $S$, vista como pregavilla, es el colímite de los $y(U)$ con $u\in S$. Entonces $\Hom(S,G\circ\rho)=\Lim G(\rho(U))=\Hom(\Colim\ell(\rho(U)),G)$. Que $G\circ\rho$ cumpla la condición de gavilla con $S$, para toda $G$, dice que $\Colim\ell(\rho(U))\to\ell(\rho(X))$ da una biyección en todos los $\Hom(\,\cdot\,,G)$. Por Yoneda, que es un isomorfismo.
+Una criba $S$, vista como pregavilla, es el colímite de los $\yo(U)$ con $u\in S$. Entonces $\Hom(S,G\circ\rho)=\Lim G(\rho(U))=\Hom(\Colim\ell(\rho(U)),G)$. Que $G\circ\rho$ cumpla la condición de gavilla con $S$, para toda $G$, dice que $\Colim\ell(\rho(U))\to\ell(\rho(X))$ da una biyección en todos los $\Hom(\est,G)$. Por Yoneda, que es un isomorfismo.
 + (A) y (B).
-Sea $P$ el colímite de los $y(\rho(U))$ como pregavillas. (A) dice que $P\to y(\rho(X))$ se vuelve un isomorfismo al gavillificar, o sea que es localmente suprayectiva y localmente inyectiva ([[II.5.6]]). Lo primero es que las $\rho(u)$ cubren a $\rho(X)$. Los elementos de $P(V)$ son las parejas de un $u\in S$ y una $v\colon V\to\rho(U)$, y dos representan lo mismo cuando las une una cadena. Entonces lo segundo es la otra parte de (B).
+Sea $P$ el colímite de los $\yo(\rho(U))$ como pregavillas. (A) dice que $P\to \yo(\rho(X))$ se vuelve un isomorfismo al gavillificar, o sea que es localmente suprayectiva y localmente inyectiva ([[II.5.6]]). Lo primero es que las $\rho(u)$ cubren a $\rho(X)$. Los elementos de $P(V)$ son las parejas de un $u\in S$ y una $v\colon V\to\rho(U)$, y dos representan lo mismo cuando las une una cadena. Entonces lo segundo es la otra parte de (B).
 >/
 !! Hay que revisar toda la criba | El libro pide lo de las cadenas solo entre los objetos de una familia de $S$ cuyas imágenes cubran a $\rho(X)$. No alcanza. Supón que $\D$ tiene la topología trivial, que $S$ la generan $U\to X$ y $U'\to X$, que ningún objeto llega a los dos, que $\rho(U)\to\rho(X)$ es la identidad y que $\rho(U')\to\rho(X)$ es otra flecha. La familia que solo tiene a $U$ pasa la prueba. Pero $G(\rho(X))$ no es $G(\rho(U))\times G(\rho(U'))$, y $\rho$ no es continuo.
 @ej -,engordar | Engordar intervalos | Sea $\varepsilon>0$ y $\rho(U)=\{y\in\RR\mid|x-y|<\varepsilon\text{ para algún }x\in U\}$.
@@ -209,7 +209,7 @@ Sea $f_*$ la restricción de $\rho_*$ a las gavillas. Su adjunto izquierdo es $f
 - (1) | $\rho$ es un comorfismo de sitios.
 - (2) | $\rho_*$ manda toda $J$-gavilla en una $K$-gavilla.
 - (3) | Si una flecha $u$ de $\pre{\D}$ se vuelve un isomorfismo al gavillificar, $\rho^*u$ también.
-- (4) | Para toda criba $K$-cubriente $S$ de un objeto $D$, en $\gav{\C}{J}$ se tiene $j^*\rho^*y(D)=\Colim j^*\rho^*y(V)$, donde $V\to D$ recorre $S$.
+- (4) | Para toda criba $K$-cubriente $S$ de un objeto $D$, en $\gav{\C}{J}$ se tiene $j^*\rho^*\yo(D)=\Colim j^*\rho^*\yo(V)$, donde $V\to D$ recorre $S$.
 - (5) | $\rho$ **levanta cubiertas**: para toda criba $K$-cubriente $S$ de $D$ y toda flecha $d\colon\rho(X)\to D$, las $u\colon U\to X$ con $d\circ\rho(u)\in S$ forman una criba $J$-cubriente de $X$.
 @/
 > Demostración
@@ -218,12 +218,12 @@ Es el [[IV.5.2]].
 + (1) implica (3).
 Si $j^*u$ es un iso, también $f^*j^*u=j^*\rho^*u$.
 + (3) implica (4).
-Se aplica a $S\hookrightarrow y(D)$, que es un isomorfismo al gavillificar. $S$ es el colímite de los $y(V)$, y tanto $\rho^*$ como $j^*$ conservan los colímites.
+Se aplica a $S\hookrightarrow \yo(D)$, que es un isomorfismo al gavillificar. $S$ es el colímite de los $\yo(V)$, y tanto $\rho^*$ como $j^*$ conservan los colímites.
 + (4) implica (5).
-(4) dice que $\rho^*S\hookrightarrow\rho^*y(D)$ se vuelve un isomorfismo. Entonces es localmente suprayectiva. Un elemento de $\rho^*y(D)$ sobre $X$ es una flecha $d\colon\rho(X)\to D$, y que localmente venga de $\rho^*S$ es (5).
+(4) dice que $\rho^*S\hookrightarrow\rho^*\yo(D)$ se vuelve un isomorfismo. Entonces es localmente suprayectiva. Un elemento de $\rho^*\yo(D)$ sobre $X$ es una flecha $d\colon\rho(X)\to D$, y que localmente venga de $\rho^*S$ es (5).
 + (5) implica (2).
-Por (5), $\rho^*S\hookrightarrow\rho^*y(D)$ es localmente suprayectiva, y es un mono, así que se vuelve un isomorfismo. Si $F$ es una $J$-gavilla,
-= \Hom(y(D),\rho_*F)=\Hom(\rho^*y(D),F)\cong\Hom(\rho^*S,F)=\Hom(S,\rho_*F)
+Por (5), $\rho^*S\hookrightarrow\rho^*\yo(D)$ es localmente suprayectiva, y es un mono, así que se vuelve un isomorfismo. Si $F$ es una $J$-gavilla,
+= \Hom(\yo(D),\rho_*F)=\Hom(\rho^*\yo(D),F)\cong\Hom(\rho^*S,F)=\Hom(S,\rho_*F)
 >/
 | | Un morfismo $\rho$ | Un comorfismo $\rho$ |
 | con las cubiertas | las manda a cubiertas | las levanta |
@@ -259,8 +259,8 @@ sobre las flechas $U\to Z$ de $\C/X$ que salen de objetos del sitio chico.
 > Demostración
 Una criba que cubre a $U$ en el sitio grande contiene a una familia de flechas $U_j\to U$ de $\mathcal M$ con la propiedad (R). Si $U\to X$ está en $\mathcal M$, los $U_j\to X$ también, y la familia está en el sitio chico. Entonces $i$ levanta cubiertas. Si $G$ es una gavilla en el sitio grande, $G\circ i$ ya es una gavilla, porque los $U_j\times_UU_k$ también están en el sitio chico. Lo demás es el [[IV.5.2]].
 >/
-@cor p360,p378,chico-retracto | El topos chico es un retracto del grande | Supón además que $\C$ tiene límites finitos y que en $\mathcal M$ se puede cancelar, como en la [[IV.4.8]]. Sean $\E_c$ y $\E_g$ los topos del sitio chico y del grande. Entonces $i$ también es un morfismo de sitios, y los dos morfismos de topos que da son
-= \E_c\xrightarrow{\ g\ }\E_g\xrightarrow{\ f\ }\E_c\qquad\text{con}\qquad g^*=f_*\quad\text{y}\quad f\circ g\cong\id
+@cor p360,p378,chico-retracto | El topos chico es un retracto del grande | Supón además que $\C$ tiene límites finitos y que en $\mathcal M$ se puede cancelar, como en la [[IV.4.8]]. Sean $\E_{\mathrm c}$ y $\E_{\mathrm g}$ los topos del sitio chico y del grande. Entonces $i$ también es un morfismo de sitios, y los dos morfismos de topos que da son
+= \E_{\mathrm c}\xrightarrow{\ g\ }\E_{\mathrm g}\xrightarrow{\ f\ }\E_{\mathrm c}\qquad\text{con}\qquad g^*=f_*\quad\text{y}\quad f\circ g\cong\id
 @/
 > Demostración
 En la prueba de la [[IV.4.8]] se vio que los límites finitos del sitio chico son los del grande. $i$ los conserva y manda cubiertas en cubiertas. De ahí sale $f$, con $f_*G=G\circ i$, y de la proposición sale $g$, con $g^*G=G\circ i$. $f_*g_*F$ vale en $U$ el límite de los $F(V)$ sobre todas las flechas $V\to U$ sobre $X$. Como se puede cancelar, todas son del sitio chico, y pasan de una única manera por la identidad de $U$. El límite es $F(U)$.
@@ -278,7 +278,7 @@ La sombra de un abierto y la imagen inversa de un abierto son funtores que van e
 @/
 > Demostración
 + Siempre es plano.
-$\rho^*y(D)(X)=\Hom(\rho(X),D)\cong\Hom(X,\eta(D))$. Es decir, $\rho^*y(D)\cong y(\eta(D))$. Entonces $j^*\rho^*\colon\pre{\D}\to\gav{\C}{J}$ conserva los colímites y extiende a $\ell\circ\eta$, y también conserva los límites finitos.
+$\rho^*\yo(D)(X)=\Hom(\rho(X),D)\cong\Hom(X,\eta(D))$. Es decir, $\rho^*\yo(D)\cong \yo(\eta(D))$. Entonces $j^*\rho^*\colon\pre{\D}\to\gav{\C}{J}$ conserva los colímites y extiende a $\ell\circ\eta$, y también conserva los límites finitos.
 + Las cubiertas.
 Por (i), $\eta$ es un morfismo de sitios si y solo si manda cubiertas en cubiertas. Sea $S$ una criba cubriente de $D$. Una flecha $X\to\eta(D)$ se factoriza por $\eta(v)$ con $v\in S$ si y solo si la flecha $\rho(X)\to D$ que le toca está en $S$. Entonces que las $\eta(v)$ cubran a $\eta(D)$ es la condición (5) del [[IV.5.3]] para la flecha $\rho(\eta(D))\to D$. Las demás flechas $\rho(X)\to D$ pasan por esa, y para ellas la condición se obtiene al jalar.
 + Es el mismo.
@@ -336,7 +336,7 @@ $\pi$ es denso por (4) y localmente pleno por (3). Es localmente fiel por la con
 + Hace falta (2).
 $J\subseteq\pi^{-1}K$ porque $\pi$ es continuo. Si $R$ es una equivalencia, toda $J$-gavilla es de la forma $G\circ\pi$, y una criba de $\pi^{-1}K$ cumple la condición de gavilla con todas ellas. Por Yoneda, $j^*S\cong\ell(X)$, y por el [[III.5.3]], $S\in J$.
 + Hace falta (1).
-$K\subseteq\pi_*J$ porque $\pi$ es un comorfismo. Sea $S$ una criba de $D$ en $\pi_*J$. Por el [[IV.5.3]], aplicado a la topología $\pi_*J$, $j^*\pi^*S\to j^*\pi^*y(D)$ es un isomorfismo. Es la imagen por $R$ de $j^*S\to\ell(D)$, que entonces también es un isomorfismo, y $S\in K$ por el [[III.5.3]].
+$K\subseteq\pi_*J$ porque $\pi$ es un comorfismo. Sea $S$ una criba de $D$ en $\pi_*J$. Por el [[IV.5.3]], aplicado a la topología $\pi_*J$, $j^*\pi^*S\to j^*\pi^*\yo(D)$ es un isomorfismo. Es la imagen por $R$ de $j^*S\to\ell(D)$, que entonces también es un isomorfismo, y $S\in K$ por el [[III.5.3]].
 + Hace falta (4).
 Los $\ell(X)$ son una familia separante, y la equivalencia los manda en los $\ell(\pi(X))$. Entonces las flechas $\ell(\pi(X))\to\ell(D)$ son epi en conjunto. Cada una viene localmente de $\mathcal B$, por el [[IV.4.4]]: hay una cubierta $(D_k\to\pi(X))$ con flechas $D_k\to D$. Como $\pi$ levanta cubiertas, hay una cubierta $(X_i\to X)$ con $\pi(X_i)\to\pi(X)$ que pasa por algún $D_k$. Las flechas $\pi(X_i)\to D_k\to D$ que se obtienen son epi en conjunto en el topos, y cubren a $D$.
 + Hace falta (3).

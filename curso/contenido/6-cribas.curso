@@ -16,17 +16,17 @@ Una criba de cocina deja pasar lo que es suficientemente fino. Y lo que pasó co
 para cada $\X p\colon U\to X$ y cada $f\colon U'\to U$. La criba que **genera** una familia $p_i\colon U_i\to X$ está formada por las flechas que se factorizan por alguna $p_i$. Es la más chica que contiene a la familia.
 @/
 @obs p117,p118 | Operaciones con cribas | Sea $X$ un objeto de $\C$.
-- (i) | La colección vacía es una criba en $X$. La de todas las flechas hacia $X$ también, y se llama la **criba máxima**. La genera $\P{\id_X}$.
+- (i) | La colección vacía es una criba en $X$. La de todas las flechas hacia $X$ también, y se llama la **criba máxima**. La genera $\id_X$.
 - (ii) | Toda unión y toda intersección de cribas en $X$ es una criba en $X$.
 - (iii) | Si $\Z F\colon\C\to\C'$ es una equivalencia débil y $X'\cong\Z F(X)$, las cribas en $X'$ corresponden una a una con las cribas en $X$. Una criba en $X'$ está decidida por sus flechas que salen de objetos $\Z F(U)$, y esas son las flechas $U\to X$.
 - (iv) | Por lo anterior, si $\C$ es esencialmente pequeña, las cribas en $X$ forman un conjunto.
 @/
 Hay otra manera de decir lo mismo, y será la que más se use.
-@prop p118,cribas-subpregavillas | Las cribas son subpregavillas | Sea $X$ un objeto de una categoría localmente pequeña $\C$. Una criba en $X$ es lo mismo que un subobjeto $S\subseteq y(X)$ en la categoría $\pre{\C}$, donde $y(X)=\Hom(\,\cdot\,,X)$.
+@prop p118,cribas-subpregavillas | Las cribas son subpregavillas | Sea $X$ un objeto de una categoría localmente pequeña $\C$. Una criba en $X$ es lo mismo que un subobjeto $S\subseteq \yo(X)$ en la categoría $\pre{\C}$, donde $\yo(X)=\Hom(\est,X)$.
 @/
 > Demostración
 + Una subpregavilla es una parte de cada conjunto, cerrada al restringir.
-Dar $S(U)\subseteq y(X)(U)=\Hom(U,X)$ por cada $U$ es dar una colección de flechas hacia $X$. En $y(X)$, restringir $p\colon U\to X$ por $f\colon U'\to U$ es componer, $p\circ f$. Que $S$ sea cerrada al restringir es, palabra por palabra, la condición de criba.
+Dar $S(U)\subseteq \yo(X)(U)=\Hom(U,X)$ por cada $U$ es dar una colección de flechas hacia $X$. En $\yo(X)$, restringir $p\colon U\to X$ por $f\colon U'\to U$ es componer, $p\circ f$. Que $S$ sea cerrada al restringir es, palabra por palabra, la condición de criba.
 >/
 @ej p118 | Cribas en categorías conocidas | Son las siguientes.
 - Un espacio | En $\Oc(X)$, una criba en $U$ es una familia $S$ de abiertos contenidos en $U$ que, con cada $V$, tiene a todos los abiertos $V'\subseteq V$. La que genera una familia $(U_i)$ está formada por los abiertos contenidos en alguno de los $U_i$. En un espacio métrico, los abiertos de diámetro a lo más $\varepsilon$ contenidos en $U$ forman una criba en $U$.
@@ -60,7 +60,7 @@ Una criba en $X$ dice algo de cada objeto que llega a $X$. Si $\X h\colon U\to X
 @prop p119,propiedades-imagen-inversa | Propiedades de la imagen inversa | Sea $S$ una criba en $X$ y sean $k\colon V\to U$ y $h\colon U\to X$ dos flechas de $\C$.
 - (i) | $\id_X^*S=S$ y $(h\circ k)^*S=k^*(h^*S)$.
 - (ii) | $h\in S$ si y solo si $h^*S$ es la criba máxima de $U$.
-- (iii) | Si $\C$ es localmente pequeña, $h^*S\subseteq y(U)$ es el producto fibrado de $S\subseteq y(X)$ con $y(h)\colon y(U)\to y(X)$.
+- (iii) | Si $\C$ es localmente pequeña, $h^*S\subseteq \yo(U)$ es el producto fibrado de $S\subseteq \yo(X)$ con $\yo(h)\colon \yo(U)\to \yo(X)$.
 ^ El cuadrado cartesiano que define a la imagen inversa de una criba | A:h^{*}S 0 0, B:S 1.4 0, D:y(U) 0 1, E:y(X) 1.4 1 | A>B ., A>D . . mono, B>E . . mono, D>E y(h) X o, esquina A 1 1
 @/
 > Demostración

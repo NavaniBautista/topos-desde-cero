@@ -64,7 +64,7 @@ Es completo y cocompleto, sus subobjetos y sus cocientes forman conjuntos por la
 > Demostración
 Un adjunto izquierdo siempre conserva los colímites. Si $L$ los conserva, para cada $D$ de $\D$ el funtor $E\mapsto\Hom(L(E),D)$ convierte colímites en límites. El objeto que lo representa es $R(D)$, con $\Hom(E,R(D))\cong\Hom(L(E),D)$. La segunda es la primera en las categorías opuestas.
 >/
-Las exponenciales de la lección [12.1](#exponenciales) son un caso, porque $X\times(\,\cdot\,)$ conserva los colímites. También $\forall_f$. En la parte cuatro, este corolario dará gratis la mitad de cada morfismo de topos.
+Las exponenciales de la lección [12.1](#exponenciales) son un caso, porque $X\times(\est)$ conserva los colímites. También $\forall_f$. En la parte cuatro, este corolario dará gratis la mitad de cada morfismo de topos.
 ?? ¿Para qué se pide que los cocientes formen un conjunto? | Los ordinales, con su orden, son una categoría que tiene todos los colímites, que son los supremos. El funtor que vale un punto en todos lados convierte colímites en límites. Representarlo sería tener un objeto terminal, o sea un ordinal más grande que todos, y no hay. // En un orden toda flecha es un epi. Los cocientes del 0 son entonces todos los ordinales, y no forman un conjunto. Es la única hipótesis que falla.
 ? En $BG$, ¿cuál objeto basta, él solo, para distinguir flechas? | el punto | $G$, con la acción de multiplicar | el vacío | 1 | $\Hom(G,X)=X$, así que probar con $G$ es ver todos los elementos. El punto solo ve los que están fijos. | ¿Qué son las flechas equivariantes que salen de cada uno?
 
@@ -84,7 +84,7 @@ Aquí está la lista. Cada condición es algo que los conjuntos cumplen y que ya
 - (5) | Los cambios de base conservan los colímites.
 - (6) | Tiene una familia separante.
 En ese caso, sea $\C\subseteq\E$ una subcategoría plena y pequeña cuyos objetos forman una familia separante, con la topología $J$ en la que una criba cubre si es epi en conjunto en $\E$. Los funtores
-= H(E)=\Hom(\,\cdot\,,E)\qquad\text{y}\qquad G(F)=\Colim_{(X,x)\in\el F}X
+= H(E)=\Hom(\est,E)\qquad\text{y}\qquad G(F)=\Colim_{(X,x)\in\el F}X
 son equivalencias inversas entre $\E$ y $\gav{\C}{J}$.
 @/
 Que un topos las cumple ya se demostró. Son la [[III.2.1]], la [[III.2.4]], la [[III.3.3]], la [[III.3.4]], la [[III.4.1]] y la [[III.7.2]]. Lo demás de la lección es la demostración de que bastan. Es larga y no tiene partes difíciles.
@@ -118,7 +118,7 @@ Sea $\C\subseteq\E$ una subcategoría plena y pequeña cuyos objetos forman una 
 - (i) | $J$ es una topología en $\C$. Una familia de flechas de $\C$ cubre si y solo si es epi en conjunto en $\E$.
 - (ii) | $S\in J(X)$ si y solo si, para cada $f\colon X'\to X$ de $\C$, $X'$ es el colímite en $\E$ de los objetos $U$, donde $U\to X'$ recorre la criba $f^*S$.
 @/
-@cor III.8.3 | Los objetos de $\E$ son gavillas | Para todo objeto $E$ de $\E$, la pregavilla $H(E)=\Hom(\,\cdot\,,E)$ en $\C$ es una gavilla para $J$.
+@cor III.8.3 | Los objetos de $\E$ son gavillas | Para todo objeto $E$ de $\E$, la pregavilla $H(E)=\Hom(\est,E)$ en $\C$ es una gavilla para $J$.
 @/
 > Demostración de los dos
 + $J$ es una topología.
@@ -175,7 +175,7 @@ Eso termina la demostración del teorema de Giraud.
 @cor -,sitio-con-limites | Un sitio con límites finitos | Todo topos es $\gav{\C}{J}$ para un sitio en el que $\C$ tiene límites finitos y $J$ es subcanónica.
 @/
 > Demostración
-A una familia separante pequeña se le agregan los límites finitos de sus diagramas, luego los de los nuevos, y así, una cantidad numerable de veces. Sigue siendo pequeña y sigue separando. En el teorema, $\Hom(\,\cdot\,,X)$ es una gavilla para cada $X$ de $\C$, así que $J$ es subcanónica.
+A una familia separante pequeña se le agregan los límites finitos de sus diagramas, luego los de los nuevos, y así, una cantidad numerable de veces. Sigue siendo pequeña y sigue separando. En el teorema, $\Hom(\est,X)$ es una gavilla para cada $X$ de $\C$, así que $J$ es subcanónica.
 >/
 @obs p268 | Dos comentarios |
 - (i) | El enunciado original de Giraud pide que las sumas sean ajenas, en lugar de que todo epi sea un cociente. Aquí se sigue la versión del libro, y lo ajeno sale de las otras condiciones.
@@ -198,10 +198,10 @@ Un homomorfismo definido en los múltiplos de 3, ¿se puede extender a todos los
 ^ Una flecha de Z a I que se extiende a X | A:Z 0 0, I 1.4 0, B:X 0 1 | A>I f Y, A>B . . mono, B>I g S - o
 Un objeto $P$ es **proyectivo** si es inyectivo en $\C\op$, es decir, si toda flecha $P\to Y$ se levanta por cualquier epi $X\twoheadrightarrow Y$. $\C$ tiene **suficientes proyectivos** si todo objeto es cociente de uno proyectivo.
 @/
-@obs p260,inyectivos-y-exactas | Con sucesiones exactas | Sea $\mathcal A$ una categoría abeliana. Un objeto $I$ es inyectivo si y solo si el funtor $\Hom(\,\cdot\,,I)\colon\mathcal A\op\to\Ab$ manda sucesiones exactas a sucesiones exactas. Un objeto $P$ es proyectivo si y solo si $\Hom(P,\,\cdot\,)$ las conserva.
+@obs p260,inyectivos-y-exactas | Con sucesiones exactas | Sea $\mathcal A$ una categoría abeliana. Un objeto $I$ es inyectivo si y solo si el funtor $\Hom(\est,I)\colon\mathcal A\op\to\Ab$ manda sucesiones exactas a sucesiones exactas. Un objeto $P$ es proyectivo si y solo si $\Hom(P,\est)$ las conserva.
 @/
 > Demostración
-$\Hom(\,\cdot\,,I)$ siempre convierte conúcleos en núcleos. Que además convierta los monos en epis es la definición de inyectivo. Con eso manda sucesiones exactas cortas a sucesiones exactas cortas, y toda sucesión exacta se arma con cortas, $0\to K\to M\to K'\to0$. El otro caso es este en la categoría opuesta.
+$\Hom(\est,I)$ siempre convierte conúcleos en núcleos. Que además convierta los monos en epis es la definición de inyectivo. Con eso manda sucesiones exactas cortas a sucesiones exactas cortas, y toda sucesión exacta se arma con cortas, $0\to K\to M\to K'\to0$. El otro caso es este en la categoría opuesta.
 >/
 ### Los módulos separan
 @lema III.7.7 | Los módulos tienen una familia separante | Sea $(\E,A)$ un topos anillado, con $\E=\gav{\C}{J}$. Para cada $X$ de $\C$, sea $A[X]$ la gavilla asociada a la pregavilla de módulos $U\mapsto\bigoplus_{U\to X}A(U)$. Entonces, para todo módulo $M$,
@@ -209,7 +209,7 @@ $\Hom(\,\cdot\,,I)$ siempre convierte conúcleos en núcleos. Que además convie
 y los $A[X]$ forman una familia separante de $\Mod_A$.
 @/
 > Demostración
-$\bigoplus_{U\to X}A(U)$ es el módulo libre que generan las flechas $U\to X$. Dar en cada $U$ una función lineal de ahí a $M(U)$, compatible con las restricciones, es dar una flecha de pregavillas $y(X)\to M$, o sea un elemento de $M(X)$. Si dos morfismos $M\to N$ son distintos, difieren en algún $m\in M(X)$, que es un morfismo $A[X]\to M$.
+$\bigoplus_{U\to X}A(U)$ es el módulo libre que generan las flechas $U\to X$. Dar en cada $U$ una función lineal de ahí a $M(U)$, compatible con las restricciones, es dar una flecha de pregavillas $\yo(X)\to M$, o sea un elemento de $M(X)$. Si dos morfismos $M\to N$ son distintos, difieren en algún $m\in M(X)$, que es un morfismo $A[X]\to M$.
 >/
 @cor III.7.6 | Funtores que salen de los módulos: colímites | Sea $(\E,A)$ un topos anillado.
 - (i) | Un funtor $\Mod_A\op\to\Conj$ es representable si y solo si convierte los colímites en límites.
@@ -301,9 +301,9 @@ Con $X=1$ se escribe $H^n(\E,M)$. En un sitio, $H^n(X,M)$ con $X$ en $\C$ quiere
 @/
 > Demostración
 + La primera.
-Por el lema, un morfismo $M\to N$ da un morfismo entre las resoluciones, único salvo homotopía. Entre dos resoluciones de $M$, las dos extensiones de $\id_M$ son equivalencias de homotopía. El funtor $\Hom(X,\,\cdot\,)$ respeta las sumas de flechas, así que manda homotopías a homotopías, y se aplica la [[homotopia]].
+Por el lema, un morfismo $M\to N$ da un morfismo entre las resoluciones, único salvo homotopía. Entre dos resoluciones de $M$, las dos extensiones de $\id_M$ son equivalencias de homotopía. El funtor $\Hom(X,\est)$ respeta las sumas de flechas, así que manda homotopías a homotopías, y se aplica la [[homotopia]].
 + La segunda.
-$\Hom(X,\,\cdot\,)$ conserva los límites, y por lo tanto los núcleos. El núcleo de $I^0\to I^1$ es $M$. Si $M$ es inyectivo, $0\to M\to M\to0$ es una resolución.
+$\Hom(X,\est)$ conserva los límites, y por lo tanto los núcleos. El núcleo de $I^0\to I^1$ es $M$. Si $M$ es inyectivo, $0\to M\to M\to0$ es una resolución.
 + La tercera: una resolución de los tres.
 Sean $M'\to I'^\bullet$ y $M''\to I''^\bullet$ resoluciones. La flecha $M'\to I'^0$ se extiende a $M\to I'^0$. Junto con $M\to M''\to I''^0$ da $M\to I'^0\oplus I''^0$, que es un mono. Los cocientes forman otra sucesión exacta corta, por el [[sucesion-larga]], y se repite con ellos. Así se obtiene una resolución de $M$ con $I^n=I'^n\oplus I''^n$.
 + La tercera: la sucesión larga.

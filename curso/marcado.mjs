@@ -1,9 +1,10 @@
 // Texto sencillo a HTML. Las fórmulas usan la notación del curso.
 import katex from './herramientas/katex.mjs';
+import {colorea} from './signos.mjs';
 
 export const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 // Las letras de color: \X f sale azul, \Y g rosa, \R{g\circ f} morada, \T h naranja, \S k verde, \P{1_a} dorada, \Z F cian.
-const macros={'\\va':'\\xrightarrow{\\;#1\\;}',...Object.fromEntries([...'xyrtpzsqn'].map(c=>['\\a'+c,`\\htmlClass{t${c.toUpperCase()}}{\\xrightarrow{\\;#1\\;}}`])),'\\solo':'\\htmlClass{tS}{\\overset{#1}{\\dashrightarrow}}','\\nat':'\\Rightarrow',
+const macros={'\\va':'\\xrightarrow{\\;#1\\;}',...Object.fromEntries([...'xyrtpzsqn'].map(c=>['\\a'+c,`\\htmlClass{t${c.toUpperCase()}}{\\xrightarrow{\\;#1\\;}}`])),'\\solo':'\\htmlClass{tS}{\\overset{#1}{\\dashrightarrow}}','\\nat':'\\Rightarrow','\\yo':'\\heartsuit','\\est':'\\bigstar',
  ...Object.fromEntries([...'ABCDEFGHKLMUVW'].map(c=>['\\'+c,`\\mathscr{${c}}`])),'\\Oc':'\\mathscr{O}','\\Pow':'\\mathscr{P}',
  '\\NN':'\\mathbb{N}','\\ZZ':'\\mathbb{Z}','\\QQ':'\\mathbb{Q}','\\RR':'\\mathbb{R}','\\CC':'\\mathbb{C}','\\FF':'\\mathbb{F}','\\Af':'\\mathbb{A}','\\PP':'\\mathbb{P}','\\TT':'\\mathbb{T}','\\GG':'\\mathbb{G}',
  '\\op':'^{\\mathrm{op}}','\\id':'\\mathrm{id}','\\pre':'\\widehat{#1}','\\gav':'\\widehat{#1}_{#2}','\\el':'{\\smallint}#1',
@@ -32,9 +33,13 @@ const sinCortes=t=>{
  }
  return trozos.map(({s,v})=>{if(v.length&&largo(s)<=12)for(const k of v.reverse())s=s.slice(0,k)+'\\nobreak '+s.slice(k);return s}).join('');
 };
+// En la página, cada fórmula guarda su fuente limpia, sin las señas de color, para quien la copie.
+const conFuente=(h,t)=>h.replace(/(<annotation[^>]*>)[\s\S]*?(<\/annotation>)/,(_,a,b)=>a+esc(t)+b);
+let mira=null;export const alPasar=f=>{mira=f};
 export const mates=(t,displayMode=false)=>{
- if(!displayMode)t=sinCortes(juntos(t));
- try{return katex.renderToString(t,{throwOnError:true,displayMode,macros:{...macros},trust:x=>x.command==='\\htmlClass',strict:k=>k==='htmlExtension'?'ignore':'error',output:'htmlAndMathml'})}
+ const fuente=t;mira?.(t);
+ t=colorea(displayMode?t:sinCortes(juntos(t)));
+ try{return conFuente(katex.renderToString(t,{throwOnError:true,displayMode,macros:{...macros},trust:x=>x.command==='\\htmlClass',strict:k=>k==='htmlExtension'?'ignore':'error',output:'htmlAndMathml'}),fuente)}
  catch(e){console.error('Revisa la fórmula:',t);throw e}
 };
 const llano=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>')
@@ -68,7 +73,7 @@ export const ecuacion=s=>{
 };
 
 // Lectura en voz alta de fórmulas cortas.
-const dice=[[/\\(?:va|solo|a[xyrtpzsqn])\{([^}]*)\}/g,' con $1 hacia '],[/\\pre\{([^}]*)\}/g,' pregavillas en $1 '],[/\\gav\{([^}]*)\}\{([^}]*)\}/g,' gavillas en $1 '],[/\\mods\{([^}]*)\}\{([^}]*)\}/g,' modelos de $1 en $2 '],[/\\ent\{([^}]*)\}/g,' implica '],[/\\el(?![a-z])/g,' elementos de '],
+const dice=[[/\\yo(?![a-z])/g,' y '],[/\\est(?![a-z])/g,' '],[/\\(?:va|solo|a[xyrtpzsqn])\{([^}]*)\}/g,' con $1 hacia '],[/\\pre\{([^}]*)\}/g,' pregavillas en $1 '],[/\\gav\{([^}]*)\}\{([^}]*)\}/g,' gavillas en $1 '],[/\\mods\{([^}]*)\}\{([^}]*)\}/g,' modelos de $1 en $2 '],[/\\ent\{([^}]*)\}/g,' implica '],[/\\el(?![a-z])/g,' elementos de '],
  [/\\[XYRTSPZQN](?![a-zA-Z])/g,' '],[/\\op(?![a-z])/g,' opuesta '],[/\\([ABCDEFGHKLMUVW])(?![a-zA-Z])/g,' $1 '],[/\\Oc(?![a-z])/g,' O '],[/\\(Conj|Mon|Grp|Ab|Ani|Top|Esq|Afin|Mod|Cat|Ord|Topos|Hom|HOM|End|Aut|Nat|Biy|Sub|Ob|Spec|pt|im|nuc|Ind|Res|Fij|Der|Geom|Flat|TT|Af|PP|FF|GG)(?![a-zA-Z])/g,(_,n)=>' '+({Conj:'conjuntos',Mon:'monoides',Grp:'grupos',Ab:'grupos abelianos',Ani:'anillos',Top:'espacios',Esq:'esquemas',Afin:'esquemas afines',Mod:'módulos',HOM:'Hom',Af:'A',PP:'P',FF:'F',TT:'T',GG:'G',Flat:'planos',nuc:'núcleo',im:'imagen'}[n]||n)+' '],[/\\Pow/g,' P '],[/\\NN/g,' los naturales '],[/\\ZZ/g,' los enteros '],[/\\QQ/g,' los racionales '],[/\\RR/g,' los reales '],[/\\CC/g,' los complejos '],[/\\mcd/g,' m c d '],[/\\id(?![a-z])/g,' identidad '],[/\\Lim/g,' límite '],[/\\Colim/g,' colímite '],
  [/\\circ/g,' después de '],[/\\times/g,' por '],[/\\otimes/g,' tensor '],[/\\to(?![a-z])/g,' hacia '],[/\\Rightarrow|\\nat(?![a-z])/g,' implica '],[/\\dashv/g,' adjunto izquierdo de '],[/\\vdash/g,' demuestra '],[/\\models/g,' satisface '],[/\\neg/g,' no '],[/\\wedge/g,' y '],[/\\vee/g,' o '],[/\\cong/g,' isomorfo a '],[/\\simeq/g,' equivalente a '],[/\\equiv/g,' congruente con '],[/\\pmod\{?(\w)\}?/g,' módulo $1 '],[/\\mid/g,' divide a '],[/\\le(?![a-z])/g,' menor o igual que '],[/\\ge(?![a-z])/g,' mayor o igual que '],[/\\neq/g,' distinto de '],[/\\in(?![a-z])/g,' en '],[/\\subseteq/g,' contenido en '],[/\\cap/g,' intersección '],[/\\cup/g,' unión '],[/\\sqcup/g,' unión ajena '],[/\\emptyset|\\varnothing/g,' vacío '],[/\\forall/g,' para todo '],[/\\exists!/g,' existe un único '],[/\\exists/g,' existe '],[/\\(alpha|beta|gamma|delta|varphi|psi|rho|sigma|ell)(?![a-z])/g,(_,g)=>({alpha:' alfa ',beta:' beta ',gamma:' gama ',delta:' delta ',varphi:' fi ',psi:' psi ',rho:' ro ',sigma:' sigma ',ell:' ele '})[g]],[/\\Omega/g,' omega '],[/\\Sigma/g,' sigma '],[/\\Delta/g,' delta '],[/\\top(?![a-z])/g,' verdadero '],[/\\bot(?![a-z])/g,' falso '],[/\\text(?:bf)?\{([^}]*)\}/g,' $1 '],[/'/g,' prima '],[/\\[a-zA-Z]+|\\[,;! ]/g,' '],[/[{}$^_&]/g,' '],[/=/g,' igual a '],[/>/g,' mayor que '],[/</g,' menor que '],[/(^|[\s(])[-−](?=[\s\d(])/g,'$1 menos ']];
 export const voz=s=>s.replace(/\{\{\w+\}\}/g,'').replace(/\$([^$]+)\$/g,(_,m)=>dice.reduce((t,[a,b])=>t.replace(a,b),m)).replace(/`([^`]+)`/g,'$1').replace(/\*+/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/−(?=\d)/g,'menos ').replace(/\s+([,.;:?!)])/g,'$1').replace(/\s+/g,' ').trim();

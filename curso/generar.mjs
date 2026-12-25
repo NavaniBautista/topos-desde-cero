@@ -3,7 +3,8 @@ import {readFileSync,writeFileSync,readdirSync,mkdirSync,existsSync,rmSync} from
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {empaca} from './empacar.mjs';
-import {mates,fmt,esc,voz,ecuacion} from './marcado.mjs';
+import {mates,fmt,esc,voz,ecuacion,alPasar} from './marcado.mjs';
+import {ponTipos,leeTipos,contradicciones} from './signos.mjs';
 import {diagrama} from './diagrama.mjs';
 import {panelInicial} from './componentes/figuras.js';
 import {catalogo} from './componentes/catalogo.js';
@@ -31,7 +32,7 @@ const iconos=Object.fromEntries(['play','pausa','otra','izq','der','check'].map(
 const medios=`<button type="button" class="voz" aria-pressed="true" aria-label="Narración en voz alta" title="Silenciar la narración">${icono('con')}${icono('sin')}</button><select class="ritmo" autocomplete="off" aria-label="Velocidad" title="Velocidad de la voz y del dibujo">${RITMOS.map(r=>`<option value="${r}"${r===RITMO?' selected':''}>${r}×</option>`).join('')}</select>`;
 const cerrar=`<button class="cierra redondo" type="button" aria-label="Cerrar">${icono('cerrar')}</button>`;
 const campos=s=>s.replace(/\s\|$/,'').split(' | ').map(x=>x.trim());
-const color=T=>`style="--cap:var(--${T});--capt:var(--${T}t);--caps:var(--${T}s)"`;
+const color=T=>`style="--cap:var(--p${T});--capt:var(--p${T}t);--caps:var(--p${T}s)"`;
 const tsv=f=>lee(f).split('\n').filter(l=>l.trim()&&!l.startsWith('//')).map(l=>l.split(/\t+/).map(x=>x.trim()));
 
 // ---------- Glosario y fuentes ----------
@@ -74,6 +75,11 @@ function cabeza(f){
 const capitulos=[],lecciones=[],partesDe=[],ids=new Set(['inicio','contenido','motivacion','mapa','indice','buscar','visor','juego',...fuentes.map(f=>'fuente-'+f.id)]);
 const unico=id=>{if(ids.has(id))throw Error('Id repetido '+id);ids.add(id);return id};
 const fichasFiguras=[];
+// Qué es cada letra depende de la lección, y a veces del enunciado. La demostración que sigue usa lo mismo que su enunciado.
+const tiposDe=leeTipos(tsv('contenido/tipos.tsv'));
+const choques=[];let lugar='';
+const aqui=(...mas)=>{ponTipos(tiposDe.de(cap?.numero&&String(cap.numero),lec?.id,...mas));lugar=[cap?.numero||'',lec?.id||'',...mas].join('/')};
+alPasar(t=>{for(const c of contradicciones(t))choques.push({lugar,...c})});
 let html='',cap=null,lec=null,parte=null,partes=0,pasos=0,figuras=0,ejercicios=0;
 const rotulo=t=>esc(voz(t));
 const permalink=(id,t)=>`<a class="enlace-seccion" href="#${id}" aria-label="Enlace a ${rotulo(t)}" title="Enlace a esta sección">${icono('enlace')}</a>`;
@@ -115,7 +121,7 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
  for(let i=0;i<filas.length;i++){
   const f=filas[i];if(!f.trim()||f.startsWith('//'))continue;
   const hasta=r=>{const g=[f];while(r.test(filas[i+1]||''))g.push(filas[++i]);return g};
-  const s=f.slice(f.indexOf(' ')+1),num=lec?.numero||'';
+  const s=f.slice(f.indexOf(' ')+1),num=lec?.numero||'';aqui(f.startsWith('> ')&&enunciados.at(-1)?.lec===lec?enunciados.at(-1).id:'');
   if(f.startsWith('=== ')){
    cierraCap();const [titulo,texto]=campos(s);parte={id:unico('parte-'+ ++partes),titulo,texto,n:partes,T:PARTES[partes-1].T};partesDe.push(parte);
    html+=`<header class="parte" id="${parte.id}" ${color(PARTES[partes-1].T)}><div><p class="cual">Parte ${['uno','dos','tres','cuatro','cinco'][partes-1]}</p><h2>${fmt(titulo)}</h2><p>${F(texto)}</p></div><!--fila-${partes}--></header>`;
@@ -127,7 +133,7 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
    html+=`<section class="capitulo" id="${id}" ${color(T)}><header${n?'':' class="sin"'}>${n?`<div class="parcelita" data-emblema="${n}">${dibujaEmblema(n-1)}${dibujaGavilla()}</div>`:''}<div><h2 aria-level="1">${n?`<span class="numero">${n}</span> `:''}${fmt(titulo)}${permalink(id,titulo)}</h2>${k?`<p class="verso">${k.refran}</p>`:''}<p>${F(resumen)}</p></div></header><!--sumario-->`;
   }else if(f.startsWith('## ')){
    cierraLec();const [id,titulo,corto,deSeccion,lema]=campos(s);
-   lec={id:unico(id),titulo,corto:corto||titulo,cap:cap.id,numero:cap.numero?cap.numero+'.'+(cap.lecciones.length+1):''};cap.lecciones.push(lec);lecciones.push(lec);
+   lec={id:unico(id),titulo,corto:corto||titulo,cap:cap.id,numero:cap.numero?cap.numero+'.'+(cap.lecciones.length+1):''};cap.lecciones.push(lec);lecciones.push(lec);aqui();
    html+=`<section class="leccion" id="${id}" data-corto="${esc(voz(lec.corto))}"><h3>${lec.numero?`<span class="num">${lec.numero}</span> `:''}${fmt(titulo)}${permalink(id,titulo)}</h3>${lema?`<p class="divisa">${fmt(lema)}</p>`:''}${deSeccion?`<p class="laminas">${icono('libro','')}<span>${seccionLibro(deSeccion)}</span></p>`:''}`;
   }else if(f.startsWith('### '))html+=`<h4>${fmt(s)}</h4>`;
   else if(f.startsWith('~ '))html+=`<p class="entrada">${F(s)}</p>`;
@@ -143,7 +149,7 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
   else if(/^@(?:\w+)? /.test(f)){
    const {tipo,refs,titulo,texto}=cabeza(f),n=`${lec.numero}.${lec.nen=(lec.nen||0)+1}`,delLibro=refs.filter(r=>/^\+?[IV]+\./.test(r)),propios=delLibro.filter(r=>r[0]!=='+'),nombre=refs.find(r=>/^[a-z]+(-|[a-z]{3})/.test(r));
    for(const r of delLibro)if(!libro.has(r.replace('+','')))throw Error('El libro no tiene '+r);
-   const a=n+' '+titulo,ficha={n,tipo,titulo,texto,lec,id:unico((propios[0]||'').replaceAll('.','-')||nombre||'e-'+n.replaceAll('.','-')),libro:delLibro.map(r=>r.replace('+',''))};
+   const a=n+' '+titulo,ficha={n,tipo,titulo,texto,lec,id:unico((propios[0]||'').replaceAll('.','-')||nombre||'e-'+n.replaceAll('.','-')),libro:delLibro.map(r=>r.replace('+',''))};aqui(ficha.id);
    enunciados.push(ficha);for(const k of [n,nombre,...propios])if(k){if(citables.has(k))throw Error('Dos enunciados se llaman '+k);citables.set(k,ficha)}
    const chips=refs.map(r=>/^p\d+$/.test(r)?alLibro(r.slice(1),'p. '+r.slice(1),'Página '+r.slice(1)+' del libro'):libro.has(r.replace('+',''))?(x=>alLibro(x.pag,r.replace('+',''),`En el libro, ${x.tipo} ${r.replace('+','')}, página ${x.pag}`))(libro.get(r.replace('+',''))):'').join('');
    html+=`<div class="enunciado ${tipo}" id="${ficha.id}">${propios.slice(1).map(r=>`<span id="${unico(r.replaceAll('.','-'))}"></span>`).join('')}${chips?`<span class="del-libro">${chips}</span>`:''}<b class="tipo"><a href="#${ficha.id}">${TIPOS[tipo]} ${n}${titulo?'':'.'}</a></b>${titulo?` <b class="nombre">${F(titulo)}.</b>`:''} ${texto?`<p>${F(texto)}</p>`:''}`;let renglones=null;
@@ -169,7 +175,8 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
   else html+=P(f);
  }
 }
-cierraCap();
+cierraCap();alPasar(null);
+if(process.argv.includes('--signos'))for(const c of choques)console.log(['SIGNO',c.lugar,c.letra,c.es,'→',c.debe,c.donde].join('\t'));
 for(const c of capitulos)c.html=c.html.replaceAll('</li></ul><ul class="puntos"><li>','</li><li>');
 const cursadas=lecciones.filter(l=>l.numero),numerados=capitulos.filter(c=>c.numero),deCap=id=>capitulos.find(c=>c.id===id);
 if(numerados.length!==CAPITULOS.length)throw Error('Faltan capítulos');

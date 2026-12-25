@@ -28,17 +28,17 @@ Se escribe $\E_1\le\E_2$ si el encaje $\E_1\hookrightarrow\E$ pasa por $\E_2\hoo
 ### La topología de un morfismo
 @lema IV.7.3 | La topología de un morfismo | Sea $\C$ una categoría pequeña y $f\colon\E'\to\pre{\C}$ un morfismo de topos. Para una criba $S$ en $X$ son equivalentes:
 - (1) | Para todo objeto $F$ de $\E'$, la función $f_*F(X)\to\Lim_{(U\to X)\in S}f_*F(U)$ es biyectiva.
-- (2) | $\Colim_{(U\to X)\in S}f^*y(U)\to f^*y(X)$ es un isomorfismo de $\E'$.
-- (3) | $f^*$ convierte la inclusión $S\hookrightarrow y(X)$ en un isomorfismo.
+- (2) | $\Colim_{(U\to X)\in S}f^*\yo(U)\to f^*\yo(X)$ es un isomorfismo de $\E'$.
+- (3) | $f^*$ convierte la inclusión $S\hookrightarrow \yo(X)$ en un isomorfismo.
 Las cribas que las cumplen son las cubrientes de una topología en $\C$, que se escribe $J_f$.
 @/
 > Demostración
 + (2) y (3) son lo mismo.
-$S=\Colim_{(U\to X)\in S}y(U)$ por el [[I.10.4]], y $f^*$ conserva los colímites.
+$S=\Colim_{(U\to X)\in S}\yo(U)$ por el [[I.10.4]], y $f^*$ conserva los colímites.
 + (1) y (3) son lo mismo.
-La función de (1) es $\Hom(y(X),f_*F)\to\Hom(S,f_*F)$, que por adjunción es $\Hom(f^*y(X),F)\to\Hom(f^*S,F)$. Por Yoneda en $\E'$, es biyectiva para toda $F$ si y solo si $f^*S\to f^*y(X)$ es un isomorfismo.
+La función de (1) es $\Hom(\yo(X),f_*F)\to\Hom(S,f_*F)$, que por adjunción es $\Hom(f^*\yo(X),F)\to\Hom(f^*S,F)$. Por Yoneda en $\E'$, es biyectiva para toda $F$ si y solo si $f^*S\to f^*\yo(X)$ es un isomorfismo.
 + Es una topología.
-La criba máxima cumple (3). Si $S$ la cumple y $h\colon X'\to X$, también $h^*S$, porque $h^*S=S\times_{y(X)}y(X')$ y $f^*$ conserva los límites finitos. Falta la transitividad. Sea $S\in J_f(X)$, y sea $S'$ una criba en $X$ con $h^*S'\in J_f(U)$ para toda $h\colon U\to X$ en $S$. Entonces $f^*y(U)\cong f^*(h^*S')\to f^*y(X)$ pasa por $f^*S'$. Por (2), esas flechas son epi en conjunto. Así que el mono $f^*S'\to f^*y(X)$ es epi, y es un isomorfismo ([[III.3.1]]).
+La criba máxima cumple (3). Si $S$ la cumple y $h\colon X'\to X$, también $h^*S$, porque $h^*S=S\times_{\yo(X)}\yo(X')$ y $f^*$ conserva los límites finitos. Falta la transitividad. Sea $S\in J_f(X)$, y sea $S'$ una criba en $X$ con $h^*S'\in J_f(U)$ para toda $h\colon U\to X$ en $S$. Entonces $f^*\yo(U)\cong f^*(h^*S')\to f^*\yo(X)$ pasa por $f^*S'$. Por (2), esas flechas son epi en conjunto. Así que el mono $f^*S'\to f^*\yo(X)$ es epi, y es un isomorfismo ([[III.3.1]]).
 >/
 Si $f$ llega a $\gav{\C}{J}$, se le aplica el lema a $\E'\to\gav{\C}{J}\hookrightarrow\pre{\C}$, y la topología se escribe igual. Las cubrientes de $J_f$ son entonces las cribas $S$ para las que $f^*$ convierte a $j^*S\hookrightarrow\ell(X)$ en un isomorfismo. Por el [[III.5.3]], $J\subseteq J_f$.
 ### Morfismos sobreyectivos
@@ -70,7 +70,7 @@ Sea $\E=\gav{\C}{J}$ y $K=J_f$. Por (1) del lema, toda $f_*F$ es una $K$-gavilla
 = \Hom(f^*i_*G,F)\cong\Hom(i_*G,i_*p_*F)\cong\Hom(G,p_*F)
 $p^*$ conserva los límites finitos, porque $i_*$ y $f^*$ los conservan. Así que $p$ es un morfismo de topos.
 + $p$ es sobreyectivo.
-Sean $A\subseteq B$ dos $K$-gavillas con $p^*A=p^*B$, y $x\in B(X)$. La criba $S=\{h\mid h^*x\in A\}$ es, como pregavilla, $y(X)\times_BA$. Entonces $f^*j^*S\cong f^*\ell(X)$, y $S\in K(X)$. Como $A$ es una $K$-gavilla, $x\in A(X)$. Por lo tanto $A=B$. Para una flecha que no es mono se usa la diagonal, como en la definición.
+Sean $A\subseteq B$ dos $K$-gavillas con $p^*A=p^*B$, y $x\in B(X)$. La criba $S=\{h\mid h^*x\in A\}$ es, como pregavilla, $\yo(X)\times_BA$. Entonces $f^*j^*S\cong f^*\ell(X)$, y $S\in K(X)$. Como $A$ es una $K$-gavilla, $x\in A(X)$. Por lo tanto $A=B$. Para una flecha que no es mono se usa la diagonal, como en la definición.
 + Un encaje sobreyectivo es una equivalencia.
 Sea $q$ las dos cosas. Como $q_*$ es pleno y fiel, $q^*q_*\cong\id$ ([[I.8.2]]). Por la [[reglas-adjuntos]], $q^*$ convierte la unidad $F\to q_*q^*F$ en un isomorfismo. Como $q^*$ es conservativo, ya lo era.
 + Es única.
@@ -104,7 +104,7 @@ En particular, los subtopos de un topos forman un conjunto. Con otro sitio para 
 + Es un encaje.
 Los abiertos de $Y$ son los $U\cap Y$, e $i_*F(U)=F(U\cap Y)$. Una flecha $i_*F\to i_*G$ da una función $F(U\cap Y)\to G(U\cap Y)$ por cada $U$. Si $U\cap Y=U'\cap Y$, las de $U$, $U\cap U'$ y $U'$ son la misma, por la naturalidad. Entonces viene de una única flecha $F\to G$.
 + Sus cubiertas.
-Por (ii) del teorema, los $U_k\subseteq U$ cubren a $U$ si y solo si $F(U\cap Y)\cong\Lim F(U_k\cap Y)$ para toda gavilla $F$ en $Y$, donde el límite toma en cuenta a los abiertos contenidos en algún $U_k$. Si los $U_k\cap Y$ cubren a $U\cap Y$, eso se cumple. Si su unión $W$ es más chica, no lo cumple la gavilla $\Hom(\,\cdot\,,W)$, que es vacía en $U\cap Y$ y tiene un elemento en cada $U_k\cap Y$.
+Por (ii) del teorema, los $U_k\subseteq U$ cubren a $U$ si y solo si $F(U\cap Y)\cong\Lim F(U_k\cap Y)$ para toda gavilla $F$ en $Y$, donde el límite toma en cuenta a los abiertos contenidos en algún $U_k$. Si los $U_k\cap Y$ cubren a $U\cap Y$, eso se cumple. Si su unión $W$ es más chica, no lo cumple la gavilla $\Hom(\est,W)$, que es vacía en $U\cap Y$ y tiene un elemento en cada $U_k\cap Y$.
 + El de la topología densa.
 No es trivial y no tiene puntos ([[topos-sin-puntos]]). En cambio, si $Y$ no es vacía, cada $y\in Y$ da un punto de $\E_Y$.
 >/
@@ -112,7 +112,7 @@ Un espacio tiene, entonces, más partes de las que se ven en él.
 @obs -,imagen-coinducida | La imagen de un comorfismo de sitios | Si $\rho\colon(\C,J)\to(\D,K)$ es un comorfismo de sitios, la imagen del morfismo $\gav{\C}{J}\to\gav{\D}{K}$ que da es $\gav{\D}{\rho_*J}$, con la topología coinducida de la [[IV.5.4]].
 @/
 > Demostración
-La imagen inversa manda a $S\hookrightarrow y(D)$ en $j^*\rho^*S\hookrightarrow j^*\rho^*y(D)$. Es un isomorfismo si y solo si toda $d\colon\rho(X)\to D$ está en $\rho^*S$ al pasar a una cubierta de $X$, y eso es que $S$ esté en $\rho_*J$.
+La imagen inversa manda a $S\hookrightarrow \yo(D)$ en $j^*\rho^*S\hookrightarrow j^*\rho^*\yo(D)$. Es un isomorfismo si y solo si toda $d\colon\rho(X)\to D$ está en $\rho^*S$ al pasar a una cubierta de $X$, y eso es que $S$ esté en $\rho_*J$.
 >/
 ?? ¿Por qué el topos de las gráficas solo tiene cuatro partes? | $V$ tiene dos cribas, la vacía y la máxima. $E$ tiene cinco: la vacía, la de una punta, la de la otra, la de las dos y la máxima. Si una sola punta cubriera a $E$, al jalar por la otra quedaría la vacía, y el vacío cubriría a $V$ y también a $E$. // Si el vacío no cubre a $V$, quedan dos opciones: que las dos puntas cubran a $E$ o que no. Si el vacío cubre a $V$, otra vez dos: que solo lo máximo cubra a $E$, o que todo lo cubra.
 ? $\C$ es el orden $0\to1\to2$, con la topología trivial. ¿Cuántos subtopos tiene $\pre{\C}$? | 3 | 4 | 8 | 2 | Son tantos como topologías, y en un orden finito hay una por cada parte del conjunto de objetos, $2^3$. | La cuenta está en la lección 6.5.
@@ -254,7 +254,7 @@ Para (i), sirve la parte densa de la recta, que está en el recuadro de más aba
 @/
 > Demostración
 + La primera.
-$\E'\vee(\,\cdot\,)$ tiene adjunto izquierdo, y conserva los ínfimos. $(\,\cdot\,)\setminus\E'$ tiene adjunto derecho, y conserva los supremos.
+$\E'\vee(\est)$ tiene adjunto izquierdo, y conserva los ínfimos. $(\est)\setminus\E'$ tiene adjunto derecho, y conserva los supremos.
 + La segunda.
 Basta con dos. Por (i), $(\E'\wedge\E_1)\vee(\E'\wedge\E_2)$ es la intersección de $(\E'\wedge\E_1)\vee\E'=\E'$ con $(\E'\wedge\E_1)\vee\E_2=(\E'\vee\E_2)\wedge(\E_1\vee\E_2)$. Eso es $\E'\wedge(\E_1\vee\E_2)$.
 + La tercera.
@@ -410,7 +410,7 @@ Un elemento de $\ell(X)\times U$ en $Y$ es un elemento de $\ell(X)(Y)$, con la c
 + Las gavillas.
 $F$ está en $\E_U$ si y solo si $F\to\pi_*\pi^*F$ es un isomorfismo. Para todo $E$,
 = \Hom(E,\pi_*\pi^*F)\cong\Hom_{\E/U}(E\times U,F\times U)\cong\Hom(E\times U,F)
-Con $E=\ell(X)$ queda la función $F(X)\to\Hom(\ell(X)\times U,F)$. Como $\ell(X)\times U=j^*(y(X)\times P)$, el conjunto de la derecha es el límite del enunciado, por el [[I.10.4]].
+Con $E=\ell(X)$ queda la función $F(X)\to\Hom(\ell(X)\times U,F)$. Como $\ell(X)\times U=j^*(\yo(X)\times P)$, el conjunto de la derecha es el límite del enunciado, por el [[I.10.4]].
 >/
 Si $\C$ tiene productos finitos y $U=\ell(P)$ para un objeto $P$ de $\C$, la condición de (ii) es que $F(X)\to F(X\times P)$ sea biyectiva.
 @prop IV.8.10 | El álgebra de los abiertos | Sean $U$, $U_1,\dots,U_n$ y $(U_i)$ objetos subterminales de un topos $\E$, y $f\colon\E'\to\E$ un morfismo de topos.

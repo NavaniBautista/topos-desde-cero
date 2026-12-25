@@ -63,7 +63,7 @@ La suma de dos conjuntos no los encima. Y si tomas una parte $D$ de la suma, es 
 - Dos rectas | En el plano, $D\cap A=0$ y $D\cap B=0$, pero $D$ está en $A+B$. | Con espacios vectoriales es distinto. La suma de dos rectas es todo el plano. Una tercera recta está adentro de la suma, y a cada una la toca nada más en el cero.
 - Solo en los ejes | Si $D$ es uno de los ejes, las cuentas coinciden. | Solo si la tercera recta es una de las otras dos sale bien la cuenta.
 + En los espacios vectoriales, gira $D$ hasta que los dos lados sean iguales. | Solo pasa cuando $D=A$ o $D=B$.
-@prop III.4.1 | Los colímites son universales | Sea $h\colon S'\to S$ una flecha de un topos $\E$. El funtor de cambio de base $\E/S\to\E/S'$, que manda $F\to S$ a $F\times_SS'\to S'$, conserva todos los colímites. En particular, para todo objeto $S$, el funtor $S\times(\,\cdot\,)$ conserva las sumas.
+@prop III.4.1 | Los colímites son universales | Sea $h\colon S'\to S$ una flecha de un topos $\E$. El funtor de cambio de base $\E/S\to\E/S'$, que manda $F\to S$ a $F\times_SS'\to S'$, conserva todos los colímites. En particular, para todo objeto $S$, el funtor $S\times(\est)$ conserva las sumas.
 @/
 > Demostración
 + En los conjuntos: jalar es copiar fibras.

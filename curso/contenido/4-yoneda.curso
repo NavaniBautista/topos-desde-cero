@@ -32,7 +32,7 @@ Un funtor de un monoide $M$ a $\Conj$ es un conjunto con una función por cada e
 @def I.5.5 | Pregavilla en una categoría | Sea $\C$ una categoría localmente pequeña. Una **pregavilla** en $\C$ es un funtor $F\colon\C\op\to\Conj$. Todas juntas forman la categoría
 = \pre{\C}=[\C\op,\Conj]
 A cada flecha $\X f\colon X\to Y$ le toca una función $F(Y)\to F(X)$, que se escribe $s\mapsto s|_f$ o $\X f^*(s)$.
-El **funtor de Yoneda** $y\colon\C\to\pre{\C}$ manda un objeto $X$ a la pregavilla $\Hom(\,\cdot\,,X)$ de las flechas que llegan a $X$, y una flecha $u\colon X_1\to X_2$ a la transformación $f\mapsto u\circ f$, que es natural porque la composición es asociativa.
+El **funtor de Yoneda** $\yo\colon\C\to\pre{\C}$ manda un objeto $X$ a la pregavilla $\Hom(\est,X)$ de las flechas que llegan a $X$, y una flecha $u\colon X_1\to X_2$ a la transformación $f\mapsto u\circ f$, que es natural porque la composición es asociativa.
 @/
 Con categorías muy chicas salen cosas conocidas.
 % chicas | Cuatro categorías chicas | A la izquierda la categoría. En medio, los conjuntos y funciones de una pregavilla en ella. A la derecha, los mismos datos dibujados como se acostumbra. | ¿Qué es una pregavilla en cada una de estas categorías?
@@ -65,7 +65,7 @@ Falta ver qué dicen esas palabras en las categorías que ya conocemos. Casi sie
 @/
 > Demostración
 + Los monos.
-En los cuatro casos hay un objeto $P$ cuyas flechas hacia $X$ son los elementos de $X$: un punto en $\Conj$, en $\Top$ y en los espacios separados, $\ZZ$ en los grupos y $A$ en los módulos. Si $f$ es mono, aplicar la definición a las flechas $P\to X$ da que $f$ es inyectiva. En las pregavillas se hace lo mismo con cada $y(X)$, por el [lema de Yoneda](#lema-yoneda). El otro sentido es inmediato.
+En los cuatro casos hay un objeto $P$ cuyas flechas hacia $X$ son los elementos de $X$: un punto en $\Conj$, en $\Top$ y en los espacios separados, $\ZZ$ en los grupos y $A$ en los módulos. Si $f$ es mono, aplicar la definición a las flechas $P\to X$ da que $f$ es inyectiva. En las pregavillas se hace lo mismo con cada $\yo(X)$, por el [lema de Yoneda](#lema-yoneda). El otro sentido es inmediato.
 + Los epis en conjuntos, pregavillas, espacios y módulos.
 Una función suprayectiva es epi en todos los casos. Al revés, si la imagen $I$ de $f\colon X\to Y$ no es todo $Y$, hay dos flechas distintas que salen de $Y$ y coinciden en $I$. En los conjuntos y en las pregavillas son las dos inclusiones de $Y$ en la unión de dos copias de $Y$ pegadas por $I$. En los espacios, lo mismo, con la topología más fina. En los módulos, la proyección $Y\to Y/I$ y el cero.
 + Los epis en los grupos.
@@ -89,29 +89,29 @@ Las dos son también mono, porque son inyectivas. Son flechas **mono y epi que n
 Los topos sí serán balanceados (lección [11.1](#relaciones)).
 @def I.6.3 | Categoría cociente | Sea $\C$ una categoría localmente pequeña. Una **categoría cociente** de $\C$ tiene los mismos objetos, y sus flechas son las clases de una relación de equivalencia en cada $\Hom(X,Y)$ compatible con la composición: si $f\sim f'$ y $g\sim g'$, entonces $g\circ f\sim g'\circ f'$. Así, pasar al cociente es un funtor que no cambia los objetos.
 @/
-?? ¿Qué son los monos y los epis en una categoría de pregavillas $\pre{\C}$? | Los que son inyectivos, o suprayectivos, en cada objeto. Una transformación con todas sus componentes inyectivas claramente es mono. // Al revés, si $\alpha\colon F\to G$ es mono y $s,t\in F(X)$ tienen la misma imagen, por el lema de la próxima lección $s$ y $t$ son dos flechas $y(X)\to F$ que dan lo mismo al componer con $\alpha$. Entonces son iguales. Para los epis el argumento es parecido y usa un cociente.
+?? ¿Qué son los monos y los epis en una categoría de pregavillas $\pre{\C}$? | Los que son inyectivos, o suprayectivos, en cada objeto. Una transformación con todas sus componentes inyectivas claramente es mono. // Al revés, si $\alpha\colon F\to G$ es mono y $s,t\in F(X)$ tienen la misma imagen, por el lema de la próxima lección $s$ y $t$ son dos flechas $\yo(X)\to F$ que dan lo mismo al componer con $\alpha$. Entonces son iguales. Para los epis el argumento es parecido y usa un cociente.
 ? ¿Cuál de estas flechas es mono y epi, pero no iso? | $\ZZ\to\QQ$ en anillos | $\ZZ\to\ZZ/2$ en grupos | $\{0\}\to\{0,1\}$ en conjuntos | 0 | Es inyectiva, y dos homomorfismos que salen de $\QQ$ y coinciden en los enteros son iguales. La segunda no es mono y la tercera no es epi. | Una de ellas aparece en la demostración.
 
 ## lema-yoneda | El lema de Yoneda | El lema | I.7
 Toma un objeto $X$ y anota todas las flechas que le llegan. Esa lista completa es una pregavilla.
 @def I.7.3 | Pregavilla representable | Sea $\C$ una categoría localmente pequeña. A cada objeto $X$ le toca la pregavilla
-= y(X)=\Hom(\,\cdot\,,X)\colon\C\op\to\Conj
-En $U$ vale el conjunto de las flechas de $U$ a $X$, y una flecha $\X f\colon V\to U$ actúa componiendo al principio, $a\mapsto a\circ\X f$. Una pregavilla $F$ es **representable**[@2,10] si es isomorfa a una de estas. Se dice que $X$ **representa** a $F$. Un funtor $\C\to\Conj$ es representable si es isomorfo a $\Hom(X,\,\cdot\,)$ para algún $X$, es decir, si lo es como pregavilla en $\C\op$.
+= \yo(X)=\Hom(\est,X)\colon\C\op\to\Conj
+En $U$ vale el conjunto de las flechas de $U$ a $X$, y una flecha $\X f\colon V\to U$ actúa componiendo al principio, $a\mapsto a\circ\X f$. Una pregavilla $F$ es **representable**[@2,10] si es isomorfa a una de estas. Se dice que $X$ **representa** a $F$. Un funtor $\C\to\Conj$ es representable si es isomorfo a $\Hom(X,\est)$ para algún $X$, es decir, si lo es como pregavilla en $\C\op$.
 @/
 Para verlo usaremos una categoría con tres objetos, *punto*, *segmento* y *triángulo*, y las maneras de poner uno como orilla de otro. Una pregavilla ahí es una **figura armada con piezas**: un conjunto de puntos, uno de segmentos y uno de triángulos, y quién es orilla de quién. Las representables son las piezas sueltas.
 % meter | Meter una pieza en una figura | A la izquierda, una pieza suelta. Pulsa en la figura $F$ el lugar a donde va. | ¿De cuántas maneras se puede meter una pieza en una figura?
 - La pieza y la figura | $F$ tiene 6 vértices, 7 lados y 2 triángulos. La pieza suelta es un segmento. | A la derecha hay una figura con seis vértices, siete lados y dos triángulos. A la izquierda, una pieza suelta, que aquí es un segmento.
 - Meter el segmento | Escoger a qué lado va es decidirlo todo. Los extremos se acomodan solos. | Para meter el segmento basta con escoger un lado. Sus extremos caen donde tienen que caer, porque la transformación respeta las orillas.
 - Meter el triángulo | Hay 2 triángulos en $F$ y 2 maneras de meterlo. | Con el triángulo pasa igual. Escoges uno de los dos triángulos, y con eso ya quedaron decididos sus tres lados y sus tres esquinas.
-- Una manera por cada elemento | Las flechas $y(X)\to F$ son los elementos de $F(X)$. | En general, hay tantas maneras de meter la pieza como elementos de ese tipo tiene la figura. Eso es el lema de Yoneda.
+- Una manera por cada elemento | Las flechas $\yo(X)\to F$ son los elementos de $F(X)$. | En general, hay tantas maneras de meter la pieza como elementos de ese tipo tiene la figura. Eso es el lema de Yoneda.
 + Mete el triángulo de modo que su lado morado caiga en el lado que comparten los dos triángulos. | Con escoger el triángulo quedó decidido todo lo demás.
 @lema I.7.2 | Yoneda | Sea $\C$ una categoría localmente pequeña, $F$ una pregavilla en $\C$ y $X$ un objeto. Evaluar en la identidad da una biyección
-= \Hom_{\pre{\C}}(y(X),F)\cong F(X),\qquad \T\alpha\mapsto\T{\alpha_X}(\P{\id_X})
+= \Hom_{\pre{\C}}(\yo(X),F)\cong F(X),\qquad \T\alpha\mapsto\T{\alpha_X}(\id_X)
 Es natural en $X$ y en $F$.
 @/
 > Demostración
 + La identidad decide todo.
-Sea $\alpha\colon y(X)\to F$ y sea $s=\alpha_X(\id_X)\in F(X)$. Toma cualquier flecha $a\colon U\to X$. La naturalidad de $\alpha$ con respecto a $a$ dice que da lo mismo restringir y luego aplicar $\alpha$ que al revés.
+Sea $\alpha\colon \yo(X)\to F$ y sea $s=\alpha_X(\id_X)\in F(X)$. Toma cualquier flecha $a\colon U\to X$. La naturalidad de $\alpha$ con respecto a $a$ dice que da lo mismo restringir y luego aplicar $\alpha$ que al revés.
 ^ Un cuadrado: y(X)(X) va a y(X)(U) componiendo con a, y los dos bajan por alfa a F(X) y F(U) | A:y(X)(X) 0 0, B:y(X)(U) 1.9 0, D:F(X) 0 1, E:F(U) 1.9 1 | A>B ⋅∘a X, D>E a^* X o, A>D α_X T o, B>E α_U T
 Si se sigue a $\id_X$ por los dos caminos, se obtiene $\alpha_U(a)=\alpha_U(\id_X\circ a)=a^*(\alpha_X(\id_X))=a^*(s)$. Así que $\alpha$ está determinada por $s$.
 + Todo elemento sirve.
@@ -119,27 +119,27 @@ Dado $s\in F(X)$, se define $\alpha_U(a)=a^*(s)$ para $a\colon U\to X$. Es natur
 + Las dos construcciones se deshacen.
 De $s$ a $\alpha$ y de regreso da $s$, por el último renglón. De $\alpha$ a $s$ y de regreso da $\alpha$, por el primer paso.
 + Es natural.
-En $F$: si $\beta\colon F\to G$, entonces $(\beta\circ\alpha)_X(\id_X)=\beta_X(\alpha_X(\id_X))$. En $X$: si $f\colon Y\to X$, a $\alpha\circ y(f)$ le toca $\alpha_Y(f\circ\id_Y)=\alpha_Y(f)=f^*(s)$.
+En $F$: si $\beta\colon F\to G$, entonces $(\beta\circ\alpha)_X(\id_X)=\beta_X(\alpha_X(\id_X))$. En $X$: si $f\colon Y\to X$, a $\alpha\circ \yo(f)$ le toca $\alpha_Y(f\circ\id_Y)=\alpha_Y(f)=f^*(s)$.
 >/
 @def I.7.1 | Funtores fieles y plenos | Un funtor $\Z F\colon\C\to\D$ es **fiel** si cada función $\Hom(X,Y)\to\Hom(\Z F(X),\Z F(Y))$ es inyectiva. Es **pleno** si todas son suprayectivas. Es **pleno y fiel** si todas son biyectivas. La inclusión de una subcategoría siempre es fiel, y es plena si la subcategoría lo es.
 @/
-@cor +I.7.2 | La categoría cabe en sus pregavillas | El funtor $y\colon\C\to\pre{\C}$ es **pleno y fiel**: las flechas de $y(X)$ a $y(Y)$ son exactamente las flechas de $X$ a $Y$. En particular, si $y(X)\cong y(Y)$ entonces $X\cong Y$. Al aplicarlo a $\C\op$, también es pleno y fiel el funtor $\C\op\to[\C,\Conj]$ que manda $X$ a $\Hom(X,\,\cdot\,)$.
+@cor +I.7.2 | La categoría cabe en sus pregavillas | El funtor $\yo\colon\C\to\pre{\C}$ es **pleno y fiel**: las flechas de $\yo(X)$ a $\yo(Y)$ son exactamente las flechas de $X$ a $Y$. En particular, si $\yo(X)\cong \yo(Y)$ entonces $X\cong Y$. Al aplicarlo a $\C\op$, también es pleno y fiel el funtor $\C\op\to[\C,\Conj]$ que manda $X$ a $\Hom(X,\est)$.
 @/
 > Demostración
-+ Es el lema, con $F=y(Y)$.
-$\Hom(y(X),y(Y))\cong y(Y)(X)=\Hom(X,Y)$. A la flecha $f\colon X\to Y$ le corresponde la transformación $a\mapsto f\circ a$, que es $y(f)$.
++ Es el lema, con $F=\yo(Y)$.
+$\Hom(\yo(X),\yo(Y))\cong \yo(Y)(X)=\Hom(X,Y)$. A la flecha $f\colon X\to Y$ le corresponde la transformación $a\mapsto f\circ a$, que es $\yo(f)$.
 + Los isomorfismos.
-Si $\alpha\colon y(X)\to y(Y)$ y $\beta\colon y(Y)\to y(X)$ son inversas, vienen de flechas $f$ y $g$. Como $y$ es fiel y $y(g\circ f)=\beta\circ\alpha=\id=y(\id_X)$, se tiene $g\circ f=\id_X$, y del otro lado igual.
+Si $\alpha\colon \yo(X)\to \yo(Y)$ y $\beta\colon \yo(Y)\to \yo(X)$ son inversas, vienen de flechas $f$ y $g$. Como $\yo$ es fiel y $\yo(g\circ f)=\beta\circ\alpha=\id=\yo(\id_X)$, se tiene $g\circ f=\id_X$, y del otro lado igual.
 >/
-@prop p60 | El elemento universal | Sea $F$ una pregavilla representada por $X$, por medio de un isomorfismo $\alpha\colon y(X)\to F$, y sea $s=\alpha_X(\id_X)\in F(X)$. Para cada objeto $U$ y cada $t\in F(U)$ hay una única flecha $a\colon U\to X$ con $t=a^*(s)$. A $s$ se le llama el **elemento universal** de $F$. Si otro objeto $X'$ con $s'\in F(X')$ tiene la misma propiedad, hay un único isomorfismo $u\colon X\to X'$ con $u^*(s')=s$.
+@prop p60 | El elemento universal | Sea $F$ una pregavilla representada por $X$, por medio de un isomorfismo $\alpha\colon \yo(X)\to F$, y sea $s=\alpha_X(\id_X)\in F(X)$. Para cada objeto $U$ y cada $t\in F(U)$ hay una única flecha $a\colon U\to X$ con $t=a^*(s)$. A $s$ se le llama el **elemento universal** de $F$. Si otro objeto $X'$ con $s'\in F(X')$ tiene la misma propiedad, hay un único isomorfismo $u\colon X\to X'$ con $u^*(s')=s$.
 @/
 > Demostración
 Por el lema, $\alpha_U(a)=a^*(s)$. Que $\alpha_U$ sea una biyección es la primera afirmación. Si $s'$ también es universal, hay una única $u\colon X\to X'$ con $u^*(s')=s$ y una única $v\colon X'\to X$ con $v^*(s)=s'$. Entonces $(v\circ u)^*(s)=s=\id_X^*(s)$, y por la unicidad $v\circ u=\id_X$. Igual del otro lado.
 >/
 Por eso se puede pensar en $\C$ como una parte de $\pre{\C}$, la de las piezas sueltas. Ya la habíamos visto tres veces.
-| Categoría | $y(X)$ | El lema dice |
+| Categoría | $\yo(X)$ | El lema dice |
 | un monoide $M$, con su único objeto | $M$ actuando en sí mismo | $\Hom(M,X)\cong X$ (lección [1.3](#equivariantes)) |
-| los abiertos de un espacio | un punto en los $U\subseteq W$ | una flecha $y(W)\to F$ es una sección en $F(W)$ |
+| los abiertos de un espacio | un punto en los $U\subseteq W$ | una flecha $\yo(W)\to F$ es una sección en $F(W)$ |
 | los esquemas afines | $\Spec B\mapsto\Hom(A,B)$ | las soluciones de un sistema de ecuaciones en $B$ |
 !! Se necesita la identidad | Todo el lema consiste en preguntar a dónde va $\id_X$. Sin identidades, la lista de flechas que llegan a $X$ no tendría ningún elemento privilegiado y el lema sería falso.
 ### Objetos que se definen por sus flechas
@@ -179,7 +179,7 @@ Por el [[I.5.12]], una flecha $X\to\Spec\ZZ[x_1,\ldots,x_n]$ es un homomorfismo 
 Un homomorfismo de $A$-álgebras de ese cociente a $B$ es una matriz $g$ con entradas en $B$ que cumple $g^{\mathsf t}Pg=P$. Falta ver que toda matriz así es invertible. Al sacar determinantes, $\det(g)^2\det(P)=\det(P)$, y como $\det(P)$ es invertible, $\det(g)^2=1$.
 >/
 ?? ¿Qué se gana al definir un objeto por el funtor que representa? | Que ya no importa cómo se construya. El producto tensorial se puede hacer con un cociente enorme o con bases, y el espacio afín, con cartas o con anillos de polinomios. Dos objetos que representan al mismo funtor son isomorfos de una sola manera que respeta los elementos universales. // Todas las propiedades universales se dicen así: «este funtor es representable, y este es su elemento universal».
-? $\C$ es el grupo $\ZZ/5$ visto como categoría con un objeto. ¿Cuántas flechas hay de $y(\bullet)$ en sí misma? | 1 | 5 | 25 | 1 | Por el lema son los elementos de $y(\bullet)(\bullet)=\ZZ/5$. | Usa el lema con $F=y(\bullet)$.
+? $\C$ es el grupo $\ZZ/5$ visto como categoría con un objeto. ¿Cuántas flechas hay de $\yo(\bullet)$ en sí misma? | 1 | 5 | 25 | 1 | Por el lema son los elementos de $\yo(\bullet)(\bullet)=\ZZ/5$. | Usa el lema con $F=\yo(\bullet)$.
 
 ## recupera | Reconstrucción de un monoide | Recuperar | I.5 | El monoide se recupera de sus acciones.
 Alguien tiene un monoide $M$ guardado bajo llave. Nos deja ver todos los conjuntos en los que actúa y todas las funciones equivariantes. ¿Podemos saber cuál es $M$?

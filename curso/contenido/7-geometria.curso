@@ -106,7 +106,7 @@ Ya conoces los dos ingredientes. La correspondencia de Galois es el [[I.7.12]], 
 - Sin saltos | $\ZZ^3$ vuelve a ser parejo. | Sin torsión todo vuelve a quedar parejo. A eso se le llama ser plano.
 + Encuentra una torsión con la que salte en 2, en 5 y en ningún otro lado. | $m=10$ o $m=20$.
 @def II.3.15 | Módulos y álgebras planos | Sea $A$ un anillo conmutativo.
-- (i) | Un $A$-módulo $M$ es **plano** si el funtor $M\otimes_A(\,\cdot\,)\colon\Mod_A\to\Mod_A$ es exacto. Los colímites los conserva siempre, porque es adjunto izquierdo de $\Hom_A(M,\,\cdot\,)$. Lo que se pide es que conserve los límites finitos, o lo que es lo mismo, los homomorfismos inyectivos.
+- (i) | Un $A$-módulo $M$ es **plano** si el funtor $M\otimes_A(\est)\colon\Mod_A\to\Mod_A$ es exacto. Los colímites los conserva siempre, porque es adjunto izquierdo de $\Hom_A(M,\est)$. Lo que se pide es que conserve los límites finitos, o lo que es lo mismo, los homomorfismos inyectivos.
 - (ii) | Una $A$-álgebra conmutativa $B$ es **plana** si lo es como módulo, es decir, si $N\mapsto B\otimes_AN$ es exacto.
 @/
 @prop p141,p142,reglas-planitud | Reglas de la planitud | Sean $A\to B\to C$ homomorfismos de anillos conmutativos y $M$ un $A$-módulo.
@@ -151,8 +151,8 @@ La razón por la que esto importa es el siguiente resultado. Dice que lo que se 
 - (i) | Para todo $A$-módulo $M$, este diagrama es un igualador.
 = M\longrightarrow B\otimes_AM\rightrightarrows B\otimes_AB\otimes_AM
 Las dos flechas mandan $b\otimes m$ a $b\otimes1\otimes m$ y a $1\otimes b\otimes m$.
-- (ii) | Sea $M'$ un $B$-módulo. Un **dato de descenso** en $M'$ es un isomorfismo $\T\sigma\colon M'\otimes_AB\to B\otimes_AM'$ de módulos sobre $B\otimes_AB$ que cumple la **condición de cociclo**: de $M'\otimes_AB\otimes_AB$ a $B\otimes_AB\otimes_AM'$,
-= (\id_B\otimes\T\sigma)\circ(\T\sigma\otimes\id_B)=\T{\sigma_{13}}
+- (ii) | Sea $M'$ un $B$-módulo. Un **dato de descenso** en $M'$ es un isomorfismo $\sigma\colon M'\otimes_AB\to B\otimes_AM'$ de módulos sobre $B\otimes_AB$ que cumple la **condición de cociclo**: de $M'\otimes_AB\otimes_AB$ a $B\otimes_AB\otimes_AM'$,
+= (\id_B\otimes\sigma)\circ(\sigma\otimes\id_B)=\sigma_{13}
 donde $\sigma_{13}$ es $\sigma$ aplicado al primer factor y al tercero. Si $M=\{m'\in M'\mid\sigma(m'\otimes1)=1\otimes m'\}$, el homomorfismo $B\otimes_AM\to M'$, $b\otimes m\mapsto bm$, es un isomorfismo.
 - (iii) | Mandar $M$ a $B\otimes_AM$, con el dato de descenso $(b\otimes m)\otimes b'\mapsto b\otimes(b'\otimes m)$, es una equivalencia entre los $A$-módulos y los $B$-módulos con un dato de descenso.
 @/
@@ -162,7 +162,7 @@ Supón que hay un homomorfismo de anillos $\sigma\colon B\to A$ que deshace a $A
 = t=\sum b_i\otimes m_i=1\otimes\Big(\sum\sigma(b_i)m_i\Big)
 Entonces $t$ viene de $M$.
 + Después, el caso general.
-Que el diagrama sea un igualador es la exactitud de $0\to M\to B\otimes M\to B\otimes B\otimes M$, con la resta de las dos flechas. Por el [[II.3.19]], basta comprobarla después de aplicar $B\otimes_A(\,\cdot\,)$.
+Que el diagrama sea un igualador es la exactitud de $0\to M\to B\otimes M\to B\otimes B\otimes M$, con la resta de las dos flechas. Por el [[II.3.19]], basta comprobarla después de aplicar $B\otimes_A(\est)$.
 + Ya tensorizado, hay regreso.
 Lo que resulta es el mismo diagrama, pero para el homomorfismo $B\to B\otimes_AB$, $b\mapsto b\otimes1$, y el $B$-módulo $B\otimes_AM$. Y ese homomorfismo sí se deshace, con la multiplicación $b\otimes b'\mapsto bb'$. Es el primer caso.
 >/
@@ -182,7 +182,7 @@ Con $M=A$ dice que $A$ es el igualador de $B\rightrightarrows B\otimes_AB$, y de
 @cor -,representables-planas | Las flechas hacia un esquema afín se pegan | Para cualquier anillo conmutativo $R$, la pregavilla $\Spec A\mapsto\Hom(R,A)$ que representa $\Spec R$ cumple la condición de gavilla con las cubiertas $\Spec B\to\Spec A$ fielmente planas.
 @/
 > Demostración
-Un homomorfismo $R\to B$ cuyas dos composiciones a $B\otimes_AB$ coinciden toma todos sus valores en $A$. O sea que $\Hom(R,\,\cdot\,)$ conserva el igualador.
+Un homomorfismo $R\to B$ cuyas dos composiciones a $B\otimes_AB$ coinciden toma todos sus valores en $A$. O sea que $\Hom(R,\est)$ conserva el igualador.
 >/
 ?? ¿Por qué la figura mide la dimensión en cada punto? ¿Ser plano es no tener saltos? | Para módulos finitamente generados sobre $\ZZ$, sí. Un módulo así es $\ZZ^r$ más una parte de torsión. Sin torsión es libre, y es plano y parejo. Con torsión $\ZZ/m$, multiplicar por $m$ es inyectiva en $\ZZ$ y deja de serlo al tensorizar, así que no es plano. // Sin la hipótesis de generación finita falla. $\QQ$ es plano, su dimensión es 1 en $(0)$ y 0 en todos los primos.
 ? $\ZZ\to\QQ$ es plano. ¿Es fielmente plano? | sí | no, porque $\ZZ/2\otimes\QQ=0$ | no, porque no es inyectivo | 1 | $\QQ$ no ve la torsión. En geometría, $\Spec\QQ\to\Spec\ZZ$ solo llega al punto $(0)$ y no cubre. | Busca un módulo distinto de cero que desaparezca al tensorizar.
@@ -412,7 +412,7 @@ Sea $q$ un primo de $B$ sobre $s$. El homomorfismo $A_s\to B_q$ es plano y local
 Sea $K$ el núcleo de $A\to B/J$, y $s$ un primo que contiene a $K$. Sea $p$ un primo mínimo entre los que contienen a $K$ y están contenidos en $s$. El anillo $(A/K)_p$ tiene un solo primo y está contenido en $(B/J)_p$, que entonces no es cero y tiene un primo sobre $p$. Por lo tanto $p\in T$, y por el paso anterior $s\in T$. Así $T=V(K)$.
 >/
 @cor II.3.21 | Descenso de esquemas | Sea $(S_i\to S)$ una familia fpqc y $S_{ij}=S_i\times_SS_j$.
-- (i) | El funtor $X\mapsto(X\times_SS_i)_i$ es una equivalencia entre los esquemas afines sobre $S$ y las familias de esquemas $X_i$ afines sobre $S_i$ con isomorfismos $\T{\varphi_{ij}}\colon X_i\times_{S_i}S_{ij}\cong X_j\times_{S_j}S_{ij}$ que cumplen la condición de cociclo $\varphi_{jk}\circ\varphi_{ij}=\varphi_{ik}$ sobre $S_i\times_SS_j\times_SS_k$. Lo mismo vale para los esquemas finitos y para los subesquemas cerrados.
+- (i) | El funtor $X\mapsto(X\times_SS_i)_i$ es una equivalencia entre los esquemas afines sobre $S$ y las familias de esquemas $X_i$ afines sobre $S_i$ con isomorfismos $\varphi_{ij}\colon X_i\times_{S_i}S_{ij}\cong X_j\times_{S_j}S_{ij}$ que cumplen la condición de cociclo $\varphi_{jk}\circ\varphi_{ij}=\varphi_{ik}$ sobre $S_i\times_SS_j\times_SS_k$. Lo mismo vale para los esquemas finitos y para los subesquemas cerrados.
 - (ii) | Sea $X$ un esquema sobre $S$, $X_i=X\times_SS_i$ y $X_{ij}=X\times_SS_{ij}$. Para cada abierto $U$ de $X$, con imágenes inversas $U_i$ y $U_{ij}$, este diagrama es un igualador.
 = \Oc_X(U)\longrightarrow\prod_i\Oc_{X_i}(U_i)\rightrightarrows\prod_{i,j}\Oc_{X_{ij}}(U_{ij})
 @/
