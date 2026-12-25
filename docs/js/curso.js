@@ -215,7 +215,7 @@ const recortes={
  cuadrado:[30,0,615,353],
  collares:[14,26,625,320],
  equivariante:[0,29,635,331],
- topologia:[24,25,665,346],
+ topologia:[24,25,666,346],
  restringe:[16,19,697,341],
  pegado:[24,0,565,366],
  propiedades:[20,0,635,348],
@@ -254,7 +254,7 @@ const recortes={
  pintar4:[22,41,596,242],
  identifica:[5,21,660,284],
  desciende:[51,2,559,393],
- graficas:[5,0,682,354],
+ graficas:[5,0,683,354],
  productoGraf:[67,14,563,358],
  subgrafica:[36,29,611,274],
  omegaGraf:[36,15,651,340],
@@ -263,12 +263,16 @@ const recortes={
  relacion:[21,15,619,326],
  sumaLinea:[0,17,656,305],
  angulo:[33,38,649,299],
+ huecos:[3,0,671,371],
  tabla:[6,0,650,335],
  donde:[47,16,639,366],
+ tensor:[0,0,672,370],
  examen:[5,17,652,320],
  dividir:[38,24,620,311],
+ espejo:[4,0,668,369],
  funtores:[21,6,622,351],
  orbitaPar:[4,24,665,314],
+ superficie:[12,3,671,372],
  vaiven:[11,74,666,313],
  esPunto:[5,13,672,328],
  sobrio:[29,0,601,342],
@@ -286,7 +290,7 @@ const recortes={
  idioma:[0,5,717,307],
  escoge:[6,0,691,307],
  cuantos:[9,30,688,328],
- viaja:[5,7,776,322],
+ viaja:[5,7,776,321],
  deduce:[26,12,651,308],
  formulasPQ:[14,6,662,331],
  cortadura:[30,18,668,320],
@@ -2395,7 +2399,7 @@ const media=(a,b,T,o)=>{const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],d=Math.hypot(b[0]-
 const superficie=escena({
  tam:[684,392],
  controles:[elige('h','Izquierda y derecha',['sueltos','igual','al revés'],'X'),elige('v','Arriba y abajo',['sueltos','igual','al revés'],'Y'),barra('s','Paseo',0,1,.02,'S',x=>Math.round(x*100)+' %'),barra('g','Girar',-180,180,5,'N',x=>cifra(x)+'°')],
- inicio:{h:uno(0,3),v:uno(0,3),s:0,g:-16,t:0},libre:{t:1},ajuste:{h:uno(2,3),v:uno(0,3),s:.4,g:20,t:1},
+ inicio:{h:uno(0,3),v:uno(0,3),s:0,g:-16,t:0},libre:{t:1},ajuste:{h:uno(2,3),v:uno(0,3),s:.2,g:20,t:1},
  pasos:[{ms:2000,a:{t:1}},{ms:3600,a:{h:uno(1,3),g:14,s:u=>suave((u-.5)/.5)},ventana:{h:[0,.45],g:[0,.45]}},{ms:3600,a:{h:uno(2,3),g:24,s:u=>suave((u-.5)/.5)},ventana:{h:[0,.45],g:[0,.45]}},{ms:3600,a:{h:uno(1,3),v:uno(1,3),g:8,s:u=>suave((u-.5)/.5)},ventana:{h:[0,.45],v:[0,.45],g:[0,.45]}}],
  dibuja({h,v,s,g,t}){
   const H=cual(h),V=cual(v),B=paseo(H,V,s),usa=[];h.forEach((a,i)=>v.forEach((b,j)=>{if(a*b>.004)usa.push([a*b,FORMA[i][j]])}));
@@ -3643,8 +3647,8 @@ const m_mapa_js=(()=>{
 const RUTAS=[
  {id:'todo',nombre:'De principio a fin',texto:'Todo el curso, en orden, de los grupos a los topos clasificantes.',paradas:null},
  {id:'corta',nombre:'Tengo una tarde',texto:'Lo indispensable: qué es una gavilla, qué es un sitio, qué es un topos y qué es uno de sus puntos.',paradas:['pregavillas','pegar','lema-yoneda','cribas','topologias','gavillas-sitio','topos','subobjetos','morfismos','puntos','clasificante']},
- {id:'visual',nombre:'Quiero ver dibujos',texto:'Las figuras que más se disfrutan, de los collares y los cubrientes a las gráficas y el árbol de una demostración.',paradas:['orbitas','pegar','tallos','primos','esquemas','cubrientes','kan','etale','gavillificar','limites-topos','clasificador','sobrios','subtopos','cuantificadores','morita','demostrar-topologias']},
- {id:'geometria',nombre:'Vengo por la geometría',texto:'De los abiertos a los esquemas, y de ahí a la topología étale, el descenso, la cohomología y los puntos.',paradas:['abiertos','pregavillas','pegar','tallos','primos','zariski','estructural','esquemas','cribas','topologias','sitio-geometrico','etale','planos','espacio-proyectivo','topologias-esquemas','gavillas-sitio','descenso','gavillas-modulos','coherentes','gavillificar','topos','modulos','inyectivos','representar','colimites-geometricos','morfismos','puntos','sobrios','localizacion']},
+ {id:'visual',nombre:'Quiero ver dibujos',texto:'Las figuras que más se disfrutan, de los collares y los cubrientes a las gráficas y el árbol de una demostración.',paradas:['orbitas','pegar','tallos','primos','esquemas','cubrientes','kan','etale','gavillificar','limites-topos','abelianas','clasificador','enriquecer','sobrios','subtopos','cuantificadores','morita','demostrar-topologias']},
+ {id:'geometria',nombre:'Vengo por la geometría',texto:'De los abiertos a los esquemas, y de ahí a la topología étale, el descenso, la cohomología y los puntos.',paradas:['abiertos','pregavillas','pegar','tallos','primos','zariski','estructural','esquemas','limites-geometricos','cribas','topologias','sitio-geometrico','etale','planos','diferenciales','morfismos-esquemas','espacio-proyectivo','topologias-esquemas','gavillas-sitio','descenso','gavillas-modulos','coherentes','gavillificar','topos','modulos','abelianas','tensorial','inyectivos','cohomologia','representar','colimites-geometricos','enriquecer','morfismos','puntos','sobrios','localizacion']},
  {id:'logica',nombre:'Vengo por la lógica',texto:'Del valor de verdad que cambia con el lugar a por qué demostrar es cubrir.',paradas:['pregavillas','lema-yoneda','cribas','topologias','gavillas-sitio','cribas-cerradas','topos','subobjetos','clasificador','logica-interna','teorias','interpretar','cuantificadores','geometricas','reglas','sintactica','clasificante','ejemplos-clasificantes','morita','dualidad','demostrar-topologias','tipo-pregavilla','cierre']}
 ];
 function mapa(resuelta){

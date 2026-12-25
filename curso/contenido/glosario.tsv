@@ -117,11 +117,13 @@ relaciones	epi-mono factorization	factorización epi-mono	-	11
 sumas	disjoint coproducts	sumas ajenas	coproductos disjuntos	2
 sumas	universal colimits	colímites universales	-	2
 modulos	ringed topos	topos anillado	-	-
-modulos	abelian category	categoría abeliana	-	-
 modulos	exact sequence	sucesión exacta	-	-
+abelianas	abelian category	categoría abeliana	-	-
+abelianas	chain complex	complejo	complejo de cadenas	-
+abelianas	chain homotopy	homotopía	homotopía de cadenas	-
+abelianas	long exact sequence	sucesión exacta larga	-	-
 exponenciales	exponential	exponencial	-	11
 exponenciales	internal Hom	Hom interno	-	-
-exponenciales	tensor product	producto tensorial	-	-
 subobjetos	Heyting algebra	álgebra de Heyting	-	11
 subobjetos	negation, implication	negación, implicación	-	11
 subobjetos	Boolean topos	topos booleano	-	-
@@ -131,15 +133,21 @@ clasificador	truth value	valor de verdad	-	11
 clasificador	power object	objeto conjunto potencia	-	11
 logica-interna	internal logic	lógica interna	-	3
 logica-interna	Kripke–Joyal semantics	semántica de Kripke-Joyal	-	3
+tensorial	tensor product	producto tensorial	-	-
+tensorial	bilinear map	flecha lineal en cada variable	flecha bilineal	-
 separantes	separating family, generators	familia separante	generadores, familia generadora	2
 giraud	Giraud's theorem	teorema de Giraud	-	2
 giraud	elementary topos	topos elemental	-	11
 inyectivos	injective object	objeto inyectivo	-	-
-inyectivos	cohomology	cohomología	-	5
+inyectivos	projective object	objeto proyectivo	-	-
+cohomologia	injective resolution	resolución inyectiva	-	-
+cohomologia	cohomology	cohomología	-	5
 representar	representability	representabilidad	-	-
 colimites-geometricos	geometric quotient	cociente geométrico	-	-
 colimites-geometricos	torsor	torsor	espacio principal homogéneo	-
-colimites-geometricos	algebraic space	espacio algebraico	-	-
+enriquecer	chart	carta	-	-
+enriquecer	algebraic space	espacio algebraico	-	-
+enriquecer	stack	campo	stack	-
 morfismos	geometric morphism	morfismo geométrico	morfismo de topos	3,4
 morfismos	inverse image	imagen inversa	-	3
 morfismos	direct image	imagen directa	-	3

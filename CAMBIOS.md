@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.4.0
+
+Tercera parte de la edición formal: los 80 enunciados numerados del capítulo III del libro, con su demostración. Ya son 229 de 415.
+
+* Los capítulos 10 a 14 se escribieron de nuevo. El teorema de Giraud está completo, con cada uno de sus pasos por separado (13.2).
+* Lecciones nuevas sobre categorías abelianas y complejos (11.4), el producto tensorial de módulos (12.5), la cohomología de un topos (13.4) y los enriquecimientos geométricos, que es como salen las variedades, los esquemas y los espacios algebraicos a partir de sus piezas (14.3).
+* La demostración del teorema de Grothendieck sobre el sitio étale de un campo, que faltaba desde la primera versión (10.2).
+* Cuatro figuras nuevas con voz: los huecos de un dibujo, un producto tensorial, promediar con un espejo y las superficies que se arman con un cuadrado.
+* Cuando un enunciado pide un poco más que en el libro, la lección lo pide, y casi siempre trae el ejemplo que muestra por qué hace falta.
+
 ## 1.3.0
 
 Segunda parte de la edición formal: los 65 enunciados numerados del capítulo II del libro, con su demostración. Con los del capítulo I ya son 149 de 415.

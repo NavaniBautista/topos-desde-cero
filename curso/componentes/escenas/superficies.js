@@ -39,7 +39,7 @@ const media=(a,b,T,o)=>{const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],d=Math.hypot(b[0]-
 export const superficie=escena({
  tam:[684,392],
  controles:[elige('h','Izquierda y derecha',['sueltos','igual','al revés'],'X'),elige('v','Arriba y abajo',['sueltos','igual','al revés'],'Y'),barra('s','Paseo',0,1,.02,'S',x=>Math.round(x*100)+' %'),barra('g','Girar',-180,180,5,'N',x=>cifra(x)+'°')],
- inicio:{h:uno(0,3),v:uno(0,3),s:0,g:-16,t:0},libre:{t:1},ajuste:{h:uno(2,3),v:uno(0,3),s:.4,g:20,t:1},
+ inicio:{h:uno(0,3),v:uno(0,3),s:0,g:-16,t:0},libre:{t:1},ajuste:{h:uno(2,3),v:uno(0,3),s:.2,g:20,t:1},
  pasos:[{ms:2000,a:{t:1}},{ms:3600,a:{h:uno(1,3),g:14,s:u=>suave((u-.5)/.5)},ventana:{h:[0,.45],g:[0,.45]}},{ms:3600,a:{h:uno(2,3),g:24,s:u=>suave((u-.5)/.5)},ventana:{h:[0,.45],g:[0,.45]}},{ms:3600,a:{h:uno(1,3),v:uno(1,3),g:8,s:u=>suave((u-.5)/.5)},ventana:{h:[0,.45],v:[0,.45],g:[0,.45]}}],
  dibuja({h,v,s,g,t}){
   const H=cual(h),V=cual(v),B=paseo(H,V,s),usa=[];h.forEach((a,i)=>v.forEach((b,j)=>{if(a*b>.004)usa.push([a*b,FORMA[i][j]])}));

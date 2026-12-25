@@ -128,7 +128,7 @@ Falta la demostración que quedó pendiente en la lección [7.2](#etale).
 @/
 > Demostración
 + Las álgebras étales sobre $k$: los puntos están separados.
-Sea $B=k[x_1,\ldots,x_n]/(f_1,\ldots,f_n)$ con $\det(\partial f_i/\partial x_j)$ invertible, y $\overline B=B\otimes_k\bar k$ con $\bar k$ una cerradura algebraica. Un ideal máximo $\mathfrak m$ de $\overline B$ es un punto $a\in\bar k^n$ donde se anulan las $f_i$. Las partes lineales de las $f_i$ en $a$ son independientes, así que en $\overline B$ cada $x_i-a_i$ está en $\mathfrak m^2$. Entonces $\mathfrak m=\mathfrak m^2$. Por el lema de Nakayama, $\mathfrak m$ está generado por un idempotente, y el punto es abierto en $\Spec\overline B$.
+Sea $B=k[x_1,\ldots,x_n]/(f_1,\ldots,f_n)$ con $\det(\partial f_i/\partial x_j)$ invertible, y $\overline B=B\otimes_k\bar k$ con $\bar k$ una cerradura algebraica. Un ideal máximo $m$ de $\overline B$ es un punto $a\in\bar k^n$ donde se anulan las $f_i$. Las partes lineales de las $f_i$ en $a$ son independientes, así que en $\overline B$ cada $x_i-a_i$ está en $m^2$. Entonces $m=m^2$. Por el lema de Nakayama, $m$ está generado por un idempotente, y el punto es abierto en $\Spec\overline B$.
 + Las álgebras étales sobre $k$: son productos de extensiones.
 Como $\Spec\overline B$ es cuasicompacto, tiene un número finito de puntos y $\overline B\cong\bar k^r$. Entonces $B$ tiene dimensión $r$ sobre $k$ y no tiene nilpotentes, así que es un producto de campos $K_1\times\cdots\times K_s$. Cada $K_i\otimes_k\bar k$ es una potencia de $\bar k$, y eso dice que $K_i$ es separable. Al revés, toda extensión finita y separable es $k[x]/(P)$ con $P'$ invertible, y es étale.
 + El lema de comparación.
