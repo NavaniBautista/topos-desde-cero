@@ -11,7 +11,7 @@ Conviene tener a la mano un topos que se pueda dibujar completo. Toma un sitio c
 - Es una gráfica | $F(V)$ son los vértices y $F(E)$, las flechas. | Si el primer conjunto son puntos y el segundo son flechas, acabamos de describir un dibujo. Una pregavilla en este sitio es una gráfica dirigida.
 - Cambiar una función | Al cambiar un destino aparece un lazo. | Cambiar un valor de la tabla es mover la punta de una flecha. Aquí el origen y el destino quedaron iguales, y eso es un lazo.
 + Cambia la tabla para que las tres flechas formen un solo ciclo por los tres vértices. | Cada vértice tiene que ser origen de una flecha y destino de otra, y al seguirlas se pasa por los tres.
-@ Topos. | Un **topos**[@2,5] es una categoría equivalente a $\gav{\C}{J}$, la de las gavillas en algún sitio $(\C,J)$ con $\C$ pequeña. También se le dice **topos de Grothendieck**.
+@def III.1.1 | Topos | Un **topos**[@2,5] es una categoría equivalente a la categoría $\gav{\C}{J}$ de las gavillas en algún sitio $(\C,J)$, con $\C$ pequeña. También se le dice **topos de Grothendieck**.
 @/
 Las flechas de un topos son las transformaciones naturales. En las gráficas son las funciones que mandan vértices a vértices y flechas a flechas, y respetan el origen y el destino. El lema de Yoneda también se puede dibujar. $y(V)$ es un punto solo, y $y(E)$ es una flecha con sus dos puntas. Una flecha de gráficas $y(E)\to F$ es lo mismo que escoger una flecha de $F$.
 Ya conocemos varios topos.
@@ -22,22 +22,32 @@ Ya conocemos varios topos.
 | las gráficas dirigidas | $V\rightrightarrows E$ | una gráfica |
 | los conjuntos que cambian una vez | dos objetos y una flecha entre ellos | una función $A\to B$ |
 | el topos étale de un campo $K$ | las extensiones finitas y separables de $K$ | un conjunto con una acción continua del grupo de Galois |
-! Un topos es solo una categoría | El sitio no forma parte de la definición. Por eso todo lo que se diga de un topos debe poder decirse con objetos y flechas, y no debe cambiar al pasar a una categoría equivalente.
-Los topos comparten con $\Conj$ todo lo que se puede **construir**: límites, colímites, cocientes, conjuntos de funciones, partes. No comparten dos costumbres. En un topos puede fallar el axioma de elección, que dice que todo epi tiene una sección, y puede fallar el tercero excluido, que dice que una parte y su complemento forman el total. En el capítulo [12](#verdad) se verá dónde fallan.
-@ Proposición. | Si un topos $\E$ no es equivalente a la categoría con un solo objeto y una sola flecha, entonces $\E$ no es una categoría pequeña, ni equivalente a una pequeña.
+@obs p199 | Qué se comparte con los conjuntos |
+- (i) | Un topos es una categoría y nada más. El sitio no forma parte de la definición. Toda propiedad de un topos se tiene que poder decir con objetos y flechas, y no debe cambiar al pasar a una categoría equivalente.
+- (ii) | Un mismo topos se puede presentar con una infinidad de sitios distintos. La lección [10.2](#comparacion) dice cómo pasar de uno a otro.
+- (iii) | Los topos comparten con $\Conj$ todas las propiedades **constructivas**: límites, colímites, cocientes, conjuntos de funciones, conjuntos de partes. En la lección [13.2](#giraud) se verá que unas cuantas de ellas bastan para que una categoría sea un topos.
+- (iv) | En general no comparten el **axioma de elección**, que dice que todo epi $p\colon X\to Y$ tiene una sección $s$, con $p\circ s=\id_Y$. Tampoco el **tercero excluido**, que dice que una parte $Z$ de $X$ y su complemento, la mayor parte de $X$ ajena a $Z$, juntas forman $X$. En el capítulo [12](#verdad) se verá dónde fallan.
+@/
+### El tamaño de un topos
+@lema III.1.2 | Un topos es localmente pequeño | Las flechas entre dos objetos de un topos forman un conjunto.
+@/
+> Demostración
+Se puede suponer que los objetos son gavillas $F_1$ y $F_2$ en un sitio $(\C,J)$ con $\C$ pequeña. Una flecha $F_1\to F_2$ es una familia de funciones $F_1(X)\to F_2(X)$, una por cada objeto $X$ de $\C$. Entonces $\Hom(F_1,F_2)$ es una parte del producto $\prod_X\Hom(F_1(X),F_2(X))$, que es un conjunto.
+>/
+@prop p200 | Un topos casi nunca es pequeño | El **topos trivial** es la categoría con un solo objeto y una sola flecha. Si un topos no es equivalente al trivial, no es equivalente a ninguna categoría pequeña.
 @/
 > Demostración
 + Cada conjunto deja su huella.
-Para un conjunto $A$, sea $1_A$ la suma de una copia del terminal $1$ por cada $a\in A$. Sus inclusiones $i_a\colon1\to1_A$ son distintas entre sí. Si $i_a=i_b$ con $a\neq b$, el producto fibrado de $i_a$ con $i_b$ sería $1$. Pero en un topos las sumas son ajenas, y ese producto fibrado es el inicial $\emptyset$ (lección [11.2](#sumas)). Entonces $1\cong\emptyset$.
+Para un conjunto $A$, sea $1_A$ la suma de una copia del terminal $1$ por cada $a\in A$. Sus inclusiones $i_a\colon1\to1_A$ son distintas entre sí. Si $i_a=i_b$ con $a\neq b$, el producto fibrado de $i_a$ con $i_b$ sería $1$. Pero en un topos las sumas son ajenas, por la [[III.4.3]], y ese producto fibrado es el inicial $\emptyset$. Entonces $1\cong\emptyset$.
 + Si $1\cong\emptyset$.
-Todo objeto $X$ tiene una flecha $X\to1\cong\emptyset$, y en un topos eso obliga a $X\cong\emptyset$ (la misma lección). El topos sería el trivial.
+Todo objeto $X$ tiene una flecha $X\to1\cong\emptyset$, y en un topos eso obliga a $X\cong\emptyset$, por el [[vacio-estricto]]. El topos sería el trivial.
 + No hay un tope.
 Si no es el trivial, $\Hom(1,1_A)$ tiene al menos tantos elementos como $A$, para cada conjunto $A$. En una categoría equivalente a una pequeña los conjuntos de flechas tienen un tamaño máximo.
 >/
 ?? La categoría con un solo objeto y una sola flecha, ¿es un topos? | Sí, es el **topos trivial**. Son las gavillas en la categoría vacía. También sale de cualquier sitio donde la criba vacía cubre a todos los objetos, porque ahí toda gavilla tiene un solo elemento en cada lugar. // Corresponde al espacio vacío, que solo tiene una gavilla.
 ? ¿Qué es una flecha entre dos gráficas, vistas como pregavillas en $V\rightrightarrows E$? | cualquier función entre los vértices | una función entre los vértices y otra entre las flechas, que respetan el origen y el destino | cualquier función entre las flechas | 1 | Una transformación natural tiene una componente en $V$ y otra en $E$. Que sea natural quiere decir que conmuta con las dos restricciones, que son el origen y el destino. | ¿Cuántas componentes tiene una transformación natural en este sitio?
 
-## comparacion | El lema de comparación | Comparación | III.1
+## comparacion | El lema de comparación | Comparación | III.1 | Quitar objetos sin cambiar el topos.
 Dos sitios distintos pueden dar el mismo topos. La manera más común de lograrlo es borrar objetos. Si los que quedan alcanzan para cubrir a los demás, no se pierde nada.
 El sitio de la figura son los conjuntos finitos. Una familia cubre si sus imágenes juntas llenan el conjunto. La gavilla cuenta las maneras de pintar un conjunto con dos colores.
 % basta | ¿Con cuáles basta? | Pulsa un conjunto para borrarlo o para regresarlo. Un signo de interrogación marca lo que ya no se puede saber. | ¿Cuántos objetos se pueden borrar sin perder el topos?
@@ -46,84 +56,169 @@ El sitio de la figura son los conjuntos finitos. Una familia cubre si sus imáge
 - Solo el de dos | El de dos puntos también cubre al punto y al de tres. | También alcanza con quedarnos solo con el de dos puntos. De ahí se recupera el punto, porque el par cubre al punto.
 - Solo el vacío | El vacío no cubre a nadie más que a sí mismo. | Pero si nada más dejamos el vacío, todo se pierde. El vacío no puede cubrir a nadie más.
 + Quita el punto y haz que lo que quede todavía alcance. | Cualquier conjunto que no sea vacío cubre al punto, y el punto cubre a los demás.
-@ Subcategoría densa. | Sea $(\C,J)$ un sitio. Una subcategoría plena $\C'\subseteq\C$ es **densa** si todo objeto de $\C$ tiene una cubierta formada por objetos de $\C'$. La **topología inducida** $J'$ en $\C'$ dice que una criba $R$ cubre a $U$ si la criba que genera en $\C$ cubre a $U$.
+@def III.1.3 | Subcategoría densa | Sea $(\C,J)$ un sitio. Una subcategoría plena $\C'\subseteq\C$ es **densa** si todo objeto $X$ de $\C$ tiene una familia cubriente $(U_i\to X)$ en la que todos los $U_i$ están en $\C'$.
 @/
-@ Teorema (lema de comparación). | Si $\C'$ es densa en $(\C,J)$, restringir a $\C'$ es una equivalencia
-= \gav{\C}{J}\simeq\gav{\C'}{J'}
-Su inversa manda una gavilla $F'$ en $\C'$ a
-= F(X)=\Lim_{(U\to X)}F'(U)
-donde $U\to X$ recorre todas las flechas hacia $X$ que salen de objetos de $\C'$.
+@lema p201,refinar | Refinar una cubierta | Sea $\C'$ una subcategoría densa de un sitio $(\C,J)$.
+- (i) | Si $S\in J(X)$, las flechas de $S$ que salen de objetos de $\C'$ generan una criba cubriente, contenida en $S$.
+- (ii) | Para cada objeto $U$ de $\C'$, sea $J'(U)$ el conjunto de las cribas en $\C'$ que generan en $\C$ una criba cubriente de $U$. $J'$ es una topología en $\C'$, la **topología inducida** por $J$.
 @/
-Un elemento de ese límite es una familia compatible $(s_u)$, con $s_u\in F'(U)$ por cada $u\colon U\to X$ con $U$ en $\C'$. La demostración usa todo el tiempo un truco: refinar.
 > Demostración
-+ Refinar.
-Si $S\in J(X)$, las flechas de $S$ que salen de objetos de $\C'$ generan otra criba cubriente. En efecto, cada $h\colon W\to X$ de $S$ se puede componer con una cubierta $W_i\to W$ hecha con objetos de $\C'$, y las compuestas siguen en $S$. Por transitividad, lo que generan cubre a $X$.
++ La primera.
+Cada $h\colon W\to X$ de $S$ se puede componer con una cubierta $W_i\to W$ hecha con objetos de $\C'$, y las composiciones siguen en $S$. Por transitividad, la criba que generan cubre a $X$.
++ Maximalidad y estabilidad.
+La máxima contiene a $\id_U$, que genera la máxima. Sea $R\in J'(U)$, sea $\overline R$ la criba que genera en $\C$ y $h\colon V\to U$ una flecha de $\C'$. Como $\C'$ es plena, las flechas de $h^*\overline R$ que salen de objetos de $\C'$ son las de $h^*R$. Por la primera parte, generan una criba cubriente de $V$.
++ Transitividad.
+Sea $R\in J'(U)$ y $R'$ una criba en $U$ con $h^*R'\in J'(V)$ para cada $h\colon V\to U$ de $R$. La criba $h^*\overline{R'}$ contiene a la que genera $h^*R'$, y cubre. Toda flecha de $\overline R$ es de la forma $h\circ k$ con $h\in R$, y por estabilidad su imagen inversa de $\overline{R'}$ también cubre. Por transitividad en $\C$, $\overline{R'}$ cubre a $U$.
+>/
+@teo III.1.4 | El lema de comparación | Sea $\C'$ una subcategoría densa de un sitio $(\C,J)$, con la topología inducida $J'$.
+- (i) | La restricción a $\C'$ de una $J$-gavilla es una $J'$-gavilla.
+- (ii) | El funtor de restricción $\gav{\C}{J}\to\gav{\C'}{J'}$ es una equivalencia de categorías.
+- (iii) | Una inversa manda la gavilla $F'$ en $\C'$ a la gavilla $F$ que sigue. En el límite, $U\to X$ recorre la categoría $\C'/X$ de las flechas hacia $X$ que salen de objetos de $\C'$.
+= F(X)=\Lim_{(U\to X)\in\C'/X}F'(U)
+@/
+Un elemento de ese límite es una familia compatible $(s_u)$, con $s_u\in F'(U)$ por cada $u\colon U\to X$ con $U$ en $\C'$.
+> Demostración
 + Una gavilla se conoce por sus valores en $\C'$.
 Sea $F$ una $J$-gavilla. La criba $S$ generada por todas las flechas de $\C'$ a $X$ cubre a $X$. Veamos que $F(X)$ es el conjunto de las familias compatibles $(s_u)$. Dada una, se extiende a $S$ con $s_{u\circ k}=k^*s_u$. Está bien definida: si $u\circ k=u'\circ k'$ sale de $W$, se toma una cubierta $w_i\colon W_i\to W$ con $W_i$ en $\C'$. Entonces $w_i^*k^*s_u=s_{u\circ k\circ w_i}=w_i^*k'^*s_{u'}$, y como $F$ es separada, $k^*s_u=k'^*s_{u'}$. La familia extendida tiene una única amalgama en $F(X)$.
 + La restricción es una gavilla, y restringir es pleno y fiel.
 El mismo argumento, con la criba que genera $R\in J'(U)$, dice que $F(U)$ es el conjunto de las familias compatibles en $R$. Entonces $F|_{\C'}$ es una $J'$-gavilla. Y como $F(X)$ y $G(X)$ son límites de sus valores en $\C'$, cada $F|_{\C'}\to G|_{\C'}$ se extiende de una única manera a $F\to G$.
 + Toda gavilla de $\C'$ es una restricción: cómo pegar.
-Sea $F'$ una $J'$-gavilla, y $F(X)$ el conjunto de las familias compatibles $s=(s_u)$. Si $X$ está en $\C'$, $F(X)=F'(X)$, por Yoneda. Hay que ver que $F$ es una gavilla. Sea $S\in J(X)$ y $(s^p)_{p\in S}$ una familia compatible de $F$. Toma $u\colon U\to X$ con $U$ en $\C'$. Las flechas $r$ de $\C'$ con $u\circ r\in S$ forman una criba $R\in J'(U)$, por el primer paso. Los elementos $s^{u\circ r}_{\id}$ son compatibles, así que hay un único $t_u\in F'(U)$ con $r^*t_u=s^{u\circ r}_{\id}$.
+Sea $F'$ una $J'$-gavilla, y $F(X)$ el conjunto de las familias compatibles $s=(s_u)$. Si $X$ está en $\C'$, $F(X)=F'(X)$, por Yoneda. Hay que ver que $F$ es una gavilla. Sea $S\in J(X)$ y $(s^p)_{p\in S}$ una familia compatible de $F$. Toma $u\colon U\to X$ con $U$ en $\C'$. Las flechas $r$ de $\C'$ con $u\circ r\in S$ forman una criba $R\in J'(U)$, por el [[refinar]]. Los elementos $s^{u\circ r}_{\id}$ son compatibles, así que hay un único $t_u\in F'(U)$ con $r^*t_u=s^{u\circ r}_{\id}$.
 + Toda gavilla de $\C'$ es una restricción: comprobar.
 Por unicidad, las $t_u$ son compatibles y forman $t\in F(X)$. Si $p\in S$, entonces $p\circ u\in S$, y $t_{p\circ u}=s^{p\circ u}_{\id}=s^p_u$. Eso dice que $p^*t=s^p$. Además $t$ es única, porque sus $t_u$ están obligadas.
 >/
-Con este teorema varias cosas que ya vimos se vuelven una sola.
-@ Corolario. | El lema explica tres hechos de un solo golpe.
-- Basta una base | las gavillas en un espacio $X$ son las gavillas en cualquier base de sus abiertos.
-- Órdenes finitos | si $O$ son los indivisibles de un orden finito, sus gavillas son las pregavillas en $O$ (lección [6.5](#generar)).
-- Conjuntos finitos | las gavillas en los conjuntos finitos son los conjuntos, porque el punto solo ya es denso.
+@cor III.1.5 | Basta con una base de abiertos | Sea $X$ un espacio topológico y $\mathcal V$ una base de sus abiertos, vista como subcategoría plena del orden $\Oc(X)$, con la topología inducida por la canónica. Restringir a $\mathcal V$ es una equivalencia entre la categoría de las gavillas en $X$ y la de las gavillas en $\mathcal V$.
 @/
 > Demostración
-+ Las tres subcategorías son densas.
-Todo abierto es unión de abiertos de la base. En un orden finito todo elemento está cubierto por los indivisibles que tiene debajo. Y todo conjunto finito está cubierto por sus puntos.
-+ Las topologías inducidas.
-En una base, la inducida es la de siempre: cubre lo que tiene la unión completa. En los indivisibles y en el punto solo cubre la criba máxima, y las gavillas son todas las pregavillas.
+Todo abierto es unión de abiertos de la base, así que $\mathcal V$ es densa. En la topología inducida cubren a $U$ las familias de abiertos de la base cuya unión es $U$.
 >/
 Así, para dar una gavilla en $\RR$ basta con decir qué vale en los intervalos chicos. Es lo que se hizo con el espectro en la lección [3.3](#estructural), donde $\Oc$ se definió nada más en los abiertos básicos.
+@cor -,otras-densas | Otros dos sitios que se pueden achicar |
+- (i) | Si $O$ son los indivisibles de un orden finito, las gavillas en el orden son las pregavillas en $O$ (lección [6.5](#generar)).
+- (ii) | Las gavillas en los conjuntos finitos, con el sitio de la figura, son los conjuntos.
+@/
+> Demostración
+En un orden finito todo elemento está cubierto por los indivisibles que tiene debajo, y todo conjunto finito está cubierto por sus puntos. En los indivisibles y en el punto solo cubre la criba máxima, así que ahí todas las pregavillas son gavillas.
+>/
+### Las acciones de un grupo como gavillas
+A veces lo que conviene es lo contrario, agregar objetos. Las acciones de un grupo son las pregavillas en un solo objeto. También son las gavillas en el sitio de todas las órbitas, y en esa forma sirven para los grupos con topología.
+@def -,accion-continua | Acción continua | Sea $G$ un grupo topológico, es decir, un grupo con una topología en la que el producto y el inverso son continuos. Una acción de $G$ en un conjunto es **continua** si el estabilizador de cada elemento es un subgrupo abierto. Los conjuntos con acción continua de $G$ y las funciones equivariantes forman la categoría $BG$. Si $G$ es discreto, todas las acciones son continuas.
+@/
+@teo -,acciones-continuas | Las acciones continuas son un topos | Sea $\mathcal O_G$ la categoría de los conjuntos $G/H$, con $H$ un subgrupo abierto de $G$, y las funciones equivariantes entre ellos, con la topología atómica. El funtor que manda un conjunto $E$ con acción continua a
+= G/H\longmapsto\Hom_G(G/H,E)\cong E^H
+es una equivalencia de $BG$ con la categoría de las gavillas en $\mathcal O_G$.
+@/
+> Demostración
++ El sitio.
+Dos flechas $G/H_1\to G/L\leftarrow G/H_2$ se completan a un cuadrado con cualquier órbita de su producto fibrado. El estabilizador de una pareja es la intersección de dos conjugados de $H_1$ y $H_2$, que es abierta. Entonces $\mathcal O_G$ es codirigida y tiene topología atómica.
++ El funtor da gavillas.
+Sea $F_E(S)=\Hom_G(S,E)$ y sea $f\colon S'\to S$ una flecha de $\mathcal O_G$, que siempre es suprayectiva. Por eso $f^*$ es inyectiva. Sea $t\colon S'\to E$ tal que $t\circ g=t\circ h$ siempre que $f\circ g=f\circ h$. Si $f(a)=f(b)$, las dos proyecciones a $S'$ de la órbita de $(a,b)$ en $S'\times S'$ dan lo mismo al seguir con $f$. Entonces $t(a)=t(b)$, y $t$ se factoriza por $f$. Por la [[gavillas-atomicas]], $F_E$ es una gavilla.
++ Es pleno y fiel.
+Sea $\tau\colon F_E\to F_{E'}$ una flecha de gavillas. Cada $e\in E$ es $x(s)$ para alguna $x\colon S\to E$ con $S$ en $\mathcal O_G$, por ejemplo la de su órbita. Sea $u(e)=\tau(x)(s)$. Si también $e=x'(s')$, en la órbita de $(s,s')$ en $S\times S'$ las dos flechas hacia $E$ son iguales, y como $\tau$ es natural, $\tau(x)(s)=\tau(x')(s')$. Entonces $u\colon E\to E'$ está bien definida, es equivariante, y $\tau$ es componer con $u$. No hay otra opción para $u$.
++ De una gavilla a un conjunto con acción.
+Sea $F$ una gavilla atómica. Si $H'\subseteq H$ son subgrupos abiertos, la proyección $G/H'\to G/H$ da una función inyectiva $F(G/H)\to F(G/H')$. Sea $E$ la unión de todos los $F(G/H)$, es decir, su colímite. Para cada $a\in G$ hay una biyección $\Z\rho_a\colon G/aHa^{-1}\to G/H$ que manda $x\,aHa^{-1}$ a $xaH$. Con las $\Z\rho_a^*\colon F(G/H)\to F(G/aHa^{-1})$ el grupo $G$ actúa en $E$. Los elementos de $F(G/H)$ quedan fijos por $H$, así que la acción es continua.
++ Los puntos fijos.
+Veamos que $E^H=F(G/H)$. Sea $e\in E^H$, que viene de un $y\in F(G/H')$ con $H'\subseteq H$, y sea $f\colon G/H'\to G/H$ la proyección. Una flecha $g\colon G/K\to G/H'$ con $g(K)=aH'$ manda $y$ a un elemento $g^*y$ que en $E$ es $a\cdot e$. Si $h(K)=bH'$ y $f\circ g=f\circ h$, entonces $b=ac$ con $c\in H$, y $b\cdot e=a\cdot(c\cdot e)=a\cdot e$. Por lo tanto $g^*y=h^*y$. Otra vez por la [[gavillas-atomicas]], $y$ viene de un elemento de $F(G/H)$.
++ El funtor llega a todas las gavillas.
+Toda flecha de $\mathcal O_G$ es una proyección seguida de una $\Z\rho_a$. Las biyecciones $F(G/H)\cong E^H$ son compatibles con las dos, así que $F\cong F_E$.
+>/
+Si $G$ es discreto, el objeto $G$ solo ya es denso en $\mathcal O_G$, porque $G\to G/H$ cubre. Sus endomorfismos son las multiplicaciones por la derecha, la topología que se le induce es la trivial, y el lema de comparación devuelve las acciones como pregavillas en $G$.
+Falta la demostración que quedó pendiente en la lección [7.2](#etale).
+@cor -,sitio-etale-campo | El sitio étale de un campo | Sea $k$ un campo, $k_s$ una cerradura separable y $G=\mathrm{Gal}(k_s/k)$, con la topología en la que son abiertos los subgrupos que contienen a $\mathrm{Gal}(k_s/L)$ para alguna extensión finita $L$ de $k$. Las gavillas en el sitio étale chico de $\Spec k$ equivalen a los conjuntos con acción continua de $G$. La que representa $\Spec K$, con $K$ una extensión finita y separable, corresponde a $\Hom_k(K,k_s)$, que tiene una sola órbita. Es el [[galois-etale]].
+@/
+> Demostración
++ Las álgebras étales sobre $k$: los puntos están separados.
+Sea $B=k[x_1,\ldots,x_n]/(f_1,\ldots,f_n)$ con $\det(\partial f_i/\partial x_j)$ invertible, y $\overline B=B\otimes_k\bar k$ con $\bar k$ una cerradura algebraica. Un ideal máximo $\mathfrak m$ de $\overline B$ es un punto $a\in\bar k^n$ donde se anulan las $f_i$. Las partes lineales de las $f_i$ en $a$ son independientes, así que en $\overline B$ cada $x_i-a_i$ está en $\mathfrak m^2$. Entonces $\mathfrak m=\mathfrak m^2$. Por el lema de Nakayama, $\mathfrak m$ está generado por un idempotente, y el punto es abierto en $\Spec\overline B$.
++ Las álgebras étales sobre $k$: son productos de extensiones.
+Como $\Spec\overline B$ es cuasicompacto, tiene un número finito de puntos y $\overline B\cong\bar k^r$. Entonces $B$ tiene dimensión $r$ sobre $k$ y no tiene nilpotentes, así que es un producto de campos $K_1\times\cdots\times K_s$. Cada $K_i\otimes_k\bar k$ es una potencia de $\bar k$, y eso dice que $K_i$ es separable. Al revés, toda extensión finita y separable es $k[x]/(P)$ con $P'$ invertible, y es étale.
++ El lema de comparación.
+Todo esquema étale sobre $k$ está cubierto por abiertos $\Spec B$, y cada uno por los $\Spec K_i$. Las extensiones finitas y separables forman entonces una subcategoría densa del sitio étale chico. Entre ellas toda flecha es suprayectiva, porque llega a un solo punto. Por lo tanto cubre toda criba que no es vacía, y la topología inducida es la atómica.
++ La correspondencia de Galois.
+Un número finito de extensiones finitas y separables cabe en una $L\subseteq k_s$ como la del [[I.7.12]]. Por ese teorema, $K\mapsto\Hom_k(K,k_s)$ es una equivalencia entre la opuesta de las extensiones finitas y separables y los conjuntos $G/H$ con $H$ abierto. El sitio es $\mathcal O_G$ con la topología atómica, y se aplica el [[acciones-continuas]]. La gavilla que representa $\Spec K$ es la que corresponde a $E=\Hom_k(K,k_s)$.
+>/
 ?? ¿Cuántos sitios distintos dan el mismo topos? | Muchísimos. Casi cualquier subcategoría plena y pequeña del topos da uno, siempre que alcance para distinguir flechas (lección [13.2](#giraud)). Y a una así siempre se le puede agregar otro objeto. // Por eso una misma cuenta puede ser difícil en un sitio y fácil en otro. Cambiar de sitio sin cambiar de topos es la técnica que ocupa la última parte del curso.
 ? En los abiertos de $\RR$, ¿cuál de estas familias **no** es densa? | los intervalos con extremos racionales | los intervalos de longitud menor que 1 | los intervalos de longitud mayor que 1 | 2 | Con intervalos largos no se puede cubrir uno corto, porque para cubrirlo hay que usar abiertos que estén dentro de él. | Trata de cubrir el intervalo $(0,\frac12)$ con cada familia.
 
-## limites-topos | Límites, colímites y objetos en grupos | Límites | III.2 | Multiplicar, sumar y hacer grupos.
-En un topos hay todos los límites y todos los colímites. Los límites se calculan objeto por objeto. En las gráficas eso quiere decir vértices con vértices y flechas con flechas, y el resultado sorprende.
+## limites-topos | Límites, colímites y estructuras internas | Límites | III.2 | Multiplicar, sumar y hacer grupos.
+En un topos existen todos los límites y todos los colímites. Los límites se calculan objeto por objeto. En las gráficas eso quiere decir vértices con vértices y flechas con flechas, y el resultado sorprende.
 % productoGraf | Multiplicar gráficas | Arriba está $A$ y a la izquierda, $B$. Cada pedazo del producto tiene su color. | ¿Qué sale al multiplicar una flecha por otra?
 - Dos gráficas | $A$ y $B$ tienen dos vértices y una flecha cada una. | Aquí hay dos gráficas muy sencillas. Cada una es una flecha con sus dos puntas.
 - El producto | Cuatro parejas de vértices, pero una sola pareja de flechas. | En el producto los vértices son parejas de vértices, y las flechas son parejas de flechas. Salen cuatro vértices y nada más una flecha.
 - Por el lazo | Multiplicar por un vértice con su lazo no cambia nada. | Si multiplicamos por un vértice con un lazo, no cambia nada. Ese lazo hace el papel del número uno.
 - Dos ciclos | Un ciclo de 2 por otro da dos ciclos separados. | Y un ciclo de dos por otro ciclo de dos no da un ciclo más grande. Da dos, y no se tocan.
 + Encuentra dos gráficas cuyo producto sea un solo ciclo de 6. | El ciclo de 2 por el de 3. Se vuelve al principio cuando los dos dieron la vuelta, y eso tarda 6 pasos.
-@ Proposición. | Un topos $\gav{\C}{J}$ tiene los límites y los colímites de todos los diagramas pequeños.
-- Límites | se calculan objeto por objeto, $(\Lim F_i)(X)=\Lim F_i(X)$.
-- Colímites | se calculan objeto por objeto y después se gavillifica.
-- El terminal | $1(X)$ tiene un solo elemento en todo $X$.
-- El inicial | $\emptyset(X)$ es vacío, salvo en los objetos que cubre la criba vacía. Ahí tiene un solo elemento.
+@prop III.2.1 | Los límites de un topos |
+- (i) | Todo topos $\E$ es una categoría completa. Para toda forma $I$, el funtor $\E\to[I,\E]$ de los diagramas constantes tiene un adjunto derecho $\Lim_I$.
+- (ii) | Si $\E=\gav{\C}{J}$ y $(F_i)$ es un diagrama de gavillas, para todo objeto $X$ de $\C$ se tiene $(\Lim F_i)(X)=\Lim F_i(X)$.
 @/
 > Demostración
-+ Los límites.
-El límite de unas gavillas, hecho objeto por objeto, es una gavilla (pregunta de la lección [8.1](#gavillas-sitio)). Tiene la propiedad universal entre las pregavillas, y con más razón entre las gavillas.
-+ Los colímites.
+El límite de unas gavillas, hecho objeto por objeto, es una gavilla: $\Hom(y(X),\,\cdot\,)$ y $\Hom(S,\,\cdot\,)$ conservan límites, así que si las funciones $F_i(X)\to\Hom(S,F_i)$ son biyectivas, la del límite también. Tiene la propiedad universal entre las pregavillas, y con más razón entre las gavillas.
+>/
+@prop III.2.4 | Los colímites de un topos |
+- (i) | Todo topos $\E$ es una categoría cocompleta. Para toda forma $I$, el funtor de los diagramas constantes tiene un adjunto izquierdo $\Colim_I$.
+- (ii) | Si $\E=\gav{\C}{J}$, el colímite de un diagrama $(F_i)$ de gavillas es la gavilla asociada a la pregavilla $X\mapsto\Colim F_i(X)$.
+@/
+> Demostración
 Sea $P$ el colímite de las $F_i$ como pregavillas. Para toda gavilla $G$,
 = \Hom(j^*P,G)\cong\Hom(P,G)\cong\Lim\Hom(F_i,G)
 Entonces $j^*P$ es el colímite entre las gavillas.
-+ El inicial.
-Es $j^*$ de la pregavilla vacía $P$. Una criba $S$ que no es vacía no tiene ninguna flecha hacia $P$, y la vacía tiene exactamente una. Por lo tanto $P^+(X)$ tiene un elemento si la criba vacía cubre a $X$, y si no, ninguno. Como $P$ es separada, $P^+$ ya es la gavilla.
 >/
-La última parte se nota en los espacios. Ahí la criba vacía cubre al abierto vacío, así que la gavilla inicial tiene un elemento en $\emptyset$ y ninguno en los demás abiertos.
-Con productos se puede decir qué es un grupo sin hablar de elementos.
-@ Grupo interno. | En una categoría con productos finitos, un **grupo interno** es un objeto $G$ con flechas $m\colon G\times G\to G$, $e\colon1\to G$ e $i\colon G\to G$ que cumplen, como diagramas, la asociatividad, el neutro y los inversos. Igual se definen los monoides, los anillos y los módulos internos.
+@obs p204,p208,terminal-inicial | El objeto terminal y el inicial | Sea $\E=\gav{\C}{J}$.
+- (i) | El objeto **terminal** $1$ es la gavilla con un solo elemento en cada objeto de $\C$.
+- (ii) | El objeto **inicial** $\emptyset$ tiene un solo elemento en los objetos que cubre la criba vacía, y ninguno en los demás.
 @/
-@ Proposición. | Dar una estructura de grupo interno en $G$ es dar una estructura de grupo en cada conjunto $\Hom(X,G)$, compatible con las flechas $X'\to X$. En $\gav{\C}{J}$, un grupo interno es lo mismo que una **gavilla de grupos**.
+> Demostración de la segunda
+El inicial es $j^*$ de la pregavilla vacía $P$. Una criba que no es vacía no tiene ninguna flecha hacia $P$, y la vacía tiene exactamente una. Por lo tanto $P^+(X)$ tiene un elemento si la criba vacía cubre a $X$, y si no, ninguno. Como $P$ es separada, $P^+$ ya es la gavilla.
+>/
+La segunda parte se nota en los espacios. Ahí la criba vacía cubre al abierto vacío, así que la gavilla inicial tiene un elemento en $\emptyset$ y ninguno en los demás abiertos.
+### Grupos, monoides y anillos internos
+Con productos se puede decir qué es un grupo sin hablar de elementos.
+@def III.2.2 | Estructuras internas | Sea $\E$ una categoría localmente pequeña con productos finitos, y $1$ su objeto terminal.
+- (i) | Un **monoide interno** es un objeto $M$ con dos flechas, la multiplicación $m\colon M\times M\to M$ y el neutro $e\colon1\to M$, que hacen conmutar los diagramas de abajo.
+- (ii) | Un **grupo interno** es un monoide interno con una flecha $i\colon M\to M$ para la que $m\circ(i,\id)$ y $m\circ(\id,i)$ son la composición $M\to1\va{e}M$.
+- (iii) | Un monoide o un grupo interno es **conmutativo**, o **abeliano**, si $m\circ\sigma=m$, donde $\sigma\colon M\times M\to M\times M$ intercambia los dos factores.
+- (iv) | Un **anillo interno** es un objeto $A$ con una estructura de grupo abeliano interno $(A,+,0,-)$ y una de monoide interno $(A,\cdot,1)$, en las que el producto se distribuye sobre la suma: como flechas $A\times A\times A\to A$, $p_1\cdot(p_2+p_3)=p_1\cdot p_2+p_1\cdot p_3$ y $(p_1+p_2)\cdot p_3=p_1\cdot p_3+p_2\cdot p_3$. Es **conmutativo** si lo es el monoide $(A,\cdot,1)$.
+^ La asociatividad: multiplicar los dos primeros o los dos últimos da lo mismo | A:M×M×M 0 0, B:M×M 1.9 0, C:M×M 0 1, D:M 1.9 1 | A>B m×{id} X, A>C {id}×m Y o, B>D m X, C>D m Y o
+^ El neutro: multiplicar por él a la izquierda o a la derecha no cambia nada | A:1×M 0 0, B:M×M 1.5 0, C:M×1 3 0, D:M 1.5 1 | A>B e×{id} P, C>B {id}×e P o, B>D m X, A>D ∼ N o, C>D ∼ N
+Un **morfismo** de monoides internos es una flecha $\Z\rho\colon M\to M'$ con $\Z\rho\circ m=m'\circ(\Z\rho\times\Z\rho)$ y $\Z\rho\circ e=e'$. Los morfismos de grupos internos son los de monoides, y los de anillos internos son los que lo son para las dos estructuras.
+@/
+@prop p207,estructuras-yoneda | Las estructuras internas, vistas desde cada objeto |
+- (i) | Dar a $M$ una estructura de monoide interno es dar a cada conjunto $\Hom(E,M)$ una estructura de monoide, de manera que componer con cada flecha $E'\to E$ sea un homomorfismo. Lo mismo vale para los grupos, los anillos y sus versiones conmutativas.
+- (ii) | En $\gav{\C}{J}$, un grupo interno es lo mismo que una **gavilla de grupos**: una gavilla $G$ con una estructura de grupo en cada $G(X)$, compatible con las restricciones. Un anillo interno es una gavilla de anillos.
 @/
 > Demostración
 + Por Yoneda.
-$\Hom(X,G\times G)=\Hom(X,G)\times\Hom(X,G)$. Una operación en cada $\Hom(X,G)$, compatible con las flechas, es una transformación natural de $\Hom(\,\cdot\,,G\times G)$ a $\Hom(\,\cdot\,,G)$, o sea una flecha $m\colon G\times G\to G$. Lo mismo con $e$ y con $i$. Dos flechas son iguales si y solo si lo son las transformaciones, así que las leyes de los grupos valen para $m$ si y solo si valen en cada $\Hom(X,G)$.
+$\Hom(E,M\times M)=\Hom(E,M)\times\Hom(E,M)$. Una operación en cada $\Hom(E,M)$, compatible con las flechas, es una transformación natural de $\Hom(\,\cdot\,,M\times M)$ a $\Hom(\,\cdot\,,M)$, o sea una flecha $m\colon M\times M\to M$. Lo mismo con $e$ y con $i$. Dos flechas son iguales si y solo si lo son las transformaciones, así que las leyes valen para $m$ si y solo si valen en cada $\Hom(E,M)$.
 + En un sitio.
-Los productos se calculan objeto por objeto. Una flecha $m\colon G\times G\to G$ es una operación en cada $G(U)$, compatible con las restricciones, y las leyes se comprueban en cada $G(U)$.
+Los productos se calculan objeto por objeto. Una flecha $m\colon G\times G\to G$ es una operación en cada $G(X)$, compatible con las restricciones, y las leyes se comprueban en cada $G(X)$.
 >/
 | El topos | Un grupo interno es |
 | $\Conj$ | un grupo |
 | $BG$ | un grupo $H$ donde $G$ actúa por automorfismos |
 | las gavillas en un espacio | una gavilla de grupos, como la de las funciones continuas con la suma |
 | las gráficas | dos grupos, uno de vértices y otro de flechas, con dos homomorfismos |
+Las estructuras internas de un mismo tipo forman una categoría, que hereda los límites y los colímites del topos.
+@cor III.2.3 | Límites de estructuras internas | Sea $\mathcal M_\E$ la categoría de los monoides internos de un topos $\E$, la de los grupos, la de los anillos o cualquiera de sus versiones conmutativas.
+- (i) | $\mathcal M_\E$ es completa.
+- (ii) | El funtor $\mathcal M_\E\to\E$ que olvida la estructura conserva los límites.
+- (iii) | Si $\E=\gav{\C}{J}$, evaluar en un objeto $X$ de $\C$ conserva los límites.
+@/
+> Demostración
+El límite de un diagrama de monoides es el límite de los conjuntos, con las operaciones coordenada por coordenada. Con los grupos y los anillos pasa lo mismo. En $\gav{\C}{J}$ el límite se calcula en cada objeto, por la [[III.2.1]], y ahí hereda la estructura. Las proyecciones son homomorfismos, y una flecha hacia el límite es un homomorfismo si y solo si lo son sus coordenadas.
+>/
+@cor III.2.5 | Colímites de estructuras internas | Sea $\mathcal M_\E$ como en el [[III.2.3]], y $\mathcal M$ la categoría de los monoides de siempre, o la de los grupos o los anillos.
+- (i) | $\mathcal M_\E$ es cocompleta.
+- (ii) | Si $\E=\pre{\C}$, $\mathcal M_\E$ es la categoría de los funtores $\C\op\to\mathcal M$, y evaluar en un objeto de $\C$ conserva los colímites.
+- (iii) | Si $\E=\gav{\C}{J}$, los funtores $j^*$ y $j_*$ dan funtores adjuntos entre las estructuras internas de $\pre{\C}$ y las de $\E$. El colímite de un diagrama $(M_i)$ de $\mathcal M_\E$ es $j^*$ de su colímite como pregavillas.
+@/
+> Demostración
++ En los conjuntos.
+El colímite de un diagrama $(M_i)$ de monoides es el monoide libre en la unión ajena de los $M_i$, dividido entre la congruencia más chica para la que cada $M_i$ entra con un homomorfismo y esos homomorfismos son compatibles con las flechas del diagrama. Con los grupos y los anillos es igual.
++ En las pregavillas.
+Por la [[estructuras-yoneda]] con la topología trivial, una estructura interna de $\pre{\C}$ es un funtor $\C\op\to\mathcal M$. Los colímites de funtores se calculan objeto por objeto.
++ En las gavillas.
+$j^*$ y $j_*$ conservan los productos finitos, así que mandan estructuras internas a estructuras internas. La flecha $M\to j_*j^*M$ es un homomorfismo. Si $N$ es una estructura interna de $\E$ y $M\to j_*N$ es un homomorfismo, la única flecha $j^*M\to N$ que le corresponde es $j^*M\to j^*j_*N\cong N$, que también lo es. Entonces siguen siendo adjuntos, y $j^*$ conserva los colímites. Como $M_i\cong j^*j_*M_i$, el colímite de los $M_i$ es $j^*(\Colim j_*M_i)$.
+>/
 !! El «punto» de las gráficas es un lazo | El objeto terminal tiene un vértice y una flecha de ese vértice a sí mismo. Entonces una flecha $1\to F$ no escoge un vértice de $F$. Escoge un lazo, y puede no haber ninguno. Un objeto de un topos puede no tener puntos y no ser vacío.
 ?? En el producto de dos flechas, ¿por qué no salen los lados del cuadrado? | Un lado sería avanzar en $A$ y quedarse quieto en $B$, una pareja formada por una flecha y un vértice. Las flechas del producto son parejas de flechas, y en $B$ no hay una flecha para quedarse quieto. // Si cada vértice trajera su propio lazo, sí saldrían. Esas son las **gráficas reflexivas**, que forman otro topos, con otro sitio.
 ? El producto de un ciclo de 2 por uno de 4 tiene 8 vértices y 8 flechas. ¿En cuántos ciclos queda? | en 1 | en 2 | en 4 | 1 | Desde cualquier vértice se regresa cuando los dos ciclos han dado vueltas completas, a los $\mcm(2,4)=4$ pasos. Son ciclos de 4, y $8/4=2$. | ¿En cuántos pasos regresa un vértice a su lugar?

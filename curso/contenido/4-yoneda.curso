@@ -76,7 +76,7 @@ Donde coinciden dos funciones continuas a un espacio separado es un cerrado. Si 
 Una biyección que es homomorfismo tiene inversa que es homomorfismo, y una transformación natural biyectiva en cada objeto tiene inversa natural.
 >/
 No siempre es así.
-@prop - | Dos epimorfismos que no son suprayectivos | En los monoides, la inclusión $\NN\to\ZZ$ es mono y epi. En los anillos, también lo es $\ZZ\to\QQ$. Ninguna de las dos es un iso, así que ni $\Mon$ ni $\Ani$ son balanceadas.
+@prop -,epis-no-suprayectivos | Dos epimorfismos que no son suprayectivos | En los monoides, la inclusión $\NN\to\ZZ$ es mono y epi. En los anillos, también lo es $\ZZ\to\QQ$. Ninguna de las dos es un iso, así que ni $\Mon$ ni $\Ani$ son balanceadas.
 @/
 > Demostración
 + $\NN\to\ZZ$ es epi en monoides.

@@ -10,6 +10,7 @@ import {jalarCubierta,raices,saltos,tangente} from './escenas/geometria.js';
 import {parejas,cerradura,banda,vueltas,pintar4,identifica} from './escenas/gavillas.js';
 import {graficas,productoGraf,subgrafica,omegaGraf,pruebas,cierra} from './escenas/graficas.js';
 import {basta,relacion,sumaLinea,angulo} from './escenas/topos.js';
+import {huecos,tensor} from './escenas/algebra.js';
 import {tabla,donde} from './escenas/verdad.js';
 import {examen,dividir,funtores,orbitaPar} from './escenas/giraud.js';
 import {vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar} from './escenas/morfismos.js';
@@ -30,8 +31,8 @@ const completas={
  jalarCubierta,raices,saltos,tangente,diagonal,infinito,escalera,
  parejas,cerradura,banda,derivada,columnas,vueltas,pintar4,identifica,desciende,
  graficas,productoGraf,subgrafica,omegaGraf,pruebas,
- basta,relacion,sumaLinea,angulo,
- tabla,donde,
+ basta,relacion,sumaLinea,angulo,huecos,
+ tabla,donde,tensor,
  examen,dividir,funtores,orbitaPar,
  vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar,
  jalaAbierto,sombra,escalonada,

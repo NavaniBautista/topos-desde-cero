@@ -9,26 +9,40 @@ Identificar elementos de un conjunto es dar una lista de parejas. No cualquier l
 - El cociente | Cada clase se vuelve un punto. | Como la relación es reflexiva, simétrica y transitiva, hay un cociente. Cada bloque se vuelve un solo punto.
 - Una pareja de más | $(2,3)$ sin $(3,2)$ rompe la simetría y la transitividad. | Si agregamos una sola pareja la lista se echa a perder. Faltan la pareja al revés y todas las que se deducen de ella.
 + Forma una relación de equivalencia con dos clases, una de 3 elementos y otra de 1. | Son 10 parejas. Las 9 del bloque grande y la del elemento solo.
-@ Relación de equivalencia. | Sea $X$ un objeto de una categoría con límites finitos. Una **relación de equivalencia** en $X$ es un subobjeto $R\hookrightarrow X\times X$ tal que, para cada $Y$, las parejas de $\Hom(Y,R)$ forman una relación de equivalencia en el conjunto $\Hom(Y,X)$. Es **efectiva**[@2] si hay un epi $p\colon X\to Q$ tal que
-- El cociente viene de $R$ | $Q$ es el coigualador de las dos proyecciones $R\rightrightarrows X$.
-- $R$ viene del cociente | $R=X\times_QX$, las parejas que caen en el mismo lugar.
-^ Las dos proyecciones de R a X y el cociente de X a Q | R 0 0, X 1.4 0, Q 2.8 0 | R>X π_1 X c14, R>X π_2 Y c-14 o, X>Q p S epi
+@def III.3.2 | Relación de equivalencia y cociente | Sea $\C$ una categoría localmente pequeña y $X$ un objeto para el que existe $X\times X$.
+- (i) | Una **relación de equivalencia** en $X$ es un subobjeto $R\hookrightarrow X\times X$ tal que, para cada objeto $Y$, la parte $\Hom(Y,R)$ de $\Hom(Y,X)\times\Hom(Y,X)$ es reflexiva, simétrica y transitiva.
+- (ii) | Un **cociente** de $X$ entre $R$ es un epi $p\colon X\to Q$ para el que el cuadrado de abajo es cartesiano y cocartesiano. Si existe, se dice que $R$ es **efectiva**[@2].
+^ El cuadrado de un cociente: las dos proyecciones de R a X y las dos copias de p de X a Q | R 0 0, B:X 1.5 0, C:X 0 1, Q 1.5 1 | R>B π_1 X, R>C π_2 Y o, B>Q p S epi, C>Q p S epi, esquina R 1 1
 @/
-@ Teorema. | En un topos,
-- Efectivas | toda relación de equivalencia es efectiva.
-- Epis | todo epi $p\colon X\to Q$ es el coigualador de $X\times_QX\rightrightarrows X$.
-- Balance | toda flecha que es mono y epi es un isomorfismo.
-- Imagen | toda flecha $u\colon X\to Y$ se factoriza como un epi seguido de un mono, $X\twoheadrightarrow\im u\hookrightarrow Y$, y de una única manera.
+@obs p218,p219 | Lo que dice el cuadrado |
+- (i) | Si $p\colon X\to Q$ es cualquier flecha y existen $X\times X$ y $X\times_QX$, entonces $X\times_QX\hookrightarrow X\times X$ es una relación de equivalencia en $X$.
+- (ii) | Que el cuadrado sea cocartesiano dice que $Q$ es el coigualador de $\pi_1$ y $\pi_2$. Entonces $R$ decide a $Q$, salvo un único iso.
+- (iii) | Que sea cartesiano dice que $R=X\times_QX$. Entonces $p$ decide a $R$.
 @/
 > Demostración
-+ Las relaciones son efectivas.
+Las parejas de flechas $Y\rightrightarrows X$ que dan lo mismo al seguir con $p$ forman una relación de equivalencia en $\Hom(Y,X)$, y esas parejas son $\Hom(Y,X\times_QX)$. Para (ii), como $R$ es reflexiva hay una $s\colon X\to R$ con $\pi_1\circ s=\pi_2\circ s=\id_X$. Si $u\circ\pi_1=v\circ\pi_2$, al componer con $s$ resulta $u=v$. Por eso los conos bajo el cuadrado son las flechas $u$ con $u\circ\pi_1=u\circ\pi_2$.
+>/
+@prop III.3.3 | En un topos toda relación de equivalencia es efectiva | Sea $R\hookrightarrow X\times X$ una relación de equivalencia en un objeto $X$ de un topos. Existe el cociente $p\colon X\to Q$, y $R=X\times_QX$.
+@/
+> Demostración
 En $\gav{\C}{J}$, $R(U)$ es una relación de equivalencia en el conjunto $X(U)$, para cada $U$. Sea $P$ la pregavilla $P(U)=X(U)/R(U)$. Entre las pregavillas, $P$ es el coigualador de $R\rightrightarrows X$, y $R=X\times_PX$, porque así es en los conjuntos. El funtor $j^*$ conserva los colímites y los límites finitos, y no cambia a $R$ ni a $X$. Entonces $Q=j^*P$ es el coigualador, y $R=X\times_QX$.
-+ Todo epi es un cociente.
-Sea $p\colon X\to Q$ un epi de gavillas, $R=X\times_QX$ y $P(U)=X(U)/R(U)$. La función $P(U)\to Q(U)$ es inyectiva. Como $p$ es epi, es localmente suprayectiva, y entonces $P\to Q$ también. Una flecha inyectiva y localmente suprayectiva hacia una gavilla induce un isomorfismo $j^*P\cong Q$: en cada $g\in Q(U)$, las secciones de $P$ que le tocan en una cubierta son únicas, y por lo tanto compatibles. Por el paso anterior, $Q$ es el coigualador de $R\rightrightarrows X$.
-+ El balance.
-Si $p$ es mono, las dos proyecciones de $X\times_QX$ son iguales, y el coigualador de dos flechas iguales es $X$. Si además es epi, ese coigualador es $Q$.
-+ La imagen.
-Sea $R=X\times_YX$ y $\im u$ su cociente, que es la gavilla asociada a $U\mapsto X(U)/R(U)$. Esa pregavilla se encaja en $Y$, y $j^*$ conserva los monos, así que $\im u\hookrightarrow Y$. Si $X\twoheadrightarrow I\hookrightarrow Y$ es otra factorización, $X\times_IX=X\times_YX=R$, y por el segundo paso $I$ también es el cociente de $X$ entre $R$.
+>/
+@prop III.3.4 | En un topos todo epi es un cociente | Sea $p\colon X\to Q$ un epi de un topos. Entonces $Q$ es el cociente de $X$ entre la relación de equivalencia $X\times_QX$.
+@/
+> Demostración
+Sea $R=X\times_QX$ y $P(U)=X(U)/R(U)$, en un sitio. La función $P(U)\to Q(U)$ es inyectiva. Como $p$ es epi, es localmente suprayectiva, y entonces $P\to Q$ también. Una flecha inyectiva y localmente suprayectiva hacia una gavilla da un iso $j^*P\cong Q$: a cada $g\in Q(U)$ le tocan en una cubierta secciones de $P$ que son únicas, y por lo tanto compatibles, y dan una única sección de $j^*P$. Por la proposición anterior, $Q$ es el cociente de $X$ entre $R$.
+>/
+@cor p220,imagen | Cocientes e imágenes | Sea $X$ un objeto de un topos.
+- (i) | Los objetos cocientes de $X$ corresponden uno a uno a las relaciones de equivalencia en $X$.
+- (ii) | Toda flecha $u\colon X\to Y$ se factoriza como un epi seguido de un mono, $X\twoheadrightarrow\im u\hookrightarrow Y$, y de una única manera. $\im u$ se llama la **imagen** de $u$, y es el cociente de $X$ entre $X\times_YX$.
+@/
+> Demostración
+La primera junta las dos proposiciones. Para la segunda, sea $R=X\times_YX$ y $\im u$ su cociente, que es la gavilla asociada a $U\mapsto X(U)/R(U)$. Esa pregavilla se encaja en $Y$, y $j^*$ conserva los monos, así que $\im u\hookrightarrow Y$. Si $X\twoheadrightarrow I\hookrightarrow Y$ es otra factorización, $X\times_IX=X\times_YX=R$, y por la [[III.3.4]] también $I$ es el cociente de $X$ entre $R$.
+>/
+@prop III.3.1 | Un topos es una categoría balanceada | Una flecha de un topos que es a la vez un mono y un epi es un isomorfismo.
+@/
+> Demostración
+Si $p\colon X\to Q$ es un mono, las dos proyecciones de $X\times_QX$ son iguales, y el coigualador de dos flechas iguales es $\id_X$. Si además es un epi, ese coigualador es $p$.
 >/
 En las gavillas, $\im u$ se puede describir sin hacer cocientes. Una sección $y\in Y(U)$ está en la imagen si **viene de $X$ al pasar a una cubierta** de $U$.
 | El topos | Un cociente de $X$ es |
@@ -49,36 +63,39 @@ La suma de dos conjuntos no los encima. Y si tomas una parte $D$ de la suma, es 
 - Dos rectas | En el plano, $D\cap A=0$ y $D\cap B=0$, pero $D$ está en $A+B$. | Con espacios vectoriales es distinto. La suma de dos rectas es todo el plano. Una tercera recta está adentro de la suma, y a cada una la toca nada más en el cero.
 - Solo en los ejes | Si $D$ es uno de los ejes, las cuentas coinciden. | Solo si la tercera recta es una de las otras dos sale bien la cuenta.
 + En los espacios vectoriales, gira $D$ hasta que los dos lados sean iguales. | Solo pasa cuando $D=A$ o $D=B$.
-@ Teorema. | En un topos,
-- Universales | para cada $h\colon S'\to S$, el cambio de base $(F\to S)\mapsto(F\times_SS'\to S')$ conserva todos los colímites.
-- Ajenas | en una suma $F_1\sqcup F_2$ las inclusiones son monos y $F_1\times_{F_1\sqcup F_2}F_2=\emptyset$.
-- Filtrantes | los colímites filtrantes conmutan con los límites finitos.
+@prop III.4.1 | Los colímites son universales | Sea $h\colon S'\to S$ una flecha de un topos $\E$. El funtor de cambio de base $\E/S\to\E/S'$, que manda $F\to S$ a $F\times_SS'\to S'$, conserva todos los colímites. En particular, para todo objeto $S$, el funtor $S\times(\,\cdot\,)$ conserva las sumas.
 @/
 > Demostración
 + En los conjuntos: jalar es copiar fibras.
-Dar $F\to S$ es dar una familia de conjuntos, la fibra $F_s$ de cada $s\in S$. Un colímite de conjuntos sobre $S$ se calcula fibra por fibra. Y $F\times_SS'$ es la familia que en $s'$ tiene la fibra $F_{h(s')}$. Da igual hacer el colímite y luego copiar las fibras que copiarlas y luego hacer el colímite. Que las sumas de conjuntos sean ajenas es claro, y los filtrantes son el teorema de la lección [5.2](#limites).
+Dar $F\to S$ es dar una familia de conjuntos, la fibra $F_s$ de cada $s\in S$. Un colímite de conjuntos sobre $S$ se calcula fibra por fibra. Y $F\times_SS'$ es la familia que en $s'$ tiene la fibra $F_{h(s')}$. Da igual hacer el colímite y luego copiar las fibras que copiarlas y luego hacer el colímite.
 + En las pregavillas.
 Todo se calcula objeto por objeto.
 + En las gavillas.
 Un colímite de gavillas $F_i$ es $j^*P$, con $P$ el colímite como pregavillas. Como $j^*$ conserva límites finitos y colímites,
 = (j^*P)\times_SS'\cong j^*(P\times_SS')\cong j^*\Colim(F_i\times_SS')
-que es el colímite de las $F_i\times_SS'$ entre las gavillas. Las otras dos propiedades pasan igual: valen para pregavillas, solo hablan de colímites y de límites finitos, y $j^*$ los conserva.
+que es el colímite de las $F_i\times_SS'$ entre las gavillas.
 >/
-En particular $S\times(F\sqcup G)\cong(S\times F)\sqcup(S\times G)$. En un topos la multiplicación se reparte sobre la suma, como con los números. Las categorías donde uno suma módulos no se portan así.
-@ Proposición. | En un topos,
-- El vacío es estricto | si hay una flecha $X\to\emptyset$, entonces $X\cong\emptyset$.
-- Topos o aditiva | si el inicial y el terminal son isomorfos, el topos es trivial. Por eso los grupos abelianos, los módulos y los espacios vectoriales nunca forman un topos, salvo en el caso trivial.
+Así, $S\times(F\sqcup G)\cong(S\times F)\sqcup(S\times G)$. En un topos la multiplicación se reparte sobre la suma, como con los números.
+@prop III.4.2 | Los colímites filtrantes conmutan con los límites finitos | Sea $\E$ un topos e $I$ una categoría pequeña y filtrante. El funtor $\Colim\colon[I,\E]\to\E$ conserva los límites finitos.
+@/
+@prop III.4.3 | Las sumas son ajenas | Sea $(F_i)$ una familia de objetos de un topos y $F=\coprod_iF_i$. Las inclusiones $F_i\to F$ son monos, y si $i\neq j$, $F_i\times_FF_j=\emptyset$.
+^ Para dos sumandos, el cuadrado del inicial, los dos objetos y su suma es cartesiano | A:∅ 0 0, B:F_1 1.6 0, C:F_2 0 1, D:F_1⊔F_2 1.6 1 | A>B ., A>C ., B>D . X mono, C>D . Y mono, esquina A 1 1
+@/
+> Demostración de las dos
+En los conjuntos, la primera es el [[II.5.4]] y la segunda es clara. En las pregavillas todo se calcula objeto por objeto. Las dos propiedades solo hablan de colímites y de límites finitos, y $j^*$ los conserva, así que pasan a las gavillas.
+>/
+De aquí sale que el objeto inicial de un topos está de veras vacío.
+@cor p225,vacio-estricto | El objeto inicial es estricto | Sea $\E$ un topos.
+- (i) | Si hay una flecha $X\to\emptyset$, entonces $X\cong\emptyset$.
+- (ii) | Si el objeto inicial y el terminal son isomorfos, $\E$ es el topos trivial.
 @/
 > Demostración
-+ El vacío es estricto.
-$\emptyset$ es el colímite del diagrama vacío. Al cambiar de base por $X\to\emptyset$ se conserva, así que $\emptyset\times_\emptyset X=X$ es el colímite del diagrama vacío, o sea el inicial.
-+ Si el inicial es terminal.
-Todo objeto tiene una flecha hacia el terminal, que ahora es el inicial. Por lo anterior, todo objeto es inicial.
+$\emptyset$ es el colímite del diagrama vacío. El cambio de base por $X\to\emptyset$ lo conserva, así que $\emptyset\times_\emptyset X=X$ es el colímite del diagrama vacío, o sea el inicial. Para (ii), todo objeto tiene una flecha hacia el terminal, que ahora es el inicial, y por (i) todo objeto es inicial.
 >/
 ?? ¿Puede ser un topos la categoría opuesta a un topos? | Solo si es trivial. Si $\E\op$ fuera un topos, su inicial sería el terminal $1$ de $\E$, y sería estricto. En $\E$ eso diría que cualquier objeto con una flecha desde $1$ es isomorfo a $1$. Pero $1\sqcup1$ tiene una. Entonces $1\sqcup1\cong1$, y como sus dos inclusiones son ajenas, $1=\emptyset$. // Por eso $\Conj\op$ no es un topos. En los conjuntos la suma no se reparte sobre la multiplicación.
 ? En las gavillas de un espacio, ¿qué es una sección de $F\sqcup G$ en un abierto $U$? | una sección de $F$ en $U$ o una de $G$ en $U$ | una sección de $F$ y otra de $G$ | una manera de partir $U$ en dos abiertos ajenos, con una sección de $F$ en uno y una de $G$ en el otro | 2 | La suma se hace como pregavilla y luego se gavillifica, así que en cada pedazo de una cubierta se puede escoger distinto. Donde se escogió $F$ y donde se escogió $G$ son dos abiertos ajenos que forman $U$. Si $U$ es conexo, uno de los dos es vacío. | Recuerda la gavilla constante de la figura 9.2.
 
-## modulos | Módulos y sucesiones exactas | Módulos | III.2, III.3 y III.4
+## modulos | Módulos y sucesiones exactas | Módulos | III.2 y III.4 | Un álgebra lineal donde todo es local.
 En un topos no se puede restar. Para restar están sus grupos abelianos y sus módulos internos. Ellos no forman un topos, pero heredan lo suficiente para tener un álgebra lineal completa. Lo nuevo es que ahora todo pasa **localmente**, y eso deja huecos que se pueden medir.
 % angulo | El ángulo que no cierra | En cada punto del círculo, $g$ escoge una dirección, la de la manecilla. | Si cerca de cada punto hay un ángulo, ¿hay uno en todo el círculo?
 - Una función al círculo | $\Y g$ manda cada punto a una dirección. | En cada punto del círculo hay una manecilla que apunta a algún lado. Eso es una función del círculo en el círculo.
@@ -86,26 +103,54 @@ En un topos no se puede restar. Para restar están sus grupos abelianos y sus m�
 - Al dar la vuelta | $\S f$ termina una unidad más arriba de donde empezó. | Sigamos hasta dar la vuelta completa. La manecilla regresó, pero el ángulo quedó una unidad más arriba. No cierra.
 - Si $g$ no da vueltas | El ángulo regresa al mismo valor y sí cierra. | Si la manecilla solo se mece, sin dar la vuelta, el ángulo sí regresa a su valor.
 + Encuentra una $g$ cuyo ángulo termine dos unidades **más abajo**. | Da dos vueltas en el sentido contrario.
-@ Módulos en un topos. | Sea $A$ un anillo interno de un topos $\E$. La pareja $(\E,A)$ es un **topos anillado**, y sus $A$-módulos internos forman la categoría $\Mod_A$. En un sitio son las gavillas de módulos de la lección [8.3](#descenso).
+@def III.2.6 | Topos anillados y módulos | Un **topos anillado** $(\E,A)$ es un topos $\E$ con un anillo interno $A$.
+- (i) | Un **$A$-módulo** es un grupo abeliano interno $M$ con una flecha $A\times M\to M$, $(a,m)\mapsto am$, que cumple cuatro igualdades entre flechas:
+= a(m+m')=am+am',\quad(a+b)m=am+bm,\quad(ab)m=a(bm),\quad1m=m
+- (ii) | Un **morfismo** de $A$-módulos es un morfismo de grupos abelianos internos $u\colon M_1\to M_2$ con $u(am)=a\,u(m)$. Los $A$-módulos forman la categoría $\Mod_A$, y los grupos abelianos internos, la categoría $\Ab_\E$.
+La definición sirve en cualquier categoría localmente pequeña con productos finitos. En $\gav{\C}{J}$, por la [[estructuras-yoneda]], $A$ es una gavilla de anillos y los $A$-módulos son los de la [[II.4.7]].
 @/
-@ Teorema. | $\Mod_A$ es una **categoría abeliana**.
-- Se suma | los $\Hom(M,N)$ son grupos abelianos, y la suma y el producto de dos módulos son lo mismo, $M\oplus N$.
-- Hay límites y colímites | todos los pequeños.
-- Imagen y núcleo | para cada $u\colon M\to N$ se tiene $M/\nuc u\cong\im u$.
-- Filtrantes | los colímites filtrantes conmutan con los límites finitos.
+@cor III.2.7 | Límites de módulos | Sea $(\E,A)$ un topos anillado.
+- (i) | $\Mod_A$ es completa, y el funtor $\Mod_A\to\Ab_\E$ que olvida la multiplicación por $A$ conserva los límites.
+- (ii) | Si $\E=\gav{\C}{J}$, evaluar en un objeto $X$ de $\C$, de $\Mod_A$ a los módulos sobre el anillo $A(X)$, conserva los límites.
+@/
+@cor III.2.8 | Colímites de módulos | Sea $(\E,A)$ un topos anillado.
+- (i) | $\Mod_A$ es cocompleta, y el funtor $\Mod_A\to\Ab_\E$ conserva los colímites. En particular, toda familia $(M_i)$ de módulos tiene una suma $\bigoplus_iM_i$.
+- (ii) | Si $\E=\pre{\C}$, evaluar en un objeto de $\C$ conserva los colímites.
+- (iii) | Si $\E=\gav{\C}{J}$, los funtores $j^*$ y $j_*$ dan funtores adjuntos entre los $A$-módulos de $\pre{\C}$ y los de $\E$. El colímite de un diagrama $(M_i)$ de $\Mod_A$ es $j^*$ de su colímite como pregavillas.
+@/
+> Demostración de los dos
++ Con un anillo de siempre.
+El límite y el colímite de un diagrama de módulos son los de sus grupos abelianos, y la multiplicación por cada $a$ pasa a ellos.
++ Los límites.
+En $\gav{\C}{J}$ se calculan en cada objeto $X$, y $\Lim M_i(X)$ es un módulo sobre $A(X)$. Las restricciones respetan la multiplicación, porque lo hacen en cada $M_i$.
++ Los colímites.
+En las pregavillas se calculan también en cada objeto. $j^*$ conserva los productos finitos, y por lo tanto manda $A$-módulos en módulos sobre $j^*A=A$. Es adjunto izquierdo del que olvida, también entre los módulos: si $M\to N$ es lineal y $N$ es una gavilla, la única extensión $j^*M\to N$ es lineal, porque lo es localmente. Entonces conserva los colímites.
+>/
+@lema III.4.6 | De los módulos al topos | Sea $(\E,A)$ un topos anillado. El funtor $\Mod_A\to\E$ que olvida la estructura
+- (i) | conserva los límites,
+- (ii) | conserva los colímites filtrantes,
+- (iii) | y un morfismo de módulos es un iso, un mono o un epi si y solo si lo es en $\E$.
 @/
 > Demostración
-+ Para pregavillas de módulos.
-Límites, colímites, núcleos e imágenes se calculan objeto por objeto, y las cuatro afirmaciones son ciertas en los módulos sobre cada anillo $A(U)$.
-+ $j^*$ manda módulos en módulos.
-Una estructura de módulo se escribe con productos finitos, y $j^*$ los conserva. Es adjunto izquierdo del que olvida, también entre los módulos: si $M\to N$ es lineal y $N$ es una gavilla, la única extensión $j^*M\to N$ es lineal, porque lo es localmente.
-+ Para gavillas.
-Los límites son los de las pregavillas, y los colímites son los de las pregavillas seguidos de $j^*$. Para $u\colon M\to N$ entre gavillas, sea $P$ el cociente $M/\nuc u$ hecho como pregavilla. $P$ es isomorfo a la imagen de $u$ como pregavilla. Al aplicar $j^*$, el lado izquierdo es el cociente de gavillas y el derecho es $\im u$. La exactitud de los filtrantes se prueba igual.
++ Límites y colímites filtrantes.
+La primera junta el [[III.2.7]] con el [[III.2.3]]. En los conjuntos, el colímite filtrante de unos módulos se calcula olvidando la estructura: dos elementos ya están en un mismo $M_i$, y ahí se suman. En las pregavillas es igual, y $j^*$ conserva los colímites.
++ Isos y monos.
+La inversa de un morfismo de módulos biyectivo es un morfismo de módulos. Ser mono es que $M_1\times_{M_2}M_1\to M_1$ sea un iso, y los productos fibrados se conservan.
++ Epis.
+Si $u\colon M_1\to M_2$ es un epi en $\E$, dos morfismos de módulos que coinciden al componer con $u$ son iguales. Al revés, sea $I$ la imagen de $u$ en $\E$, que es un submódulo de $M_2$, y $M_2/I$ la gavilla asociada a $X\mapsto M_2(X)/I(X)$. La flecha al cociente y la flecha cero coinciden al componer con $u$. Si $u$ es un epi de módulos, son iguales, y toda sección de $M_2$ está localmente en $I$. Entonces $I=M_2$.
 >/
-@ Sucesión exacta. | $M\va{u}N\va{v}Q$ es **exacta** en $N$ si $\im u=\nuc v$. En un sitio quiere decir que $v\circ u=0$ y que cada $n\in N(U)$ con $v(n)=0$ viene de $M$ **al pasar a una cubierta** de $U$.
+@obs p228 | Las demás estructuras internas | Las partes (i) y (ii), y lo que dice (iii) de los isos y de los monos, valen igual para los monoides, los grupos y los anillos internos de un topos. Lo que dice de los epis no vale para todos. Ya en los conjuntos, $\NN\to\ZZ$ es un epi de monoides y $\ZZ\to\QQ$ es un epi de anillos, y no son suprayectivos ([[epis-no-suprayectivos]]).
 @/
-La figura es una sucesión exacta. Sea $\F$ la gavilla de las funciones continuas a $\RR$ en el círculo, y $\G$ la de las funciones continuas a $S^1$, con la multiplicación.
-@ Proposición. | La sucesión $0\to\ZZ\to\F\va{e}\G\to0$, con $e(\S f)=e^{2\pi i\S f}$, es exacta. Pero $\F(S^1)\to\G(S^1)$ no es suprayectiva, y
+@prop III.4.5 | Los colímites filtrantes de módulos son exactos | Sea $(\E,A)$ un topos anillado e $I$ una categoría pequeña y filtrante. El funtor $\Colim\colon[I,\Mod_A]\to\Mod_A$ conserva los límites finitos.
+@/
+> Demostración
+Hay que ver que ciertas flechas de comparación son isos. Por el lema basta verlo en $\E$, y ahí es la [[III.4.2]].
+>/
+### Sucesiones exactas
+@def p222,sucesion-exacta | Sucesión exacta | Sea $u\colon M\to N$ un morfismo de $A$-módulos. Su **núcleo** $\nuc u$ es el submódulo de $M$ donde $u$ vale 0. Su **imagen** $\im u$ es la que tiene en $\E$, y es un submódulo de $N$. La sucesión $M\va{u}N\va{v}Q$ es **exacta** en $N$ si $\im u=\nuc v$.
+@/
+En un sitio, que sea exacta quiere decir dos cosas: $v\circ u=0$, y cada $n\in N(U)$ con $v(n)=0$ viene de $M$ **al pasar a una cubierta** de $U$. La figura es una sucesión exacta. Sea $\F$ la gavilla de las funciones continuas a $\RR$ en el círculo, y $\G$ la de las funciones continuas a $S^1$, con la multiplicación.
+@prop -,sucesion-exponencial | La sucesión exponencial | La sucesión $0\to\ZZ\to\F\va{e}\G\to0$, con $e(\S f)=e^{2\pi i\S f}$, es exacta. Pero $\F(S^1)\to\G(S^1)$ no es suprayectiva, y
 = \G(S^1)\,/\,e(\F(S^1))\cong\ZZ
 La clase de $g$ es el número de vueltas que da.
 @/
@@ -122,3 +167,112 @@ Hay un ángulo continuo en todo el círculo si y solo si $f(1)=f(0)$, o sea $n=0
 Tomar las secciones en todo el espacio conserva los núcleos, porque es un límite. Pero no conserva los cocientes. Lo que se pierde no es un accidente: es un grupo, y se llama $H^1(S^1,\ZZ)$. La lección [13.3](#inyectivos) dice cómo construirlo siempre.
 ?? ¿Qué tiene que ver esto con el paisaje del principio del curso? | Es el mismo juego. En cuatro arcos que cubren el círculo hay un ángulo $f_i$, y cada uno se puede subir o bajar un entero, como los pedazos del cerro. En los traslapes los ángulos difieren en enteros $n_{ij}$. Mover los pedazos cambia los $n_{ij}$ pero no su suma alrededor del círculo, que es el número de vueltas. // La segunda ronda del juego no se podía ganar porque su suma no era cero. Los $n_{ij}$ son un dato de pegado como los de la banda de Möbius, con enteros en lugar de signos.
 ? $v\colon N\to Q$ es un epi de gavillas de módulos. ¿Qué se sabe de $N(U)\to Q(U)$? | es suprayectiva | cada elemento de $Q(U)$ viene de $N$ al pasar a una cubierta de $U$ | nada | 1 | Es lo que significa ser epi en las gavillas. En la figura, $g$ viene de un ángulo en cada arco, pero no en todo el círculo. | Compara con la figura, donde $N=\F$ y $Q=\G$.
+
+## abelianas | Categorías abelianas y complejos | Abelianas | III.2, III.3 y III.4 | Medir lo que falta para ser exacta.
+Los módulos sobre un anillo, las gavillas de módulos, las sucesiones de módulos: en todas esas categorías se suman flechas, se toman núcleos y se dividen unos objetos entre otros. Conviene decir de una vez qué tienen en común. Con eso se define la cohomología, que cuenta huecos.
+% huecos | Los huecos de un tetraedro | Escoge las caras que se rellenan y gira la figura. | ¿Qué cuenta cada $H^i$?
+- Solo aristas | $H^1$ tiene dimensión 3. Hay tres vueltas independientes que nada rellena. | Empecemos con un tetraedro hecho de puras aristas. Se le puede dar la vuelta a cualquiera de sus caras, y hay tres vueltas que no dependen unas de otras.
+- Una cara | Al rellenar una cara, su vuelta deja de contar. Quedan dos. | Si se rellena una cara, la vuelta que la rodea ya se puede encoger hasta un punto. Quedan dos.
+- Tres caras | Ya no queda ninguna. La vuelta de la cuarta se encoge pasando por las otras tres. | Con tres caras ya no queda ninguna. La vuelta de la cuarta también se puede encoger, pasando por las otras tres.
+- Cuatro caras | La cuarta no tenía qué tapar. Encierra un hueco, y $H^2$ sube a 1. | La cuarta cara ya no tenía nada que tapar. Lo que hace es encerrar un hueco, y ese hueco se cuenta en el grado dos.
++ Escoge caras para que quede una sola vuelta sin rellenar. | Con dos caras cualesquiera, $H^1$ tiene dimensión 1.
+### Sumar flechas
+@def III.2.9 | Categorías semiaditivas y aditivas | Sea $\mathcal M$ una categoría localmente pequeña con productos finitos y sumas finitas, que se escriben $\oplus$.
+- (i) | $\mathcal M$ es **semiaditiva** si la única flecha del objeto inicial al terminal es un iso, y si para cada dos objetos $M$ y $N$ es un iso la flecha $M\oplus N\to M\times N$ que en $M$ es $(\id,0)$ y en $N$ es $(0,\id)$. El objeto que es inicial y terminal se escribe $0$, y también la flecha $M\to0\to N$.
+- (ii) | En una categoría semiaditiva, la **suma** de dos flechas $u,v\colon N\to M$ es la composición
+= u+v\colon\ N\xrightarrow{(u,v)}M\times M\cong M\oplus M\xrightarrow{(\id,\id)}M
+- (iii) | $\mathcal M$ es **aditiva** si es semiaditiva y con esa suma todos los $\Hom(N,M)$ son grupos abelianos.
+@/
+@prop p216,suma-de-flechas | La suma está en la categoría |
+- (i) | En una categoría semiaditiva cada $\Hom(N,M)$ es un monoide conmutativo, y componer por cualquiera de los dos lados respeta la suma.
+- (ii) | Sea $\mathcal M$ una categoría localmente pequeña con productos finitos. Si los conjuntos $\Hom(N,M)$ tienen estructuras de monoide conmutativo que la composición respeta por los dos lados, $\mathcal M$ es semiaditiva, y esas estructuras son las de la definición.
+- (iii) | Una categoría es semiaditiva, o aditiva, si y solo si lo es su opuesta. Toda subcategoría plena de una categoría aditiva que tiene productos finitos es aditiva.
+@/
+> Demostración
++ La primera.
+El iso $c\colon M\oplus N\to M\times N$ es natural en los dos objetos. Por eso
+= w\circ(u+v)=w\circ u+w\circ v\qquad(u+v)\circ w=u\circ w+v\circ w
+La flecha $M\oplus M\to M$ no cambia al intercambiar los sumandos, ni al agrupar tres sumandos de otra manera, y en el primero es la identidad. Eso da la conmutatividad, la asociatividad y $u+0=u$.
++ La segunda: el objeto cero.
+En el terminal $1$ la única flecha $1\to1$ es a la vez $\id$ y $0$. Si $f\colon1\to M$, entonces $f=f\circ\id=f\circ0=0$. Así, $1$ también es inicial.
++ La segunda: las sumas.
+Sean $p$ y $q$ las proyecciones de $M\times N$, $i=(\id,0)$ y $k=(0,\id)$. Entonces $i\circ p+k\circ q=\id$, porque las dos tienen las mismas proyecciones. Dadas $f\colon M\to Z$ y $g\colon N\to Z$, la flecha $f\circ p+g\circ q$ da $f$ con $i$ y $g$ con $k$, y es la única: $h=h\circ(i\circ p+k\circ q)$. Entonces $M\times N$, con $i$ y $k$, es la suma. Con $f=g=\id_M$ resulta $(p+q)\circ(u,v)=u+v$.
++ La tercera.
+La definición de semiaditiva se lee igual en la opuesta, y la suma de dos flechas también. En una subcategoría plena los $\Hom$ son los mismos, y se aplica la segunda.
+>/
+@lema III.2.10 | Los módulos forman una categoría aditiva | Sea $\E$ un topos, o cualquier categoría localmente pequeña con productos finitos, y $A$ un anillo interno de $\E$. La categoría $\Mod_A$ es aditiva. En particular lo es $\Ab_\E$.
+@/
+> Demostración
+El producto de dos módulos es un módulo. La suma de dos morfismos $u,v\colon N\to M$ es $n\mapsto u(n)+v(n)$, que también es un morfismo, y con ella $\Hom(N,M)$ es un grupo abeliano. La composición la respeta, y se aplica la proposición anterior.
+>/
+@lema III.4.4 | En una categoría semiaditiva las sumas son ajenas | Sean $M_1$ y $M_2$ dos objetos de una categoría semiaditiva. El producto fibrado de $M_1$ y $M_2$ sobre $M_1\oplus M_2$ es $0$.
+@/
+> Demostración
+Si $f\colon X\to M_1$ y $g\colon X\to M_2$ dan la misma flecha a $M_1\times M_2$, entonces $(f,0)=(0,g)$, y las dos son 0.
+>/
+Lo que falla en estas categorías es lo otro, que las sumas se dejen jalar. Es lo que se vio en la figura de la lección [11.2](#sumas).
+@lema III.4.7 | Una categoría semiaditiva no es un topos | Sea $\mathcal M$ una categoría semiaditiva con productos fibrados, en la que todo cambio de base conserva las sumas $\oplus$. Entonces todos sus objetos son $0$. Por lo tanto, un topos que no es trivial no es semiaditivo.
+@/
+> Demostración
+Sea $M$ un objeto. Jala la suma $M\oplus M$ por la diagonal $\Delta\colon M\to M\times M=M\oplus M$. Jalar el primer sumando da las parejas $(x,y)$ con $(x,0)=(y,y)$, que es $0$, y con el segundo pasa lo mismo. Jalar toda la suma da $M$. Si el cambio de base conserva las sumas, $M=0\oplus0=0$. Los topos cumplen la hipótesis por la [[III.4.1]].
+>/
+### Categorías abelianas
+@def III.3.5 | Categoría abeliana | Una categoría aditiva $\mathcal A$ es **abeliana** si cumple dos condiciones.
+- (i) | Toda flecha $u\colon M\to N$ tiene un **núcleo** $\nuc u$, el igualador de $u$ y $0$, y un **conúcleo** $\conuc u$, su coigualador. Equivale a que $\mathcal A$ tenga límites finitos y colímites finitos, porque el igualador de $u$ y $v$ es el núcleo de $u-v$.
+- (ii) | Sea $\im u$ el conúcleo de $\nuc u\hookrightarrow M$. La flecha canónica de $\im u$ al núcleo de $N\to\conuc u$ es un iso.
+@/
+@obs p222 | Lo que sale de la definición | Sea $\mathcal A$ una categoría abeliana.
+- (i) | Toda flecha $u\colon M\to N$ se factoriza como un epi $M\twoheadrightarrow\im u$ seguido de un mono $\im u\hookrightarrow N$, y $\im u=M/\nuc u$.
+- (ii) | Una flecha es un mono si y solo si su núcleo es $0$, y un epi si y solo si su conúcleo es $0$. Una flecha que es las dos cosas es un iso.
+- (iii) | Toda subcategoría plena de $\mathcal A$ cerrada bajo límites finitos y colímites finitos es abeliana.
+- (iv) | Para toda categoría pequeña $I$, $[I,\mathcal A]$ es abeliana. Los núcleos y los conúcleos se calculan en cada objeto de $I$.
+@/
+> Demostración
+Un coigualador es un epi y un igualador es un mono, y eso con la condición (ii) da la factorización. Si $\nuc u=0$, $\im u=M$ y $u$ es un mono. Si $\conuc u=0$, $\im u=N$. Las dos últimas se leen de la definición.
+>/
+@prop III.3.6 | Los módulos forman una categoría abeliana | Para todo topos anillado $(\E,A)$, la categoría $\Mod_A$ es abeliana. El núcleo y la imagen de un morfismo son los de la [[sucesion-exacta]].
+@/
+> Demostración
+$\Mod_A$ es aditiva y tiene límites y colímites. Sea $u\colon M\to N$. El conúcleo de $\nuc u\hookrightarrow M$ es el cociente de $M$ entre la relación $m-m'\in\nuc u$, que es $M\times_NM$. Por el [[imagen]], ese cociente es la imagen de $u$ en $\E$, y es un submódulo $I$ de $N$. $\conuc u$ es $N/I$, la gavilla asociada a $X\mapsto N(X)/I(X)$. Una sección de $N$ va a 0 en $N/I$ si y solo si está localmente en $I$, y como $I$ es una gavilla, si y solo si está en $I$. Entonces el núcleo de $N\to\conuc u$ es $I$.
+>/
+### Complejos y cohomología
+@def p222,p223,complejo | Complejo y cohomología | Sea $\mathcal A$ una categoría abeliana.
+- (i) | Un **complejo** $M^\bullet$ es una sucesión de flechas con $d\circ d=0$. Un morfismo de complejos es una familia de flechas $u^i\colon M^i\to N^i$ con $d\circ u^i=u^{i+1}\circ d$.
+= \cdots\to M^{i-1}\va{d}M^i\va{d}M^{i+1}\to\cdots
+- (ii) | Su **cohomología** en grado $i$ es el cociente de abajo. Un morfismo de complejos da flechas $H^i(M^\bullet)\to H^i(N^\bullet)$. Si todas son isos, se le llama **cuasi-isomorfismo**.
+= H^i(M^\bullet)=\nuc(M^i\to M^{i+1})\,/\,\im(M^{i-1}\to M^i)
+- (iii) | Un complejo es una **sucesión exacta** si toda su cohomología es $0$. Es **corta** si es de la forma $0\to M\va{u}N\va{v}Q\to0$: $u$ es un mono, $v$ es un epi y $\im u=\nuc v$.
+- (iv) | Dos morfismos de complejos $u,v\colon M^\bullet\to N^\bullet$ son **homotópicos** si hay flechas $h^i\colon M^i\to N^{i-1}$ con $u^i-v^i=d\circ h^i+h^{i+1}\circ d$ para todo $i$.
+@/
+Los complejos, por la observación anterior, forman a su vez una categoría abeliana. La cohomología mide qué tan lejos está un complejo de ser exacto.
+@ej -,complejo-tetraedro | El complejo de la figura | Sean $V$ los cuatro vértices de un tetraedro, numerados, $A$ sus seis aristas y $T$ un conjunto de $n$ de sus caras. Las funciones con valores en $\RR$ forman un complejo $0\to\RR^V\to\RR^A\to\RR^T\to0$. Para $a<b<c$,
+= (df)(ab)=f(b)-f(a)\qquad(dg)(abc)=g(ab)+g(bc)-g(ac)
+Las dimensiones de $H^0$, $H^1$ y $H^2$ son $1$, $3-\min(n,3)$ y $n-\min(n,3)$.
+@/
+> Demostración
+$df=0$ quiere decir que $f$ es constante. Entonces $H^0$ tiene dimensión 1 y la imagen de la primera $d$ tiene dimensión 3. Si $n\le3$, hay un vértice que está en todas las caras de $T$. Cada cara tiene una sola arista sin ese vértice, y esas aristas son distintas, así que se puede escoger $g$ con $dg$ igual a cualquier función en $T$. La segunda $d$ tiene rango $n$. Si $n=4$ tiene rango 3: por lo anterior es al menos 3, y no es 4 porque los cuatro valores de $dg$, con signos, suman 0. El núcleo de la segunda $d$ tiene dimensión $6-\min(n,3)$.
+>/
+@prop p223,homotopia | Homotopía y cohomología |
+- (i) | Dos morfismos homotópicos inducen las mismas flechas en la cohomología. La homotopía es una relación de equivalencia que la composición respeta.
+- (ii) | Una **equivalencia de homotopía**, es decir, un $u\colon M^\bullet\to N^\bullet$ para el que hay un $v\colon N^\bullet\to M^\bullet$ con $v\circ u$ y $u\circ v$ homotópicos a las identidades, es un cuasi-isomorfismo.
+@/
+> Demostración
+En el núcleo de $d$, $u-v=d\circ h$ cae en la imagen de $d$. Por eso $u$ y $v$ dan lo mismo en $H^i$. Si $w$ es otro morfismo de complejos, $w\circ u-w\circ v=d\circ(w\circ h)+(w\circ h)\circ d$, y por el otro lado es igual. Para (ii), $H^i(v)$ es la inversa de $H^i(u)$.
+>/
+@teo -,sucesion-larga | La sucesión exacta larga | Sea $0\to M^\bullet\va{u}N^\bullet\va{v}Q^\bullet\to0$ una sucesión exacta corta de complejos de $A$-módulos en un topos anillado. Hay flechas $\delta\colon H^i(Q^\bullet)\to H^{i+1}(M^\bullet)$, naturales, con las que esta sucesión es exacta:
+= \cdots\to H^i(M^\bullet)\to H^i(N^\bullet)\to H^i(Q^\bullet)\va{\delta}H^{i+1}(M^\bullet)\to H^{i+1}(N^\bullet)\to\cdots
+@/
+> Demostración
++ Se puede trabajar con elementos.
+En un sitio, los elementos son secciones. «Viene de» quiere decir «viene, al pasar a una cubierta, de». Lo que se construye en una cubierta se pega si no depende de lo que se escogió.
++ La flecha $\delta$.
+Sea $q\in Q^i$ con $dq=0$. Localmente $q=v(n)$ con $n\in N^i$. Como $v(dn)=0$, $dn=u(m)$ para un único $m\in M^{i+1}$, y $dm=0$ porque $u(dm)=ddn=0$. Se define $\delta[q]=[m]$. Si $n$ se cambia por $n+u(m')$, $m$ se cambia por $m+dm'$. Si $q$ se cambia por $q+dq'$, se toma $n+dn'$ con $v(n')=q'$, y $m$ no cambia. La clase no depende de nada de lo escogido, y se pega.
++ Exacta en $H^i(N^\bullet)$.
+Si $dn=0$ y $v(n)=dq'$, localmente $q'=v(n')$, y $n-dn'$ es $u(m)$ con $dm=0$. La clase de $n$ viene de la de $m$.
++ Exacta en $H^i(Q^\bullet)$.
+Si $\delta[q]=0$, $m=dm'$, y $n-u(m')$ está en el núcleo de $d$ y se va a $q$.
++ Exacta en $H^{i+1}(M^\bullet)$.
+Si $u(m)=dn$, entonces $q=v(n)$ cumple $dq=0$ y $\delta[q]=[m]$. En los tres lugares, la composición de las dos flechas es claramente 0.
+>/
+?? En la figura, $4-6+4=2$ y también $1-0+1=2$. ¿Es casualidad? | No. En un complejo finito de espacios vectoriales de dimensión finita, la suma alternada de las dimensiones de los $M^i$ es la de las dimensiones de los $H^i$. Cada $d$ quita lo mismo, su rango, de dos lugares seguidos que llevan signos contrarios. // Es la **característica de Euler**. Con vértices, aristas y caras de cualquier poliedro que se pueda inflar hasta hacerse una esfera siempre sale 2, porque $H^0$ y $H^2$ tienen dimensión 1 y $H^1$ es 0.
+? ¿Cuál de estas sucesiones de grupos abelianos es exacta? | $0\to\ZZ\va{2}\ZZ\to0$ | $0\to\ZZ\va{2}\ZZ\to\ZZ/2\to0$ | $0\to\ZZ\to\ZZ/2\to0$ | 1 | Multiplicar por 2 es inyectivo, su imagen son los pares, y los pares son el núcleo de $\ZZ\to\ZZ/2$, que es suprayectiva. En la primera falta $\ZZ/2$: es su cohomología en el segundo lugar. En la tercera sobran los pares. | Revisa si la imagen de cada flecha es el núcleo de la que sigue.
