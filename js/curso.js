@@ -215,7 +215,7 @@ const recortes={
  cuadrado:[30,0,615,353],
  collares:[14,26,625,320],
  equivariante:[0,29,635,331],
- topologia:[24,25,665,346],
+ topologia:[24,25,666,346],
  restringe:[16,19,697,341],
  pegado:[24,0,565,366],
  propiedades:[20,0,635,348],
@@ -254,7 +254,7 @@ const recortes={
  pintar4:[22,41,596,242],
  identifica:[5,21,660,284],
  desciende:[51,2,559,393],
- graficas:[5,0,682,354],
+ graficas:[5,0,683,354],
  productoGraf:[67,14,563,358],
  subgrafica:[36,29,611,274],
  omegaGraf:[36,15,651,340],
@@ -289,19 +289,25 @@ const recortes={
  partes:[5,34,670,280],
  sobreG:[18,14,625,333],
  abreCierra:[34,22,648,277],
- theta:[36,4,669,358],
+ theta:[36,5,669,358],
  idioma:[0,5,717,307],
+ planoAfin:[0,0,688,358],
  escoge:[6,0,691,307],
  cuantos:[9,30,688,328],
- viaja:[5,7,776,322],
+ viaja:[5,7,776,321],
+ esCampo:[5,8,668,384],
  deduce:[26,12,651,308],
+ sustituye:[8,16,691,279],
  formulasPQ:[14,6,662,331],
+ unica:[42,0,655,374],
  cortadura:[30,18,668,320],
+ falta:[13,16,680,331],
  reindexa:[17,24,658,307],
  ordenes:[15,0,601,359],
  cubo:[44,10,648,349],
  arbolPrueba:[34,9,658,351],
  patron:[13,9,676,357],
+ idempotente:[16,13,681,348],
  puente:[0,8,727,349]
 };
 
@@ -2792,8 +2798,8 @@ const sobreG=escena({
 return {subGraf,partes,abreCierra,sobreG};
 })();
 const m_escenas_logica_js=(()=>{
-// Capítulos 19 y 20. Lenguajes, fórmulas, cuantificadores y demostraciones.
-const {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,op,fase,mezcla,cual,elige,veces,uno,si,no,v,lista,juicio}=m_dibujo_js;
+// Capítulos 19 y 20. Lenguajes, un plano afín, fórmulas, cuantificadores, modelos en gavillas y demostraciones.
+const {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,op,fase,mezcla,cual,elige,barra,cifra,veces,uno,si,no,v,lista,juicio}=m_dibujo_js;
 const {va,vuelve}=m_flechas_js;
 const {escena}=m_guion_js;
 const {plural}=m_escenas_comun_js;
@@ -2831,7 +2837,7 @@ const idioma=escena({
  meta:({R})=>AXIO.every(a=>!a.f(R))
 });
 
-// ---------- 19.2 Una fórmula escoge una parte ----------
+// ---------- 19.3 Una fórmula escoge una parte ----------
 const P6=[[58,96],[158,62],[268,104],[70,236],[196,262],[338,196]],F6=[[0,1],[1,2],[3,4],[4,3],[2,5]],L6=1;
 const a6=[...F6,[L6,L6]],flecha6=(x,y)=>a6.some(([p,q])=>p===x&&q===y),seis=[0,1,2,3,4,5];
 const PAR=[
@@ -2956,7 +2962,141 @@ const formulasPQ=escena({
  meta:({a})=>clases(a).length===2
 });
 
-return {idioma,escoge,cuantos,viaja,deduce,formulasPQ};
+// ---------- 19.2 El plano afín con nueve puntos ----------
+const AX=x=>82+x*112,AY=y=>272-y*104,m3=x=>((x%3)+3)%3,cx=i=>red(i)%3,cy=i=>Math.floor(red(i)/3);
+// Una recta es una dirección (0, 1 y −1 son pendientes, y 9 es la vertical) y el lugar donde corta al eje.
+const rectaDe=(p,q)=>{const a=m3(cx(q)-cx(p)),b=m3(cy(q)-cy(p));if(!a&&!b)return null;const d=!a?9:!b?0:a===b?1:-1;return [d,d===9?cx(p):m3(cy(p)-d*cx(p))]};
+const porDonde=(d,i)=>[d,d===9?cx(i):m3(cy(i)-d*cx(i))],puntosDe=([d,b])=>veces(9,i=>i).filter(i=>d===9?cx(i)===b:cy(i)===m3(d*cx(i)+b));
+// La recta da la vuelta por el borde: se dibujan los pedazos que caen en el cuadro.
+const pedazosDe=([d,b])=>{
+ if(d===9)return [[[b,-.5],[b,2.5]]];if(!d)return [[[-.5,b],[2.5,b]]];
+ return [-3,0,3,6].flatMap(k=>{const c=b+k,a=d>0?Math.max(-.5,-.5-c):Math.max(-.5,c-2.5),z=d>0?Math.min(2.5,2.5-c):Math.min(2.5,c+.5);return z-a>.01?[[[a,d*a+c],[z,d*z+c]]]:[]})};
+const trazaRecta=(R,T,g,extra='')=>pedazosDe(R).map(q=>linea(q.map(([x,y])=>[AX(x),AY(y)]),C[T],g,'none',extra)).join('');
+const DORADOS=[6,1,5],nomP=i=>`(${cx(i)}, ${cy(i)})`,ecuR=([d,b])=>d===9?`x = ${b}`:`y = ${d===0?b:(d===1?'x':'−x')+(b?' + '+b:'')}`;
+const planoDe=w=>{const L=rectaDe(w[0],w[1]);if(!L)return null;const M=porDonde(L[0],w[2]),o=[0,1,2].filter(b=>b!==L[1]&&b!==M[1]);return {L,M,N:[L[0],o[0]],misma:L[1]===M[1]}};
+const planoAfin=escena({
+ tam:[690,346],controles:[],sueltos:['w'],
+ inicio:{w:[3,1,5],t:0,a:0,b:0,g:0,o:0},libre:{t:1,a:1,b:1,g:1,o:1},ajuste:{w:[0,3,2],t:1,a:1,b:1,g:1,o:1},
+ pasos:[{ms:1600,a:{t:1}},{ms:1800,a:{a:1}},{ms:1800,a:{b:1}},{ms:1800,a:{g:1}}],
+ zonas:({w})=>veces(9,i=>({x:AX(cx(i)),y:AY(cy(i)),r:30,nombre:`Punto ${nomP(i)}${red(w[2])===i?', el último que escogiste':''}`,puesta:w.some(x=>red(x)===i),parche:{w:red(w[2])===i?w.map(red):[red(w[1]),red(w[2]),i]},ms:0})),
+ dibuja({w,t,a,b,g,o}){
+  const Q=planoDe(w);let c=op(t,rect(AX(-.5),AY(2.5),AX(2.5)-AX(-.5),AY(-.5)-AY(2.5),C.caja,C.linea,1.6,10));
+  if(Q)c+=(Q.misma?'':op(g,trazaRecta(Q.N,'N',3,'stroke-dasharray="3 9"'))+op(b,trazaRecta(Q.M,'S',5.5)))+op(a,trazaRecta(Q.L,'X',5.5));
+  c+=veces(9,i=>{const p=[AX(cx(i)),AY(cy(i))],L=Q&&puntosDe(Q.L).includes(i)&&a>.5,M=Q&&puntosDe(Q.M).includes(i)&&b>.5;return op(fase(t,i*.06,.45+i*.06),(DORADOS.includes(i)?op(o,punto(...p,20,'none',C.P,3.4,'stroke-dasharray="7 5"')):'')+punto(...p,13,L?C.X:M?C.S:C.caja,L||M?C.lamina:C.tinta,2.4))}).join('');
+  c+=op(t,[0,1,2].map(i=>texto(AX(i),AY(-.5)+20,i,C.grafito,15)+texto(AX(-.5)-13,AY(i)+5,i,C.grafito,15)).join(''));
+  if(Q){
+   const caja=(y,T,s,R,q)=>op(q,rect(398,y,276,58,C[T+'s'],'none',0,14)+texto(414,y+24,s,C[T+'t'],16,'start','font-weight="650"')+texto(660,y+24,ecuR(R),C[T+'t'],16,'end')+texto(414,y+46,puntosDe(R).map(nomP).join(', '),C.tinta,15.5,'start'));
+   c+=caja(26,'X','La recta',Q.L,a)+(Q.misma?op(b,rect(398,94,276,58,C.niebla,'none',0,14)+texto(414,128,'el tercer punto está en la recta',C.grafito,16,'start')):caja(94,'S','Su paralela',Q.M,b));
+   c+=op(b,juicio(412,186,1,'por dos puntos pasa una recta')+juicio(412,218,1,'por un punto pasa una paralela'));
+   c+=op(g,rect(398,246,276,58,C.niebla,'none',0,14)+texto(536,270,'9 puntos y 12 rectas,',C.tinta,16)+texto(536,291,'en 4 direcciones',C.tinta,16));
+  }
+  return [lamina('',c,{w:690,h:346,desc:'Nueve puntos en tres renglones y tres columnas, una recta que pasa por tres de ellos y su paralela'})];
+ },
+ lee({w,a,b}){const Q=planoDe(w);return a<.5?'Las coordenadas son restos al dividir entre 3.':!Q?'Escoge dos puntos distintos.':b<.5?`La recta tiene tres puntos: ${lista(puntosDe(Q.L).map(nomP))}.`:Q.misma?'El tercer punto está en la recta, así que la paralela que pasa por él es la misma recta.':`Las dos rectas no se tocan. Quedan libres ${lista(puntosDe(Q.N).map(nomP))}, que también forman una recta.`},
+ meta:({w})=>{const Q=planoDe(w);return !!Q&&!Q.misma&&puntosDe(Q.N).every(i=>DORADOS.includes(i))}
+});
+
+// ---------- 19.6 El anillo de las funciones continuas ----------
+const TT=t=>60+t*58,VV=y=>156-y*47,PEND=.42,valorX=(t,h,w)=>h+Math.max(0,Math.abs(t-5)-w)*PEND;
+// Los lugares donde x vale k: nada, unos puntos, un intervalo o todo.
+const dondeVale=(k,h,w)=>{const d=(k-h)/PEND;if(d<-1e-9)return {pts:[],int:null};if(Math.abs(d)<1e-9)return w>=5?{pts:[],int:[0,10]}:w>0?{pts:[],int:[5-w,5+w]}:{pts:[5],int:null};const u=w+d;return u<5?{pts:[5-u,5+u],int:null}:{pts:[],int:null}};
+const quita=Z=>{const c=Z.int?Z.int:null,q=[];let a=0;const cortes=c?[c]:Z.pts.map(p=>[p,p]);for(const [m,n] of cortes){if(m>a)q.push([a,m]);a=n}if(a<10)q.push([a,10]);return q}; // lo que queda al quitarlo
+const faltan=(h,w)=>{const Z=dondeVale(0,h,w);return Z.int?(Z.int[0]<=0?[]:Z.int):Z.pts};
+const esCampo=escena({
+ tam:[690,392],
+ controles:[barra('h','Subir o bajar x',-.8,.8,.1,'X',x=>cifra(x,1)),barra('w','Lo plano',0,5,.5,'N',x=>cifra(x,1))],
+ inicio:{h:0,w:.9,t:0,a:0,b:0,d:0},libre:{t:1,a:1,b:1,d:1},ajuste:{h:-.5,w:.5,t:1,a:1,b:1,d:1},
+ pasos:[{ms:1700,a:{t:1}},{ms:1900,a:{a:1}},{ms:1900,a:{b:1}},{ms:1700,a:{d:1}}],
+ dibuja({h,w,t,a,b,d}){
+  const H=Math.abs(h)<.03?0:h,W=w>4.93?5:w,Z=dondeVale(0,H,W),U=dondeVale(1,H,W),F=faltan(H,W),n=80;let c='';
+  c+=op(t,linea([[TT(0),VV(0)],[TT(10),VV(0)]],C.suave,1.6)+linea([[TT(0),VV(1)],[TT(10),VV(1)]],C.linea,1.4,'none','stroke-dasharray="4 6"')+texto(TT(0)-12,VV(0)+5,0,C.grafito,15,'end')+texto(TT(0)-12,VV(1)+5,1,C.grafito,15,'end'));
+  c+=linea(veces(Math.max(2,Math.round(n*Math.min(1,t))+1),i=>{const u=10*i/n;return [TT(u),Math.max(12,VV(valorX(u,H,W)))]}),C.X,4)+op(fase(t,.6,1),mat(TT(10)+18,Math.max(26,VV(valorX(10,H,W))+20),'x',{t:23,color:C.Xt}));
+  const franja=(y,T,s,q,o)=>op(o,linea([[TT(0),y],[TT(10),y]],C.linea,1.4)+q.map(([m,k])=>rect(TT(m),y-6,TT(k)-TT(m),12,C[T],'none',0,0)+(m>0?punto(TT(m),y,6.5,C.lamina,C[T],2.6):'')+(k<10?punto(TT(k),y,6.5,C.lamina,C[T],2.6):'')).join('')+mat(TT(0)-10,y+6,s,{t:17,color:C[T+'t'],ancla:'end'}));
+  c+=franja(232,'X','x≠0',quita(Z),a)+franja(262,'Y','x≠1',quita(U),a*(1-.55*b))+franja(292,'S','x=0',Z.int?[Z.int]:[],b);
+  c+=op(b,F.map(u=>linea([[TT(u),VV(0)],[TT(u),304]],C.Q,1.8,'none','stroke-dasharray="3 5"')+punto(TT(u),VV(0),7,C.Q,C.lamina,2)).join(''));
+  c+=op(a,juicio(74,340,1,'x o 1 − x es invertible'))+op(b,juicio(376,340,F.length?0:1,'x es cero o invertible'))+op(d,juicio(376,372,1,'lo es, salvo en unos puntos'));
+  return [lamina('',c,{w:690,h:392,desc:'La gráfica de una función continua, y abajo los lugares donde no vale cero, donde no vale uno y donde es la función cero'})];
+ },
+ lee({h,w,b}){const H=Math.abs(h)<.03?0:h,W=w>4.93?5:w,F=faltan(H,W);return b<.5?'Donde '+v('x')+' no vale 0 tiene inverso, y donde no vale 1, lo tiene 1 − '+v('x')+'.':!F.length?(H===0?v('x')+' es la función cero. <b>Cumple el axioma.</b>':v('x')+' nunca vale cero. <b>Cumple el axioma.</b>'):`En ${F.length===1?'un punto':'dos puntos'} ${v('x')} vale cero, pero en ninguna vecindad es la función cero. Ahí no se cumple.`},
+ meta:({h,w})=>!faltan(Math.abs(h)<.03?0:h,w>4.93?5:w).length
+});
+
+return {idioma,escoge,cuantos,viaja,deduce,formulasPQ,planoAfin,esCampo};
+})();
+const m_escenas_sintaxis_js=(()=>{
+// Capítulo 20. Componer palabras, y los «existe» que dan uno solo.
+const {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,op,fase,mezcla,cual,elige,barra,veces,uno,v,lista,juicio}=m_dibujo_js;
+const {escena}=m_guion_js;
+const {plural}=m_escenas_comun_js;
+
+const red=x=>Math.round(x);
+
+// ---------- 20.2 Componer es sustituir ----------
+const PF=['x','y','xy','yx'],PG=['xy','yx','xyx','yxy'],COLOR={x:'X',y:'Y'},PASO=39;
+const cuenta=(s,l)=>[...s].filter(c=>c===l).length,pot=(l,n)=>n?l+(n>1?'^'+n:''):'';
+const armada=e=>{const f={x:PF[cual(e.p)],y:PF[cual(e.q)]},g=PG[cual(e.g)],w=[...g].map(l=>f[l]);return {f,g,w,todo:w.join('')}};
+const cuentaDe=(x,y,l,r=17)=>punto(x,y,r,C[COLOR[l]+'s'],C[COLOR[l]],2.4)+mat(x,y+6.5,l,{t:21,color:C[COLOR[l]+'t']});
+// Una matriz chica entre paréntesis. Devuelve el dibujo y su ancho.
+const matriz=(x,y,M,color)=>{const w=M[0].length*23+14,h=M.length*25+4,a=x+4,b=x+w-4,u=y-h/2,d=y+h/2;
+ return [trazo(`M${a+6} ${u}Q${a-3} ${y} ${a+6} ${d}M${b-6} ${u}Q${b+3} ${y} ${b-6} ${d}`,C.grafito,2)+M.map((r,i)=>r.map((k,j)=>texto(x+18.5+j*23,u+20+i*25,k,color,18,'middle','font-weight="600"')).join('')).join(''),w]};
+const sustituye=escena({
+ tam:[700,330],
+ controles:[elige('p','x va a dar a',PF,'X'),elige('q','y va a dar a',PF,'Y'),elige('g','La palabra g',PG,'N'),elige('c','El orden',['importa','no importa'],'R')],
+ inicio:{p:uno(2,4),q:uno(1,4),g:uno(2,4),c:[1,0],t:0,a:0,b:0},libre:{t:1,a:1,b:1},ajuste:{p:uno(2,4),q:uno(1,4),g:uno(0,4),c:[1,0],t:1,a:1,b:1},
+ pasos:[{ms:1700,a:{t:1}},{ms:1500,a:{a:1}},{ms:2300,a:{b:1}},{ms:2100,a:{c:[0,1]}}],
+ dibuja(e){
+  const {t,a,b,c}=e,{f,g,w,todo}=armada(e),s=fase(c[1],0,1),HUECO=24,total=todo.length*PASO+(w.length-1)*HUECO;let d='',x=64+(410-total)/2;
+  const grupos=w.map((p,i)=>{const r={l:g[i],p,x,w:p.length*PASO};x+=r.w+HUECO;return r});
+  const orden=[...todo].map((l,i)=>[l,i]).sort((m,n)=>m[0]<n[0]?-1:m[0]>n[0]?1:m[1]-n[1]).map(q=>q[1]),junto=64+(410-todo.length*PASO)/2;
+  // Arriba, la flecha f: a dónde va cada letra.
+  const FX={x:76,y:286};
+  d+=op(t,mat(34,51,'f',{t:25})+['x','y'].map(l=>cuentaDe(FX[l]+17,44,l)+mat(FX[l]+58,51,'↦',{t:22,color:C.suave})+[...f[l]].map((m,j)=>cuentaDe(FX[l]+98+j*PASO,44,m)).join('')).join(''));
+  // En medio, g, con cada letra encima de la palabra que le toca.
+  d+=op(a,mat(34,139,'g',{t:25}));
+  d+=op(b*(1-s),grupos.map(q=>{const m=q.x+q.w/2;return `<path d="M${m-11} 150L${q.x-3} 216H${q.x+q.w+3}L${m+11} 150Z" fill="${C[COLOR[q.l]+'s']}" fill-opacity=".75"/>`+rect(q.x-3,216,q.w+6,50,C[COLOR[q.l]+'s'],'none',0,12)}).join(''));
+  d+=op(a,grupos.map(q=>cuentaDe(q.x+q.w/2,132,q.l)).join(''));
+  // Abajo, la composición. Cada letra baja desde f, y si el orden no importa, se acomodan por color.
+  let n=0;const baja=fase(b,.1,1);
+  d+=op(b,mat(34,248,'g∘f',{t:22}));
+  d+=op(fase(b,0,.25),grupos.map(q=>[...q.p].map((l,j)=>{const i=n++,k=orden.indexOf(i),X1=mezcla(q.x+PASO*(j+.5),junto+PASO*(k+.5),s);return cuentaDe(mezcla(FX[q.l]+98+j*PASO,X1,baja),mezcla(44,241,baja),l)}).join('')).join(''));
+  // A la derecha, lo que quedó escrito.
+  const A=cuenta(todo,'x'),B=cuenta(todo,'y');
+  d+=op(b*(1-s),rect(506,196,180,90,C.Rs,'none',0,14)+texto(596,222,'la composición',C.Rt,15.5)+mat(596,262,todo,{t:27,color:C.Rt}));
+  if(s>0){
+   const y=234;let z=489;const parte=(R,col)=>{const [q,an]=matriz(z,y,R,col);z+=an;return q};
+   d+=op(s,rect(484,90,206,196,C.Rs,'none',0,14)+texto(587,118,'la composición',C.Rt,15.5)+mat(587,158,pot('x',A)+pot('y',B)||'1',{t:28,color:C.Rt})+texto(587,193,'y con matrices',C.Rt,15.5)
+    +parte([[cuenta(g,'x'),cuenta(g,'y')]],C.tinta)+parte([[cuenta(f.x,'x'),cuenta(f.x,'y')],[cuenta(f.y,'x'),cuenta(f.y,'y')]],C.tinta)+mat((z+=9)-1,y+7,'=',{t:21,color:C.grafito})+((z+=7),'')+parte([[A,B]],C.Rt));
+  }
+  return [lamina('',d,{w:700,h:330,desc:'Dos palabras que forman una flecha, otra palabra, y el resultado de cambiar cada letra de la segunda por la palabra que le toca'})];
+ },
+ lee(e){const {f,g,todo}=armada(e),s=e.c[1]>.5,A=cuenta(todo,'x'),B=cuenta(todo,'y');return e.a<.5?`${v('f')} manda (${v('x')}, ${v('y')}) en (${v(f.x)}, ${v(f.y)}).`:e.b<.5?`${v('g')} manda (${v('x')}, ${v('y')}) en ${v(g)}.`:s?`Solo importa cuántas hay: ${plural(A,'equis','equis')} y ${plural(B,'ye','yes')}.`:`${v('g')} ∘ ${v('f')} manda (${v('x')}, ${v('y')}) en <b>${v(todo)}</b>.`},
+ meta:e=>armada(e).todo==='xyyx'&&e.c[1]<.5
+});
+
+// ---------- 20.4 A lo más una por columna ----------
+const FORM=[{l:'inverso',s:'x·y = 1',q:'∃y (x·y = 1)',f:(x,y,n)=>x*y%n===1%n,dem:1},{l:'raíz',s:'y^2 = x',q:'∃y (y^2 = x)',f:(x,y,n)=>y*y%n===x,dem:0},{l:'casi inverso',s:'x^2·y = x  ∧  x·y^2 = y',q:'∃y (x^2·y = x ∧ x·y^2 = y)',f:(x,y,n)=>x*x*y%n===x&&x*y*y%n===y,dem:1}];
+const columnas=(k,n)=>veces(n,x=>veces(n,y=>y).filter(y=>FORM[k].f(x,y,n)));
+const unica=escena({
+ tam:[700,366],
+ controles:[elige('w','La fórmula',FORM.map(f=>f.l),'X'),barra('n','El anillo ℤ/n',2,8,1,'S',x=>'n = '+red(x))],
+ inicio:{w:[1,0,0],n:7,t:0,j:0},libre:{t:1,j:1},ajuste:{w:[0,1,0],n:7,t:1,j:1},
+ pasos:[{ms:1800,a:{t:1}},{ms:1700,a:{n:6}},{ms:2100,a:{w:[0,1,0],n:7}},{ms:1700,a:{j:1}}],
+ dibuja({w,n,t,j}){
+  const k=cual(w),N=red(n),L=278/n,X=i=>70+(i+.5)*L,Y=i=>302-(i+.5)*L,S=columnas(k,N),ve=Math.min(1,Math.max(0,1-2*Math.abs(n-N)),Math.max(0,2*w[k]-1)),r=Math.min(12,L*.3),max=Math.max(...S.map(s=>s.length)),F=FORM[k];let c='';
+  c+=op(t,rect(70,24,278,278,C.caja,C.linea,1.6,8)+veces(N,i=>S[i].length?op(ve,rect(X(i)-L/2+2,26,L-4,274,C[S[i].length>1?'Qs':'Ss'],'none',0,6)):'').join('')+veces(N-1,i=>linea([[X(i)+L/2,24],[X(i)+L/2,302]],C.linea,1.1)+linea([[70,Y(i)-L/2],[348,Y(i)-L/2]],C.linea,1.1)).join(''));
+  c+=op(t,veces(N,i=>texto(X(i),321,i,C.grafito,15)+texto(58,Y(i)+5,i,C.grafito,15)).join('')+mat(364,322,'x',{t:20,ancla:'start',color:C.Xt})+mat(56,20,'y',{t:20,color:C.Yt}));
+  c+=S.map((s,x)=>s.map(y=>op(ve*fase(t,.15+.5*x/N,.55+.45*x/N),punto(X(x),Y(y),r,s.length>1?C.Q:C.S,C.lamina,2))).join('')).join('');
+  // Lo que escoge la fórmula con «existe» es la sombra sobre el eje.
+  c+=op(t,S.map((s,x)=>s.length?op(ve,linea([[X(x)-L*.32,337],[X(x)+L*.32,337]],s.length>1?C.Q:C.S,6)):'').join('')+texto(70,360,'la sombra',C.grafito,15,'start'));
+  c+=op(t,rect(392,24,296,70,C.Xs,'none',0,14)+op(Math.max(.15,ve),mat(540,67,F.s,{t:k===2?21:26,color:C.Xt}))+rect(392,106,296,84,C.niebla,'none',0,14)+texto(410,134,'Los que tienen solución',C.grafito,15.5,'start')+op(ve,texto(410,167,S.every(s=>!s.length)?'ninguno':S.map((s,x)=>s.length?x:-1).filter(x=>x>=0).join(', '),C.tinta,19,'start','font-weight="650"')));
+  c+=op(t*ve,juicio(402,222,max<2?1:0,'aquí, a lo más una por columna'))+op(j*Math.max(0,2*w[k]-1),juicio(402,258,F.dem,'se demuestra que es única')+texto(422,290,F.dem?'La fórmula con ∃ es cartesiana.':'La fórmula con ∃ no es cartesiana.',C.grafito,15.5,'start'));
+  return [lamina('',c,{w:700,h:366,desc:'Las soluciones de una ecuación con dos incógnitas en los restos al dividir entre un número, puestas en columnas'})];
+ },
+ lee({w,n}){const k=cual(w),N=red(n),S=columnas(k,N),x=S.findIndex(s=>s.length>1);return x>=0?`Para ${v('x')} = ${x} hay ${S[x].length} soluciones: ${lista(S[x])}. No se puede decir «la» solución.`:FORM[k].dem?'En cada columna hay a lo más un punto, y así es en todos los anillos conmutativos.':`En este anillo cada columna tiene a lo más un punto. En otros no.`},
+ meta:({w,n})=>cual(w)===1&&columnas(1,red(n)).every(s=>s.length<2)
+});
+
+return {sustituye,unica};
 })();
 const m_escenas_clasifica_js=(()=>{
 // Capítulos 21 y 22. Modelos, topos clasificantes, teorías que se vuelven topologías y el puente.
@@ -3136,6 +3276,76 @@ const puente=escena({
 
 return {cortadura,reindexa,ordenes,cubo,arbolPrueba,patron,puente};
 })();
+const m_escenas_completud_js=(()=>{
+// Capítulos 21 y 22. Una lista a la que siempre le falta algo, y las funciones que se quedan quietas a la segunda.
+const {C,lamina,texto,fuerte,mat,rect,punto,op,fase,mezcla,elige,veces,juicio,v}=m_dibujo_js;
+const {va,ronda}=m_flechas_js;
+const {escena}=m_guion_js;
+const {plural}=m_escenas_comun_js;
+
+const red=x=>Math.round(x);
+
+// ---------- 21.2 La diagonal de Cantor ----------
+const K=7,L0=['0110100','1100110','0011010','1001111','1110001','0101110','0010101'].flatMap(s=>[...s].map(Number));
+const renglones=m=>veces(K,i=>m.slice(i*K,i*K+K).map(red)),laQueFalta=R=>R.map((r,i)=>1-r[i]);
+const alargada=m=>{const R=renglones(m);return [laQueFalta(R),...R.slice(0,K-1)]};
+const LX=j=>84+j*36,LY=i=>42+i*36,ABAJO=322;
+const cifraEn=(x,y,b,T='',o=1)=>op(o,rect(x-15,y-15,30,30,T?C[T+'s']:C.caja,T?C[T]:C.linea,T?2.2:1.3,7)+fuerte(x,y+6.5,b,T?C[T+'t']:C.tinta,18));
+const falta=escena({
+ tam:[700,362],
+ controles:[elige('k','La lista',['la primera','con la que le faltaba'],'S')],sueltos:['m'],
+ inicio:{m:L0,k:[1,0],t:0,d:0,f:0},libre:{t:1,d:1,f:1},ajuste:{m:L0,k:[1,0],t:1,d:1,f:1},
+ pasos:[{ms:1800,a:{t:1}},{ms:1600,a:{d:1}},{ms:2200,a:{f:1}},{ms:2900,a:{k:[0,1]}}],
+ zonas:({m,k})=>{const s=k[1]>.5?1:0,R=s?alargada(m):renglones(m);return veces(K-s,i=>veces(K,j=>{const q=i*K+j;return {x:LX(j)-17,y:LY(i+s)-17,w:34,h:34,nombre:`Cifra ${j+1} del renglón ${i+s+1}: ${R[i+s][j]}`,parche:{m:m.map((x,z)=>z===q?1-red(x):x)},ms:0}})).flat()},
+ dibuja({m,k,t,d,f}){
+  const s=k[1],R=renglones(m),N=alargada(m),A=laQueFalta(R),B=laQueFalta(N),sube=fase(s,0,.6),nace=fase(s,.62,1),diag=s>=.6?1:0;let c='';
+  // Los números de renglón, la lista y la diagonal.
+  c+=op(t,veces(K,i=>mat(40,LY(i)+6.5,`f(${i+1})`,{t:19,color:C.grafito})).join(''));
+  R.forEach((r,i)=>{const y=mezcla(LY(i),LY(i+1),sube);c+=op(fase(t,i*.09,.4+i*.09)*(i===K-1?1-sube:1),r.map((b,j)=>cifraEn(LX(j),y,b,d>.5&&(diag?i+1:i)===j&&(s<.02||s>.6)?'P':'')).join(''))});
+  // La que falta: cada cifra de la diagonal baja y se cambia. Luego sube y encabeza la lista.
+  const baja=fase(f,0,.55),y=mezcla(ABAJO,LY(0),sube);
+  if(f>0)c+=A.map((b,j)=>{const w=fase(f,.5+j*.05,.66+j*.05);return cifraEn(LX(j),mezcla(mezcla(LY(j),ABAJO,baja),y,sube),w>.5?b:1-b,s>.6?(j===0?'P':''):w>.5?'Y':'P',fase(f,0,.12))}).join('');
+  if(nace>0)c+=B.map((b,j)=>cifraEn(LX(j),ABAJO,b,'Y',nace)).join('');
+  c+=op(f*(s>0?Math.max(1-fase(s,0,.15),nace):1),texto(40,ABAJO+6,'falta',C.Yt,15.5,'middle','font-weight="650"'));
+  // Lo que eso dice de la teoría.
+  c+=op(f,rect(372,30,312,132,C.niebla,'none',0,14)+juicio(394,62,0,'una lista con todas')+texto(412,96,'Un modelo en los conjuntos sería',C.grafito,15.5,'start')+texto(412,118,'una lista así, y no la hay.',C.grafito,15.5,'start')+texto(412,144,s>.6?'Ahora falta otra.':'La de abajo no está.',C.Yt,15.5,'start','font-weight="650"'));
+  c+=op(Math.max(fase(s,.3,.8),f>=1&&d>=1&&s<.01?1:0)*f,rect(372,178,312,132,C.Ss,'none',0,14)+juicio(394,210,1,'una lista finita se puede alargar')+texto(412,244,'Entonces los axiomas no se',C.grafito,15.5,'start')+texto(412,266,'contradicen, y la teoría tiene',C.grafito,15.5,'start')+texto(412,288,'modelos en otros topos.',C.grafito,15.5,'start'));
+  return [lamina('',c,{w:700,h:362,desc:'Una lista de sucesiones de ceros y unos, su diagonal, y la sucesión que se obtiene al cambiar cada cifra de la diagonal'})];
+ },
+ lee({m,k,f}){if(f<.5)return 'Una lista de sucesiones de ceros y unos. ¿Estarán todas?';const R=k[1]>.5?alargada(m):renglones(m),F=laQueFalta(R);return `La sucesión <b>${F.join('')}…</b> no está en la lista: con el renglón ${v('n')} no coincide en la cifra ${v('n')}.`},
+ meta:({m,k})=>laQueFalta(k[1]>.5?alargada(m):renglones(m)).every(b=>b===1)
+});
+
+// ---------- 22.4 Una función que a la segunda ya no mueve nada ----------
+const P6=ronda(6,178,186,122,90),LETRA=['a','b','c','d','e','f'];
+const quietos=e=>LETRA.map((_,i)=>i).filter(i=>red(e[i])===i),mal=e=>LETRA.map((_,i)=>i).filter(i=>red(e[red(e[i])])!==red(e[i]));
+const idempotente=escena({
+ tam:[700,372],controles:[],sueltos:['e'],
+ inicio:{e:[1,2,2,4,5,5],t:0,j:0,r:0},libre:{t:1,j:1,r:1},ajuste:{e:[2,2,2,5,5,5],t:1,j:1,r:1},
+ pasos:[{ms:2000,a:{t:1}},{ms:1700,a:{j:1}},{ms:1900,a:{e:[2,2,2,5,5,5]}},{ms:2200,a:{r:1}}],
+ zonas:({e})=>P6.map((p,i)=>({x:p[0],y:p[1],r:27,nombre:`${LETRA[i]} va a dar a ${LETRA[red(e[i])]}`,parche:{e:e.map((x,q)=>q===i?(red(x)+1)%6:x)},ms:260})),
+ dibuja({e,t,j,r}){
+  const Q=quietos(e),M=mal(e),bien=!M.length;let c='';
+  // La función. Cada flecha apunta al lugar por el que va pasando su valor.
+  const hacia=x=>{const a=Math.floor(x+1e-9),b=Math.min(5,a+1),u=x-a;return [mezcla(P6[a][0],P6[b][0],u),mezcla(P6[a][1],P6[b][1],u)]};
+  c+=P6.map((p,i)=>{const q=hacia(e[i]),l=Math.hypot(q[0]-p[0],q[1]-p[1]);if(l<48)return '';const mala=j>.5&&M.includes(i);return va(p,q,{T:mala?'Q':'X',g:mala?3.2:2.6,ra:24,rb:26,c:16,u:fase(t,.1+i*.08,.55+i*.08)})}).join('');
+  c+=P6.map((p,i)=>{const fijo=Math.abs(e[i]-i)<.05;return op(fase(t,i*.05,.3+i*.05),(fijo?op(fase(t,.6,1),punto(...p,27,'none',C.S,2.2,'stroke-dasharray="5 4"')):'')+punto(...p,21,fijo?C.S:C.caja,fijo?C.lamina:C.X,2.4)+mat(p[0],p[1]+7,LETRA[i],{t:21,color:fijo?C.sobre:C.tinta}))}).join('');
+  c+=op(t,mat(36,44,'X',{t:26}));
+  // ¿Qué pasa la segunda vez?
+  const x=M[0];
+  c+=op(j,rect(372,22,312,bien?74:104,bien?C.Ss:C.Qs,'none',0,14)+juicio(394,52,bien?1:0,'aplicarla otra vez no cambia nada')+(bien?mat(412,84,'e∘e = e',{t:21,ancla:'start',color:C.St}):x===undefined?'':mat(412,84,`${LETRA[x]} ↦ ${LETRA[red(e[x])]} ↦ ${LETRA[red(e[red(e[x])])]}`,{t:21,ancla:'start',color:C.Qt})+texto(412,110,'La segunda vez se vuelve a mover.',C.Qt,15,'start')));
+  // El retracto son los puntos fijos.
+  if(bien||r>0){const o=bien?r:0,n=Q.length,gx=i=>528+(i-(n-1)/2)*50;
+   c+=op(o,rect(372,120,312,150,C.niebla,'none',0,14)+texto(392,148,'El retracto: los que no se mueven',C.grafito,15.5,'start')+mat(394,214,'R',{t:26})+Q.map((q,i)=>{const p=[mezcla(P6[q][0],gx(i),fase(r,0,.8)),mezcla(P6[q][1],207,fase(r,0,.8))];return punto(...p,21,C.S,C.lamina,2.4)+mat(p[0],p[1]+7,LETRA[q],{t:21,color:C.sobre})}).join('')+texto(392,254,`Tiene ${plural(n,'elemento','elementos')}.`,C.St,15.5,'start','font-weight="650"')
+    +rect(372,286,312,66,C.Xs,'none',0,14)+mat(528,314,'R → X → R  {no mueve nada}',{t:18,color:C.Xt})+mat(528,339,'X → R → X  {es}  e',{t:18,color:C.Xt}));}
+  return [lamina('',c,{w:700,h:372,desc:'Una función de seis puntos en sí mismos, dibujada con flechas, y sus puntos fijos'})];
+ },
+ lee({e}){const Q=quietos(e),M=mal(e),x=M[0];return M.length?`${v(LETRA[x])} va a dar a ${v(LETRA[red(e[x])])}, y ${v(LETRA[red(e[x])])} va a dar a ${v(LETRA[red(e[red(e[x])])])}. No es idempotente.`:`Es <b>idempotente</b>: cada flecha llega a uno que no se mueve. El retracto tiene ${plural(Q.length,'elemento','elementos')}.`},
+ meta:({e})=>!mal(e).length&&quietos(e).length===3
+});
+
+return {falta,idempotente};
+})();
 const m_catalogo_js=(()=>{
 // Todas las figuras del curso, por su nombre en los archivos de contenido/.
 const {recortes}=m_recortes_js;
@@ -3158,8 +3368,10 @@ const {superficie}=m_escenas_superficies_js;
 const {derivada,columnas,desciende}=m_escenas_modulos_js;
 const {jalaAbierto,engorda,sombra,escalonada}=m_escenas_puentes_js;
 const {subGraf,partes,abreCierra,sobreG}=m_escenas_subtopos_js;
-const {idioma,escoge,cuantos,viaja,deduce,formulasPQ}=m_escenas_logica_js;
+const {idioma,planoAfin,escoge,cuantos,viaja,esCampo,deduce,formulasPQ}=m_escenas_logica_js;
+const {sustituye,unica}=m_escenas_sintaxis_js;
 const {cortadura,reindexa,ordenes,cubo,arbolPrueba,patron,puente}=m_escenas_clasifica_js;
+const {falta,idempotente}=m_escenas_completud_js;
 
 const completas={
  cuadrado,collares,equivariante,
@@ -3177,10 +3389,10 @@ const completas={
  vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar,
  jalaAbierto,engorda,sombra,escalonada,
  subGraf,cierra,partes,sobreG,abreCierra,theta,
- idioma,escoge,cuantos,viaja,
- deduce,formulasPQ,
- cortadura,reindexa,ordenes,
- cubo,arbolPrueba,patron,puente
+ idioma,planoAfin,escoge,cuantos,viaja,esCampo,
+ deduce,sustituye,formulasPQ,unica,
+ cortadura,falta,reindexa,ordenes,
+ cubo,arbolPrueba,patron,idempotente,puente
 };
 // Cada figura muestra solo la parte del lienzo que usa.
 const recorta=(e,v)=>v?{...e,vista:v,dibuja:S=>e.dibuja(S).map(s=>s.replace(/viewBox="[^"]*"/,`viewBox="${v.join(' ')}"`))}:e;
@@ -3747,9 +3959,9 @@ const m_mapa_js=(()=>{
 const RUTAS=[
  {id:'todo',nombre:'De principio a fin',texto:'Todo el curso, en orden, de los grupos a los topos clasificantes.',paradas:null},
  {id:'corta',nombre:'Tengo una tarde',texto:'Lo indispensable: qué es una gavilla, qué es un sitio, qué es un topos y qué es uno de sus puntos.',paradas:['pregavillas','pegar','lema-yoneda','cribas','topologias','gavillas-sitio','topos','subobjetos','morfismos','puntos','clasificante']},
- {id:'visual',nombre:'Quiero ver dibujos',texto:'Las figuras que más se disfrutan, de los collares y los cubrientes a las gráficas y el árbol de una demostración.',paradas:['orbitas','pegar','tallos','primos','esquemas','cubrientes','kan','etale','gavillificar','limites-topos','abelianas','clasificador','enriquecer','sobrios','continuos','subtopos','algebra-subtopos','objeto-subtopos','cuantificadores','morita','demostrar-topologias']},
- {id:'geometria',nombre:'Vengo por la geometría',texto:'De los abiertos a los esquemas, y de ahí a la topología étale, el descenso, la cohomología y los puntos.',paradas:['abiertos','pregavillas','pegar','tallos','primos','zariski','estructural','esquemas','limites-geometricos','cribas','topologias','sitio-geometrico','etale','planos','diferenciales','morfismos-esquemas','espacio-proyectivo','topologias-esquemas','gavillas-sitio','descenso','gavillas-modulos','coherentes','gavillificar','topos','modulos','abelianas','tensorial','inyectivos','cohomologia','representar','colimites-geometricos','enriquecer','morfismos','puntos','sobrios','morfismos-sitios','localizacion','abiertos-cerrados']},
- {id:'logica',nombre:'Vengo por la lógica',texto:'Del valor de verdad que cambia con el lugar a por qué demostrar es cubrir.',paradas:['pregavillas','lema-yoneda','cribas','topologias','gavillas-sitio','cribas-cerradas','topos','subobjetos','clasificador','logica-interna','teorias','interpretar','cuantificadores','geometricas','reglas','sintactica','subtopos','cerraduras','clasificante','ejemplos-clasificantes','morita','dualidad','demostrar-topologias','tipo-pregavilla','cierre']}
+ {id:'visual',nombre:'Quiero ver dibujos',texto:'Las figuras que más se disfrutan, de los collares y los cubrientes a las gráficas y el árbol de una demostración.',paradas:['orbitas','pegar','tallos','primos','esquemas','cubrientes','kan','etale','gavillificar','limites-topos','abelianas','clasificador','enriquecer','sobrios','continuos','subtopos','algebra-subtopos','objeto-subtopos','cuantificadores','cartesianas','completud','morita','demostrar-topologias','irreducibles']},
+ {id:'geometria',nombre:'Vengo por la geometría',texto:'De los abiertos a los esquemas, y de ahí a la topología étale, el descenso, la cohomología y los puntos.',paradas:['abiertos','pregavillas','pegar','tallos','primos','zariski','estructural','esquemas','limites-geometricos','cribas','topologias','sitio-geometrico','etale','planos','diferenciales','morfismos-esquemas','espacio-proyectivo','topologias-esquemas','gavillas-sitio','descenso','gavillas-modulos','coherentes','gavillificar','topos','modulos','abelianas','tensorial','inyectivos','cohomologia','representar','colimites-geometricos','enriquecer','morfismos','puntos','sobrios','morfismos-sitios','localizacion','abiertos-cerrados','modelos-gavillas']},
+ {id:'logica',nombre:'Vengo por la lógica',texto:'Del valor de verdad que cambia con el lugar a por qué demostrar es cubrir.',paradas:['pregavillas','lema-yoneda','cribas','topologias','gavillas-sitio','cribas-cerradas','topos','subobjetos','clasificador','logica-interna','teorias','formulas','interpretar','cuantificadores','geometricas','modelos-gavillas','reglas','sintactica-algebraica','sintactica','cartesianas','subtopos','cerraduras','clasificante','completud','ejemplos-clasificantes','morita','dualidad','demostrar-topologias','tipo-pregavilla','irreducibles','cierre']}
 ];
 function mapa(resuelta){
  const el=document.getElementById('mapa');if(!el)return ()=>{};
