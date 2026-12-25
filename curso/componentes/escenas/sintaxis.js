@@ -17,7 +17,7 @@ export const sustituye=escena({
  tam:[700,330],
  controles:[elige('p','x va a dar a',PF,'X'),elige('q','y va a dar a',PF,'Y'),elige('g','La palabra g',PG,'N'),elige('c','El orden',['importa','no importa'],'R')],
  inicio:{p:uno(2,4),q:uno(1,4),g:uno(2,4),c:[1,0],t:0,a:0,b:0},libre:{t:1,a:1,b:1},ajuste:{p:uno(2,4),q:uno(1,4),g:uno(0,4),c:[1,0],t:1,a:1,b:1},
- pasos:[{ms:1700,a:{t:1}},{ms:1500,a:{a:1}},{ms:2300,a:{b:1}},{ms:1900,a:{c:()=>[0,1]}}],
+ pasos:[{ms:1700,a:{t:1}},{ms:1500,a:{a:1}},{ms:2300,a:{b:1}},{ms:2100,a:{c:[0,1]}}],
  dibuja(e){
   const {t,a,b,c}=e,{f,g,w,todo}=armada(e),s=fase(c[1],0,1),HUECO=24,total=todo.length*PASO+(w.length-1)*HUECO;let d='',x=64+(410-total)/2;
   const grupos=w.map((p,i)=>{const r={l:g[i],p,x,w:p.length*PASO};x+=r.w+HUECO;return r});

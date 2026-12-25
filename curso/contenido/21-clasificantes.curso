@@ -14,48 +14,142 @@ Los axiomas de esa teoría dicen lo que se ve en la figura:
 * $p<x$ equivale a $\bigvee_{p'>p}(p'<x)$, y $x<q$ equivale a $\bigvee_{q'<q}(x<q')$,
 * $p<x\wedge x<q\vdash\bot$, si $q\le p$,
 * $\top\vdash p<x\vee x<q$, si $p<q$.
-Un modelo en las gavillas de $X$ es una familia de abiertos que cumple todo eso, y es lo mismo que una función continua $X\to\RR$. Por la lección [15.3](#sobrios), es lo mismo que un morfismo de topos del de $X$ al de $\RR$. Se dice que el topos de las gavillas en $\RR$ **clasifica** los números reales.
-@ Topos clasificante. | Sea $\TT$ una teoría geométrica. Un **topos clasificante**[@3] de $\TT$ es un topos $\E_{\TT}$ con un modelo $U_{\TT}$, su **modelo universal**[@4], tal que para todo topos $\E$ el funtor
-= \Geom(\E,\E_{\TT})\to\mods{\TT}{\E},\qquad f\mapsto f^*U_{\TT}
-es una equivalencia.
-@/
-@ Teorema (Makkai y Reyes). | Toda teoría geométrica tiene un topos clasificante, único salvo equivalencia. Es $\E_{\TT}=\gav{(\C_{\TT})}{J_{\TT}}$, donde una familia de flechas $\theta_i\colon\{\vec x_i\mid\varphi_i\}\to\{\vec x\mid\varphi\}$ cubre si $\TT$ demuestra
-= \varphi\ent{\vec x}\bigvee_i\exists\vec x_i\,\theta_i
+Un modelo en las gavillas de $X$ es una familia de abiertos que cumple todo eso, y es lo mismo que una función continua $X\to\RR$. Como $\RR$ es sobrio, también es lo mismo que un morfismo de topos $\E_X\to\E_{\RR}$ ([[IV.1.12]]). Se dice que $\E_{\RR}$ **clasifica** los números reales. El teorema de esta lección dice que cada teoría geométrica tiene un topos así.
+@teo V.7.1 | El topos clasificante (Makkai y Reyes) | Sea $\TT$ una teoría geométrica. Hay un topos $\E_{\TT}$ con un $\TT$-modelo $U_{\TT}$ tal que, para todo topos $\E$, es una equivalencia de categorías el funtor
+= \Geom(\E,\E_{\TT})\longrightarrow\mods{\TT}{\E}\qquad f\longmapsto f^*U_{\TT}
+$\E_{\TT}$ es único salvo equivalencia. Se llama el **topos clasificante**[@3] de $\TT$, y $U_{\TT}$ es su **modelo universal**[@4].
 @/
 > Demostración
 + Es único.
-Sean $(\E_{\TT},U)$ y $(\E',U')$ dos topos clasificantes. Hay $f\colon\E'\to\E_{\TT}$ con $f^*U\cong U'$, y $g\colon\E_{\TT}\to\E'$ con $g^*U'\cong U$. Entonces $(f\circ g)^*U\cong U$, y $f\circ g\cong\id$. Lo mismo al revés.
-+ $J_{\TT}$ es una topología.
-Cubrir es que la unión de las imágenes sea todo. La estabilidad es que en $\C_{\TT}$ las imágenes y las uniones son estables. La transitividad es la regla del corte.
-+ De un modelo sale un funtor.
-Sea $M$ un modelo en $\E$. A $\{\vec x\mid\varphi\}$ se le asocia $M\varphi$. Si $\theta$ es funcional, $M$ cumple los tres secuentes que lo dicen, y entonces $M\theta\subseteq M\varphi\times M\psi$ es la gráfica de una flecha $M\varphi\to M\psi$. Este funtor $F_M\colon\C_{\TT}\to\E$ conserva límites finitos y respeta cubiertas, porque unos y otras se describen con fórmulas geométricas.
-+ De un funtor sale un modelo.
-Sea $F\colon\C_{\TT}\to\E$ un funtor que conserva límites finitos y respeta cubiertas. Conserva monos, y también imágenes y uniones, porque una flecha sobre su imagen es una cubierta. Entonces $F(M_{\TT})$ es un modelo, y $F\{\vec x\mid\varphi\}=F(M_{\TT})\varphi$.
-+ Son inversas.
-Lo dice esa última igualdad. Un homomorfismo $M\to N$ da flechas $M\varphi\to N\varphi$, por la lección [19.5](#geometricas), y son naturales. Al revés, una transformación $F_M\to F_N$ se restringe a los tipos.
-+ Diaconescu.
-Como $\C_{\TT}$ tiene límites finitos, los funtores así son los planos que respetan cubiertas. Por la lección [16.2](#diaconescu), son los morfismos de $\E$ a $\gav{(\C_{\TT})}{J_{\TT}}$. El modelo universal es $\ell(M_{\TT})$.
+Sean $(\E_{\TT},U)$ y $(\E',U')$ dos topos así. Hay $f\colon\E'\to\E_{\TT}$ con $f^*U\cong U'$, y $g\colon\E_{\TT}\to\E'$ con $g^*U'\cong U$. Entonces $(f\circ g)^*U=g^*f^*U\cong U$. Como $\Geom(\E_{\TT},\E_{\TT})\to\mods{\TT}{\E_{\TT}}$ es plenamente fiel, $f\circ g\cong\id$. Por lo mismo, $g\circ f\cong\id$.
++ Existe.
+Es la [[V.7.6]]. $\E_{\TT}$ son las gavillas en la categoría sintáctica de $\TT$, y $U_{\TT}$ sale del modelo canónico.
 >/
-@ Teorema (de completud[@4]). | El modelo universal $U_{\TT}$ cumple un secuente geométrico si y solo si $\TT$ lo demuestra. Entonces lo que se cumple en todos los modelos de $\TT$, en todos los topos, es demostrable.
+El funtor del teorema está bien definido porque $f^*$ es geométrico y manda $\TT$-modelos en $\TT$-modelos ([[lo-geometrico-viaja]]). A una transformación $f^*\to g^*$ le toca un homomorfismo $f^*U_{\TT}\to g^*U_{\TT}$.
+### La topología sintáctica
+Falta una topología en la categoría sintáctica. Las categorías regulares, coherentes y geométricas tienen una natural: cubrir es que las imágenes juntas sean todo.
+@prop V.7.3 | La topología de una categoría regular, coherente o geométrica | Sea $\C$ una categoría regular, coherente o geométrica, esencialmente pequeña.
+- (i) | Hay una topología de Grothendieck en $\C$ en la que una criba en $X$ cubre si tiene a una familia de flechas $(X_i\to X)$ cuyas imágenes tienen por unión a $X$. En el caso regular la familia es de una sola flecha, en el coherente es finita y en el geométrico es cualquiera.
+- (ii) | Esa topología es subcanónica.
 @/
 > Demostración
-+ Cumplir es cubrir.
-$U_{\TT}$ cumple $\varphi\vdash\psi$ si y solo si $\ell\{\vec x\mid\varphi\wedge\psi\}\to\ell\{\vec x\mid\varphi\}$ es un isomorfismo. Por la lección [9.3](#canonico), si y solo si $\{\vec x\mid\varphi\wedge\psi\}\to\{\vec x\mid\varphi\}$ cubre. Eso quiere decir que $\TT$ demuestra $\varphi\vdash\varphi\wedge\psi$.
++ Maximalidad y estabilidad.
+$\id_X$ sola ya es una familia así. Al jalar por $Y\to X$, las imágenes y las uniones se conservan. Entonces las $X_i\times_XY\to Y$ también son una familia así.
++ Transitividad.
+Sea $(f_i\colon X_i\to X)$ una familia así, y para cada $i$, otra $(g_{ij}\colon X_{ij}\to X_i)$. La imagen de $f_i\circ g_{ij}$ es $\exists_{f_i}(\im g_{ij})$. Como $\exists_{f_i}$ es un adjunto izquierdo, conserva las uniones, y la unión sobre $j$ es $\im f_i$. La unión sobre $i$ es $X$.
++ Una sección se arma con su gráfica.
+Sea $(f_i\colon X_i\to X)$ una familia así, y $(u_i\colon X_i\to Y)$ una familia compatible: $u_i\circ p_1=u_j\circ p_2$ en $X_i\times_XX_j$. Sea $\Gamma_i\subseteq X\times Y$ la imagen de $(f_i,u_i)$, y $\Gamma$ la unión de las $\Gamma_i$. La imagen de $\Gamma\to X$ es la unión de las de las $f_i$, o sea $X$.
++ Es la gráfica de una flecha.
+$\Gamma\times_X\Gamma$ es la unión de los $\Gamma_i\times_X\Gamma_j$, y cada uno es la imagen de $X_i\times_XX_j$. Ahí las dos proyecciones a $Y$ coinciden. El igualador de esas proyecciones tiene entonces a todos los $\Gamma_i\times_X\Gamma_j$, y es $\Gamma\times_X\Gamma$. Por eso $\Gamma\to X$ es un mono, y como su imagen es $X$, es un isomorfismo. $\Gamma$ es la gráfica de una $u\colon X\to Y$ con $u\circ f_i=u_i$.
++ Es la única.
+Si $u'$ también cumple $u'\circ f_i=u_i$, el igualador de $u$ y $u'$ contiene a las imágenes de las $f_i$, y es $X$. Por lo tanto $\Hom(\,\cdot\,,Y)$ es una gavilla.
 >/
-@ Proposición. | Los subobjetos de $\ell\{\vec x\mid\varphi\}$ en $\E_{\TT}$ son los $\ell\{\vec x\mid\psi\}$, donde $\psi$ es geométrica e implica a $\varphi$. Por lo tanto, las flechas $\ell\{\vec x\mid\varphi\}\to\ell\{\vec y\mid\psi\}$ son las fórmulas funcionales.
+@def V.7.2 | Las topologías sintácticas | Sea $\TT$ una teoría geométrica, coherente, regular o cartesiana, y $\C_{\TT}$ su categoría sintáctica de ese tipo. Su **topología sintáctica** $J_{\TT}$ es la que sigue. Una criba en $\{\vec x\mid\varphi\}$ cubre si tiene unas flechas $\theta_i\colon\{\vec x_i\mid\varphi_i\}\to\{\vec x\mid\varphi\}$ para las que $\TT$ demuestra, con la lógica de ese tipo, el secuente de la tabla.
+| La teoría es | Las flechas son | El secuente |
+| geométrica | una familia cualquiera | $\varphi\ent{\vec x}\bigvee_i\exists\vec x_i\,\theta_i$ |
+| coherente | una familia finita | $\varphi\ent{\vec x}\exists\vec x_1\,\theta_1\vee\cdots\vee\exists\vec x_k\,\theta_k$ |
+| regular | una sola | $\varphi\ent{\vec x}\exists\vec x_1\,\theta_1$ |
+Si $\TT$ es cartesiana, $J_{\TT}$ es la topología trivial: solo cubre la criba máxima.
+@/
+La imagen de $\theta_i$ es la fórmula $\exists\vec x_i\,\theta_i$. Entonces son las topologías de la [[V.7.3]], y dependen solo de la categoría $\C_{\TT}$.
+@cor V.7.4 | Las fórmulas caben completas en el topos | Sea $\TT$ una teoría geométrica, coherente, regular o cartesiana, y $\C_{\TT}$ su categoría sintáctica de ese tipo. La topología $J_{\TT}$ es subcanónica, y el funtor canónico $\ell\colon\C_{\TT}\to\gav{(\C_{\TT})}{J_{\TT}}$ es plenamente fiel.
 @/
 > Demostración
-+ Los subobjetos.
-Un subobjeto $A$ es la unión de las imágenes de las flechas $\ell\{\vec z\mid\chi\}\to A$. Localmente esas flechas vienen de unas $\theta_i$ de $\C_{\TT}$ (lección [9.2](#gavillificar)). Entonces $A$ es la unión de las imágenes de las $\ell(\theta_i)$, que es $\ell\{\vec x\mid\bigvee_i\exists\vec z_i\,\theta_i\}$.
-+ Las flechas.
-La gráfica de una flecha es un subobjeto de $\ell\{\vec x,\vec y\mid\varphi\wedge\psi\}$, o sea una fórmula $\theta(\vec x,\vec y)$. El modelo universal cumple los tres secuentes que dicen que es funcional, y por el teorema de completud $\TT$ los demuestra.
+Lo primero es la [[V.7.3]], y en el caso cartesiano se cumple porque la topología trivial siempre es subcanónica. De ahí sale lo segundo, por la [[II.5.8]].
 >/
-Es decir, en $\E_{\TT}$ lo único que se puede definir es lo que se puede escribir con una fórmula geométrica.
-!! Los conjuntos no bastan | Hay una teoría de «una función suprayectiva de $\NN$ a $\RR$». Tiene una afirmación $f(n)=r$ para cada $n$ y cada $r$, y axiomas que dicen que cada $n$ va a uno y solo un lugar, y que a cada $r$ le llega alguno. No tiene modelos en los conjuntos, porque $\RR$ no es numerable. Pero tampoco se contradice: una lista finita de valores siempre se puede alargar para que le llegue a otro $r$. Tiene modelos en otros topos, y su topos clasificante no tiene puntos.
+### De morfismos a modelos
+@lema V.7.5 | Funtores planos que respetan cubiertas | Sea $\C$ una categoría cartesiana esencialmente pequeña, $\E$ un topos y $F\colon\C\to\E$ un funtor.
+- (i) | $F$ es plano si y solo si es cartesiano.
+- (ii) | Si $\C$ es regular, coherente o geométrica, con la topología de la [[V.7.3]], $F$ es plano y respeta cubiertas si y solo si es un funtor regular, coherente o geométrico.
+@/
+> Demostración
++ La primera.
+Es el [[IV.3.10]].
++ La ida de la segunda.
+$F$ conserva los límites finitos, y por lo tanto los monos. Sea $e\colon X_2\to X_1$ una flecha, $S\subseteq X_2$ e $I=\exists_eS$. La flecha $S\to I$ cubre a $I$, así que $F(S)\to F(I)$ es un epi. Entonces $F(I)$ es la imagen de $F(S)$ en $F(X_1)$, o sea $\exists_{F(e)}F(S)$. Unos subobjetos $S_i$ cubren a su unión, y por eso $F(\bigcup S_i)$ es la unión de los $F(S_i)$.
++ El regreso.
+Si las imágenes de las $X_i\to X$ tienen por unión a $X$, y $F$ conserva las imágenes y las uniones, las imágenes de las $F(X_i)\to F(X)$ tienen por unión a $F(X)$. Es decir, son epi en conjunto. $F$ es plano por (i).
+>/
+@prop V.7.6 | El sitio sintáctico | Sea $\TT$ una teoría geométrica, coherente, regular o cartesiana, y $\C_{\TT}$ su categoría sintáctica de ese tipo, con la topología $J_{\TT}$. Sean
+= \E_{\TT}=\gav{(\C_{\TT})}{J_{\TT}}\qquad U_{\TT}=\ell(M_{\TT})
+Para todo topos $\E$, el funtor $f\mapsto f^*U_{\TT}$ es una equivalencia entre $\Geom(\E,\E_{\TT})$ y $\mods{\TT}{\E}$. Es decir, $\E_{\TT}$ es el topos clasificante de $\TT$, y $U_{\TT}$, su modelo universal.
+@/
+> Demostración
++ De morfismos a funtores.
+$\C_{\TT}$ tiene límites finitos. Por el [[IV.3.12]], $f\mapsto f^*\circ\ell$ es una equivalencia de $\Geom(\E,\E_{\TT})$ en la categoría de los funtores $\C_{\TT}\to\E$ que conservan los límites finitos y respetan cubiertas.
++ De funtores a modelos.
+Por el [[V.7.5]], esos funtores son los del tipo de $\TT$. Y por la [[V.6.17]], $F\mapsto F(M_{\TT})$ es una equivalencia de la categoría de esos funtores en $\mods{\TT}{\E}$.
++ Las dos juntas.
+A $f$ le toca el modelo $f^*\ell(M_{\TT})=f^*U_{\TT}$.
+>/
+@obs p572,p577,varios-sitios-sintacticos | Un topos y varios sitios |
+- (i) | Una teoría coherente tiene un sitio sintáctico coherente y uno geométrico. Una regular tiene además el regular, y una cartesiana, además, el cartesiano. Todos dan el mismo topos, porque el topos clasificante es único.
+- (ii) | Si dos teorías son sintácticamente equivalentes, la equivalencia $\C_{\TT_1}\simeq\C_{\TT_2}$ respeta las topologías sintácticas, y los topos clasificantes también son equivalentes.
+@/
 ?? ¿Cuáles son los puntos de $\E_{\TT}$? | Los modelos de $\TT$ en los conjuntos, porque $\pt(\E_{\TT})=\Geom(\Conj,\E_{\TT})\simeq\mods{\TT}{\Conj}$. Las transformaciones entre puntos son los homomorfismos. // Por eso en la lección [16.3](#puntos-pregavillas) aparecieron los anillos y los anillos locales. Un topos clasificante es como un espacio cuyos puntos son todos los modelos de una teoría.
 ? $\TT$ no tiene ni símbolos ni axiomas. ¿Cuál es su topos clasificante? | el topos trivial | $\Conj$ | no tiene | 1 | En cada topos hay un solo modelo, porque no hay nada que decidir. Y de cada topos sale un solo morfismo hacia $\Conj$ (lección 15.1). | ¿Cuántos modelos tiene en cada topos?
 
-## ejemplos-clasificantes | Ejemplos de topos clasificantes | Ejemplos | V.7 y V.9
+## completud | Completud | Completud | V.7 | El modelo que solo cumple los teoremas.
+Un modelo puede cumplir cosas que la teoría no demuestra. El grupo de un elemento es conmutativo, y los axiomas de los grupos no lo dicen. El modelo universal no hace eso: cumple los teoremas de la teoría y nada más.
+@cor V.7.7 | Completud del modelo universal | Sea $\TT$ una teoría geométrica de signatura $\Sigma$, con su topos clasificante $\E_{\TT}$ y su modelo universal $U_{\TT}$.
+- (i) | Un secuente geométrico $\varphi\ent{\vec x}\psi$ de $\Sigma$ es demostrable en $\TT$, con la lógica geométrica, si y solo si $U_{\TT}$ lo cumple.
+- (ii) | Si $\TT$ es coherente, un secuente coherente es demostrable en $\TT$ con la lógica coherente si y solo si $U_{\TT}$ lo cumple. Si $\TT$ es regular o cartesiana, lo mismo vale para los secuentes regulares, o entre fórmulas $\TT$-cartesianas, con la lógica regular.
+@/
+> Demostración
+Sea $\C_{\TT}$ la categoría sintáctica del tipo de que se trate. $\ell\colon\C_{\TT}\to\E_{\TT}$ es un funtor de ese tipo, por el [[V.7.5]]. Entonces $U_{\TT}\varphi=\ell\{\vec x\mid\varphi\}$, por el [[V.6.10]] o el [[V.6.15]]. $\ell$ es plenamente fiel, así que $\ell\{\vec x\mid\varphi\}\subseteq\ell\{\vec x\mid\psi\}$ si y solo si $\{\vec x\mid\varphi\}\subseteq\{\vec x\mid\psi\}$, es decir, si y solo si $M_{\TT}$ cumple el secuente. Por el [[V.6.11]], o por el [[V.6.15]] en el caso cartesiano, eso es que $\TT$ lo demuestre.
+>/
+Así, lo que se cumple en todos los modelos de $\TT$, en todos los topos, es demostrable. Con la corrección ([[V.5.4]]), para un secuente geométrico **ser demostrable** y **ser cierto en todos los topos** es lo mismo.
+@cor p578,logicas-mas-grandes | Una lógica más grande no demuestra más | Sea $\TT$ una teoría algebraica, cartesiana, regular, coherente o geométrica, y sea $\varphi\ent{\vec x}\psi$ un secuente de ese mismo tipo. Si es demostrable en $\TT$ con la lógica de primer orden infinitaria, lo es con la del fragmento de $\TT$.
+@/
+> Demostración
++ Si no es algebraica.
+En el topos $\E_{\TT}$ se interpretan todas las fórmulas de primer orden. Por la corrección, $U_{\TT}$ cumple el secuente, y por el [[V.7.7]] es demostrable en el fragmento.
++ Si es algebraica.
+El encaje de Yoneda $\C_{\TT}^{\text{alg}}\to\pre{(\C_{\TT}^{\text{alg}})}$ conserva los productos finitos y es fiel. Manda a $M_{\TT}$ en un modelo en un topos, que cumple la ecuación $\top\vdash s=t$. Entonces $M_{\TT}$ también la cumple, y por eso es demostrable ([[terminos-bien-definida]]).
+>/
+@cor -,encajes-sintacticos | Cada categoría sintáctica cabe en la siguiente | Si $\TT$ es cartesiana, son plenamente fieles los funtores
+= \C_{\TT}^{\text{cart}}\to\C_{\TT}^{\text{reg}}\to\C_{\TT}^{\text{coh}}\to\C_{\TT}^{\text{geo}}
+Si es regular o coherente, lo son los que quedan a partir de la suya.
+@/
+> Demostración
+Cada uno de estos funtores, seguido del funtor canónico hacia $\E_{\TT}$, da el funtor canónico del que sale, porque los dos mandan al modelo canónico en $U_{\TT}$. Por el [[V.7.4]], los funtores canónicos son plenamente fieles.
+>/
+### Lo que hay en el topos clasificante
+@prop -,definible-es-geometrico | Las partes y las flechas son fórmulas | Sea $\TT$ una teoría geométrica, y $\ell\colon\C_{\TT}^{\text{geo}}\to\E_{\TT}$.
+- (i) | Los subobjetos de $\ell\{\vec x\mid\varphi\}$ son los $\ell\{\vec x\mid\psi\}$, donde $\psi$ es una fórmula geométrica y $\TT$ demuestra $\psi\ent{\vec x}\varphi$.
+- (ii) | Las flechas $\ell\{\vec x\mid\varphi\}\to\ell\{\vec y\mid\psi\}$ son las fórmulas demostrablemente funcionales de $\varphi$ en $\psi$.
+@/
+> Demostración
+(ii) es el [[V.7.4]]. Para (i), un subobjeto de $\ell\{\vec x\mid\varphi\}$ es una criba cerrada $S$ en $\{\vec x\mid\varphi\}$ ([[III.6.5]]). Sea $\psi$ la disyunción de las imágenes $\exists\vec x_i\,\theta_i$ de sus flechas. Todas las $\theta_i$ pasan por $\{\vec x\mid\psi\}$, y juntas lo cubren. Como $S$ es cerrada, tiene al mono $\{\vec x\mid\psi\}\to\{\vec x\mid\varphi\}$, y es la criba de las flechas que pasan por él.
+>/
+En $\E_{\TT}$, entonces, las únicas partes de una potencia de los tipos son las que se escriben con una fórmula geométrica.
+### ¿Alcanzan los modelos en los conjuntos?
+Para saber qué se demuestra basta un solo modelo, el universal, pero vive en su propio topos. Los modelos en los conjuntos pueden no alcanzar. Aquí hay una lista de sucesiones de ceros y unos.
+% falta | Una lista a la que siempre le falta algo | Pulsa una cifra para cambiarla. | ¿Puede haber una lista con todas las sucesiones?
+- Una lista | Cada renglón es una sucesión infinita de ceros y unos. Se ven siete cifras. | Aquí hay una lista de sucesiones infinitas de ceros y unos. De cada una se ven las primeras siete cifras.
+- La diagonal | La primera cifra del primer renglón, la segunda del segundo, y así. | Fíjate en la diagonal. Del primer renglón se toma la primera cifra, del segundo la segunda, y así.
+- La que falta | Se cambia cada cifra de la diagonal. Con cada renglón hay una que no coincide. | Si cambias cada una de esas cifras, sale una sucesión que no puede estar en la lista. Con cada renglón tiene por lo menos una cifra distinta.
+- Agregarla no alcanza | La lista creció, y ahora falta otra. | La puedes agregar, y la lista crece. Pero la nueva diagonal da otra que tampoco está. Ninguna lista las tiene a todas.
++ Cambia la lista para que la que falta sea $1111111$. | Hay que poner ceros en la diagonal. Las demás cifras no importan.
+@ej -,suprayeccion-imposible | Una teoría sin modelos en los conjuntos | Sea $S$ el conjunto de las sucesiones de ceros y unos. La teoría de «una función suprayectiva $f\colon\NN\to S$» no tiene tipos. Tiene una afirmación $f(n)=r$ por cada $n\in\NN$ y cada $r\in S$, y estos axiomas, para toda $n$ y para cualesquiera $r\neq r'$:
+= \top\vdash\bigvee_{r\in S}f(n)=r\qquad f(n)=r\wedge f(n)=r'\vdash\bot\qquad\top\vdash\bigvee_{n\in\NN}f(n)=r
+No tiene modelos en los conjuntos, y no se contradice. Su topos clasificante no es trivial y no tiene puntos.
+@/
+> Demostración
++ No tiene modelos en los conjuntos.
+Uno sería una lista con todas las sucesiones de ceros y unos. La sucesión de la figura, la que cambia la diagonal, no está en la lista.
++ Las listas finitas.
+Sea $P$ el conjunto de las funciones $p$ de una parte finita de $\NN$ en $S$, ordenado así: $p\le q$ si $p$ extiende a $q$. Con la topología densa ([[topologia-densa]]), una criba en $q$ cubre si toda extensión de $q$ tiene una extensión en la criba. La criba vacía no cubre a nadie, y el topos no es trivial.
++ Ahí hay un modelo.
+A $f(n)=r$ se le asocia la criba de las $p$ con $p(n)=r$. Es cerrada, porque si $p$ no está definida en $n$, se puede extender con otro valor. El primer axioma se cumple porque toda $p$ se puede extender a $n$. El segundo es claro. El tercero se cumple porque a toda $p$ le quedan números libres, y a uno se le puede dar el valor $r$.
++ Lo que se sigue.
+Si $\TT$ demostrara $\top\vdash\bot$, ese modelo lo cumpliría, y su topos sería trivial. Un punto de $\E_{\TT}$ sería un modelo en los conjuntos.
+>/
+: Dónde sí alcanzan | Con las teorías coherentes no pasa esto. Si un secuente coherente se cumple en todos los modelos en los conjuntos, es demostrable. Es el teorema de completud de Gödel. En el lenguaje de los topos lo demostró Deligne: si un sitio tiene límites finitos y de toda cubierta se puede tomar una parte finita que también cubre, su topos tiene suficientes puntos. No lo demostraremos.
+?? ¿El modelo universal cumple los mismos secuentes de primer orden que los demás? | No. La completud habla de secuentes geométricos. El grupo universal cumple $\top\vdash\neg\forall x\,\forall y\,(xy=yx)$, y el grupo de un elemento no. // El topos que clasifica los grupos es $[\K,\Conj]$, donde $\K$ son los grupos de presentación finita, como se verá en la lección que sigue. Ahí, $\forall x\,\forall y\,(xy=yx)$ vale en $K$ si se cumple en todos los grupos a los que $K$ tiene un homomorfismo. Siempre hay uno que no es conmutativo, así que no vale en ningún $K$.
+? $U_{\TT}$ cumple $\top\vdash\bot$. ¿Qué quiere decir? | que $\TT$ no tiene modelos en los conjuntos, y puede tenerlos en otros topos | que $\TT$ se contradice, y no tiene modelos en ningún topos que no sea trivial | que $\TT$ no tiene axiomas, y su topos es $\Conj$ | 1 | Por la completud, $\TT$ demuestra $\top\vdash\bot$. Entonces todos sus modelos lo cumplen, y eso solo pasa en el topos trivial. | Usa la completud.
+
+## ejemplos-clasificantes | Ejemplos de topos clasificantes | Ejemplos | V.7 y V.9 | El topos de cada clase de estructuras.
 La teoría más sencilla con un tipo es la que no pide nada. Sus modelos en $\E$ son los objetos de $\E$. ¿Qué hay que saber de un objeto $X$ para tener su funtor plano? Sus potencias $X^n$, y las flechas entre ellas que existen siempre.
 % reindexa | Escoger coordenadas | Pulsa un lugar de abajo para cambiar qué coordenada recibe. | ¿Qué flechas hay siempre entre las potencias de un objeto?
 - Una terna | Un elemento de $X^3$. | Aquí hay tres elementos de un conjunto, en orden.
@@ -63,41 +157,79 @@ La teoría más sencilla con un tipo es la que no pide nada. Sus modelos en $\E$
 - Cambiar el orden | Con otra $s$ sale otra cuarteta. | Con otra función las dos primeras se intercambian.
 - Una diagonal | Si $s$ es constante, se repite siempre la misma. | Y si todos los lugares piden la misma, se repite cuatro veces.
 + Haz que salga $(c,a,a,b)$. | $s$ manda el 1 en el 3, el 2 y el 3 en el 1, y el 4 en el 2.
-Cada función $s\colon\{1,\ldots,m\}\to\{1,\ldots,n\}$ da una flecha $X^n\to X^m$. Sea $\mathbf{Fin}$ la categoría de los conjuntos finitos.
-@ Proposición. | El topos que clasifica los objetos es $[\mathbf{Fin},\Conj]$, el de los funtores de los conjuntos finitos a los conjuntos. El objeto universal es la inclusión.
+Cada función $s\colon\{1,\ldots,m\}\to\{1,\ldots,n\}$ da una flecha $X^n\to X^m$, y no hay otras que existan siempre. Así que el sitio de esta teoría es la categoría de los conjuntos finitos, con las flechas al revés. Con cualquier teoría cartesiana pasa algo parecido.
+### Las teorías cartesianas
+@def -,modelo-presentado | Modelo presentado por una fórmula | Sea $\TT$ una teoría geométrica y $\varphi(\vec x)$ una fórmula geométrica. Un modelo $K$ en los conjuntos está **presentado** por $\varphi$ si para cada modelo $N$ en los conjuntos hay una biyección, natural en $N$,
+= \Hom(K,N)\cong N\varphi(\vec x)
+@/
+En la teoría de los grupos, $\top$ en el contexto $x_1,\ldots,x_n$ presenta al grupo libre con $n$ generadores, y $x^2=1$ presenta al grupo de dos elementos.
+@prop -,modelos-presentados | Los modelos presentados de una teoría cartesiana | Sea $\TT$ una teoría cartesiana.
+- (i) | Para cada objeto $\{\vec x\mid\varphi\}$ de $\C_{\TT}^{\text{cart}}$, el funtor $\Hom(\{\vec x\mid\varphi\},\,\cdot\,)\colon\C_{\TT}^{\text{cart}}\to\Conj$ es un modelo $K_\varphi$, y está presentado por $\varphi$.
+- (ii) | $\{\vec x\mid\varphi\}\mapsto K_\varphi$ es una equivalencia de $(\C_{\TT}^{\text{cart}})\op$ en la categoría $\K$ de los modelos que están presentados por una fórmula de Horn.
 @/
 > Demostración
-+ Qué funtores hay.
-$[\mathbf{Fin},\Conj]$ es $\pre{\C}$ con $\C=\mathbf{Fin}\op$. En $\mathbf{Fin}$ hay colímites finitos, así que en $\C$ hay límites finitos, y un funtor plano $\rho\colon\C\to\E$ es uno que los conserva. Como $\{1,\ldots,n\}$ es una suma de puntos, $\rho(n)=X^n$, con $X=\rho(1)$.
-+ Todos los objetos sirven.
-Dado $X$, el funtor $n\mapsto X^n$ convierte sumas en productos. También convierte coigualadores en igualadores: si $q$ es el coigualador de $s,t\colon m\to n$, dar un elemento de $X^q$ es dar uno de $X^n$ del que sale lo mismo con $s$ que con $t$.
-+ El universal.
-Es $y(1)=\Hom_{\mathbf{Fin}}(1,\,\cdot\,)$, que a cada conjunto finito le asocia sus elementos.
++ La primera.
+Un representable conserva los límites finitos, y por la [[V.6.17]] es un modelo. Por el lema de Yoneda, sus homomorfismos a $N$ son los elementos de $F_N\{\vec x\mid\varphi\}=N\varphi(\vec x)$.
++ La segunda.
+El encaje de Yoneda es plenamente fiel, y dos modelos presentados por la misma fórmula son isomorfos. Las fórmulas de Horn alcanzan: si $\varphi$ equivale a $\exists\vec y\,\varphi'(\vec x,\vec y)$, con $\varphi'$ de Horn y $\vec y$ único, entonces $\{\vec x,\vec y\mid\varphi'\}\cong\{\vec x\mid\varphi\}$.
 >/
-Lo mismo funciona con cualquier teoría que solo tenga ecuaciones. En lugar de los conjuntos finitos van los modelos que se pueden dar con una lista finita de generadores y de ecuaciones, los de **presentación finita**.
-@ Teorema. | Sea $\TT$ una teoría que solo tiene ecuaciones, y sea $\K$ la categoría de sus modelos de presentación finita en los conjuntos. Entonces $\E_{\TT}\simeq[\K,\Conj]$, y el modelo universal es la inclusión, que manda cada $K$ en $K$.
+@teo -,clasificante-cartesiano | El topos clasificante de una teoría cartesiana | Sea $\TT$ una teoría cartesiana, y $\K$ la categoría de sus modelos en los conjuntos que están presentados por una fórmula de Horn. Entonces
+= \E_{\TT}\simeq\pre{(\C_{\TT}^{\text{cart}})}\simeq[\K,\Conj]
+y el modelo universal es el que a cada $K$ de $\K$ le asocia el propio $K$: para cada tipo $A$, $U_{\TT}A$ es el funtor $K\mapsto KA$.
 @/
 > Demostración
-+ De un funtor a un modelo.
-$\K$ tiene colímites finitos. Sea $\rho\colon\K\op\to\E$ un funtor que los convierte en límites, y sea $L_n$ el modelo libre con $n$ generadores. Es la suma de $n$ copias de $L_1$, así que $\rho(L_n)=X^n$, con $X=\rho(L_1)$. Una operación de $n$ variables es un elemento de $L_n$, o sea una flecha $L_1\to L_n$, y da una flecha $X^n\to X$. Las ecuaciones se cumplen en $L_n$, y entonces en $X$.
-+ De un modelo a un funtor.
-Sea $X$ un modelo en $\E$. Si $K$ tiene $n$ generadores y $m$ ecuaciones, es el coigualador de dos flechas $L_m\to L_n$. Sea $\rho(K)$ el igualador de las dos flechas $X^n\to X^m$ que les tocan, el objeto de las soluciones de esas ecuaciones en $X$. Una flecha $U\to\rho(K)$ es lo mismo que un homomorfismo de $K$ al modelo $\Hom(U,X)$. Por eso $\rho(K)$ no depende de la presentación, y $\rho$ convierte colímites en límites.
-+ Son inversas.
-$\rho$ queda decidido por los $\rho(L_n)$, porque todo $K$ es un coigualador de modelos libres.
+La primera equivalencia es la [[V.7.6]], porque $J_{\TT}$ es la topología trivial. La segunda es la [[modelos-presentados]]. $U_{\TT}A$ es la pregavilla $\Hom(\,\cdot\,,\{x\mid\top\})$, y en el objeto $\{\vec x\mid\varphi\}$ vale $\Hom(\{\vec x\mid\varphi\},\{x\mid\top\})=K_\varphi A$.
 >/
-Aquí hay una lista de topos con lo que clasifican. Casi todos ya habían aparecido. El último renglón es un teorema de Joyal, y no lo demostraremos.
+Si $\TT$ es algebraica, una fórmula de Horn es una lista finita de ecuaciones. Los modelos que presenta son los de **presentación finita**: los que se dan con una lista finita de generadores y otra de ecuaciones.
+@ej -,clasifica-objetos | Los objetos | El topos que clasifica los objetos es $[\mathbf{Fin},\Conj]$, donde $\mathbf{Fin}$ es la categoría de los conjuntos finitos. El objeto universal es la inclusión $\mathbf{Fin}\hookrightarrow\Conj$.
+@/
+> Demostración
+La teoría tiene un tipo, y ni símbolos ni axiomas. Es cartesiana. Una fórmula de Horn en $x_1,\ldots,x_n$ es una lista de igualdades entre las variables, y presenta al conjunto que resulta de identificarlas. Es un conjunto finito cualquiera.
+>/
+### Las teorías que solo tienen afirmaciones
+@prop -,clasifican-espacios | Una teoría sin tipos es un marco | Sea $\TT$ una teoría geométrica cuya signatura no tiene tipos. Sus fórmulas, salvo equivalencia demostrable, forman un marco $O_{\TT}$ con el orden $\varphi\le\psi$ si $\TT$ demuestra $\varphi\vdash\psi$. $\C_{\TT}^{\text{geo}}$ es ese orden, y $\E_{\TT}$ es el topos de las gavillas en $O_{\TT}$ con su topología canónica. En particular, si $O_{\TT}$ es el marco de los abiertos de un espacio $X$, $\E_{\TT}\simeq\E_X$.
+@/
+> Demostración
+No hay variables. Una fórmula $\theta$ demostrablemente funcional de $\varphi$ en $\psi$ cumple $\theta\vdash\varphi\wedge\psi$ y $\varphi\vdash\theta$. Entonces es equivalente a $\varphi$, y existe si y solo si $\varphi\vdash\psi$. Las reglas (5), (6) y (7) dicen que ese orden es un marco. Unas $\varphi_i\le\varphi$ cubren a $\varphi$ si $\varphi\vdash\bigvee\varphi_i$, y esa es la topología canónica del marco ([[II.5.13]]).
+>/
+@prop -,clasifica-primos | El espectro de un anillo | Sea $A$ un anillo conmutativo. El topos de las gavillas en $\Spec A$ es el clasificante de la teoría que tiene una afirmación $D(f)$ por cada $f\in A$, y los axiomas
+= \top\vdash D(1)\qquad D(0)\vdash\bot\qquad D(fg)\dashv\vdash D(f)\wedge D(g)\qquad D(f+g)\vdash D(f)\vee D(g)
+@/
+> Demostración
++ Un morfismo de marcos.
+Los abiertos $D(f)$ de $\Spec A$ cumplen los axiomas ([[abiertos-basicos]]). Interpretar cada fórmula con ellos da un morfismo de marcos de $O_{\TT}$ a los abiertos de $\Spec A$. Es suprayectivo, porque los $D(f)$ son una base.
++ Es inyectivo.
+Toda fórmula equivale a una disyunción de afirmaciones, por los axiomas primero y tercero. Entonces basta ver que si $D(f)\subseteq\bigcup_iD(f_i)$ en $\Spec A$, $\TT$ demuestra $D(f)\vdash\bigvee_iD(f_i)$.
++ Una combinación.
+Si $D(f)\subseteq\bigcup_iD(f_i)$, alguna potencia de $f$ es una combinación $f^n=a_1f_1+\cdots+a_kf_k$, con $n\ge1$. En efecto, los $D(f_i)$ cubren al espectro de $A[\tfrac1f]$, y se aplica el [[I.3.5]]. Con los axiomas, $D(f)\vdash D(f^n)\vdash D(a_1f_1)\vee\cdots\vee D(a_kf_k)\vdash D(f_1)\vee\cdots\vee D(f_k)$.
+>/
+Un modelo de esta teoría en los conjuntos dice cuáles $f$ están en $D$. Los que no están forman un ideal primo.
+@prop -,clasifica-reales | Los números reales | El topos de las gavillas en $\RR$ es el clasificante de la teoría de los números reales, la de la primera figura de este capítulo.
+@/
+> Demostración
++ Un morfismo de marcos.
+Los abiertos $(p,\infty)$ y $(-\infty,q)$ cumplen los axiomas. Como antes, dan un morfismo de marcos suprayectivo de $O_{\TT}$ a los abiertos de $\RR$.
++ Qué falta.
+Sea $I(p,q)$ la fórmula $p<x\wedge x<q$. Por los axiomas, toda fórmula equivale a una disyunción de fórmulas así. Hay que ver que si $(p,q)\subseteq\bigcup_i(p_i,q_i)$, $\TT$ demuestra $I(p,q)\vdash\bigvee_iI(p_i,q_i)$.
++ Un intervalo cerrado.
+$I(p,q)$ equivale a la disyunción de las $I(p',q')$ con $p<p'<q'<q$, por el segundo axioma. $[p',q']$ es compacto. Hay entonces racionales $p'=t_0<t_1<\cdots<t_k=q'$ tan juntos que cada $[t_{j-1},t_{j+1}]$ está dentro de algún $(p_i,q_i)$.
++ Paso por paso.
+Por el último axioma, $\top\vdash t_1<x\vee x<t_2$. Entonces $I(t_0,t_k)\vdash I(t_0,t_2)\vee I(t_1,t_k)$. Con $I(t_1,t_k)$ se hace lo mismo, y al final $I(p',q')$ demuestra la disyunción de las $I(t_{j-1},t_{j+1})$. Cada una demuestra alguna $I(p_i,q_i)$.
+>/
+### Una lista
+Aquí hay una lista de topos con lo que clasifican. Casi todos ya habían aparecido.
 | Lo que clasifica | El topos |
 | nada | $\Conj$ |
 | una afirmación | las gavillas en $\{a,b\}$ con $b$ abierto, que son las funciones entre conjuntos |
 | un objeto | $[\mathbf{Fin},\Conj]$ |
 | un grupo | $[\K,\Conj]$, con $\K$ los grupos de presentación finita |
-| un anillo conmutativo | $[\K,\Conj]$, con $\K$ los anillos de presentación finita |
-| un anillo local | el topos de Zariski, una parte del anterior |
+| un anillo conmutativo | $[\K,\Conj]$, con $\K$ los anillos conmutativos de presentación finita |
+| un anillo local | el topos de Zariski, una parte del anterior (lección [22.2](#demostrar-topologias)) |
 | un torsor de $G$ | $BG$ |
 | un ideal primo del anillo $A$ | las gavillas en $\Spec A$ |
 | un número real | las gavillas en $\RR$ |
-| un orden total con extremos distintos | los conjuntos simpliciales |
-Para los ideales primos, la teoría tiene una afirmación $D(f)$ por cada $f\in A$, y estos axiomas: $\top\vdash D(1)$, $D(0)\vdash\bot$, $D(fg)$ equivale a $D(f)\wedge D(g)$, y $D(f+g)\vdash D(f)\vee D(g)$. Un modelo en los conjuntos escoge los $f$ que no están en el ideal.
+| un orden total con dos extremos distintos | los conjuntos simpliciales |
+El último renglón es un teorema de Joyal, y no lo demostraremos.
 !! El espectro no salió de la nada | En la lección [3.2](#zariski) la topología de Zariski se definió porque funcionaba. Aquí se ve de dónde viene: es el topos de la teoría de los ideales primos. Cada vez que hay una teoría hay un «espacio de sus modelos», y a veces resulta ser un espacio de verdad.
 ?? ¿Qué topos clasifica los objetos con un elemento escogido? | La teoría tiene un tipo y una constante. Su topos es $[\mathbf{Fin}_*,\Conj]$, los funtores que salen de los conjuntos finitos con un punto marcado. // Es también el topos de los objetos, localizado en su objeto universal $U$. Por la lección [18.4](#localizacion), sus puntos son las parejas de un punto, es decir, un conjunto $X$, y un elemento de la fibra de $U$ en él, es decir, un elemento de $X$.
 ? ¿Qué es un morfismo del topos de las gavillas en $X$ al topos que clasifica los grupos? | un grupo | una gavilla de grupos en $X$ | un homomorfismo de grupos | 1 | Es un modelo de la teoría de los grupos en ese topos. | Un morfismo hacia $\E_{\TT}$ es un modelo.
@@ -110,10 +242,35 @@ Una teoría habla de conjuntos con tres elementos. Otra habla de torsores de un 
 - Una permutación | Lleva de un orden a otro. | Si se permutan los lugares, una fila se convierte en otra. Esta permutación cambia las dos primeras.
 - De uno a todos | A cada orden se llega con exactamente una permutación. | Desde una fila se llega a cualquier otra, y siempre con una sola permutación. Los órdenes forman un torsor.
 + Llega al orden $cba$ con una permutación, empezando en otro orden. | Para cada orden en que empieces hay una sola que sirve.
-@ Equivalencia de Morita. | Dos teorías geométricas son **equivalentes en el sentido de Morita** si sus topos clasificantes son equivalentes. Es lo mismo que pedir equivalencias $\mods{\TT}{\E}\simeq\mods{\TT'}{\E}$ para todo topos $\E$, compatibles con las imágenes inversas.
+@def V.7.8 | Equivalencia de Morita | Dos teorías geométricas $\TT_1$ y $\TT_2$, con signaturas $\Sigma_1$ y $\Sigma_2$, son **equivalentes en el sentido de Morita** si sus topos clasificantes $\E_{\TT_1}$ y $\E_{\TT_2}$ son equivalentes.
 @/
-La primera teoría tiene un tipo y una relación $x\mathrel{\#}y$, que se lee «son distintos». Sus axiomas son $\top\vdash x=y\vee x\mathrel{\#}y$ y $x\mathrel{\#}x\vdash\bot$, uno que dice que hay $x_1,\ldots,x_n$ distintos entre sí, y otro que dice que entre cualesquiera $n+1$ hay dos iguales.
-@ Proposición. | La teoría de los conjuntos con exactamente $n$ elementos y la de los torsores del grupo $S_n$ son equivalentes en el sentido de Morita. El topos clasificante de las dos es $BS_n$.
+@cor V.7.9 | Se reconocen por sus modelos en los topos | Dos teorías geométricas $\TT_1$ y $\TT_2$ son equivalentes en el sentido de Morita si y solo si para cada topos $\E$ hay dos equivalencias, inversas una de la otra,
+= A_{\E}\colon\mods{\TT_1}{\E}\to\mods{\TT_2}{\E}\qquad B_{\E}\colon\mods{\TT_2}{\E}\to\mods{\TT_1}{\E}
+que son naturales: para todo morfismo de topos $f\colon\E'\to\E$, $f^*\circ A_{\E}\cong A_{\E'}\circ f^*$ y $f^*\circ B_{\E}\cong B_{\E'}\circ f^*$.
+@/
+> Demostración
++ La ida.
+Componer con una equivalencia $\E_{\TT_1}\simeq\E_{\TT_2}$ da equivalencias entre $\Geom(\E,\E_{\TT_1})$ y $\Geom(\E,\E_{\TT_2})$. Por el [[V.7.1]], son categorías de modelos.
++ El regreso.
+$A(U_{\TT_1})$ es un $\TT_2$-modelo en $\E_{\TT_1}$. Le toca un morfismo $h\colon\E_{\TT_1}\to\E_{\TT_2}$ con $h^*U_{\TT_2}\cong A(U_{\TT_1})$. De la misma manera hay un $k\colon\E_{\TT_2}\to\E_{\TT_1}$ con $k^*U_{\TT_1}\cong B(U_{\TT_2})$. Entonces
+= (k\circ h)^*U_{\TT_1}\cong h^*B(U_{\TT_2})\cong B(h^*U_{\TT_2})\cong BA(U_{\TT_1})\cong U_{\TT_1}
+y por eso $k\circ h\cong\id$. Igual, $h\circ k\cong\id$.
+>/
+@obs p579,p580,morita-y-las-otras | Las tres equivalencias entre teorías |
+- (i) | Dos teorías geométricas sintácticamente equivalentes también lo son en el sentido de Morita ([[varios-sitios-sintacticos]]). El regreso no vale, y la [[conjuntos-y-torsores]] da un ejemplo.
+- (ii) | Si son equivalentes en el sentido de Morita, sus categorías de modelos en los conjuntos son equivalentes. El regreso tampoco vale: la teoría de la [[suprayeccion-imposible]] y una teoría contradictoria no tienen modelos en los conjuntos, y sus topos no son equivalentes.
+@/
+@ej p579,matrices-de-morita | De dónde viene el nombre | Sea $R$ un anillo y $R'$ el de las matrices de $n\times n$ con entradas en $R$, con $n\ge1$. La teoría de los $R$-módulos y la de los $R'$-módulos son equivalentes en el sentido de Morita. A un $R$-módulo $M$ le toca $M^n$, y a un $R'$-módulo $N$ le toca $e_{11}N$, donde $e_{ij}$ es la matriz con un $1$ en el lugar $(i,j)$ y ceros en los demás.
+@/
+> Demostración
+Las matrices actúan en las columnas de $M^n$, y $e_{11}M^n\cong M$. Al revés, sea $N$ un $R'$-módulo. $x\mapsto(e_{11}x,e_{12}x,\ldots,e_{1n}x)$ va de $N$ a $(e_{11}N)^n$, y $(y_1,\ldots,y_n)\mapsto e_{11}y_1+e_{21}y_2+\cdots+e_{n1}y_n$ es su inversa, porque $\sum_ie_{i1}e_{1i}=1$ y $e_{1j}e_{i1}$ es $e_{11}$ si $i=j$ y $0$ si no. $e_{11}N$ es el igualador de $e_{11}$ y la identidad, así que todo se hace con límites finitos y operaciones. Vale en cualquier topos y se conserva con las $f^*$.
+>/
+A esto le llamó equivalencia Kiiti Morita, y de ahí se tomó el nombre.
+### Conjuntos con $n$ elementos y torsores
+Las dos teorías de la figura son un ejemplo más interesante. La primera tiene un tipo y una relación $x\mathrel{\#}y$, que se lee «son distintos». Sus axiomas son $\top\vdash x=y\vee x\mathrel{\#}y$ y $x\mathrel{\#}x\vdash\bot$, uno que dice que hay $x_1,\ldots,x_n$ distintos entre sí, y otro que dice que entre cualesquiera $n+1$ hay dos iguales.
+@prop -,conjuntos-y-torsores | Los conjuntos con $n$ elementos y los torsores de $S_n$ |
+- (i) | La teoría de los conjuntos con exactamente $n$ elementos y la de los torsores del grupo $S_n$ son equivalentes en el sentido de Morita. El topos clasificante de las dos es $BS_n$.
+- (ii) | Si $n\ge3$, no son sintácticamente equivalentes como teorías geométricas.
 @/
 > Demostración
 + De un conjunto a un torsor.
@@ -123,14 +280,15 @@ Dado un torsor $P$, sea $S=(P\times\{1,\ldots,n\})/S_n$, donde $(p\cdot g,i)$ y 
 + Son inversos.
 Si $P$ son las listas de $S$, $[(x_1,\ldots,x_n),i]\mapsto x_i$ va del conjunto que sale de $P$ a $S$. Y si $S$ sale de un torsor $P$, $p\mapsto([p,1],\ldots,[p,n])$ va de $P$ a las listas de $S$. Las dos son isomorfismos, porque localmente lo son.
 + Son compatibles con $f^*$.
-Todo se hizo con límites finitos y colímites, y $f^*$ los conserva. Los torsores de $S_n$ los clasifica $BS_n$ (lección [16.2](#diaconescu)).
+Todo se hizo con límites finitos y colímites, y $f^*$ los conserva. Los torsores de $S_n$ los clasifica $BS_n$ ([[morfismos-a-bg]]). Con esto queda (i).
++ No son sintácticamente equivalentes.
+Por la [[definible-es-geometrico]], las categorías sintácticas son dos subcategorías plenas de $BS_n$. Los objetos de la primera son los subobjetos de las potencias de $\{1,\ldots,n\}$, y los de la segunda, los de las potencias de $S_n$, donde $S_n$ actúa sin puntos fijos. En la segunda, un objeto que no es terminal y que solo tiene dos subobjetos es isomorfo a $S_n$, y tiene $n!$ endomorfismos. En la primera está $\{1,\ldots,n\}$, que tampoco es terminal y tiene dos subobjetos, y su único endomorfismo es la identidad si $n\ge3$.
 >/
-Ninguna de las dos se obtiene de la otra cambiando de nombre los símbolos. Lo que comparten es el topos. Y lo que se averigüe del topos se puede leer en las dos teorías. A esto Caramello le llama usar los topos como **puentes**.
+Lo que comparten las dos teorías es el topos. Y lo que se averigüe del topos se puede leer en las dos. A esto Caramello le llama usar los topos como **puentes**.
 | Las dos teorías | Qué tienen de distinto |
 | álgebras de Boole y anillos con $x^2=x$ | las operaciones, que se traducen unas a otras |
 | conjuntos con $n$ elementos y torsores de $S_n$ | los tipos y los símbolos |
 | MV-álgebras y grupos abelianos reticulados con unidad fuerte | una solo tiene ecuaciones y la otra necesita una disyunción infinita |
 El último ejemplo es un teorema de Caramello y Anna Carla Russo, de 2015.
-!! No basta con comparar los modelos en los conjuntos | La teoría de la función suprayectiva de $\NN$ a $\RR$ no tiene ninguno. Una teoría contradictoria tampoco. Sus categorías de modelos en los conjuntos son iguales, y sus topos no: uno es trivial y el otro no.
 ?? ¿Por qué la primera teoría necesita un símbolo para «distintos»? | Porque $\neg(x=y)$ no es una fórmula geométrica. Se agrega el símbolo con dos axiomas que lo obligan a ser el complemento de la diagonal. // En un topos no todo objeto tiene un complemento para su diagonal. Los que lo tienen se llaman **decidibles**. En las gavillas de un espacio quiere decir que, si dos secciones tienen gérmenes distintos en un punto, también los tienen distintos cerca de ahí.
 ? Dos teorías tienen el mismo topos clasificante. ¿Qué es seguro? | que tienen los mismos símbolos | que en cada topos tienen categorías de modelos equivalentes | que una sale de la otra al cambiar de nombre los símbolos | 1 | Los modelos en $\E$ son los morfismos de $\E$ al topos clasificante, y es el mismo para las dos. | ¿Qué cuenta el topos clasificante?

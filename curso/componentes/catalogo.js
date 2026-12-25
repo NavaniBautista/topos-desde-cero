@@ -22,6 +22,7 @@ import {subGraf,partes,abreCierra,sobreG} from './escenas/subtopos.js';
 import {idioma,planoAfin,escoge,cuantos,viaja,esCampo,deduce,formulasPQ} from './escenas/logica.js';
 import {sustituye,unica} from './escenas/sintaxis.js';
 import {cortadura,reindexa,ordenes,cubo,arbolPrueba,patron,puente} from './escenas/clasifica.js';
+import {falta,idempotente} from './escenas/completud.js';
 
 const completas={
  cuadrado,collares,equivariante,
@@ -41,8 +42,8 @@ const completas={
  subGraf,cierra,partes,sobreG,abreCierra,theta,
  idioma,planoAfin,escoge,cuantos,viaja,esCampo,
  deduce,sustituye,formulasPQ,unica,
- cortadura,reindexa,ordenes,
- cubo,arbolPrueba,patron,puente
+ cortadura,falta,reindexa,ordenes,
+ cubo,arbolPrueba,patron,idempotente,puente
 };
 // Cada figura muestra solo la parte del lienzo que usa.
 const recorta=(e,v)=>v?{...e,vista:v,dibuja:S=>e.dibuja(S).map(s=>s.replace(/viewBox="[^"]*"/,`viewBox="${v.join(' ')}"`))}:e;
