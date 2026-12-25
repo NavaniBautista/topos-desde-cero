@@ -1,10 +1,84 @@
-# final |  | Palabras y fuentes | Palabras | N | El vocabulario del curso en inglés y en español, y los trabajos de donde salió.
+# final |  | Palabras, símbolos y fuentes | Palabras | N | El vocabulario del curso en inglés y en español, los símbolos que usa y los trabajos de donde salió.
 
 ## glosario | Glosario | Glosario
 Las traducciones se buscaron en tesis de la UNAM. El número lleva a la tesis donde se encontró la palabra. Las que no tienen número son de uso común o se escogieron para este curso.
 <glosario>
 La palabra *gavilla* también tiene su historia. Una nota de la tesis de Karina García Buendía cuenta que la acuñó en español el matemático Félix Recillas[@5].
 
+## notacion | Notación | Notación
+Los símbolos del curso, en el orden en que aparecen. La última columna lleva a donde se definen. Los pocos que son distintos en el libro están en [Diferencias con el libro](#diferencias).
+### Categorías
+| Símbolo | Qué es | Dónde |
+| $\Hom(X,Y)$ | Las flechas de $X$ a $Y$ | [[I.5.1]] |
+| $[\C,\D]$ | Los funtores de $\C$ a $\D$ y sus transformaciones naturales | [[I.5.3]] |
+| $\C\op$ | La categoría opuesta, con las flechas al revés | [[I.5.4]] |
+| $\pre{\C}$ | Las pregavillas en $\C$ | [[I.5.5]] |
+| $h^*s$ | La restricción de $s\in F(X)$ por una flecha $h\colon U\to X$ | [[I.5.5]] |
+| $y(X)$ | La pregavilla que representa $X$ | [[I.7.3]] |
+| $\Z L\dashv\Z R$ | $\Z L$ es adjunto izquierdo de $\Z R$ | [[I.8.1]] |
+| $\Lim$, $\Colim$ | Los límites y los colímites | [[I.9.2]] |
+| $X\times_SY$, $X\sqcup_ZY$ | El producto fibrado y la suma amalgamada | [[I.9.5]] |
+| $\C/S$, $S\backslash\C$ | Las categorías rebanadas | [[I.10.1]] |
+| $\el F$ | La categoría de los elementos de $F$ | [[I.10.3]] |
+| $\rho^*$, $\rho_!$, $\rho_*$ | Componer con $\rho$, y las extensiones de Kan por la izquierda y por la derecha | [[I.10.5]] |
+### Espacios y anillos
+| Símbolo | Qué es | Dónde |
+| $BM$, $BG$ | Los conjuntos con una acción de un monoide $M$ o de un grupo $G$ | [[I.2.1]] |
+| $\Oc(X)$ | Los abiertos de un espacio $X$ | [[I.3.1]] |
+| $\E_X$ | Las gavillas en un espacio $X$ | [[I.4.3]] |
+| $F_x$ | El tallo de $F$ en el punto $x$ | lección [2.5](#tallos) |
+| $\Spec A$ | El espectro de un anillo | [[I.3.4]] |
+| $D(f)$, $V(I)$ | El abierto donde $f$ no se anula y el cerrado donde se anula $I$ | lección [3.2](#zariski) |
+| $\Oc_X$ | La gavilla estructural de un espacio anillado | [[I.5.7]] |
+| $\widetilde M$ | La gavilla de un módulo en $\Spec A$ | [[I.4.8]] |
+| $\Af^n$, $\PP^n$ | El espacio afín y el espacio proyectivo | [[I.7.5]] y lección [7.6](#espacio-proyectivo) |
+| $\Omega_{B/A}$ | El módulo de las diferenciales | lección [7.4](#diferenciales) |
+### Sitios y gavillas
+| Símbolo | Qué es | Dónde |
+| $h^*S$ | La imagen inversa de una criba $S$ por una flecha $h$ | [[II.1.2]] |
+| $J(X)$ | Las cribas que cubren a $X$ | [[II.2.1]] |
+| $(\C,J)$ | Un sitio | [[II.2.2]] |
+| $\gav{\C}{J}$ | Las gavillas en el sitio $(\C,J)$ | [[II.4.1]] |
+| $\Mod_{\Oc}$ | Los módulos sobre una gavilla de anillos | [[II.4.7]] |
+| $F^+$ | El primer paso para volver gavilla a $F$ | [[II.5.3]] |
+| $j_*$, $j^*$ | La inclusión de las gavillas en las pregavillas, y la gavilla asociada | [[II.5.5]] |
+| $\ell(X)$ | La gavilla asociada a $y(X)$ | [[II.5.7]] |
+### Topos
+| Símbolo | Qué es | Dónde |
+| $1$, $\emptyset$ | El objeto terminal y el inicial | [[terminal-inicial]] |
+| $\Ab_\E$, $\Mod_A$ | Los grupos abelianos y los módulos internos | [[III.2.6]] |
+| $Z^X$, $\HOM(X,Z)$ | La exponencial, o Hom interno | [[III.5.1]] |
+| $\Sub(F)$ | El marco de los subobjetos de $F$ | [[III.6.2]] |
+| $A\Rightarrow B$, $\neg A$ | La implicación y la negación de subobjetos | [[implicacion]] |
+| $\Omega$, $\chi_A$ | El clasificador de subobjetos y la función característica de $A$ | [[III.6.4]] |
+| $M\otimes_AN$ | El producto tensorial de dos módulos | lección [12.5](#tensorial) |
+| $H^n(X,M)$ | La cohomología de $X$ con coeficientes en $M$ | [[cohomologia-de-un-topos]] |
+### Morfismos y subtopos
+| Símbolo | Qué es | Dónde |
+| $f^*$, $f_*$ | La imagen inversa y la imagen directa de un morfismo de topos $f$ | [[IV.1.2]] |
+| $\Geom(\E',\E)$ | Los morfismos de topos de $\E'$ a $\E$ y sus transformaciones | [[IV.1.5]] |
+| $\pt(\E)$ | Los puntos de un topos | [[IV.1.8]] |
+| $\Ind(\C)$, $\mathrm{Pro}(\C)$ | Los ind-objetos y los pro-objetos | [[IV.3.7]] |
+| $\rho^{-1}K$, $\rho_*J$ | La topología inducida y la coinducida | [[IV.4.11]] y [[IV.5.4]] |
+| $\E_1\wedge\E_2$, $\E_1\vee\E_2$ | La intersección y la unión de dos subtopos | [[IV.7.8]] |
+| $\E_2\setminus\E_1$ | La diferencia de dos subtopos | [[IV.7.11]] |
+| $\E/F$ | La localización de $\E$ en $F$ | [[IV.8.2]] |
+| $f_!$ | El adjunto izquierdo de $f^*$, si lo hay | [[IV.8.4]] |
+| $\E_U$, $\E_U^c$ | Un subtopos abierto y su complemento cerrado | [[IV.8.8]] y [[IV.8.11]] |
+| $\Theta$ | El objeto de los subtopos | [[IV.8.17]] |
+### Teorías y modelos
+| Símbolo | Qué es | Dónde |
+| $\Sigma$, $\TT$ | Una signatura y una teoría | [[V.1.1]] y [[V.2.3]] |
+| $\top$, $\bot$ | Lo verdadero y lo falso | [[V.2.1]] |
+| $\varphi\ent{\vec x}\psi$ | Un secuente: si se cumple $\varphi$, se cumple $\psi$ | [[V.2.3]] |
+| $MA$, $M\varphi(\vec x)$ | Lo que valen un tipo y una fórmula en la estructura $M$ | [[V.1.7]] y [[V.2.2]] |
+| $\mods{\TT}{\E}$ | Los modelos de $\TT$ en $\E$ | [[V.2.9]] |
+| $\C_{\TT}$, $M_{\TT}$ | La categoría sintáctica de $\TT$ y su modelo canónico | [[V.6.5]] |
+| $\{\vec x\mid\varphi\}$ | Una fórmula vista como un objeto de $\C_{\TT}$ | [[V.6.5]] |
+| $J_{\TT}$ | La topología sintáctica | [[V.7.2]] |
+| $\E_{\TT}$, $U_{\TT}$ | El topos clasificante y su modelo universal | [[V.7.1]] |
+| $\K_{\TT}$ | Los modelos de presentación finita | [[V.9.7]] |
+
 ## fuentes | Fuentes | Fuentes
-El curso sigue el orden del primer trabajo de la lista. Las explicaciones, los ejemplos, las figuras y los ejercicios son propios. Si algo te interesó, el libro es el siguiente paso: tiene 611 páginas y las demostraciones que aquí solo se mencionan.
+El curso sigue el orden del primer trabajo de la lista. Las explicaciones, las figuras, los ejercicios y la mayoría de los ejemplos son propios. Si algo te interesó, el libro es el siguiente paso. Tiene 611 páginas y muchos comentarios que aquí no caben.
 <fuentes>

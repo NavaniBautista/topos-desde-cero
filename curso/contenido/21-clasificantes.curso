@@ -258,7 +258,7 @@ y por eso $k\circ h\cong\id$. Igual, $h\circ k\cong\id$.
 >/
 @obs p579,p580,morita-y-las-otras | Las tres equivalencias entre teorías |
 - (i) | Dos teorías geométricas sintácticamente equivalentes también lo son en el sentido de Morita ([[varios-sitios-sintacticos]]). El regreso no vale, y la [[conjuntos-y-torsores]] da un ejemplo.
-- (ii) | Si son equivalentes en el sentido de Morita, sus categorías de modelos en los conjuntos son equivalentes. El regreso tampoco vale: la teoría de la [[suprayeccion-imposible]] y una teoría contradictoria no tienen modelos en los conjuntos, y sus topos no son equivalentes.
+- (ii) | Si son equivalentes en el sentido de Morita, sus categorías de modelos en los conjuntos son equivalentes. El regreso tampoco vale: la teoría del [[suprayeccion-imposible]] y una teoría contradictoria no tienen modelos en los conjuntos, y sus topos no son equivalentes.
 @/
 @ej p579,matrices-de-morita | De dónde viene el nombre | Sea $R$ un anillo y $R'$ el de las matrices de $n\times n$ con entradas en $R$, con $n\ge1$. La teoría de los $R$-módulos y la de los $R'$-módulos son equivalentes en el sentido de Morita. A un $R$-módulo $M$ le toca $M^n$, y a un $R'$-módulo $N$ le toca $e_{11}N$, donde $e_{ij}$ es la matriz con un $1$ en el lugar $(i,j)$ y ceros en los demás.
 @/

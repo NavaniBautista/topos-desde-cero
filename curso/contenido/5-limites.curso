@@ -300,7 +300,7 @@ Lo mismo vale con los lados cambiados.
 + La primera.
 Si $\rho\dashv G$, la categoría $\rho\downarrow Y$ tiene un objeto terminal, $(G(Y),\varepsilon_Y)$, y el colímite de $H$ ahí es su valor en el terminal, $H(G(Y))$. No hace falta suponer nada de $\E$.
 + La segunda.
-Si las funciones son biyecciones, son naturales en $X$ y en $Y$, y dan la adjunción. Si $G$ es adjunto derecho de $\rho$, por la primera parte su unidad es $\alpha$, y las biyecciones de la adjunción son esas, por las reglas de cálculo [[reglas-adjuntos]].
+Si las funciones son biyecciones, son naturales en $X$ y en $Y$, y dan la adjunción. Si $G$ es adjunto derecho de $\rho$, por la primera parte su unidad es $\alpha$, y las biyecciones de la adjunción son esas, por las reglas de la [[reglas-adjuntos]].
 >/
 ### Inducir una acción
 @cor I.10.9 | Restricción, inducción y coinducción | Sea $\Z\rho\colon M\to M'$ un homomorfismo de monoides y $\E$ una categoría localmente pequeña. Un objeto de $[M,\E]$ es un objeto de $\E$ con una acción de $M$. El funtor $\Z\rho^*=\Res$ restringe una acción de $M'$ a $M$. Si $\E$ es completa tiene adjunto derecho $\Z\rho_*=\Ind$, y si es cocompleta, adjunto izquierdo $\Z\rho_!$, que es la **coinducción**. Cuando $M'$ es trivial, el derecho da los invariantes $V^M$, y el izquierdo, los coinvariantes $M\backslash V$.

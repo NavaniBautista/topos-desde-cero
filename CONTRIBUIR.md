@@ -25,5 +25,5 @@ El glosario está en `curso/contenido/glosario.tsv` y las fuentes en `curso/cont
 * Un término técnico se explica la primera vez que aparece.
 * Toda afirmación lleva su demostración, o dice con claridad que no se demuestra y dónde leerla.
 * Si un ejemplo solo se parece a la idea, se dice que es una comparación.
-* Los enunciados que vienen del libro de Caramello y Lafforgue llevan su número y se redactan con palabras propias, con todas sus hipótesis. Una demostración puede seguir la del libro. Si el curso se aparta del libro, se dice ahí mismo.
+* Los enunciados que vienen del libro de Caramello y Lafforgue llevan su número y se redactan con palabras propias, con todas sus hipótesis. Una demostración puede seguir la del libro. Si el curso se aparta del libro, se dice ahí mismo y se apunta en [Diferencias con el libro](https://navanibautista.github.io/topos-desde-cero/enunciados.html#diferencias).
 * Los colores significan siempre lo mismo. La lista está en la [guía](curso/LEEME.md#los-colores).

@@ -1,5 +1,16 @@
 # Cambios
 
+## 2.0.0
+
+La edición formal está completa: los 415 enunciados numerados del libro de Caramello y Lafforgue, con todas sus hipótesis y su demostración.
+
+* [Diferencias con el libro](https://navanibautista.github.io/topos-desde-cero/enunciados.html#diferencias), una sección con los lugares en los que el curso se aparta del texto impreso. Son 20 hipótesis que cambian y 19 detalles de escritura, cada uno con su página y su razón.
+* [Notación](https://navanibautista.github.io/topos-desde-cero/glosario.html#notacion), una tabla con los símbolos del curso y el lugar donde se define cada uno.
+* Las demostraciones de que existen las extensiones de Kan y de cómo se induce una acción, que faltaban (5.4).
+* Una fórmula larga se corta después de una igualdad o de una flecha, y ya no a la mitad de un producto.
+* En el mapa, los capítulos con más de cinco lecciones caben en un renglón, y en el teléfono ya no se enciman los nombres.
+* La guía para editar el curso explica cómo escribir y citar un enunciado.
+
 ## 1.6.0
 
 Quinta y última parte de la edición formal: los 105 enunciados numerados del capítulo V del libro, con su demostración. Ya son los 415.

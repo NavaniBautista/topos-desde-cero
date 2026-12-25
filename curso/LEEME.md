@@ -1,6 +1,6 @@
 # La página del curso
 
-El texto está en `contenido/`, las figuras en `componentes/escenas/` y `generar.mjs` arma con todo eso la carpeta `docs/`. Solo hace falta Node 22. No hay paquetes que instalar.
+El texto está en `contenido/`, las figuras en `componentes/escenas/` y `generar.mjs` arma con todo eso la carpeta `docs/`. Cada capítulo es una página. Aparte están la portada, el índice de enunciados y el glosario. Solo hace falta Node 22. No hay paquetes que instalar.
 
 ```sh
 npm run construir     # arma docs/
@@ -14,13 +14,13 @@ npm run publicar      # sube main, y docs/ a la rama gh-pages
 
 ## Escribir una lección
 
-Cada capítulo es un archivo `.curso` de texto sencillo. Lo primero del renglón dice qué es. Lo demás es un párrafo. Los campos se separan con una barra entre espacios.
+Cada capítulo es un archivo `.curso` de texto sencillo, y su nombre es el de la página: `9-gavillificar.curso` da `9-gavillificar.html`. Lo primero del renglón dice qué es. Lo demás es un párrafo. Los campos se separan con una barra entre espacios.
 
 | Renglón | Qué hace |
 | --- | --- |
 | `=== Título \| texto` | Abre una parte del curso |
 | `# id \| número \| título \| corto \| letra \| resumen` | Abre un capítulo. La letra (X, Y, R, T, S, P, Z, Q o N) le da su color. El título y la letra tienen que coincidir con los de `componentes/campo.js` |
-| `## id \| título \| corto \| secciones` | Abre una lección. Al final van las secciones del libro de Caramello y Lafforgue |
+| `## id \| título \| corto \| secciones \| divisa` | Abre una lección. Las secciones son las del libro de Caramello y Lafforgue, como `IV.7`. La divisa es una frase corta que va debajo del título |
 | `### título` | Un subtítulo |
 | `~ texto` | Entrada del capítulo |
 | `* texto` | Lista |
@@ -29,14 +29,49 @@ Cada capítulo es un archivo `.curso` de texto sencillo. Lo primero del renglón
 | `?? pregunta \| respuesta` | Una pregunta para pensar, con la respuesta doblada |
 | `= fórmula` | Una ecuación centrada |
 | `^ qué muestra \| objetos \| flechas` | Un diagrama fijo, para una definición o una demostración |
-| `@ Título. \| texto` … `@/` | Una definición. Dentro, `- etiqueta \| texto` pone un renglón de Datos, Estructura o Propiedades |
-| `> título` … `>/` | Una demostración que se despliega. Cada paso empieza con `+ ` |
+| `@teo IV.7.2 \| Título \| texto` … `@/` | Un enunciado. Más abajo se explica cómo se escribe |
+| `> Demostración` … `>/` | Una demostración que se despliega. Cada paso empieza con `+ ` |
 | `! título \| texto`, `!! título \| texto` | Una caja y una advertencia |
 | `: título \| texto` | Una nota al margen |
-| `\| a \| b \|` | Una tabla. El primer renglón es el encabezado |
-| `<glosario>`, `<fuentes>` | El glosario y la lista de fuentes |
+| `\| a \| b \|` | Una tabla. El primer renglón es el encabezado. También sirve dentro de un enunciado o de una demostración |
+| `// texto` | Un comentario, que no sale en la página |
+| `<enunciados>`, `<glosario>`, `<fuentes>` | El índice de enunciados, el glosario y la lista de fuentes |
 
-Dentro del texto sirven `**negritas**`, `*cursivas*`, `$fórmulas$`, `[enlaces](https://…)` y `[@4,7]`, que cita las fuentes 4 y 7.
+Dentro del texto sirven `**negritas**`, `*cursivas*`, `$fórmulas$`, `[enlaces](https://…)` y `[@4,7]`, que cita las fuentes 4 y 7. `[lección 9.2](#gavillificar)` lleva a una lección o a un enunciado, aunque esté en otra página.
+
+## Escribir un enunciado
+
+```
+@teo IV.7.2,subtopos-y-topologias | Los subtopos son las topologías más finas | Sea $(\C,J)$ un sitio.
+- (i) | La primera parte.
+- (ii) | La segunda, con una ecuación: // = a=b // y más texto.
+@/
+> Demostración
++ La primera parte.
+Aquí va la demostración.
+>/
+```
+
+El tipo es `def`, `teo`, `prop`, `lema`, `cor`, `obs`, `ej`, `not` o `conv`. El segundo campo lleva una o varias señas, separadas por comas y sin espacios.
+
+| Seña | Qué dice |
+| --- | --- |
+| `IV.7.2` | Es ese enunciado del libro. Los números que existen están en [`contenido/libro.tsv`](contenido/libro.tsv) |
+| `+IV.7.2` | Es otra parte de ese enunciado, que ya está en otro lugar |
+| `p395` | Viene de esa página del libro, donde no tiene número |
+| `encajes` | Un nombre propio, para poder citarlo |
+| `-` | No viene del libro |
+
+Los enunciados se numeran solos. Para citar uno se escribe su número del libro o su nombre, y el generador pone lo que le toca.
+
+| Se escribe | Se lee |
+| --- | --- |
+| `[[IV.7.2]]` | teorema 18.1.6 |
+| `[[+IV.7.2]]` | Teorema 18.1.6, para empezar una frase |
+| `[[encajes\|cualquier encaje]]` | cualquier encaje |
+| `[[p395]]` | p. 395, con un enlace a esa página del libro |
+
+Si un enunciado no es igual al del libro, la diferencia se explica en la lección y se apunta en la tabla de `98-enunciados.curso`.
 
 ## Escribir lo que dice la voz
 
@@ -67,7 +102,7 @@ Un objeto es su letra con su columna y su renglón. Una flecha dice de dónde a 
 
 ## Cuándo se detiene el generador
 
-El generador se detiene si a un paso le falta su grabación o si su texto cambió después de grabarlo. También si una figura tiene más pasos que su relato, si un enlace no lleva a ningún lado, si una ruta pide una lección que no existe o si el glosario cita una fuente desconocida.
+El generador se detiene si a un paso le falta su grabación o si su texto cambió después de grabarlo. También si una figura tiene más pasos que su relato, si un enlace o una cita no lleva a ningún lado, si dos enunciados tienen el mismo nombre, si una ruta pide una lección que no existe o si el glosario cita una fuente desconocida. Al terminar dice cuántos enunciados del libro están en el curso.
 
 ## Las fórmulas
 
@@ -80,6 +115,8 @@ Son de LaTeX. Estos comandos se agregaron para el curso.
 | `\pre{\C}`, `\gav{\C}{J}` | Pregavillas en una categoría y gavillas en un sitio |
 | `\op`, `\el F` | La categoría opuesta y la categoría de los elementos |
 | `\Hom \Spec \Sub \End \Lim \Colim \id` | Los operadores con nombre |
+| `\Geom(\E',\E)`, `\pt(\E)` | Los morfismos de topos y los puntos de un topos |
+| `\mods{\TT}{\E}` | Los modelos de una teoría en un topos |
 | `\ent{\vec x}` | El signo de un secuente, con sus variables |
 | `\X f`, `\R{g\circ f}` | Una pieza con el color de su papel |
 

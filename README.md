@@ -4,7 +4,7 @@
 
 # Topos desde cero
 
-**[Abrir el curso](https://navanibautista.github.io/topos-desde-cero/)** &nbsp;·&nbsp; [Mapa y rutas](https://navanibautista.github.io/topos-desde-cero/#mapa) &nbsp;·&nbsp; [Glosario](https://navanibautista.github.io/topos-desde-cero/#glosario) &nbsp;·&nbsp; [Fuentes](https://navanibautista.github.io/topos-desde-cero/#fuentes)
+**[Abrir el curso](https://navanibautista.github.io/topos-desde-cero/)** &nbsp;·&nbsp; [Mapa y rutas](https://navanibautista.github.io/topos-desde-cero/#mapa) &nbsp;·&nbsp; [Índice de enunciados](https://navanibautista.github.io/topos-desde-cero/enunciados.html) &nbsp;·&nbsp; [Glosario y notación](https://navanibautista.github.io/topos-desde-cero/glosario.html)
 
 Un curso animado y con demostraciones sobre sitios y topos de Grothendieck, en español de México. Empieza en grupos, espacios y anillos. Termina en los topos clasificantes, donde demostrar un teorema y cubrir un objeto resultan ser lo mismo.
 
@@ -12,12 +12,12 @@ Las palabras de este tema vienen del campo: germen, tallo, gavilla y criba. Por 
 
 <table>
   <tr>
-    <td width="50%"><a href="https://navanibautista.github.io/topos-desde-cero/#tallos"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/germen-noche.gif"><img src="imagenes/germen-dia.gif" alt="Lección 2.5. Dos funciones que coinciden hasta cierto punto y luego se separan. Una lupa se acerca y decide si tienen el mismo germen."></picture></a></td>
-    <td width="50%"><a href="https://navanibautista.github.io/topos-desde-cero/#cubrientes"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/cubriente-noche.gif"><img src="imagenes/cubriente-dia.gif" alt="Lección 4.4. Cinco hojas sobre un círculo. Dos se cruzan, y un punto que da una vuelta abajo termina en otra hoja."></picture></a></td>
+    <td width="50%"><a href="https://navanibautista.github.io/topos-desde-cero/2-espacios.html#tallos"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/germen-noche.gif"><img src="imagenes/germen-dia.gif" alt="Lección 2.5. Dos funciones que coinciden hasta cierto punto y luego se separan. Una lupa se acerca y decide si tienen el mismo germen."></picture></a></td>
+    <td width="50%"><a href="https://navanibautista.github.io/topos-desde-cero/4-yoneda.html#cubrientes"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/cubriente-noche.gif"><img src="imagenes/cubriente-dia.gif" alt="Lección 4.4. Cinco hojas sobre un círculo. Dos se cruzan, y un punto que da una vuelta abajo termina en otra hoja."></picture></a></td>
   </tr>
   <tr>
-    <td><a href="https://navanibautista.github.io/topos-desde-cero/#clasificador"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/omegaGraf-noche.gif"><img src="imagenes/omegaGraf-dia.gif" alt="Lección 12.3. Una parte de una gráfica. Para cada flecha hay cinco respuestas a la pregunta de si está en la parte, y son las cinco flechas del clasificador."></picture></a></td>
-    <td><a href="https://navanibautista.github.io/topos-desde-cero/#demostrar-topologias"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/arbolPrueba-noche.gif"><img src="imagenes/arbolPrueba-dia.gif" alt="Lección 22.2. Los axiomas abren un árbol de casos. Cuando todas las ramas llegan a la meta, el árbol es una demostración."></picture></a></td>
+    <td><a href="https://navanibautista.github.io/topos-desde-cero/12-verdad.html#clasificador"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/omegaGraf-noche.gif"><img src="imagenes/omegaGraf-dia.gif" alt="Lección 12.3. Una parte de una gráfica. Para cada flecha hay cinco respuestas a la pregunta de si está en la parte, y son las cinco flechas del clasificador."></picture></a></td>
+    <td><a href="https://navanibautista.github.io/topos-desde-cero/22-dualidad.html#demostrar-topologias"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/arbolPrueba-noche.gif"><img src="imagenes/arbolPrueba-dia.gif" alt="Lección 22.2. Los axiomas abren un árbol de casos. Cuando todas las ramas llegan a la meta, el árbol es una demostración."></picture></a></td>
   </tr>
 </table>
 
@@ -27,7 +27,7 @@ Son 97 lecciones en 22 capítulos. Cada lección trae
 
 * una figura que se explica por pasos, con voz, y que se puede tocar,
 * un reto que se comprueba solo,
-* las definiciones completas y las demostraciones, sin saltos,
+* las definiciones completas, los enunciados numerados y sus demostraciones, sin saltos,
 * una pregunta para pensar y un ejercicio con pista y solución,
 * las palabras nuevas en inglés y en español, y la sección del libro que trata el mismo tema.
 
@@ -47,11 +47,11 @@ La página se adapta al teléfono, tiene modo noche, se maneja con el teclado y 
 
 ## Qué es propio y qué no
 
-El curso sigue [*Sites et topos de Grothendieck: une introduction*](https://arxiv.org/abs/2508.21609), de Olivia Caramello y Laurent Lafforgue: el orden de los temas, la notación, las definiciones y los enunciados. Lo que viene del libro lleva su número, que abre esa página del PDF en arXiv, y un [índice](https://navanibautista.github.io/topos-desde-cero/enunciados.html) dice en qué lección está cada uno de sus 415 enunciados numerados.
+El curso sigue [*Sites et topos de Grothendieck: une introduction*](https://arxiv.org/abs/2508.21609), de Olivia Caramello y Laurent Lafforgue: el orden de los temas, la notación, las definiciones y los enunciados. Lo que viene del libro lleva su número, que abre esa página del PDF en arXiv. Están los 415 enunciados numerados, y un [índice](https://navanibautista.github.io/topos-desde-cero/enunciados.html) dice en qué lección quedó cada uno.
 
-Todo se redactó otra vez en español para este curso. Los derechos del libro son de sus autores y el libro sigue siendo la referencia. Las figuras, los refranes, la mayoría de los ejemplos y los ejercicios son propios.
+Todo se redactó otra vez en español para este curso. En algunos lugares hizo falta una hipótesis más, o corregir una fórmula. Esos cambios están juntos en [Diferencias con el libro](https://navanibautista.github.io/topos-desde-cero/enunciados.html#diferencias), con la página y la razón de cada uno. Los derechos del libro son de sus autores y el libro sigue siendo la referencia. Las figuras, los refranes, la mayoría de los ejemplos y los ejercicios son propios.
 
-Las traducciones del [glosario](https://navanibautista.github.io/topos-desde-cero/#glosario) se buscaron en tesis de la UNAM. El número que lleva una palabra es el de la tesis donde se encontró, y las que no tienen número son de uso común o se escogieron para este curso. Por eso aquí se dice *criba*, *tallo*, *gavillificación* o *secuente*.
+Las traducciones del [glosario](https://navanibautista.github.io/topos-desde-cero/glosario.html) se buscaron en tesis de la UNAM. El número que lleva una palabra es el de la tesis donde se encontró, y las que no tienen número son de uso común o se escogieron para este curso. Por eso aquí se dice *criba*, *tallo*, *gavillificación* o *secuente*.
 
 ## La narración
 

@@ -20,12 +20,12 @@ Las grabaciones de `docs/voz` se generaron para este curso con modelos que no es
 
 ## Trabajo en el que se basa
 
-Nada de lo siguiente está copiado aquí. Se tomaron el orden de los temas, la notación o palabras, y se cita la fuente en cada lugar.
+Nada de lo siguiente está copiado aquí. Se tomaron el orden de los temas, la notación, las definiciones y los resultados, escritos otra vez en español, y se cita la fuente en cada lugar.
 
 | Obra | Qué se tomó |
 | --- | --- |
-| [*Sites et topos de Grothendieck: une introduction*](https://arxiv.org/abs/2508.21609), de Olivia Caramello y Laurent Lafforgue (2025) | El orden de los temas y casi toda la notación |
-| Tesis de la UNAM, enlistadas al [final del curso](https://navanibautista.github.io/topos-desde-cero/#fuentes) | La terminología en español |
+| [*Sites et topos de Grothendieck: une introduction*](https://arxiv.org/abs/2508.21609), de Olivia Caramello y Laurent Lafforgue (2025) | El orden de los temas, casi toda la notación y los 415 enunciados numerados. Los derechos del libro son de sus autores |
+| Tesis de la UNAM, enlistadas al [final del curso](https://navanibautista.github.io/topos-desde-cero/glosario.html#fuentes) | La terminología en español |
 
 El motor de la página es el mismo de [Categorías desde cero](https://github.com/NavaniBautista/categorias-desde-cero) y [Juegos abiertos desde cero](https://github.com/NavaniBautista/juegos-abiertos-desde-cero), también de NeoCats.
 
