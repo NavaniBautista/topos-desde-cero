@@ -107,6 +107,7 @@ const cierraCuerpo=()=>{if(lec?.cuerpo){html+='</div>';lec.cuerpo=false}};
 const cierraLec=()=>{cierraCuerpo();if(lec){html=html.replace(`<!--pal-${lec.id}-->`,palabras(lec.id));html+=`<!--fin-${lec.id}--></section>`;lec=null}};
 const cierraCap=()=>{cierraLec();if(cap){cap.html=html+'</section>';html='';cap=null}};
 const usa=/^(?:-|\+) /;
+const tabla=filas=>{const g=filas.map(x=>x.trim().slice(1,-1).split(/\s\|\s?/).map(y=>y.trim()));return `<div class="tabla-datos"><table><thead><tr>${g[0].map(x=>`<th>${F(x)}</th>`).join('')}</tr></thead><tbody>${g.slice(1).map(r=>`<tr>${r.map(x=>`<td>${F(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
 for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).sort((a,b)=>parseInt(a)-parseInt(b))){
  const filas=lee('contenido/'+archivo).split('\n').map(s=>s.replace(/\s+$/,''));
  for(let i=0;i<filas.length;i++){
@@ -148,12 +149,13 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
    const cierra=()=>{if(renglones){html+=`<dl class="ficha${renglones.every(([d])=>/^\([^\s()]{1,6}\)$/.test(d))?' corta':''}">${renglones.map(([d,t])=>`<div><dt>${fmt(d)}</dt><dd>${t.split(' // ').map(x=>x.startsWith('= ')?ecuacion(x.slice(2)):`<p>${F(x)}</p>`).join('')}</dd></div>`).join('')}</dl>`;renglones=null}};
    while(filas[++i]!=='@/'){const g=filas[i];if(g===undefined)throw Error('Falta @/ en '+a);if(!g.trim())continue;
     if(g.startsWith('- ')){const [d,t]=campos(g.slice(2));if(!t)throw Error('Renglón sin texto en '+f+': '+g);(renglones??=[]).push([d,t]);continue}
-    cierra();html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(...campos(g.slice(2))):g.startsWith('* ')?`<ul class="puntos"><li>${F(g.slice(2))}</li></ul>`:P(g)}
+    cierra();html+=g.startsWith('|')?tabla((()=>{const r=[g];while((filas[i+1]||'').startsWith('|'))r.push(filas[++i]);return r})()):g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(...campos(g.slice(2))):g.startsWith('* ')?`<ul class="puntos"><li>${F(g.slice(2))}</li></ul>`:P(g)}
    cierra();html=html.replaceAll('</li></ul><ul class="puntos"><li>','</li><li>');html+='</div>';
   }else if(f.startsWith('> ')){
    html+=`<details class="prueba-larga"><summary>${icono('abajo','baja-icono')}<span>${fmt(s)}</span></summary><div class="prueba">`;let abierto=false,pasosDe=0;
    while(filas[++i]!=='>/'){const g=filas[i];if(g===undefined)throw Error('Falta >/ en '+s);if(!g.trim())continue;
     if(g.startsWith('+ ')){html+=(abierto?'</li>':'<ol>')+`<li><b>${F(g.slice(2))}</b> `;abierto=true;pasosDe++}
+    else if(g.startsWith('|')){const r=[g];while((filas[i+1]||'').startsWith('|'))r.push(filas[++i]);html+=tabla(r)}
     else html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(...campos(g.slice(2))):P(g)}
    html+=(abierto?'</li></ol>':'')+'</div></details>';
   }
@@ -161,7 +163,7 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
   else if(f==='<glosario>')html+=`<div class="tabla-datos glosario"><table><thead><tr><th>En inglés</th><th>En este curso</th><th>También se dice</th><th>Fuentes</th></tr></thead><tbody>${glosario.filter(g=>lecciones.some(l=>l.id===g.lec)).sort((a,b)=>a.ingles.localeCompare(b.ingles,'en')).map(g=>`<tr><td lang="en">${esc(g.ingles)}</td><td><a href="#${g.lec}">${esc(g.espanol)}</a>${g.tambien?`<small>o ${esc(g.tambien)}</small>`:''}</td><td>${esc(g.tambien)}</td><td><span class="citas">${cita(g.de)}</span></td></tr>`).join('')}</tbody></table></div>`;
   else if(f==='<enunciados>')html+='<!--indice-enunciados-->';
   else if(f==='<fuentes>')html+=`<ol class="fuentes">${fuentes.map(x=>`<li id="fuente-${x.id}" value="${x.id}">${fmt(x.cita)}${x.url?` <a href="${x.url}" rel="noopener">Consultar</a>`:''}</li>`).join('')}</ol>`;
-  else if(f.startsWith('|')){const g=hasta(/^\|/).map(x=>x.trim().slice(1,-1).split(/\s\|\s?/).map(y=>y.trim()));html+=`<div class="tabla-datos"><table><thead><tr>${g[0].map(x=>`<th>${F(x)}</th>`).join('')}</tr></thead><tbody>${g.slice(1).map(r=>`<tr>${r.map(x=>`<td>${F(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+  else if(f.startsWith('|'))html+=tabla(hasta(/^\|/));
   else html+=P(f);
  }
 }

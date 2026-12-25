@@ -193,17 +193,29 @@ objeto-subtopos	object of subtoposes	objeto de los subtopos	-	-
 objeto-subtopos	internal automorphism group	grupo interno de automorfismos	-	-
 teorias	signature	signatura	lenguaje	4
 teorias	sort	tipo	-	4
-teorias	sequent	secuente	-	4
-teorias	context	contexto	-	-
+teorias	structure	estructura	-	-
+formulas	formula	fórmula	-	-
+formulas	sequent	secuente	-	4
+formulas	context	contexto	-	-
+formulas	axiom schema	familia de axiomas	esquema de axiomas	-
+formulas	affine plane	plano afín	-	-
 interpretar	interpretation	interpretación	-	3
-interpretar	model	modelo	-	4
+interpretar	term	término	-	-
+interpretar	atomic formula	fórmula atómica	-	-
 cuantificadores	quantifier	cuantificador	-	-
 cuantificadores	Beck–Chevalley condition	condición de Beck y Chevalley	-	-
 cuantificadores	Frobenius reciprocity	ley de Frobenius	-	-
+cuantificadores	model	modelo	-	4
 geometricas	geometric formula	fórmula geométrica	-	4
 geometricas	geometric theory	teoría geométrica	-	3,4
 geometricas	coherent theory	teoría coherente	-	3
 geometricas	Horn formula	fórmula de Horn	-	-
+geometricas	algebraic theory	teoría algebraica	-	-
+geometricas	cartesian theory	teoría cartesiana	-	-
+geometricas	regular category	categoría regular	-	-
+geometricas	Heyting category	categoría de Heyting	-	-
+modelos-gavillas	Morleyization	morleyización	-	-
+modelos-gavillas	local ring	anillo local	-	-
 reglas	provable	demostrable	-	-
 reglas	soundness	corrección	-	-
 reglas	law of excluded middle	tercero excluido	-	-
@@ -223,5 +235,4 @@ tipo-pregavilla	theory of presheaf type	teoría de tipo pregavilla	-	-
 tipo-pregavilla	retract	retracto	-	-
 cierre	toposes as bridges	los topos como puentes	-	-
 comorfismos	petit topos, gros topos	topos chico, topos grande	-	-
-geometricas	Morleyization	morleyización	-	-
 tipo-pregavilla	cartesian theory	teoría cartesiana	-	-

@@ -1,5 +1,5 @@
-// Capítulos 19 y 20. Lenguajes, fórmulas, cuantificadores y demostraciones.
-import {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,op,fase,mezcla,cual,elige,veces,uno,si,no,v,lista,juicio} from '../dibujo.js';
+// Capítulos 19 y 20. Lenguajes, un plano afín, fórmulas, cuantificadores, modelos en gavillas y demostraciones.
+import {C,lamina,texto,fuerte,mat,rect,punto,linea,trazo,op,fase,mezcla,cual,elige,barra,cifra,veces,uno,si,no,v,lista,juicio} from '../dibujo.js';
 import {va,vuelve} from '../flechas.js';
 import {escena} from '../guion.js';
 import {plural} from './comun.js';
@@ -37,7 +37,7 @@ export const idioma=escena({
  meta:({R})=>AXIO.every(a=>!a.f(R))
 });
 
-// ---------- 19.2 Una fórmula escoge una parte ----------
+// ---------- 19.3 Una fórmula escoge una parte ----------
 const P6=[[58,96],[158,62],[268,104],[70,236],[196,262],[338,196]],F6=[[0,1],[1,2],[3,4],[4,3],[2,5]],L6=1;
 const a6=[...F6,[L6,L6]],flecha6=(x,y)=>a6.some(([p,q])=>p===x&&q===y),seis=[0,1,2,3,4,5];
 const PAR=[
@@ -160,4 +160,63 @@ export const formulasPQ=escena({
  },
  lee({a}){const n=clases(a).length,m=quedan(a).length;return m?`Quedan ${plural(n,'fórmula distinta','fórmulas distintas')} y ${plural(m,'modelo','modelos')}. ${n===2?'Cada fórmula es verdadera o falsa.':'Las que se demuestran equivalentes son la misma.'}`:'No queda ningún modelo. La teoría es <b>contradictoria</b>: demuestra que ⊤ ⊢ ⊥, y todas las fórmulas son la misma.'},
  meta:({a})=>clases(a).length===2
+});
+
+// ---------- 19.2 El plano afín con nueve puntos ----------
+const AX=x=>82+x*112,AY=y=>272-y*104,m3=x=>((x%3)+3)%3,cx=i=>red(i)%3,cy=i=>Math.floor(red(i)/3);
+// Una recta es una dirección (0, 1 y −1 son pendientes, y 9 es la vertical) y el lugar donde corta al eje.
+const rectaDe=(p,q)=>{const a=m3(cx(q)-cx(p)),b=m3(cy(q)-cy(p));if(!a&&!b)return null;const d=!a?9:!b?0:a===b?1:-1;return [d,d===9?cx(p):m3(cy(p)-d*cx(p))]};
+const porDonde=(d,i)=>[d,d===9?cx(i):m3(cy(i)-d*cx(i))],puntosDe=([d,b])=>veces(9,i=>i).filter(i=>d===9?cx(i)===b:cy(i)===m3(d*cx(i)+b));
+// La recta da la vuelta por el borde: se dibujan los pedazos que caen en el cuadro.
+const pedazosDe=([d,b])=>{
+ if(d===9)return [[[b,-.5],[b,2.5]]];if(!d)return [[[-.5,b],[2.5,b]]];
+ return [-3,0,3,6].flatMap(k=>{const c=b+k,a=d>0?Math.max(-.5,-.5-c):Math.max(-.5,c-2.5),z=d>0?Math.min(2.5,2.5-c):Math.min(2.5,c+.5);return z-a>.01?[[[a,d*a+c],[z,d*z+c]]]:[]})};
+const trazaRecta=(R,T,g,extra='')=>pedazosDe(R).map(q=>linea(q.map(([x,y])=>[AX(x),AY(y)]),C[T],g,'none',extra)).join('');
+const DORADOS=[6,1,5],nomP=i=>`(${cx(i)}, ${cy(i)})`,ecuR=([d,b])=>d===9?`x = ${b}`:`y = ${d===0?b:(d===1?'x':'−x')+(b?' + '+b:'')}`;
+const planoDe=w=>{const L=rectaDe(w[0],w[1]);if(!L)return null;const M=porDonde(L[0],w[2]),o=[0,1,2].filter(b=>b!==L[1]&&b!==M[1]);return {L,M,N:[L[0],o[0]],misma:L[1]===M[1]}};
+export const planoAfin=escena({
+ tam:[690,346],controles:[],sueltos:['w'],
+ inicio:{w:[3,1,5],t:0,a:0,b:0,g:0,o:0},libre:{t:1,a:1,b:1,g:1,o:1},ajuste:{w:[0,3,2],t:1,a:1,b:1,g:1,o:1},
+ pasos:[{ms:1600,a:{t:1}},{ms:1800,a:{a:1}},{ms:1800,a:{b:1}},{ms:1800,a:{g:1}}],
+ zonas:({w})=>veces(9,i=>({x:AX(cx(i)),y:AY(cy(i)),r:30,nombre:`Punto ${nomP(i)}${red(w[2])===i?', el último que escogiste':''}`,puesta:w.some(x=>red(x)===i),parche:{w:red(w[2])===i?w.map(red):[red(w[1]),red(w[2]),i]},ms:0})),
+ dibuja({w,t,a,b,g,o}){
+  const Q=planoDe(w);let c=op(t,rect(AX(-.5),AY(2.5),AX(2.5)-AX(-.5),AY(-.5)-AY(2.5),C.caja,C.linea,1.6,10));
+  if(Q)c+=(Q.misma?'':op(g,trazaRecta(Q.N,'N',3,'stroke-dasharray="3 9"'))+op(b,trazaRecta(Q.M,'S',5.5)))+op(a,trazaRecta(Q.L,'X',5.5));
+  c+=veces(9,i=>{const p=[AX(cx(i)),AY(cy(i))],L=Q&&puntosDe(Q.L).includes(i)&&a>.5,M=Q&&puntosDe(Q.M).includes(i)&&b>.5;return op(fase(t,i*.06,.45+i*.06),(DORADOS.includes(i)?op(o,punto(...p,20,'none',C.P,3.4,'stroke-dasharray="7 5"')):'')+punto(...p,13,L?C.X:M?C.S:C.caja,L||M?C.lamina:C.tinta,2.4))}).join('');
+  c+=op(t,[0,1,2].map(i=>texto(AX(i),AY(-.5)+20,i,C.grafito,15)+texto(AX(-.5)-13,AY(i)+5,i,C.grafito,15)).join(''));
+  if(Q){
+   const caja=(y,T,s,R,q)=>op(q,rect(398,y,276,58,C[T+'s'],'none',0,14)+texto(414,y+24,s,C[T+'t'],16,'start','font-weight="650"')+texto(660,y+24,ecuR(R),C[T+'t'],16,'end')+texto(414,y+46,puntosDe(R).map(nomP).join(', '),C.tinta,15.5,'start'));
+   c+=caja(26,'X','La recta',Q.L,a)+(Q.misma?op(b,rect(398,94,276,58,C.niebla,'none',0,14)+texto(414,128,'el tercer punto está en la recta',C.grafito,16,'start')):caja(94,'S','Su paralela',Q.M,b));
+   c+=op(b,juicio(412,186,1,'por dos puntos pasa una recta')+juicio(412,218,1,'por un punto pasa una paralela'));
+   c+=op(g,rect(398,246,276,58,C.niebla,'none',0,14)+texto(536,270,'9 puntos y 12 rectas,',C.tinta,16)+texto(536,291,'en 4 direcciones',C.tinta,16));
+  }
+  return [lamina('',c,{w:690,h:346,desc:'Nueve puntos en tres renglones y tres columnas, una recta que pasa por tres de ellos y su paralela'})];
+ },
+ lee({w,a,b}){const Q=planoDe(w);return a<.5?'Las coordenadas son restos al dividir entre 3.':!Q?'Escoge dos puntos distintos.':b<.5?`La recta tiene tres puntos: ${lista(puntosDe(Q.L).map(nomP))}.`:Q.misma?'El tercer punto está en la recta, así que la paralela que pasa por él es la misma recta.':`Las dos rectas no se tocan. Quedan libres ${lista(puntosDe(Q.N).map(nomP))}, que también forman una recta.`},
+ meta:({w})=>{const Q=planoDe(w);return !!Q&&!Q.misma&&puntosDe(Q.N).every(i=>DORADOS.includes(i))}
+});
+
+// ---------- 19.6 El anillo de las funciones continuas ----------
+const TT=t=>60+t*58,VV=y=>156-y*47,PEND=.42,valorX=(t,h,w)=>h+Math.max(0,Math.abs(t-5)-w)*PEND;
+// Los lugares donde x vale k: nada, unos puntos, un intervalo o todo.
+const dondeVale=(k,h,w)=>{const d=(k-h)/PEND;if(d<-1e-9)return {pts:[],int:null};if(Math.abs(d)<1e-9)return w>=5?{pts:[],int:[0,10]}:w>0?{pts:[],int:[5-w,5+w]}:{pts:[5],int:null};const u=w+d;return u<5?{pts:[5-u,5+u],int:null}:{pts:[],int:null}};
+const quita=Z=>{const c=Z.int?Z.int:null,q=[];let a=0;const cortes=c?[c]:Z.pts.map(p=>[p,p]);for(const [m,n] of cortes){if(m>a)q.push([a,m]);a=n}if(a<10)q.push([a,10]);return q}; // lo que queda al quitarlo
+const faltan=(h,w)=>{const Z=dondeVale(0,h,w);return Z.int?(Z.int[0]<=0?[]:Z.int):Z.pts};
+export const esCampo=escena({
+ tam:[690,392],
+ controles:[barra('h','Subir o bajar x',-.8,.8,.1,'X',x=>cifra(x,1)),barra('w','Lo plano',0,5,.5,'N',x=>cifra(x,1))],
+ inicio:{h:0,w:.9,t:0,a:0,b:0,d:0},libre:{t:1,a:1,b:1,d:1},ajuste:{h:-.5,w:.5,t:1,a:1,b:1,d:1},
+ pasos:[{ms:1700,a:{t:1}},{ms:1900,a:{a:1}},{ms:1900,a:{b:1}},{ms:1700,a:{d:1}}],
+ dibuja({h,w,t,a,b,d}){
+  const H=Math.abs(h)<.03?0:h,W=w>4.93?5:w,Z=dondeVale(0,H,W),U=dondeVale(1,H,W),F=faltan(H,W),n=80;let c='';
+  c+=op(t,linea([[TT(0),VV(0)],[TT(10),VV(0)]],C.suave,1.6)+linea([[TT(0),VV(1)],[TT(10),VV(1)]],C.linea,1.4,'none','stroke-dasharray="4 6"')+texto(TT(0)-12,VV(0)+5,0,C.grafito,15,'end')+texto(TT(0)-12,VV(1)+5,1,C.grafito,15,'end'));
+  c+=linea(veces(Math.max(2,Math.round(n*Math.min(1,t))+1),i=>{const u=10*i/n;return [TT(u),Math.max(12,VV(valorX(u,H,W)))]}),C.X,4)+op(fase(t,.6,1),mat(TT(10)+18,Math.max(26,VV(valorX(10,H,W))+20),'x',{t:23,color:C.Xt}));
+  const franja=(y,T,s,q,o)=>op(o,linea([[TT(0),y],[TT(10),y]],C.linea,1.4)+q.map(([m,k])=>rect(TT(m),y-6,TT(k)-TT(m),12,C[T],'none',0,0)+(m>0?punto(TT(m),y,6.5,C.lamina,C[T],2.6):'')+(k<10?punto(TT(k),y,6.5,C.lamina,C[T],2.6):'')).join('')+mat(TT(0)-10,y+6,s,{t:17,color:C[T+'t'],ancla:'end'}));
+  c+=franja(232,'X','x≠0',quita(Z),a)+franja(262,'Y','x≠1',quita(U),a*(1-.55*b))+franja(292,'S','x=0',Z.int?[Z.int]:[],b);
+  c+=op(b,F.map(u=>linea([[TT(u),VV(0)],[TT(u),304]],C.Q,1.8,'none','stroke-dasharray="3 5"')+punto(TT(u),VV(0),7,C.Q,C.lamina,2)).join(''));
+  c+=op(a,juicio(74,340,1,'x o 1 − x es invertible'))+op(b,juicio(376,340,F.length?0:1,'x es cero o invertible'))+op(d,juicio(376,372,1,'lo es, salvo en unos puntos'));
+  return [lamina('',c,{w:690,h:392,desc:'La gráfica de una función continua, y abajo los lugares donde no vale cero, donde no vale uno y donde es la función cero'})];
+ },
+ lee({h,w,b}){const H=Math.abs(h)<.03?0:h,W=w>4.93?5:w,F=faltan(H,W);return b<.5?'Donde '+v('x')+' no vale 0 tiene inverso, y donde no vale 1, lo tiene 1 − '+v('x')+'.':!F.length?(H===0?v('x')+' es la función cero. <b>Cumple el axioma.</b>':v('x')+' nunca vale cero. <b>Cumple el axioma.</b>'):`En ${F.length===1?'un punto':'dos puntos'} ${v('x')} vale cero, pero en ninguna vecindad es la función cero. Ahí no se cumple.`},
+ meta:({h,w})=>!faltan(Math.abs(h)<.03?0:h,w>4.93?5:w).length
 });

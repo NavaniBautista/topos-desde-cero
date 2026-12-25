@@ -19,7 +19,7 @@ import {superficie} from './escenas/superficies.js';
 import {derivada,columnas,desciende} from './escenas/modulos.js';
 import {jalaAbierto,engorda,sombra,escalonada} from './escenas/puentes.js';
 import {subGraf,partes,abreCierra,sobreG} from './escenas/subtopos.js';
-import {idioma,escoge,cuantos,viaja,deduce,formulasPQ} from './escenas/logica.js';
+import {idioma,planoAfin,escoge,cuantos,viaja,esCampo,deduce,formulasPQ} from './escenas/logica.js';
 import {cortadura,reindexa,ordenes,cubo,arbolPrueba,patron,puente} from './escenas/clasifica.js';
 
 const completas={
@@ -38,7 +38,7 @@ const completas={
  vaiven,esPunto,sobrio,localNoGlobal,filtro,asigna,bajar,
  jalaAbierto,engorda,sombra,escalonada,
  subGraf,cierra,partes,sobreG,abreCierra,theta,
- idioma,escoge,cuantos,viaja,
+ idioma,planoAfin,escoge,cuantos,viaja,esCampo,
  deduce,formulasPQ,
  cortadura,reindexa,ordenes,
  cubo,arbolPrueba,patron,puente

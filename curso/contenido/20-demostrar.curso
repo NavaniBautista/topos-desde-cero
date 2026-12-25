@@ -29,7 +29,7 @@ Sea $M$ un modelo de $\TT$ en un topos. Los secuentes que $M$ cumple incluyen a 
 + Las que solo hablan del orden.
 Que $M$ cumpla $\varphi\vdash\psi$ quiere decir $M\varphi\subseteq M\psi$. La contención es transitiva. Las reglas de $\wedge$ y de $\bigvee$ dicen que son el ínfimo y el supremo.
 + La sustitución.
-Sustituir es jalar, y jalar conserva contenciones (lección [19.3](#cuantificadores)).
+Sustituir es jalar, y jalar conserva contenciones (lección [19.4](#cuantificadores)).
 + La igualdad.
 $M(x=y)$ es la diagonal, y en ella las dos imágenes inversas de $M\varphi$ son la misma.
 + Los cuantificadores.

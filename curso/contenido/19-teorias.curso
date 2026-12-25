@@ -3,7 +3,7 @@
 # cap-teorias | 19 | Teorías y modelos | Teorías | X | Un lenguaje tiene símbolos, una estructura dice qué significan y una teoría dice qué deben cumplir. Todo eso se puede interpretar en cualquier topos.
 ~ «Un grupo» es una receta: una operación, un neutro, inversos y tres reglas. En los conjuntos salen los grupos de siempre. En las gavillas de un espacio, gavillas de grupos. Este capítulo trata de las recetas y de las cocinas.
 
-## teorias | Signaturas, fórmulas y teorías | Teorías | V.1 y V.2 | Un lenguaje y sus reglas.
+## teorias | Lenguajes y estructuras | Lenguajes | V.1 | De qué se va a hablar.
 Para describir una estructura hacen falta dos cosas. Primero, decir de qué se va a hablar. Después, decir qué debe ser cierto.
 % idioma | Una relación y cuatro axiomas | Pulsa una casilla para decidir si $R(x,y)$ se cumple. | ¿Qué reglas cumple una relación?
 - Un lenguaje | Hay un tipo, con cuatro elementos, y un símbolo de relación $R$. | Este lenguaje tiene un solo símbolo, una relación entre dos cosas. Aquí hay cuatro cosas, y todavía nadie está relacionado con nadie.
@@ -11,66 +11,199 @@ Para describir una estructura hacen falta dos cosas. Primero, decir de qué se v
 - Cuatro axiomas | Para que sea transitiva hace falta la flecha roja. | A una estructura se le pueden exigir reglas. Esta no es transitiva, porque le falta la flecha roja.
 - Un modelo | Cumple los axiomas de los órdenes. Es «$x$ divide a $y$». | Esta sí cumple las reglas de un orden. Es la relación de dividir. El uno divide a todos, y el dos divide al cuatro.
 + Arma una relación que cumpla los cuatro axiomas a la vez. | Cada quien relacionado consigo mismo y con nadie más.
-@ Signatura. | Una **signatura**[@4] $\Sigma$ es el vocabulario. Tiene
+@def V.1.1 | Signatura | Una **signatura**[@4] $\Sigma$, o **lenguaje de primer orden**, consiste en
 - tipos | $A,B,C,\ldots$, uno por cada clase de cosas de las que se habla,
-- símbolos de función | $f\colon A_1\cdots A_n\to B$. Si $n=0$, es una **constante**,
-- símbolos de relación | $R\subseteq A_1\cdots A_n$. Si $n=0$, es una **afirmación**.
+- símbolos de función | $f\colon A_1\cdots A_n\to B$, donde los $A_i$ y $B$ son tipos. Si $n=0$, es una **constante** de tipo $B$,
+- símbolos de relación | $R\rightarrowtail A_1\cdots A_n$. Si $n=0$, es una **afirmación**.
 @/
-@ Términos y fórmulas. | Un **término** se arma con variables y símbolos de función. Una **fórmula** se arma así:
-- atómicas | $s=t$ y $R(t_1,\ldots,t_n)$, donde $s$, $t$ y los $t_i$ son términos,
-- conectivos | $\top$, $\varphi\wedge\psi$, $\bot$, $\varphi\vee\psi$, $\varphi\Rightarrow\psi$ y $\neg\varphi$,
-- cuantificadores | $\exists y\,\varphi$ y $\forall y\,\varphi$.
-Una variable está **libre** en $\varphi$ si ningún cuantificador la alcanza. El **contexto** de una fórmula es una lista finita $\vec x$ que incluye a todas sus variables libres.
+Los tipos se pueden repetir. Un símbolo es **unario**, **binario** o **ternario** si $n$ es uno, dos o tres.
+### Los lenguajes más comunes
+@def V.1.2 | Los lenguajes del álgebra |
+- (i) | El de los **monoides** tiene un tipo $G$, una operación binaria $\cdot\colon GG\to G$ y una constante $1$. El de los **grupos** tiene además una operación unaria $(\,)^{-1}\colon G\to G$.
+- (ii) | El de las **acciones** de monoides o de grupos es el anterior con otro tipo $X$ y un símbolo $\cdot\colon GX\to X$.
+- (iii) | El de los **anillos** tiene un tipo $A$, dos operaciones binarias $+,\cdot\colon AA\to A$, dos constantes $0$ y $1$, y una operación unaria $-\colon A\to A$.
+- (iv) | El de los **módulos** sobre un anillo es el de los anillos con otro tipo $M$ y los símbolos $+\colon MM\to M$, $-\colon M\to M$, $0$ de tipo $M$, y $\cdot\colon AM\to M$.
 @/
-@ Teoría. | Un **secuente**[@4] $\varphi\ent{\vec x}\psi$ dice: para cualesquiera $\vec x$, si se cumple $\varphi$, se cumple $\psi$. Una **teoría** $\TT$ es una signatura con un conjunto de secuentes, que son sus **axiomas**.
+@obs p457,p458 | Cuando una parte está fija |
+- (i) | Las acciones de un monoide $G$ dado se describen con un solo tipo $X$ y un símbolo unario $g\cdot\colon X\to X$ por cada elemento $g$ de $G$. Los módulos sobre un anillo $A$ dado, con el tipo $M$, los símbolos $+$, $-$ y $0$, y un símbolo unario $a\cdot\colon M\to M$ por cada $a\in A$.
+- (ii) | Ser conmutativo no cambia el lenguaje, y ser un campo tampoco. Lo que cambia son los axiomas.
 @/
-| La teoría | Su vocabulario | Uno de sus axiomas |
-| de los grupos | $\cdot$, $1$, $(\,)^{-1}$ | $\top\ent{x}x\cdot x^{-1}=1$ |
-| de los órdenes | $\le$ | $x\le y\wedge y\le x\ent{x,y}x=y$ |
-| de los campos | $+$, $\cdot$, $-$, $0$, $1$ | $\top\ent{x}x=0\vee\exists y\,(xy=1)$ |
-| de las gráficas | dos tipos, $V$ y $E$, y $s,t\colon E\to V$ | no tiene |
-| de los torsores de $G$ | $g\cdot(\,)$ para cada $g\in G$ | $\top\ent{x,y}\bigvee_{g\in G}g\cdot x=y$ |
-Los campos también cumplen ${0=1\vdash\bot}$. Sin ese axioma, el anillo de un solo elemento contaría como campo.
-El último axioma es una disyunción que puede ser infinita. Se permite, y va a ser importante. En cambio, los cuantificadores solo recorren elementos, no partes. Por eso «ser un espacio topológico» no se puede decir en un lenguaje de estos.
+@def V.1.3 | Los lenguajes de las gráficas, las categorías y los funtores |
+- (i) | El de las **gráficas dirigidas** tiene dos tipos, $V$ y $E$, y dos símbolos unarios $o,d\colon E\to V$, el origen y el destino.
+- (ii) | El de las **categorías** tiene tres tipos: $\mathrm{Ob}$ para los objetos, $\mathrm{Fl}$ para las flechas y $\mathrm{Comp}$ para las parejas de flechas que se pueden componer. Sus símbolos son $o,d\colon\mathrm{Fl}\to\mathrm{Ob}$, $\id\colon\mathrm{Ob}\to\mathrm{Fl}$, las dos componentes $p_1,p_2\colon\mathrm{Comp}\to\mathrm{Fl}$ y la composición $\circ\colon\mathrm{Comp}\to\mathrm{Fl}$.
+- (iii) | El de los **funtores** tiene dos copias del anterior y un símbolo $F$ de cada tipo de la primera copia al mismo tipo de la segunda.
+@/
+Con la gráfica y la categoría juntas, y dos símbolos $V\to\mathrm{Ob}$ y $E\to\mathrm{Fl}$, se habla de los diagramas. Si la gráfica está fija, basta con una constante por cada vértice y una por cada flecha.
+@def V.1.4 | Los lenguajes con una sola relación | El de las **relaciones de equivalencia**, el de los **órdenes** y el de los **conjuntos** son el mismo lenguaje. Tiene un tipo $E$ y una relación binaria $R\rightarrowtail EE$, que se escribe $\sim$, $\le$ o $\in$.
+@/
+@def V.1.5 | El lenguaje de los números naturales | Tiene un tipo $N$, una constante $0$ y un símbolo unario $s\colon N\to N$, el **sucesor**.
+@/
+@def V.1.6 | Los lenguajes de la geometría plana |
+- (i) | El de los **planos afines** tiene dos tipos, $P$ para los puntos y $D$ para las rectas. Tiene dos relaciones, $\in\ \rightarrowtail PD$ y $\parallel\ \rightarrowtail DD$, que dicen que un punto está en una recta y que dos rectas son paralelas. Y tiene tres constantes $O$, $I$, $J$ de tipo $P$: el origen y los puntos que marcan los dos ejes.
+- (ii) | El de los **planos euclidianos** tiene además una relación $\perp\ \rightarrowtail DD$.
+@/
+Se podría agregar un tipo para los círculos, una relación para decir que un punto está en un círculo y otra para decir que una recta es tangente. En cambio, en un lenguaje de primer orden no se puede hablar de todas las partes de un tipo, ni de todas las funciones entre dos tipos. Por eso la teoría de los espacios topológicos y la de los sitios no se escriben así.
+### Estructuras
+@def V.1.7 | Estructura | Sea $\Sigma$ una signatura y $\C$ una categoría localmente pequeña con productos finitos.
+- (i) | Una **$\Sigma$-estructura** $M$ en $\C$ le asocia un objeto $MA$ a cada tipo $A$, una flecha $Mf\colon MA_1\times\cdots\times MA_n\to MB$ a cada símbolo de función $f\colon A_1\cdots A_n\to B$, y un subobjeto $MR\hookrightarrow MA_1\times\cdots\times MA_n$ a cada símbolo de relación $R\rightarrowtail A_1\cdots A_n$. Si $n=0$, el producto es el objeto terminal.
+- (ii) | Un **homomorfismo** $u\colon M\to N$ entre dos $\Sigma$-estructuras es una flecha $u_A\colon MA\to NA$ por cada tipo $A$. Para cada símbolo de función se pide que
+= u_B\circ Mf=Nf\circ(u_{A_1}\times\cdots\times u_{A_n})
+y para cada símbolo de relación, que $u_{A_1}\times\cdots\times u_{A_n}$ mande a $MR$ dentro de $NR$.
+@/
+Para una constante, la primera condición dice que $u$ manda la de $M$ en la de $N$. Para una afirmación, la segunda dice que $MR\subseteq NR$ como subobjetos del terminal: lo que es cierto en $M$ es cierto en $N$.
+@obs p463,p464,categoria-de-estructuras | La categoría de las estructuras |
+- (i) | Las $\Sigma$-estructuras de $\C$ y sus homomorfismos forman una categoría $\Sigma\text{-}\mathbf{est}(\C)$, con la composición y las identidades de cada tipo. Es localmente pequeña.
+- (ii) | Sea $F\colon\C\to\D$ un funtor que conserva los productos finitos, y también los monos si $\Sigma$ tiene relaciones. Aplicar $F$ a los objetos, a las flechas y a los subobjetos de una estructura da un funtor $F\colon\Sigma\text{-}\mathbf{est}(\C)\to\Sigma\text{-}\mathbf{est}(\D)$.
+@/
+> Demostración
+Las condiciones de un homomorfismo dicen que unos cuadrados conmutan. Dos cuadrados que conmutan, uno junto al otro, forman uno que conmuta. Y un funtor que conserva los productos y los monos manda cada uno de esos cuadrados en uno igual.
+>/
+?? ¿Para qué quiere el lenguaje de las categorías un tipo de parejas? | Porque un símbolo $f\colon A_1\cdots A_n\to B$ tiene un valor siempre, y dos flechas cualesquiera no se pueden componer. Con el tipo $\mathrm{Comp}$, la composición es una función de verdad. // También se podría usar una relación de tres lugares, «$h$ es la composición de $f$ y $g$», y pedir en los axiomas que $h$ exista y sea única cuando el destino de una es el origen de la otra.
+? ¿Cuántas estructuras hay en un conjunto con dos elementos para el lenguaje de los órdenes? | 3 | 4 | 16 | 2 | Una estructura es una parte de $E\times E$, que tiene cuatro parejas, y $2^4=16$. Solo tres de ellas son órdenes, pero eso ya depende de los axiomas. | ¿Cuántas parejas hay, y cuántas maneras de escoger algunas?
+
+## formulas | Fórmulas, secuentes y teorías | Teorías | V.2 | Qué debe ser cierto.
+Con las palabras de un lenguaje se arman frases, y con las frases, axiomas. La geometría de Euclides ya se escribía de esta manera.
+% planoAfin | Un plano con nueve puntos | Pulsa tres puntos. Los dos primeros dan una recta, y el tercero, su paralela. | ¿Qué cumple un plano que solo tiene nueve puntos?
+- Nueve puntos | Las coordenadas se suman módulo 3. | Este plano solo tiene nueve puntos. Las coordenadas dan la vuelta. Después del dos sigue otra vez el cero.
+- Por dos puntos pasa una recta | Y solo una. Cada recta tiene tres puntos. | Por dos puntos distintos pasa una recta, y solo una. Aquí cada recta tiene tres puntos, y puede dar la vuelta por el borde.
+- Por un punto pasa una paralela | No se tocan, y no hay otra. | Por un punto que no está en ella pasa una sola recta que no la toca. Es su paralela.
+- Los axiomas se cumplen | Entre tres paralelas llenan el plano. | La tercera paralela pasa por los puntos que faltan. Todos los axiomas de los planos afines se cumplen, y este es un modelo.
++ Escoge tres puntos para que la recta y su paralela dejen libres justo a los tres puntos dorados. | Los dorados forman una recta. Sirven las otras dos de su dirección.
+@def V.2.1 | Fórmula | Sea $\Sigma$ una signatura. Para cada tipo hay tantas **variables** como haga falta.
+- (i) | Las **fórmulas** de $\Sigma$ se arman a partir de $R(x_1,\ldots,x_n)$, de $(x_1,\ldots,x_n)=(y_1,\ldots,y_n)$, de $\top$ y de $\bot$, donde los $x_i$ y los $y_i$ son variables de los tipos que tocan. Se permite sustituir una variable por una expresión $f(x_1,\ldots,x_n)$, y juntar fórmulas con la **conjunción** $\wedge$ y la **disyunción** $\vee$, finitas o infinitas, con la **implicación** $\Rightarrow$, con la **negación** $\neg$ y con los **cuantificadores** $\exists$ y $\forall$ sobre una cantidad finita de variables.
+- (ii) | Una variable está **ligada** en una fórmula si la alcanza un cuantificador. Si no, está **libre**. Un **contexto** de $\varphi$ es una lista finita $\vec x=(x_1,\ldots,x_n)$ de variables distintas que incluye a todas las libres. Se escribe $\varphi(\vec x)$.
+@/
+El contexto puede tener variables de más. La fórmula $x=x$ se puede leer en el contexto $x$, y también en el contexto $x,y$. No es lo mismo.
+@def V.2.3 | Secuente y teoría | Sea $\Sigma$ una signatura.
+- (i) | Un **secuente**[@4] $\varphi\ent{\vec x}\psi$ son dos fórmulas con un contexto común $\vec x$. Se lee: para cualesquiera $\vec x$, si se cumple $\varphi$, se cumple $\psi$.
+- (ii) | Una **teoría de primer orden** $\TT$ es una signatura con una familia de secuentes, que son sus **axiomas**.
+@/
+@obs p471 | Cómo se escribe | Que $\varphi$ se cumpla siempre se escribe $\top\ent{\vec x}\varphi$, y que no se cumpla nunca, $\varphi\ent{\vec x}\bot$. Se escribe $\varphi\dashv\vdash\psi$ en lugar de los dos secuentes $\varphi\vdash\psi$ y $\psi\vdash\varphi$. Si el contexto se entiende, no se escribe. Una teoría puede no tener ningún axioma, como la de las gráficas, y también puede tener una infinidad.
+@/
 !! Un tipo puede estar vacío | El contexto importa. De $\top\ent{x}\varphi$ no se sigue que exista un $x$ que cumpla $\varphi$, porque puede que no haya ningún $x$. Si se quiere que haya, hay que pedirlo con el axioma $\top\vdash\exists x\,\top$.
-?? ¿Para qué escribir $\varphi\vdash\psi$, si ya existe la fórmula $\varphi\Rightarrow\psi$? | Porque el símbolo $\vdash$ se usa una sola vez y no forma parte de ninguna fórmula. Así una regla puede decir «para todo» y «si…, entonces…» aunque sus dos fórmulas no usen ni $\forall$ ni $\Rightarrow$. // Casi todo el álgebra se escribe de esa manera. En la lección [19.4](#geometricas) se verá qué se gana.
+### Las teorías más comunes
+@def V.2.4 | Las teorías del álgebra | Los lenguajes son los de la [[V.1.2]].
+- (i) | **Monoides**: $\top\vdash g_1\cdot(g_2\cdot g_3)=(g_1\cdot g_2)\cdot g_3$, $\top\vdash g\cdot1=g$ y $\top\vdash1\cdot g=g$. **Grupos**: además, $\top\vdash g\cdot g^{-1}=1$ y $\top\vdash g^{-1}\cdot g=1$.
+- (ii) | **Acciones**: los axiomas de los monoides o de los grupos, y además $\top\vdash g_1\cdot(g_2\cdot x)=(g_1\cdot g_2)\cdot x$ y $\top\vdash1\cdot x=x$.
+- (iii) | **Anillos**: los axiomas de los grupos conmutativos para $+$, $0$ y $-$, los de los monoides para $\cdot$ y $1$, y además $\top\vdash a\cdot(b+c)=a\cdot b+a\cdot c$ y $\top\vdash(b+c)\cdot a=b\cdot a+c\cdot a$.
+- (iv) | **Módulos**: los axiomas de los anillos, los de los grupos conmutativos para el tipo $M$, y además
+= \begin{aligned}\top&\vdash a\cdot(b\cdot m)=(a\cdot b)\cdot m&\qquad\top&\vdash1\cdot m=m\\\top&\vdash(a+b)\cdot m=a\cdot m+b\cdot m&\top&\vdash a\cdot(m+n)=a\cdot m+a\cdot n\end{aligned}
+@/
+@obs p473,campos | Conmutativos y campos | Los monoides, los grupos y los anillos **conmutativos** cumplen también $\top\vdash x\cdot y=y\cdot x$. Los **campos** son anillos conmutativos con dos axiomas más:
+= \top\ent{x}x=0\vee\exists y\,(x\cdot y=1)\qquad\qquad0=1\vdash\bot
+@/
+El segundo axioma no está en el libro. Sin él, el anillo de un solo elemento contaría como campo.
+@def V.2.5 | Las teorías de las categorías y de los funtores | El lenguaje es el de la [[V.1.3]]. Las variables $c,c',e,e'$ son de tipo $\mathrm{Comp}$.
+- (i) | **Categorías**. Los axiomas de los orígenes y los destinos son
+= \begin{aligned}\top&\vdash o(\id_X)=X&\qquad\top&\vdash o(\circ(c))=o(p_1(c))\\\top&\vdash d(\id_X)=X&\top&\vdash d(\circ(c))=d(p_2(c))\end{aligned}
+Los que dicen que $\mathrm{Comp}$ son las parejas que se pueden componer son
+= p_1(c)=p_1(c')\wedge p_2(c)=p_2(c')\vdash c=c'\qquad\exists c\,(p_1(c)=f\wedge p_2(c)=g)\dashv\vdash d(f)=o(g)
+Los de la identidad son $p_1(c)=\id_X\vdash\circ(c)=p_2(c)$ y $p_2(c)=\id_X\vdash\circ(c)=p_1(c)$. Y la asociatividad dice que $\circ(e)=\circ(e')$ si, para unas flechas $f,g,h$, $c$ es la pareja $(f,g)$, $c'$ es $(g,h)$, $e$ es $(\circ(c),h)$ y $e'$ es $(f,\circ(c'))$.
+- (ii) | **Funtores**. Son los axiomas de las categorías para las dos copias, y además los que dicen que $F$ conmuta con los seis símbolos: $\top\vdash F(o(f))=o(F(f))$, y lo mismo con $d$, $\id$, $p_1$, $p_2$ y $\circ$.
+@/
+@def V.2.6 | Las relaciones de equivalencia y los órdenes | Las dos teorías piden que la relación sea reflexiva y transitiva. La primera pide además que sea simétrica, y la segunda, que sea antisimétrica.
+| | Equivalencias | Órdenes |
+| reflexividad | $\top\ent{x}x\sim x$ | $\top\ent{x}x\le x$ |
+| transitividad | $x\sim y\wedge y\sim z\vdash x\sim z$ | $x\le y\wedge y\le z\vdash x\le z$ |
+| tercer axioma | $x\sim y\vdash y\sim x$ | $x\le y\wedge y\le x\vdash x=y$ |
+@/
+@def V.2.7 | La aritmética de Peano | El lenguaje es el de la [[V.1.5]], y los axiomas son
+= s(n)=s(m)\vdash n=m\qquad s(n)=0\vdash\bot\qquad\top\vdash n=0\vee\exists m\,(s(m)=n)
+junto con el **principio de inducción**, que es un axioma por cada fórmula $\varphi(n)$ del lenguaje:
+= \varphi(0)\wedge\forall n\,(\varphi(n)\Rightarrow\varphi(s(n)))\vdash\forall n\,\varphi(n)
+@/
+El tercer axioma sale del principio de inducción, con $\varphi(n)$ la fórmula $n=0\vee\exists m\,(s(m)=n)$. En este lenguaje no están ni la suma ni el producto. Para hablar de ellos se agregan dos símbolos, con sus axiomas.
+La teoría de los conjuntos también se escribe así, con el símbolo $\in$ y los axiomas de Zermelo y Fraenkel: extensionalidad, par, unión, partes, infinito, reemplazo y fundación. El de reemplazo, igual que el de inducción, es una familia con un axioma por cada fórmula.
+@ej p476,p477,planos-afines | Los planos afines | El lenguaje es el de la [[V.1.6]]. Los axiomas dicen esto.
+- (1) | Por dos puntos distintos pasa una recta, y solo una. // = \top\vdash p=q\vee\exists r\,(p\in r\wedge q\in r)\qquad p\in r\wedge q\in r\wedge p\in r'\wedge q\in r'\vdash p=q\vee r=r'
+- (2) | Dos rectas son paralelas si y solo si son iguales o no tienen ningún punto en común. // = \top\vdash r\parallel r\qquad r\parallel r'\wedge p\in r\wedge p\in r'\vdash r=r'\qquad\top\vdash r\parallel r'\vee\exists p\,(p\in r\wedge p\in r')
+- (3) | Por cada punto pasa una paralela a cada recta, y solo una. // = \top\vdash\exists r'\,(p\in r'\wedge r'\parallel r)\qquad p\in r'\wedge r'\parallel r\wedge p\in r''\wedge r''\parallel r\vdash r'=r''
+- (4) | $O$, $I$ y $J$ no están en una misma recta: $O\in r\wedge I\in r\wedge J\in r\vdash\bot$, y $O=I\vdash\bot$.
+Se pueden agregar los teoremas de Desargues y de Pappus como axiomas. Con el de Desargues, los planos son los de las coordenadas en un anillo con división, y con el de Pappus, en un campo.
+@/
+> Demostración
+Lo único que hay que revisar es que los secuentes dicen lo que dice cada frase. En (1), el primero no pide nada si $p=q$. En (2), que dos rectas paralelas con un punto en común sean iguales es el segundo secuente, y que dos rectas sin puntos en común sean paralelas es el tercero.
+>/
+Todos los axiomas de esta lista se escribieron sin $\neg$, sin $\Rightarrow$ y sin $\forall$. En la lección [19.5](#geometricas) se verá qué se gana con eso.
+?? ¿Para qué escribir $\varphi\vdash\psi$, si ya existe la fórmula $\varphi\Rightarrow\psi$? | Porque el símbolo $\vdash$ se usa una sola vez y no forma parte de ninguna fórmula. Así una regla puede decir «para todo» y «si…, entonces…» aunque sus dos fórmulas no usen ni $\forall$ ni $\Rightarrow$. // Casi todo el álgebra se escribe de esa manera, y también la geometría de los planos.
 ? ¿Cuál secuente dice que $f$ es inyectiva? | $f(x)=f(y)\ent{x,y}x=y$ | $x=y\ent{x,y}f(x)=f(y)$ | $\top\ent{y}\exists x\,(f(x)=y)$ | 0 | El segundo lo cumple cualquier función. El tercero dice que $f$ es suprayectiva. | Si dos elementos van al mismo lugar, ¿qué debe pasar?
 
-## interpretar | Estructuras, interpretación y modelos | Interpretar | V.1 y V.2 | Una fórmula escoge una parte.
-En los conjuntos, una fórmula $\varphi(x)$ escoge a los elementos que la cumplen. Es decir, a una parte. Eso sí tiene sentido en cualquier topos.
+## interpretar | Interpretar términos y fórmulas | Interpretar | V.2 y V.3 | Una fórmula escoge una parte.
+En los conjuntos, una fórmula $\varphi(x)$ escoge a los elementos que la cumplen. Es decir, a una parte. Eso también tiene sentido en otras categorías.
 % escoge | Dos fórmulas sobre una gráfica | En azul, quienes cumplen la primera. En rosa, la segunda. En verde, el resultado. | ¿Qué escoge una fórmula compuesta?
 - Una estructura | Seis vértices y sus flechas. | Esta estructura es una gráfica de seis vértices. Las fórmulas solo pueden hablar de sus flechas.
 - Una fórmula | «De $x$ sale alguna flecha». La cumplen cinco vértices. | La primera fórmula dice que del vértice sale alguna flecha. La cumplen los que tienen aro azul.
 - Las dos cosas | $\wedge$ es la intersección. | La segunda dice que llega alguna. Si se piden las dos cosas, quedan los que tienen los dos aros.
 - Al menos una | $\vee$ es la unión. | Si basta con una de las dos, las partes se juntan. Aquí entran todos.
 + Escoge una fórmula que deje fuera solo a los vértices 1 y 6. | Que salga alguna y que llegue alguna.
-@ Estructura. | Sea $\E$ un topos. Una **estructura** $M$ en $\E$ para la signatura $\Sigma$ asocia
-- a cada tipo $A$ | un objeto $MA$,
-- a cada $f\colon A_1\cdots A_n\to B$ | una flecha $Mf\colon MA_1\times\cdots\times MA_n\to MB$,
-- a cada $R\subseteq A_1\cdots A_n$ | un subobjeto $MR\subseteq MA_1\times\cdots\times MA_n$.
+@def V.2.2 | Interpretación | Sea $\Sigma$ una signatura, $M$ una $\Sigma$-estructura en una categoría $\C$ con productos finitos y $\varphi$ una fórmula de contexto $\vec x=(x_1,\ldots,x_n)$, donde $x_i$ es de tipo $A_i$. Si en $\C$ se pueden interpretar los símbolos de $\varphi$, la **interpretación** de $\varphi$ en $M$ es un subobjeto
+= M\varphi(\vec x)\hookrightarrow MA_1\times\cdots\times MA_n
+que se construye en el mismo orden en el que se armó $\varphi$. También se escribe $[\![\vec x.\,\varphi]\!]_M$.
 @/
-Los términos dan flechas, al componer. Las fórmulas dan subobjetos.
-@ Interpretación. | Sea $\varphi$ una fórmula con contexto $\vec x$, de tipos $A_1,\ldots,A_n$. Su **interpretación** es un subobjeto $M\varphi\subseteq MA_1\times\cdots\times MA_n$:
-- $s=t$ | el igualador de $Ms$ y $Mt$,
-- $R(t_1,\ldots,t_k)$ | la imagen inversa de $MR$ por la flecha $(Mt_1,\ldots,Mt_k)$,
-- $\top$, $\varphi\wedge\psi$ | todo, y la intersección,
-- $\bot$, $\bigvee\varphi_i$ | el vacío, y la unión,
-- $\varphi\Rightarrow\psi$, $\neg\varphi$ | la implicación y la negación de la lección [12.2](#subobjetos),
-- $\exists y\,\varphi$, $\forall y\,\varphi$ | los de la lección [12.4](#logica-interna), a lo largo de la proyección que olvida a $y$.
+Falta decir qué construcción le toca a cada símbolo, y qué se le pide a $\C$ para que exista. Eso se hace en esta lección y en la siguiente. En un topos se puede interpretar todo.
+| El símbolo | Lo que le toca | Lo que se necesita |
+| $=$, $R$ y sustituir | igualadores y productos fibrados | límites finitos |
+| $\top$ y $\wedge$ | todo, y la intersección | límites finitos |
+| $\bot$ y $\vee$ | el vacío, y la unión | uniones que se conserven al jalar |
+| $\exists$ y $\forall$ | los dos adjuntos de jalar | que existan, y que se conserven al jalar |
+| $\Rightarrow$ y $\neg$ | las operaciones de un álgebra de Heyting | que existan, y que se conserven al jalar |
+### Términos y fórmulas atómicas
+@def V.3.1 | Términos y fórmulas atómicas | Sea $\Sigma$ una signatura.
+- (i) | Un **término** es una variable, o una expresión $f(t_1,\ldots,t_m)$, donde $f\colon B_1\cdots B_m\to B$ es un símbolo de función y cada $t_j$ es un término de tipo $B_j$. El tipo de una variable es el suyo, y el de $f(t_1,\ldots,t_m)$ es $B$.
+- (ii) | Una **fórmula atómica** es una igualdad $(s_1,\ldots,s_m)=(t_1,\ldots,t_m)$ entre términos de los mismos tipos, o una expresión $R(t_1,\ldots,t_m)$, donde $R\rightarrowtail B_1\cdots B_m$ es un símbolo de relación y cada $t_j$ es un término de tipo $B_j$.
 @/
-Dicho en el sitio, esto es la semántica de Kripke y Joyal.
-@ Modelo. | $M$ **cumple** el secuente $\varphi\ent{\vec x}\psi$ si $M\varphi\subseteq M\psi$. $M$ es un **modelo**[@4] de $\TT$ si cumple todos sus axiomas.
-Un **homomorfismo** $u\colon M\to N$ es una flecha $u_A\colon MA\to NA$ por cada tipo, compatible con las funciones, que manda cada $MR$ dentro de $NR$. Los modelos de $\TT$ en $\E$ y sus homomorfismos forman la categoría $\mods{\TT}{\E}$.
+@def V.3.2 | Interpretación de un término | Sea $M$ una $\Sigma$-estructura en una categoría con productos finitos, y $t$ un término de tipo $B$ y contexto $\vec x$. Su interpretación es una flecha $Mt\colon MA_1\times\cdots\times MA_n\to MB$.
+- (i) | La de la variable $x_i$ es la proyección a $MA_i$.
+- (ii) | La de $f(t_1,\ldots,t_m)$ es $Mf\circ(Mt_1,\ldots,Mt_m)$.
 @/
-| La teoría | Un modelo en $\Conj$ | Un modelo en las gavillas de un espacio $X$ |
-| de los grupos | un grupo | una gavilla de grupos |
-| de los anillos locales | un anillo local | una gavilla de anillos con tallos locales |
-| de los torsores de $G$ | una copia de $G$ que olvidó cuál era su neutro | una cubierta de $X$ con grupo $G$ |
-Los grupos internos de la lección [10.3](#limites-topos) son los modelos de la teoría de los grupos. Ahora también se puede hablar de campos internos, de órdenes internos o de torsores internos, sin una definición nueva para cada caso.
-?? ¿Qué es un modelo en $\pre{\C}$ de una teoría que solo tiene ecuaciones? | Un funtor de $\C\op$ a la categoría de los modelos en los conjuntos. En $\pre{\C}$ los productos se calculan objeto por objeto, así que cada $MA(X)$ tiene las operaciones, y las restricciones las respetan. // Por eso en la lección 3.3 se podía hablar de pregavillas de anillos sin más. Con una disyunción infinita o un «existe» también se calcula objeto por objeto, pero en las gavillas ya no: ahí aparece la palabra «localmente».
+@def V.3.3 | Interpretación de una fórmula atómica | Sea $M$ una $\Sigma$-estructura en una categoría localmente pequeña con límites finitos.
+- (i) | La interpretación de $(s_1,\ldots,s_m)=(t_1,\ldots,t_m)$ es el igualador de las flechas $(Ms_1,\ldots,Ms_m)$ y $(Mt_1,\ldots,Mt_m)$. Con variables distintas, es la diagonal.
+- (ii) | La de $R(t_1,\ldots,t_m)$ es la imagen inversa de $MR$ por la flecha $(Mt_1,\ldots,Mt_m)$.
+@/
+Si a un contexto se le agrega una variable $y$ de tipo $B$, la nueva interpretación es la imagen inversa de la anterior por la proyección $MA_1\times\cdots\times MA_n\times MB\to MA_1\times\cdots\times MA_n$.
+@lema V.3.4 | Conservar límites finitos basta para las fórmulas atómicas | Sean $\C$ y $\C'$ dos categorías localmente pequeñas con límites finitos, y $F\colon\C\to\C'$ un funtor que los conserva. Para toda $\Sigma$-estructura $M$ en $\C$ y toda fórmula atómica $\varphi$ de contexto $\vec x$,
+= F\bigl(M\varphi(\vec x)\bigr)=F(M)\varphi(\vec x)
+como subobjetos de $F(MA_1)\times\cdots\times F(MA_n)$.
+@/
+> Demostración
+Primero, $F(Mt)=F(M)t$ para todo término. Con una variable, es que $F$ conserva las proyecciones, y con $f(t_1,\ldots,t_m)$, que conserva los productos y la composición. Las fórmulas atómicas se interpretan con un igualador o con un producto fibrado de esas flechas, y $F$ conserva los dos.
+>/
+Cuando esa igualdad se cumple para toda estructura $M$, se dice que $F$ **respeta** a la fórmula $\varphi$.
+### Conjunciones y disyunciones
+@def V.3.5 | Conjunción y disyunción | Sea $(\varphi_i)_{i\in I}$ una familia de fórmulas de $\Sigma$ con el mismo contexto $\vec x$. Su **conjunción** $\bigwedge\varphi_i$ y su **disyunción** $\bigvee\varphi_i$ son dos fórmulas con ese contexto. Si $I=\{1,\ldots,k\}$, se escribe $\varphi_1\wedge\cdots\wedge\varphi_k$ y $\varphi_1\vee\cdots\vee\varphi_k$.
+@/
+Hasta aquí son solo expresiones. Lo que significan depende de la categoría.
+@def V.3.6 | Intersecciones y uniones | Sea $\C$ una categoría con límites finitos. Para una flecha $f\colon E'\to E$ y un subobjeto $S\hookrightarrow E$, $f^{-1}S=S\times_EE'$.
+- (i) | La **intersección** $S_1\wedge\cdots\wedge S_k$ de unos subobjetos de $E$ es su límite $S_1\times_E\cdots\times_ES_k$. Es su ínfimo entre los subobjetos de $E$.
+- (ii) | $\C$ **tiene intersecciones arbitrarias** si toda familia $(S_i\hookrightarrow E)$ de subobjetos tiene un límite $\bigwedge S_i\hookrightarrow E$.
+- (iii) | $\C$ **tiene uniones finitas**, o **arbitrarias**, si toda familia de ese tamaño de subobjetos de $E$ tiene un supremo $\bigvee S_i$, y además $f^{-1}(\bigvee S_i)=\bigvee f^{-1}S_i$ para toda $f\colon E'\to E$. En particular hay un subobjeto más chico $\emptyset_E$, y $f^{-1}\emptyset_E=\emptyset_{E'}$.
+@/
+@obs p487,p488 | Los funtores y las uniones | $f^{-1}$ siempre conserva las intersecciones que existen, y un funtor $F$ que conserva los límites finitos conserva las intersecciones finitas. Se dice que $F$ **respeta** las intersecciones arbitrarias si $F(\bigwedge S_i)=\bigwedge F(S_i)$ para toda familia. Y que respeta las uniones, finitas o arbitrarias, si $F(\bigvee S_i)=\bigvee F(S_i)$ para toda familia de ese tamaño.
+@/
+@lema V.3.7 | Las intersecciones y las uniones de un topos |
+- (i) | Un topos tiene intersecciones y uniones arbitrarias.
+- (ii) | Sea $f\colon\E'\to\E$ un morfismo de topos. $f^*$ respeta las intersecciones finitas y las uniones arbitrarias, y $f_*$, las intersecciones arbitrarias.
+@/
+> Demostración
+Que existan es el [[III.6.2]], y que se conserven al jalar es el [[III.6.3]]. $f_*$ conserva todos los límites. $f^*$ conserva los límites finitos y los colímites. Entonces conserva la imagen de $\coprod S_i\to E$, que es la unión.
+>/
+@def V.3.8 | Interpretación de la conjunción y de la disyunción | Sea $M$ una $\Sigma$-estructura en una categoría $\C$ con límites finitos, y $(\varphi_i)$ una familia de fórmulas de contexto $\vec x$ que se pueden interpretar en $\C$.
+- (i) | $M\top(\vec x)=MA_1\times\cdots\times MA_n$, y $M(\bigwedge\varphi_i)(\vec x)=\bigwedge M\varphi_i(\vec x)$. Si la familia es infinita, $\C$ debe tener intersecciones arbitrarias.
+- (ii) | $M\bot(\vec x)$ es el subobjeto más chico, y $M(\bigvee\varphi_i)(\vec x)=\bigvee M\varphi_i(\vec x)$. $\C$ debe tener uniones, finitas o arbitrarias según la familia.
+@/
+@lema V.3.9 | Qué funtores respetan las conjunciones y las disyunciones | Sea $F\colon\C\to\C'$ un funtor que conserva los límites finitos, y $(\varphi_i)$ una familia de fórmulas de contexto $\vec x$ que $F$ respeta.
+- (i) | $F$ respeta a $\top$ y, si la familia es finita, a $\bigwedge\varphi_i$.
+- (ii) | Si $F$ respeta las uniones finitas, respeta a $\bot$ y, si la familia es finita, a $\bigvee\varphi_i$.
+- (iii) | Si $F$ respeta las intersecciones arbitrarias, respeta a $\bigwedge\varphi_i$ para cualquier familia, y si respeta las uniones arbitrarias, a $\bigvee\varphi_i$.
+En particular, para un morfismo de topos $f$, $f^*$ respeta las conjunciones finitas y todas las disyunciones de las fórmulas que respeta, y $f_*$, todas las conjunciones.
+@/
+> Demostración
+Lo dicen las definiciones de las interpretaciones. Lo último es el [[V.3.7]].
+>/
+?? ¿Por qué $x=x$ no escoge lo mismo en el contexto $x$ que en el contexto $x,y$? | En el contexto $x$ escoge a todo $MA$. En el contexto $x,y$, a todo $MA\times MB$. Si $MB$ no tiene elementos, lo segundo es vacío aunque $MA$ no lo sea. // Por eso cada secuente lleva escrito su contexto. $\top\ent{x,y}\varphi(x)$ pide menos que $\top\ent{x}\varphi(x)$: solo lo pide si además hay algún $y$.
 ? ¿Qué subobjeto de $MA\times MA$ es la interpretación de $x=x'$? | todo $MA\times MA$ | la diagonal | el vacío | 1 | Es el igualador de las dos proyecciones, y ese es la diagonal. | ¿Dónde coinciden las dos proyecciones?
 
-## cuantificadores | Cuantificadores | Cuantificadores | V.3 | La sombra y la columna llena.
+## cuantificadores | Cuantificadores, implicación y modelos | Cuantificadores | V.2 y V.3 | La sombra y la columna llena.
 Una fórmula $\varphi(x,y)$ es una parte de $X\times Y$. Al cuantificar $y$ debe quedar una parte de $X$. Hay dos maneras de bajar.
 % cuantos | Dos maneras de bajar | Pulsa las casillas de $R$ y las de $S$. | ¿Qué queda abajo cuando se cuantifica?
 - Una relación | $R\subseteq X\times Y$. Cada columna es un $x$. | Esta es una relación entre dos conjuntos. Cada columna es un elemento del primero, y cada renglón, uno del segundo.
@@ -78,70 +211,261 @@ Una fórmula $\varphi(x,y)$ es una parte de $X\times Y$. Al cuantificar $y$ debe
 - Para todo | $x$ cumple $\forall y\,R$ si su columna está llena. | El para todo es más exigente. La columna tiene que estar completa.
 - Comparar abajo o arriba | Con cualquier $S$, las dos comparaciones dan la misma respuesta. | Escojamos una parte de abajo y subámosla por columnas enteras. Da lo mismo comparar abajo que comparar arriba.
 + Haz que $\exists y\,R$ sea todo y que $\forall y\,R$ sea vacío, con las menos casillas posibles. | Seis casillas, una por columna.
-Ya vimos que son los dos adjuntos de jalar partes: $\exists_p\dashv p^{-1}\dashv\forall_p$. Lawvere se dio cuenta de esto en los años sesenta, y con eso la lógica entró a la teoría de categorías. Lo que falta es saber cómo se llevan con las demás operaciones.
-@ Proposición. | Considera un cuadrado cartesiano en un topos, con $p\colon E\to F$ y $g\colon F'\to F$.
-^ El pullback de p a lo largo de g | A:E' 0 0, B:E 1.4 0, D:F' 0 1, F 1.4 1 | A>B h X, A>D p' . o, B>F p ., D>F g X o, esquina A 1 1
-- Beck y Chevalley | $g^{-1}(\exists_pA)=\exists_{p'}(h^{-1}A)$ y $g^{-1}(\forall_pA)=\forall_{p'}(h^{-1}A)$.
-- Frobenius | $\exists_p(A\cap p^{-1}S)=\exists_pA\cap S$.
+@def V.3.10 | Fórmulas con cuantificadores | Sea $\varphi$ una fórmula de contexto $(\vec x,\vec y)$. Al cuantificar las variables $\vec y$ se obtienen dos fórmulas de contexto $\vec x$, que se escriben $\exists\vec y\,\varphi$ y $\forall\vec y\,\varphi$.
+@/
+Lawvere se dio cuenta en los años sesenta de que los cuantificadores son los dos adjuntos de jalar partes, y con eso la lógica entró a la teoría de categorías.
+@def V.3.11 | Categorías que permiten cuantificar | Sea $\C$ una categoría localmente pequeña con límites finitos. Una flecha $e\colon E_2\to E_1$ da un funtor $e^{-1}\colon\Sub(E_1)\to\Sub(E_2)$ entre los órdenes de los subobjetos.
+- (i) | $\C$ **permite la cuantificación existencial** si cada $e^{-1}$ tiene un adjunto izquierdo $\exists_e$, y **permite la universal** si tiene un adjunto derecho $\forall_e$. Se pide además que se conserven al jalar: en cada cuadrado cartesiano como el de abajo, // = g_1^{-1}\circ\exists_e=\exists_{e'}\circ g_2^{-1}\qquad\text{o bien}\qquad g_1^{-1}\circ\forall_e=\forall_{e'}\circ g_2^{-1}
+- (ii) | Un funtor $F\colon\C\to\C'$ entre dos categorías así **respeta la cuantificación** existencial, o la universal, si conserva los límites finitos y $F(\exists_eS)=\exists_{F(e)}F(S)$, o $F(\forall_eS)=\forall_{F(e)}F(S)$, para toda flecha $e\colon E_2\to E_1$ y todo $S\subseteq E_2$.
+^ Un cuadrado cartesiano | A:E_2' 0 0, B:E_2 1.4 0, C:E_1' 0 1, D:E_1 1.4 1 | A>B g_2 X, A>C e' . o, B>D e ., C>D g_1 X o, esquina A 1 1
+@/
+A la condición del cuadrado se le llama la condición de **Beck y Chevalley**.
+@obs p493,p494,comentarios-cuantificadores | Tres comentarios |
+- (i) | En los conjuntos, $x\in\exists_eS$ si algún elemento de la fibra de $x$ está en $S$, y $x\in\forall_eS$ si todos lo están.
+- (ii) | Siempre se tiene $\exists_{e'}g_2^{-1}S\subseteq g_1^{-1}\exists_eS$ y $g_1^{-1}\forall_eS\subseteq\forall_{e'}g_2^{-1}S$. Y para un funtor que conserva los límites finitos, $\exists_{F(e)}F(S)\subseteq F(\exists_eS)$ y $F(\forall_eS)\subseteq\forall_{F(e)}F(S)$. Lo que se pide es la igualdad.
+- (iii) | $\exists_e$ conserva las uniones que existen, y $\forall_e$, las intersecciones.
 @/
 > Demostración
-+ Beck y Chevalley, para $\exists$.
-$\exists_pA$ es la imagen de $A\to F$. Jalarla por $g$ da la imagen de $h^{-1}A\to F'$, porque en un topos los epis y los monos son estables por pullback.
-+ Beck y Chevalley, para $\forall$.
-Los adjuntos izquierdos de $g^{-1}\forall_p$ y de $\forall_{p'}h^{-1}$ son $p^{-1}\exists_g$ y $\exists_hp'^{-1}$. Son iguales por el paso anterior, con el cuadrado volteado. Entonces los adjuntos derechos también.
-+ Frobenius.
-$A\cap p^{-1}S$ es el pullback de $A\to F$ por $S\subseteq F$. Su imagen es la de $A$, jalada a $S$.
+(i) es la definición de los adjuntos en los conjuntos, y (iii) vale para cualesquiera adjuntos. En (ii), $S\subseteq e^{-1}\exists_eS$, y al jalar por $g_2$ queda $g_2^{-1}S\subseteq e'^{-1}g_1^{-1}\exists_eS$. Por adjunción, eso es la primera desigualdad. Las demás son iguales, con $\forall$ en lugar de $\exists$ y con $F$ en lugar de $g^{-1}$.
 >/
-@ Corolario (sustituir es jalar). | Sea $t$ un término con contexto $\vec x$. La interpretación de $\varphi[t/y]$ es la imagen inversa de $M\varphi$ por la flecha $(\vec x,Mt)$.
+@lema V.3.12 | Los cuantificadores de un topos |
+- (i) | Un topos permite la cuantificación existencial y la universal.
+- (ii) | Para un morfismo de topos $f$, $f^*$ respeta la cuantificación existencial.
 @/
 > Demostración
-+ Se revisa cada manera de armar fórmulas.
-Para las atómicas es la definición. La imagen inversa conserva uniones, intersecciones, $\Rightarrow$ y $\neg$ (lección [12.2](#subobjetos)). Y conserva $\exists$ y $\forall$ por Beck y Chevalley, porque agregar una variable es hacer un producto, y el cuadrado que resulta es cartesiano.
++ Los adjuntos.
+Son los de la [[cuantificadores-adjuntos]]. $\exists_eS$ es la imagen de $S\to E_1$.
++ El cuadrado, para $\exists$.
+Jalar por $g_1$ la imagen de $S\to E_1$ da la imagen de $g_2^{-1}S\to E_1'$, porque en un topos los epis y los monos se conservan al jalar.
++ El cuadrado, para $\forall$.
+Los adjuntos izquierdos de $g_1^{-1}\forall_e$ y de $\forall_{e'}g_2^{-1}$ son $e^{-1}\exists_{g_1}$ y $\exists_{g_2}e'^{-1}$. Son iguales por el paso anterior, con el cuadrado volteado. Entonces los adjuntos derechos también.
++ Los morfismos.
+$f^*$ conserva los epis y los monos, y por lo tanto las imágenes.
 >/
-Esto permite escribir fórmulas sin preocuparse por el orden en que se sustituye y se interpreta.
-: Por qué no basta un adjunto. | La regla de Frobenius dice que una condición que no menciona a $y$ se puede sacar del «existe». Es la que se usa cada vez que uno escribe «sea $y$ uno de esos» y sigue trabajando con lo que ya sabía de $x$.
-?? ¿Es lo mismo $\forall y\,\neg\varphi$ que $\neg\exists y\,\varphi$? | Sí, en todo topos. $S\subseteq\forall_p(\neg A)$ quiere decir que $p^{-1}S\cap A=\emptyset$. Por Frobenius, eso es $S\cap\exists_pA=\emptyset$, o sea $S\subseteq\neg\exists_pA$. // Pero $\exists y\,\neg\varphi$ puede ser más chico que $\neg\forall y\,\varphi$. Puede ser imposible que todos cumplan $\varphi$ sin que se pueda señalar, ni siquiera localmente, a uno que no la cumpla.
+@prop p522,frobenius | La regla de Frobenius | Sea $\C$ una categoría que permite la cuantificación existencial, y $e\colon E_2\to E_1$. Para $S\subseteq E_2$ y $T\subseteq E_1$,
+= \exists_e(S\wedge e^{-1}T)=\exists_eS\wedge T
+@/
+> Demostración
+Toma el cuadrado cartesiano de $e$ con el mono $T\hookrightarrow E_1$, y sea $e'\colon e^{-1}T\to T$. $S\wedge e^{-1}T$ es la imagen inversa de $S$ en $e^{-1}T$. Por la condición del cuadrado, $\exists_{e'}(S\wedge e^{-1}T)=\exists_eS\wedge T$, como subobjetos de $T$. Componer con un mono es su $\exists$, así que como subobjetos de $E_1$ el lado izquierdo es $\exists_e(S\wedge e^{-1}T)$.
+>/
+: Para qué sirve | La regla de Frobenius dice que una condición que no menciona a $y$ se puede sacar del «existe». Es la que se usa cada vez que uno escribe «sea $y$ uno de esos» y sigue trabajando con lo que ya sabía de $x$.
+@def V.3.13 | Interpretación de los cuantificadores | Sea $M$ una $\Sigma$-estructura en una categoría que permite la cuantificación existencial, o la universal, y $\varphi$ una fórmula de contexto $(\vec x,\vec y)$ que se puede interpretar en ella. Sea $p\colon MA_1\times\cdots\times MA_n\times MB_1\times\cdots\times MB_m\to MA_1\times\cdots\times MA_n$ la proyección. Entonces
+= M(\exists\vec y\,\varphi)(\vec x)=\exists_p\bigl(M\varphi(\vec x,\vec y)\bigr)\qquad M(\forall\vec y\,\varphi)(\vec x)=\forall_p\bigl(M\varphi(\vec x,\vec y)\bigr)
+@/
+@lema V.3.14 | Qué funtores respetan los cuantificadores | Sea $F$ un funtor que respeta la cuantificación existencial, o la universal, y $\varphi$ una fórmula de contexto $(\vec x,\vec y)$ que $F$ respeta. Entonces $F$ también respeta a $\exists\vec y\,\varphi$, o a $\forall\vec y\,\varphi$. En particular, para un morfismo de topos $f$, si $f^*$ respeta a $\varphi$, respeta a $\exists\vec y\,\varphi$.
+@/
+> Demostración
+$F$ manda la proyección $p$ en una proyección, y se aplican las definiciones. Lo último es (ii) del [[V.3.12]].
+>/
+### Implicación y negación
+@def V.3.15 | Implicación y negación | Sean $\varphi$ y $\psi$ dos fórmulas con el mismo contexto $\vec x$. La **implicación** $\varphi\Rightarrow\psi$ y la **negación** $\neg\varphi$ son dos fórmulas con ese contexto.
+@/
+@def V.3.16 | Categorías con implicación y con negación | Sea $\C$ una categoría con límites finitos.
+- (i) | $\C$ **permite la implicación** si, para dos subobjetos $S$ y $T$ de un objeto $E$, hay uno más grande $(S\Rightarrow T)$ entre los $S'$ con $S'\wedge S\subseteq T$, y $e^{-1}(S\Rightarrow T)=(e^{-1}S\Rightarrow e^{-1}T)$ para toda flecha $e\colon E'\to E$.
+- (ii) | $\C$ **permite la negación** si todo $E$ tiene un subobjeto más chico $\emptyset_E$, con $e^{-1}\emptyset_E=\emptyset_{E'}$, y si para cada $S\subseteq E$ hay uno más grande $\neg S$ entre los $S'$ con $S'\wedge S=\emptyset_E$, con $e^{-1}(\neg S)=\neg e^{-1}S$.
+- (iii) | Un funtor $F$ que conserva los límites finitos **respeta la implicación** si $F(S\Rightarrow T)=(F(S)\Rightarrow F(T))$, y **respeta la negación** si $F(\emptyset_E)=\emptyset_{F(E)}$ y $F(\neg S)=\neg F(S)$.
+@/
+Si una categoría permite la implicación y tiene subobjetos más chicos que se conservan al jalar, permite la negación, con $\neg S=(S\Rightarrow\emptyset_E)$. Y si permite la cuantificación universal, permite la implicación, con $(S\Rightarrow T)=\forall_m(m^{-1}T)$, donde $m$ es el mono $S\hookrightarrow E$.
+@lema V.3.17 | La implicación y la negación de un topos | Todo topos permite la implicación y la negación.
+@/
+> Demostración
+Existen por la [[implicacion-en-un-sitio]], y se conservan al jalar por la [[imagen-inversa-logica]].
+>/
+@def V.3.18 | Interpretación de la implicación y de la negación | Sea $M$ una $\Sigma$-estructura en una categoría que permite la implicación, o la negación, y $\varphi$ y $\psi$ dos fórmulas de contexto $\vec x$ que se pueden interpretar en ella. Entonces
+= M(\varphi\Rightarrow\psi)(\vec x)=\bigl(M\varphi(\vec x)\Rightarrow M\psi(\vec x)\bigr)\qquad M(\neg\varphi)(\vec x)=\neg\,M\varphi(\vec x)
+@/
+@cor V.3.19 | Qué funtores respetan la implicación y la negación | Sea $F$ un funtor que conserva los límites finitos y respeta a $\varphi$ y a $\psi$. Si $F$ respeta la implicación, respeta a $\varphi\Rightarrow\psi$, y si respeta la negación, a $\neg\varphi$.
+@/
+> Demostración
+Es la definición.
+>/
+Con esto ya está interpretado cada símbolo. Todas las construcciones se conservan al jalar, y de ahí sale algo que se usa a cada rato.
+@cor -,sustituir-es-jalar | Sustituir es jalar | Sea $\varphi$ una fórmula de contexto $(\vec x,y)$, y $t$ un término de contexto $\vec x$ del tipo de $y$. Sea $\varphi[t/y]$ la fórmula que se obtiene al poner $t$ en lugar de $y$. En toda estructura $M$ en la que se pueda interpretar $\varphi$, $M\varphi[t/y](\vec x)$ es la imagen inversa de $M\varphi(\vec x,y)$ por la flecha $(\id,Mt)$.
+@/
+> Demostración
+Se revisa cada manera de armar fórmulas. Para las atómicas es la definición. Las intersecciones, las uniones, $\Rightarrow$ y $\neg$ se conservan al jalar. Los cuantificadores también, porque el cuadrado de las dos proyecciones con $(\id,Mt)$ es cartesiano.
+>/
+### Modelos
+@def V.2.8 | Cumplir un secuente y ser un modelo | Sea $M$ una $\Sigma$-estructura en una categoría $\C$ con productos finitos.
+- (i) | Sea $\varphi\ent{\vec x}\psi$ un secuente cuyas fórmulas se pueden interpretar en $\C$. $M$ **cumple** el secuente si $M\varphi(\vec x)\subseteq M\psi(\vec x)$.
+- (ii) | Sea $\TT$ una teoría de signatura $\Sigma$ cuyos axiomas se pueden interpretar en $\C$. $M$ es un **modelo**[@4] de $\TT$, o un $\TT$-modelo, si cumple todos sus axiomas.
+@/
+Entonces $M$ cumple $\top\ent{\vec x}\varphi$ si $M\varphi(\vec x)$ es todo $MA_1\times\cdots\times MA_n$, y cumple $\varphi\ent{\vec x}\bot$ si es el subobjeto más chico.
+@def V.2.9 | La categoría de los modelos | Con las hipótesis de (ii), $\mods{\TT}{\C}$ es la subcategoría plena de $\Sigma\text{-}\mathbf{est}(\C)$ que forman los $\TT$-modelos.
+@/
+Así que un homomorfismo de modelos es uno de estructuras, y no depende de los axiomas. En un topos se pueden interpretar todas las fórmulas. Entonces toda teoría de primer orden tiene una categoría de modelos en cada topos, y en particular en los conjuntos.
+@obs p481,p482,llevar-modelos | Llevar modelos de una categoría a otra | Sea $F\colon\C\to\C'$ un funtor que conserva los productos finitos y los monos, y que respeta todas las fórmulas de los axiomas de $\TT$. Entonces $F$ manda $\TT$-modelos en $\TT$-modelos, y da un funtor $\mods{\TT}{\C}\to\mods{\TT}{\C'}$.
+@/
+> Demostración
+Si $M\varphi\subseteq M\psi$, entonces $F(M)\varphi=F(M\varphi)\subseteq F(M\psi)=F(M)\psi$.
+>/
+?? ¿Es lo mismo $\forall y\,\neg\varphi$ que $\neg\exists y\,\varphi$? | Sí, en todo topos. $S\subseteq\forall_p(\neg A)$ quiere decir que $p^{-1}S\wedge A=\emptyset$. Por la regla de Frobenius, eso es $S\wedge\exists_pA=\emptyset$, o sea $S\subseteq\neg\exists_pA$. // Pero $\exists y\,\neg\varphi$ puede ser más chico que $\neg\forall y\,\varphi$. Puede ser imposible que todos cumplan $\varphi$ sin que se pueda señalar, ni siquiera localmente, a uno que no la cumpla.
 ? $Y$ no tiene elementos y $R\subseteq X\times Y$. ¿Qué es $\forall y\,R$? | el vacío | todo $X$ | no está definido | 1 | Una columna sin renglones está llena. Y $S\subseteq\forall_pR$ equivale a $p^{-1}S\subseteq R$, que con $Y=\emptyset$ siempre es cierto. | ¿Está llena una columna que no tiene casillas?
 
-## geometricas | Fórmulas geométricas | Geométricas | V.3 y V.4 | Qué fórmulas viajan.
-Un homomorfismo lleva a cada elemento de $M$ a uno de $N$. Si $x$ cumple una fórmula en $M$, ¿la cumple su imagen en $N$?
+## geometricas | Tipos de teorías y tipos de categorías | Geométricas | V.4 | Qué fórmulas viajan.
+Un homomorfismo lleva a cada elemento de $M$ a uno de $N$. Si $x$ cumple una fórmula en $M$, ¿la cumple su imagen en $N$? Depende de los símbolos que tenga la fórmula.
 % viaja | Llevar una fórmula de una gráfica a otra | En verde, quienes cumplen la fórmula en cada gráfica. Pulsa un vértice de $M$ para cambiar a dónde va. | ¿Qué fórmulas sobreviven al viaje?
 - Un homomorfismo | Cada flecha de $M$ cae en una flecha de $N$. | Aquí hay dos gráficas y una función entre sus vértices. Cada flecha de la primera cae en una flecha de la segunda.
 - Una fórmula que viaja | Si de $x$ sale una flecha, de su imagen también. | Si de un vértice sale una flecha, de su imagen también sale una. Esta fórmula viaja bien.
 - Otra que viaja | Con las flechas que llegan pasa lo mismo. | Con las flechas que llegan pasa lo mismo.
 - Una que no | El vértice 3 no tiene lazo, y su imagen sí. | La negación no viaja. Este vértice no tiene lazo, y el lugar al que llega sí tiene.
 + Manda a toda $M$ a un solo vértice de $N$, sin romper ninguna flecha. | Al que tiene un lazo.
-@ Fórmulas geométricas. | Una fórmula es **geométrica**[@4] si se arma solo con fórmulas atómicas, $\top$, $\wedge$, $\bot$, $\bigvee$ de cualquier tamaño y $\exists$. Una **teoría geométrica**[@3,4] es una cuyos axiomas son secuentes entre fórmulas geométricas.
+@def V.4.1 | Tipos de fórmulas | Una fórmula es de uno de estos tipos si se arma a partir de fórmulas atómicas solo con los símbolos que dice su renglón. Cada tipo contiene a los anteriores, salvo que las de primer orden finitarias no contienen a todas las geométricas.
+| El tipo | Los símbolos |
+| de Horn | $\top$ y $\wedge$ |
+| regular | además, $\exists$ |
+| coherente | además, $\bot$ y $\vee$ |
+| geométrica[@4] | además, $\bigvee$ de familias infinitas |
+| de primer orden finitaria | los de las coherentes, y además $\Rightarrow$, $\neg$ y $\forall$ |
+| de primer orden infinitaria | todos, con $\bigwedge$ y $\bigvee$ de familias infinitas |
 @/
-@ Teorema. | Sea $f\colon\E'\to\E$ un morfismo de topos y $M$ una estructura en $\E$. Si $\varphi$ es geométrica, $f^*(M\varphi)=(f^*M)\varphi$. Entonces, si $\TT$ es geométrica, $f^*$ manda modelos en modelos.
+@def V.4.2 | Tipos de secuentes | Un secuente $\varphi\ent{\vec x}\psi$ es de uno de esos tipos si $\varphi$ y $\psi$ lo son.
+@/
+@def V.4.3 | La teoría vacía | La **teoría vacía** de una signatura $\Sigma$ es la que no tiene ningún axioma. Sus modelos son las $\Sigma$-estructuras.
+@/
+@def V.4.4 | Teoría algebraica | Una teoría es **algebraica** si su signatura no tiene símbolos de relación y cada uno de sus axiomas es una ecuación $\top\ent{\vec x}s=t$ entre dos términos.
+@/
+Son algebraicas las teorías de los monoides, los grupos, los anillos, las acciones y los módulos, conmutativos o no. La de los campos no lo es, y no hay otra manera de escribirla que lo sea: en una teoría algebraica el producto de dos modelos es un modelo, y el producto de dos campos no es un campo.
+@def V.4.5 | Tipos de teorías | Una teoría es **de Horn**, **regular**, **coherente**, **geométrica**[@3,4] o **de primer orden**, finitaria o infinitaria, si todos sus axiomas son secuentes de ese tipo.
+@/
+@ej p504,p505,p506,ejemplos-de-tipos | Teorías de cada tipo |
+| El tipo | Con axiomas de ese tipo se escriben |
+| algebraicas | los grupos, los anillos, los módulos |
+| de Horn | los órdenes, las relaciones de equivalencia |
+| regulares | las categorías, los grupos abelianos divisibles |
+| coherentes | los campos, los anillos locales, los planos afines |
+| geométricas | los elementos nilpotentes de un anillo, las extensiones algebraicas, los torsores de un grupo infinito |
+| de primer orden finitarias | la aritmética de Peano, la teoría de los conjuntos |
+Los **anillos locales** son los anillos conmutativos que cumplen $0=1\vdash\bot$ y
+= \exists z\,\bigl((x+y)\cdot z=1\bigr)\ent{x,y}\exists z\,(x\cdot z=1)\vee\exists z\,(y\cdot z=1)
+Los **nilpotentes** de un anillo son una relación $N$ con el axioma $N(x)\dashv\vdash\bigvee_{n\ge1}x^n=0$. Los **torsores** de un grupo $G$ son las acciones de $G$ con $\top\vdash\exists x\,\top$, $\top\ent{x,y}\bigvee_{g\in G}g\cdot x=y$, y $g\cdot x=x\vdash\bot$ para cada $g\neq1$.
+@/
+La aritmética de Peano y la teoría de los conjuntos tienen una infinidad de axiomas, pero cada axioma es una fórmula finita. Por eso son finitarias.
+@def V.4.6 | Teoría cartesiana | Una teoría es **cartesiana** si cada axioma es de Horn, o forma con otro una pareja como la que sigue. Ahí $u_1\colon B\to A_1,\ldots,u_n\colon B\to A_n$ son símbolos de función, y las $s_i$ y las $t_i$ son términos de contexto $\vec x=(x_1,\ldots,x_n)$.
+= s_1=t_1\wedge\cdots\wedge s_k=t_k\ \dashv\vdash_{\vec x}\ \exists y\,\bigl(u_1(y)=x_1\wedge\cdots\wedge u_n(y)=x_n\bigr)
+= u_1(y)=u_1(y')\wedge\cdots\wedge u_n(y)=u_n(y')\ \ent{y,y'}\ y=y'
+@/
+La pareja dice que $B$ es, dentro de $A_1\cdots A_n$, el lugar donde se cumplen unas ecuaciones. Hay un «existe», pero lo que existe es único. La teoría de las categorías es cartesiana, con $B=\mathrm{Comp}$.
+### Las categorías que les tocan
+@def V.4.7 | Tipos de categorías y de funtores | Una categoría localmente pequeña es de uno de estos tipos si tiene lo que dice su renglón. Un funtor entre dos categorías de un tipo es **de ese tipo** si lo conserva.
+| La categoría | Lo que tiene | Las teorías que se interpretan |
+| algebraica | productos finitos | algebraicas |
+| cartesiana | límites finitos | de Horn y cartesianas |
+| regular | es cartesiana y permite la cuantificación existencial | regulares |
+| coherente | es regular y tiene uniones finitas | coherentes |
+| geométrica | es regular y tiene uniones arbitrarias | geométricas |
+| de Heyting | es coherente y permite la implicación y la cuantificación universal | de primer orden finitarias |
+@/
+La definición del libro pide a las categorías de Heyting la implicación, y no menciona la cuantificación universal. Hace falta para interpretar $\forall$. En cambio, la negación sale gratis: $\neg S=(S\Rightarrow\emptyset)$.
+@cor V.4.8 | Los topos tienen todo | 
+- (i) | Todo topos es una categoría geométrica y una categoría de Heyting, y tiene intersecciones arbitrarias.
+- (ii) | Para un morfismo de topos $f\colon\E'\to\E$, $f^*$ es un funtor geométrico, y $f_*$ es un funtor cartesiano que respeta las intersecciones arbitrarias.
 @/
 > Demostración
-+ La estructura.
-$f^*$ conserva productos finitos y monos, así que $f^*M$ es una estructura.
-+ Las fórmulas.
-$f^*$ conserva límites finitos. Con ellos se interpretan $=$, $R(t_1,\ldots,t_k)$, $\top$ y $\wedge$. También conserva colímites, así que conserva el vacío, los epis y las uniones. Como conserva epis y monos, conserva imágenes. Con eso se interpretan $\bot$, $\bigvee$ y $\exists$.
-+ Los axiomas.
-Si $M\varphi\subseteq M\psi$, entonces $f^*(M\varphi)\subseteq f^*(M\psi)$.
+Son el [[V.3.7]], el [[V.3.12]] y el [[V.3.17]].
 >/
-Por esto se llaman geométricas: son las que sobreviven a la imagen inversa de un morfismo geométrico. Es la explicación de la tabla de la lección [15.4](#estructuras). Ser un anillo local se dice con $\vee$ y con $\exists$, y por eso $f^*$ lo conserva. $f_*$ no conserva uniones ni imágenes, y lo puede perder.
-@ Proposición. | Si $u\colon M\to N$ es un homomorfismo y $\varphi$ es geométrica, $u$ manda $M\varphi$ dentro de $N\varphi$.
+!! Lo que no se conserva | En general $f^*$ no conserva ni $\neg$, ni $\Rightarrow$, ni $\forall$, ni las intersecciones infinitas. Sea $f^*$ la fibra en el punto $0$ de $\RR$, y $U=\RR\setminus\{0\}$. $\neg U=\emptyset$, y su fibra es vacía. Pero la fibra de $U$ también es vacía, y la negación de lo vacío es todo. Tampoco $f_*$ conserva las uniones ni las imágenes.
+### Los modelos de cada tipo
+@def V.4.9 | Los modelos de una teoría algebraica | Sea $\TT$ una teoría algebraica y $\C$ una categoría algebraica.
+- (i) | Un $\TT$-modelo en $\C$ es una $\Sigma$-estructura $M$ con $Ms=Mt$ para cada axioma $\top\ent{\vec x}s=t$.
+- (ii) | $\mods{\TT}{\C}$ es la subcategoría plena de $\Sigma\text{-}\mathbf{est}(\C)$ que forman.
+@/
+@def V.4.10 | Los modelos de los demás tipos de teorías | Sea $\TT$ una teoría de Horn, regular, coherente, geométrica o de primer orden finitaria, y $\C$ una categoría del tipo que le toca en la tabla. Si $\TT$ es infinitaria, $\C$ es un topos.
+- (i) | Un $\TT$-modelo en $\C$ es una $\Sigma$-estructura $M$ con $M\varphi(\vec x)\subseteq M\psi(\vec x)$ para cada axioma $\varphi\ent{\vec x}\psi$.
+- (ii) | $\mods{\TT}{\C}$ es la subcategoría plena de $\Sigma\text{-}\mathbf{est}(\C)$ que forman.
+@/
+@def V.4.11 | Los modelos de una teoría cartesiana | Sea $\TT$ una teoría cartesiana y $\C$ una categoría cartesiana.
+- (i) | Un $\TT$-modelo en $\C$ es una $\Sigma$-estructura $M$ que cumple los axiomas de Horn. Para cada pareja de axiomas como en la [[V.4.6]] se pide que $(Mu_1,\ldots,Mu_n)\colon MB\to MA_1\times\cdots\times MA_n$ sea un isomorfismo de $MB$ con el subobjeto donde $Ms_i=Mt_i$ para toda $i$.
+- (ii) | $\mods{\TT}{\C}$ es la subcategoría plena de $\Sigma\text{-}\mathbf{est}(\C)$ que forman.
+@/
+No hizo falta interpretar el «existe». Si $\C$ es además regular, las dos definiciones coinciden, porque una flecha con esos axiomas es un mono cuya imagen es ese subobjeto.
+@teo p510,p511,p512,lo-geometrico-viaja | Las teorías geométricas viajan por la imagen inversa |
+- (i) | Sea $\TT$ una teoría de un tipo de la tabla y $F\colon\C\to\D$ un funtor entre dos categorías de ese tipo, que también es de ese tipo. $F$ respeta todas las fórmulas del tipo, y da un funtor $\mods{\TT}{\C}\to\mods{\TT}{\D}$.
+- (ii) | En particular, para un morfismo de topos $f\colon\E'\to\E$, $f^*$ da un funtor $\mods{\TT}{\E}\to\mods{\TT}{\E'}$ para toda teoría geométrica $\TT$, y $f_*$ da uno $\mods{\TT}{\E'}\to\mods{\TT}{\E}$ para toda teoría cartesiana.
 @/
 > Demostración
-+ Se revisa cada manera de armar fórmulas.
-Para las atómicas es la definición de homomorfismo. Si vale para $\varphi$ y $\psi$, vale para su intersección y su unión. Y si $u$ manda $M\varphi$ en $N\varphi$, también manda la imagen de uno en la imagen del otro.
+Que $F$ respete las fórmulas es el [[V.3.4]], el [[V.3.9]], el [[V.3.14]] y el [[V.3.19]], uno después de otro. Entonces manda modelos en modelos, por la [[llevar-modelos]]. Con las teorías cartesianas, $F$ conserva los igualadores y los isomorfismos. (ii) sale del [[V.4.8]].
 >/
-| Las fórmulas | Se arman con | Una teoría de ese tipo |
-| de Horn | $\top$ y $\wedge$ | los grupos, los órdenes |
-| regulares | además $\exists$ | los grupos divisibles |
-| coherentes | además $\bot$ y $\vee$ | los campos, los anillos locales |
-| geométricas | además $\bigvee$ infinitas | los torsores de un grupo infinito |
-| de primer orden | además $\Rightarrow$, $\neg$ y $\forall$ | la aritmética de Peano |
-! Una teoría de primer orden se puede volver geométrica | Por cada fórmula $\varphi$ se agregan dos símbolos de relación, uno que hace el papel de $\varphi$ y otro el de $\neg\varphi$, con axiomas geométricos que dicen cómo se relacionan. En un topos booleano los modelos son los mismos. Lo que cambia son los homomorfismos: quedan menos, porque ahora también tienen que respetar las negaciones. A esto se le llama **morleyización**. No lo demostraremos, y está en la sección V.4 del libro.
-@ Corolario. | Los modelos de una teoría geométrica en los conjuntos son cerrados por colímites filtrantes.
+Por esto se llaman geométricas: son las que sobreviven a la imagen inversa de un morfismo geométrico. Ser un anillo local se dice con $\vee$ y con $\exists$, y por eso $f^*$ lo conserva y $f_*$ lo puede perder, como se vio en la lección [15.4](#estructuras).
+@cor V.4.12 | Los funtores adjuntos dan funtores adjuntos entre los modelos | Sean $\C$ y $\D$ dos categorías algebraicas y $F\dashv G$ una adjunción, con $F\colon\C\to\D$. Supón que los dos conservan los productos finitos, y también los monos si $\Sigma$ tiene relaciones.
+- (i) | Los funtores $F\colon\Sigma\text{-}\mathbf{est}(\C)\to\Sigma\text{-}\mathbf{est}(\D)$ y $G\colon\Sigma\text{-}\mathbf{est}(\D)\to\Sigma\text{-}\mathbf{est}(\C)$ son adjuntos.
+- (ii) | Si $\TT$ es una teoría algebraica, los funtores $\mods{\TT}{\C}\rightleftarrows\mods{\TT}{\D}$ son adjuntos.
+- (iii) | Lo mismo pasa si $\TT$ es de otro tipo de la tabla, y tanto las dos categorías como los dos funtores son de ese tipo.
+En particular, para un morfismo de topos $f$ y una teoría cartesiana $\TT$, $f^*\colon\mods{\TT}{\E}\to\mods{\TT}{\E'}$ es el adjunto izquierdo de $f_*$.
 @/
 > Demostración
-+ Un colímite filtrante es un punto.
-Sea $I$ un diagrama filtrante. El funtor $\Colim\colon\Conj^I\to\Conj$ conserva colímites y límites finitos (lección [5.2](#limites)). Entonces es la imagen inversa de un punto del topos $\Conj^I$, y manda modelos en modelos.
++ La primera.
+A una familia $u_A\colon F(MA)\to NA$ le toca por adjunción una familia $v_A\colon MA\to G(NA)$. Como $F$ y $G$ conservan los productos, a $u_{A_1}\times\cdots\times u_{A_n}$ le toca $v_{A_1}\times\cdots\times v_{A_n}$. Entonces el cuadrado de un símbolo de función conmuta para las $u_A$ si y solo si conmuta para las $v_A$. Con un símbolo de relación, una flecha $F(MR)\to NR$ que complete el cuadrado de las $u_A$ es lo mismo que una flecha $MR\to G(NR)$ que complete el de las $v_A$.
++ Las otras.
+Los dos funtores mandan modelos en modelos, y las categorías de modelos son subcategorías plenas.
+>/
+### Los homomorfismos y las fórmulas
+@prop -,geometricas-y-homomorfismos | Las fórmulas geométricas viajan con los homomorfismos | Sea $u\colon M\to N$ un homomorfismo de $\Sigma$-estructuras en una categoría geométrica, y $\varphi$ una fórmula geométrica de contexto $\vec x$. Entonces $u_{A_1}\times\cdots\times u_{A_n}$ manda a $M\varphi(\vec x)$ dentro de $N\varphi(\vec x)$.
+@/
+> Demostración
+Se revisa cada manera de armar fórmulas. Para las atómicas es la definición de homomorfismo. Si vale para unas fórmulas, vale para su intersección y para su unión. Y si $M\varphi$ va a dar dentro de $N\varphi$, la imagen de uno va a dar dentro de la imagen del otro.
+>/
+@cor -,modelos-y-filtrantes | Los colímites filtrantes de modelos | Los modelos en los conjuntos de una teoría geométrica son cerrados por colímites filtrantes.
+@/
+> Demostración
+Sea $I$ una categoría pequeña filtrante. El funtor $\Colim\colon[I,\Conj]\to\Conj$ conserva los colímites, y también los límites finitos ([[II.5.4]]). Entonces es la imagen inversa de un punto del topos $[I,\Conj]$, y manda modelos en modelos. Un modelo en $[I,\Conj]$ es un diagrama de modelos de forma $I$, porque ahí todo se calcula en cada objeto de $I$.
 >/
 ?? Un campo se puede definir pidiendo $x=0\vee\exists y\,(xy=1)$, o pidiendo que todo $x$ que no tenga inverso sea cero. ¿Es lo mismo? | En los conjuntos sí, por el tercero excluido. En las gavillas no. La gavilla de las funciones continuas a $\RR$ cumple la segunda: si $x$ no es invertible en ningún abierto, es cero. // Pero no cumple la primera. La función $x(t)=t$ no es cero ni invertible en ninguna vecindad del $0$. La primera es geométrica, y la segunda no: dice $\neg\exists y\,(xy=1)\vdash x=0$.
 ? ¿Cuál de estas propiedades de un grupo se puede pedir con un axioma geométrico? | que todo elemento tenga orden finito | que algún elemento tenga orden infinito | que ningún elemento distinto del neutro conmute con todos | 0 | Es $\top\ent{x}\bigvee_{n\ge1}x^n=1$. Las otras dos se pueden perder en un colímite filtrante, y eso no le pasa a una teoría geométrica. | ¿Cuál se dice con «alguno de estos, que son una infinidad»?
+
+## modelos-gavillas | Modelos en gavillas y topos booleanos | Modelos en gavillas | V.4 | Lo que se revisa pieza por pieza, y lo que no.
+Un anillo en un topos de gavillas es un anillo por cada objeto del sitio. ¿Y un campo? Las funciones continuas en un intervalo forman un anillo. Falta ver qué axiomas cumple.
+% esCampo | ¿Es un campo? | Mueve la función $x(t)$. Abajo están los lugares donde se cumple cada cosa. | ¿Qué axiomas cumple el anillo de las funciones continuas?
+- Una función | Se le puede sumar y multiplicar. Es un elemento del anillo. | Esta función es un elemento del anillo de las funciones continuas. Se puede sumar y multiplicar con cualquier otra.
+- Es un anillo local | $x$ es invertible en $\X{\{x\neq0\}}$ y $1-x$ en $\Y{\{x\neq1\}}$. Entre los dos cubren todo. | En unos lugares la función es invertible, y en otros lo es uno menos la función. Entre los dos cubren todo. Eso quiere decir que el anillo es local.
+- No es un campo | Donde $x$ apenas llega a $0$ no es invertible, y tampoco es la función $0$. | Pero no es un campo. En los lugares donde la función apenas toca el cero, ni es invertible ni es la función cero. Falta cubrir esos puntos.
+- Salvo por unos puntos | $\X{\{x\neq0\}}$ y el interior de $\S{\{x=0\}}$ juntos son densos. | Los puntos que faltan son pocos. Lo que sí queda cubierto es denso. Si con eso basta, el anillo es un campo.
++ Haz que $x$ cumpla el axioma de los campos en todo el intervalo. | Que nunca valga cero, o que sea la función cero.
+@prop V.4.13 | Una estructura en las gavillas es una gavilla de estructuras | Sea $\E=\gav{\C}{J}$ y $\Sigma$ una signatura.
+- (i) | $\Sigma\text{-}\mathbf{est}(\E)$ es equivalente a la categoría de los funtores $M\colon\C\op\to\Sigma\text{-}\mathbf{est}(\Conj)$ para los que $X\mapsto M(X)A$ es una $J$-gavilla, para cada tipo $A$, y también $X\mapsto M(X)R$, para cada símbolo de relación $R$.
+- (ii) | Si $\TT$ es algebraica, de Horn o cartesiana, $\mods{\TT}{\E}$ es equivalente a la categoría de los funtores $\C\op\to\mods{\TT}{\Conj}$ que cumplen las dos condiciones de (i).
+@/
+> Demostración
++ Las estructuras.
+Los productos de gavillas se calculan en cada objeto. Una flecha $Mf$ es una función $M(X)A_1\times\cdots\times M(X)A_n\to M(X)B$ por cada $X$, compatible con las restricciones, y un subobjeto $MR$ es una subpregavilla que es una gavilla. Que las restricciones sean compatibles con cada $Mf$ y con cada $MR$ es que sean homomorfismos $M(X)\to M(X')$.
++ Los modelos.
+Las fórmulas de Horn se interpretan con límites finitos, que también se calculan en cada objeto. Entonces $(M\varphi)(X)=M(X)\varphi$, y $M$ cumple un secuente de Horn si y solo si lo cumple cada $M(X)$. Con una pareja de axiomas de una teoría cartesiana, una flecha de gavillas es un isomorfismo si y solo si lo es en cada $X$.
+>/
+Por ejemplo, un anillo en $\gav{\C}{J}$ es una gavilla de anillos. Con las fórmulas que tienen $\vee$ o $\exists$ ya no se revisa en cada $X$. La unión y la imagen de gavillas se calculan localmente, y así se leen los axiomas, como en el [[kripke-joyal]].
+| La teoría | Un modelo en $\Conj$ | Un modelo en las gavillas de un espacio $X$ |
+| de los grupos | un grupo | una gavilla de grupos |
+| de los anillos locales | un anillo local | una gavilla de anillos con tallos locales |
+| de los campos | un campo | una gavilla de anillos cuyos tallos son campos |
+| de los torsores de $G$ | una copia de $G$ que olvidó cuál era su neutro | una cubierta de $X$ con grupo $G$ |
+@prop -,modelos-en-los-tallos | Los tallos deciden | Sea $\TT$ una teoría geométrica y $X$ un espacio. Una $\Sigma$-estructura $M$ en $\E_X$ es un modelo de $\TT$ si y solo si su tallo $M_x$ es un modelo de $\TT$ en los conjuntos, para todo $x\in X$.
+@/
+> Demostración
+Tomar el tallo es la imagen inversa de un punto, así que respeta las fórmulas geométricas: $(M\varphi)_x=M_x\varphi$. Y un subobjeto de una gavilla está contenido en otro si y solo si sus tallos lo están.
+>/
+### Cuando la lógica es clásica
+@def V.4.14 | Topos booleano | Un topos $\E$ es **booleano** si $S\vee\neg S=E$ para todo objeto $E$ de $\E$ y todo $S\subseteq E$. Es la [[topos-booleano]].
+@/
+$\Conj$ es booleano, y $BG$ también para cualquier grupo $G$. El subtopos de $\neg\neg$ de cualquier topos es booleano ([[negar-dos-veces]]). En uno así, $\Rightarrow$ y $\forall$ se escriben con los demás símbolos, y toda teoría se puede volver geométrica.
+@prop V.4.15 | Morleyización | Sea $\TT$ una teoría de primer orden finitaria, o infinitaria, de signatura $\Sigma$. Hay una teoría coherente, o geométrica, $\TT^m$, cuya signatura es la de $\TT$ con más símbolos de relación, tal que en todo topos booleano $\E$, olvidar esos símbolos identifica a $\mods{\TT^m}{\E}$ con una subcategoría de $\mods{\TT}{\E}$ que tiene los mismos objetos. $\TT^m$ es la **morleyización** de $\TT$.
+@/
+> Demostración
++ Los símbolos.
+Sea $\mathcal F$ el conjunto de las fórmulas que aparecen en los axiomas de $\TT$, junto con todas sus partes. Por cada $\varphi(\vec x)$ en $\mathcal F$ se agregan dos símbolos de relación, $C_\varphi$ y $D_\varphi$. El primero va a hacer el papel de $\varphi$, y el segundo, el de $\neg\varphi$.
++ Los axiomas.
+Se pide $C_\varphi\wedge D_\varphi\vdash\bot$ y $\top\vdash C_\varphi\vee D_\varphi$ para cada $\varphi$, y además lo que dice la tabla, según cómo se arme $\varphi$.
+| $\varphi$ | El axioma |
+| atómica, $\top$ o $\bot$ | $C_\varphi\dashv\vdash\varphi$ |
+| $\bigvee\psi_i$ | $C_\varphi\dashv\vdash\bigvee C_{\psi_i}$ |
+| $\bigwedge\psi_i$ | $D_\varphi\dashv\vdash\bigvee D_{\psi_i}$ |
+| $\exists\vec y\,\psi$ | $C_\varphi\dashv\vdash\exists\vec y\,C_\psi$ |
+| $\forall\vec y\,\psi$ | $D_\varphi\dashv\vdash\exists\vec y\,D_\psi$ |
+| $\psi\Rightarrow\chi$ | $C_\varphi\dashv\vdash D_\psi\vee C_\chi$ |
+| $\neg\psi$ | $C_\varphi\dashv\vdash D_\psi$ |
+Por último, por cada axioma $\varphi\vdash\psi$ de $\TT$ se pone $C_\varphi\vdash C_\psi$. Todos son coherentes, o geométricos si hay disyunciones infinitas.
++ Los modelos.
+Sea $M$ un modelo de $\TT^m$ en un topos booleano. Los dos primeros axiomas dicen que $MD_\varphi=\neg MC_\varphi$. Se comprueba, parte por parte, que $MC_\varphi=M\varphi$. En un topos booleano $(S\Rightarrow T)=\neg S\vee T$, $\forall_pS=\neg\exists_p\neg S$ y $\bigwedge S_i=\neg\bigvee\neg S_i$, y eso es lo que dicen los renglones de la tabla. Entonces $M$, sin los símbolos nuevos, es un modelo de $\TT$, y lo que valen los símbolos nuevos ya está decidido. Al revés, un modelo de $\TT$ se completa de esa manera.
++ Los homomorfismos.
+Los de $\TT^m$ son los homomorfismos $u\colon M\to N$ de $\TT$ que mandan $M\varphi$ dentro de $N\varphi$ y $\neg M\varphi$ dentro de $\neg N\varphi$, para toda $\varphi$ de $\mathcal F$. En general son menos.
+>/
+?? ¿Y en un topos de pregavillas? | En $\pre{\C}$ también las uniones y las imágenes se calculan en cada objeto. Evaluar en $X$ es la imagen inversa de un punto, y entre todos los $X$ se reconoce cuándo un subobjeto está contenido en otro. // Entonces, para toda teoría geométrica $\TT$, $\mods{\TT}{\pre{\C}}$ es la categoría de los funtores $\C\op\to\mods{\TT}{\Conj}$. Un campo en $\pre{\C}$ es un funtor a los campos. En las gavillas, en cambio, aparece la palabra «localmente».
+? Las funciones continuas a $\RR$ forman una gavilla de anillos en $\RR$. ¿Qué es? | un campo | un anillo local que no es un campo | un anillo que no es local | 1 | $x$ o $1-x$ es invertible cerca de cada punto. Pero la función $x(t)=t$ no es ni cero ni invertible en ninguna vecindad del $0$. | ¿Qué pasa con la función $x(t)=t$ cerca del $0$?

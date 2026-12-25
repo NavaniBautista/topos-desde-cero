@@ -32,7 +32,7 @@ Sea $M$ un modelo en $\E$. A $\{\vec x\mid\varphi\}$ se le asocia $M\varphi$. Si
 + De un funtor sale un modelo.
 Sea $F\colon\C_{\TT}\to\E$ un funtor que conserva límites finitos y respeta cubiertas. Conserva monos, y también imágenes y uniones, porque una flecha sobre su imagen es una cubierta. Entonces $F(M_{\TT})$ es un modelo, y $F\{\vec x\mid\varphi\}=F(M_{\TT})\varphi$.
 + Son inversas.
-Lo dice esa última igualdad. Un homomorfismo $M\to N$ da flechas $M\varphi\to N\varphi$, por la lección [19.4](#geometricas), y son naturales. Al revés, una transformación $F_M\to F_N$ se restringe a los tipos.
+Lo dice esa última igualdad. Un homomorfismo $M\to N$ da flechas $M\varphi\to N\varphi$, por la lección [19.5](#geometricas), y son naturales. Al revés, una transformación $F_M\to F_N$ se restringe a los tipos.
 + Diaconescu.
 Como $\C_{\TT}$ tiene límites finitos, los funtores así son los planos que respetan cubiertas. Por la lección [16.2](#diaconescu), son los morfismos de $\E$ a $\gav{(\C_{\TT})}{J_{\TT}}$. El modelo universal es $\ell(M_{\TT})$.
 >/
