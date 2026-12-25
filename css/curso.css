@@ -221,6 +221,8 @@ p strong,li strong{font-weight:700}
 .del-libro{float:right;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.3rem;margin:.14rem -.35rem .2rem .9rem;max-width:45%}
 .del-libro .al-libro{font:600 .8rem/1 var(--sf);font-variant-numeric:tabular-nums;color:var(--suave);background:var(--papel);border:1px solid var(--raya);border-radius:99px;padding:.36em .62em;text-decoration:none;white-space:nowrap}
 .ver{text-decoration-color:var(--raya)}
+/* «Teorema 5.5.6» no se parte, salvo en las tablas del teléfono. */
+.unida{white-space:nowrap}
 .diagrama{display:block;max-width:100%;height:auto;margin:1.25rem auto;overflow:visible}
 .enunciado .diagrama{margin:1.1rem auto .9rem}
 .caja{background:var(--acento-s);border-left:4px solid var(--acento);border-radius:3px 9px 9px 3px;padding:.8rem 1.2rem;margin:1.4rem 0;font-size:1.09rem;line-height:1.58}
@@ -431,7 +433,7 @@ legend{max-width:100%;font-weight:540}
 .via .mini{padding:0 .1rem}
 .via>a{font-weight:650;color:var(--tinta);text-decoration:none;line-height:1.25}
 .via>a span{font:700 1.35rem/1 var(--rm);color:var(--capt);margin-right:.15rem}
-.paradas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;position:relative;padding:.75rem .8rem .7rem 0}
+.paradas{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));list-style:none;position:relative;padding:.75rem .8rem .7rem 0}
 .paradas li{position:relative;min-width:0}
 .paradas li:not(:last-child):before{content:"";position:absolute;top:.62rem;left:50%;width:100%;height:4px;background:var(--cap);opacity:.4}
 .paradas a{display:grid;justify-items:center;gap:.28rem;text-decoration:none;color:var(--grafito);font-size:.93rem;line-height:1.22;text-align:center;position:relative;padding:0 .3rem;transition:opacity .2s}
@@ -511,7 +513,7 @@ dialog::backdrop{background:#10131f73}
  .cielo{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-bottom:1.6rem}
  .refran{min-height:5.4em}
  .via{grid-template-columns:3.6rem minmax(0,1fr)}
- .paradas{grid-column:1/-1;padding:.7rem .4rem .5rem}
+ .paradas{grid-column:1/-1;padding:.7rem .4rem .5rem;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:.8rem}.paradas li:nth-child(5n):before{content:none!important}
 }
 @media(max-width:44rem){
  article{font-size:1.1rem;padding-inline:1.1rem}
@@ -547,8 +549,11 @@ dialog::backdrop{background:#10131f73}
  .katex-display>.katex{white-space:normal}
  .formula .katex-display{min-width:0}
  .formula .katex-html>.base{margin-block:.2em}
+ .mediana,td .unida{white-space:normal}
  table{font-size:.98rem}
  .tabla-datos td:first-child .katex{white-space:normal}
+ /* En el teléfono, el número de página va arriba y las otras dos columnas se reparten el ancho. */
+ .por-pagina tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.por-pagina td:first-child{grid-column:1/-1;border-bottom:0;padding-bottom:0}.por-pagina th:first-child{display:none}.por-pagina :is(th,td):nth-child(2){padding-left:0}
  .glosario :is(th,td):nth-child(3){display:none}
  .glosario small{display:block}
  :is(th,td){padding:.55rem .5rem}
