@@ -3,7 +3,7 @@ import katex from './herramientas/katex.mjs';
 import {colorea} from './signos.mjs';
 
 export const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-// Las letras de color: \X f sale azul, \Y g rosa, \R{g\circ f} morada, \T h naranja, \S k verde, \P{1_a} dorada, \Z F cian.
+// Cada letra toma sola el color de lo que es, en signos.mjs. Con estas órdenes se le pide otro: \X f azul, \Y g turquesa, \R{g\circ f} azul marino, \T h morada, \S k verde, \P{1_a} dorada, \Z F roja, \Q s naranja, \N H gris.
 const macros={'\\va':'\\xrightarrow{\\;#1\\;}',...Object.fromEntries([...'xyrtpzsqn'].map(c=>['\\a'+c,`\\htmlClass{t${c.toUpperCase()}}{\\xrightarrow{\\;#1\\;}}`])),'\\solo':'\\htmlClass{tS}{\\overset{#1}{\\dashrightarrow}}','\\nat':'\\Rightarrow','\\yo':'\\heartsuit','\\est':'\\bigstar',
  ...Object.fromEntries([...'ABCDEFGHKLMUVW'].map(c=>['\\'+c,`\\mathscr{${c}}`])),'\\Oc':'\\mathscr{O}','\\Pow':'\\mathscr{P}',
  '\\NN':'\\mathbb{N}','\\ZZ':'\\mathbb{Z}','\\QQ':'\\mathbb{Q}','\\RR':'\\mathbb{R}','\\CC':'\\mathbb{C}','\\FF':'\\mathbb{F}','\\Af':'\\mathbb{A}','\\PP':'\\mathbb{P}','\\TT':'\\mathbb{T}','\\GG':'\\mathbb{G}',

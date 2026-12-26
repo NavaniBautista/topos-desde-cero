@@ -1,6 +1,6 @@
 {
   "name": "topos-desde-cero",
-  "version": "2.0.1",
+  "version": "3.0.0",
   "private": true,
   "description": "Curso animado y con demostraciones sobre sitios y topos de Grothendieck, en español",
   "homepage": "https://navanibautista.github.io/topos-desde-cero/",
@@ -14,7 +14,7 @@
     "borrador": "node curso/construir.mjs --borrador",
     "comprobar": "node curso/construir.mjs --comprobar",
     "ver": "node curso/servir.mjs",
-    "test": "node curso/pruebas/escenas.mjs",
+    "test": "node curso/pruebas/escenas.mjs && node curso/pruebas/signos.mjs",
     "publicar": "node curso/publicar.mjs"
   }
 }

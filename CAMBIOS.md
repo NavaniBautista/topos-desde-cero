@@ -1,5 +1,16 @@
 # Cambios
 
+## 3.0.0
+
+Cada signo lleva el color de lo que es: magenta las categorías, azul las flechas, gris los objetos, rojo los funtores y morado las transformaciones naturales. Las categorías con nombre propio van en negritas.
+
+* El funtor de Yoneda es un corazón, vacío de día y lleno de noche. El hueco de Hom(★, X), que antes era un punto, es una estrella amarilla.
+* El código es el mismo en las fórmulas de las 97 lecciones, en las figuras, en los diagramas y en las tablas. Las figuras cambiaron de colores para no contradecirlo.
+* La portada tiene una guía de los colores, que también se abre desde cualquier página con el corazón de arriba. Al tocar un signo o pasar el puntero por encima, la página dice qué es.
+* En la lección 4.2, el funtor de Yoneda en las flechas y una lectura del lema signo por signo.
+* La tabla `curso/contenido/tipos.tsv` dice qué es cada letra en cada lugar. El curso no se construye si una fórmula como *f*: *X* → *Y* la contradice.
+* Las fórmulas caben en pantallas de 320 puntos, que es también lo que mide la página al 400 %.
+
 ## 2.0.1
 
 * Al imprimir un capítulo, los títulos ya no se quedan solos al final de una hoja y las figuras no dejan media página en blanco.

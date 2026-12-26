@@ -6,7 +6,7 @@ El texto está en `contenido/`, las figuras en `componentes/escenas/` y `generar
 npm run construir     # arma docs/
 npm run comprobar     # dice si docs/ corresponde al código
 npm run ver           # la abre en http://127.0.0.1:8000/
-npm test              # figuras y retos
+npm test              # figuras, retos y el color de los signos
 npm run publicar      # sube main, y docs/ a la rama gh-pages
 ```
 
@@ -92,7 +92,7 @@ La primera vez descarga los modelos, unos 700 MB. Las grabaciones quedan en `doc
 
 ## Dibujar un diagrama fijo
 
-Un objeto es su letra con su columna y su renglón. Una flecha dice de dónde a dónde va, su letrero y el color de su papel. Así se escribe el del producto.
+Un objeto es su letra con su columna y su renglón. Una flecha dice de dónde a dónde va, su letrero y, si hace falta, su color. Si no lo dice, el color sale del letrero: rojo para un funtor, morado para una transformación natural y azul para lo demás. Así se escribe el del producto.
 
 ```
 ^ El producto y su única flecha | x 1.1 0, a 0 1.1, v:a×b 1.1 1.1 S, b 2.2 1.1 | x>a f X o, x>b g Y, x>v k S -, v>a p, v>b q o
@@ -102,7 +102,7 @@ Un objeto es su letra con su columna y su renglón. Una flecha dice de dónde a 
 
 ## Cuándo se detiene el generador
 
-El generador se detiene si a un paso le falta su grabación o si su texto cambió después de grabarlo. También si una figura tiene más pasos que su relato, si un enlace o una cita no lleva a ningún lado, si dos enunciados tienen el mismo nombre, si una ruta pide una lección que no existe o si el glosario cita una fuente desconocida. Al terminar dice cuántos enunciados del libro están en el curso.
+El generador se detiene si a un paso le falta su grabación o si su texto cambió después de grabarlo. También si una figura tiene más pasos que su relato, si un enlace o una cita no lleva a ningún lado, si dos enunciados tienen el mismo nombre, si una ruta pide una lección que no existe o si el glosario cita una fuente desconocida. Tampoco sigue si una fórmula contradice a la tabla de las letras o si una fórmula se queda sin componer. Al terminar dice cuántos enunciados del libro están en el curso.
 
 ## Las fórmulas
 
@@ -114,29 +114,73 @@ Son de LaTeX. Estos comandos se agregaron para el curso.
 | `\Conj \Mon \Grp \Ab \Ani \Top \Esq` | Las categorías con nombre propio |
 | `\pre{\C}`, `\gav{\C}{J}` | Pregavillas en una categoría y gavillas en un sitio |
 | `\op`, `\el F` | La categoría opuesta y la categoría de los elementos |
+| `\yo(X)` | El funtor de Yoneda, que es un corazón |
+| `\Hom(\est,X)` | Un objeto cualquiera, que es una estrella. Va en el lugar del guion |
+| `\nat` | Una transformación natural, con flecha doble |
 | `\Hom \Spec \Sub \End \Lim \Colim \id` | Los operadores con nombre |
 | `\Geom(\E',\E)`, `\pt(\E)` | Los morfismos de topos y los puntos de un topos |
 | `\mods{\TT}{\E}` | Los modelos de una teoría en un topos |
 | `\ent{\vec x}` | El signo de un secuente, con sus variables |
-| `\X f`, `\R{g\circ f}` | Una pieza con el color de su papel |
+| `\X f`, `\R{g\circ f}`, `\N H` | Una pieza con el color que se le pida, para un caso que no está en la tabla de las letras |
 
 ## Los colores
 
-Cada color es un papel. Se usa igual en el dibujo, en la fórmula y en los controles, de día y de noche.
+Hay dos códigos. El de los **signos** dice qué es cada letra y vale en las fórmulas, en los letreros de las figuras y en los diagramas. El de las **líneas** solo distingue las que están en un mismo dibujo.
 
-| Letra | Color | Papel |
+### Los signos
+
+| Qué es | Color | Columna de `tipos.tsv` |
+| --- | --- | --- |
+| Una categoría, y también un topos | magenta | `cat` |
+| Una flecha, y también un morfismo de topos | azul | `fle` |
+| Un objeto | gris | `obj` |
+| Un funtor, y también una pregavilla, una gavilla y `f^*` | rojo | `fun` |
+| Una criba | rojo | `cri` |
+| Una transformación natural | morado | `tra` |
+| Un elemento, un número, un índice, una topología o una fórmula | tinta | `nada` |
+
+[`contenido/tipos.tsv`](contenido/tipos.tsv) dice qué es cada letra. Cada renglón es un lugar del curso con sus letras, separadas por espacios, en la columna que les toca. Un guion es una columna vacía. Los lugares van de lo general a lo particular, y el más particular manda.
+
+| Lugar | Dónde vale |
+| --- | --- |
+| `todo` | En todo el curso |
+| `13` | En un capítulo |
+| `giraud` | En una lección |
+| `giraud:texto` | En esa lección, fuera de los enunciados |
+| `III-8-1`, `ajenas-en-giraud` | En un enunciado y en su demostración. Es el nombre que lleva en la dirección de la página, después del `#` |
+| `fig-meter` | En una figura |
+| `portada` | En la portada y en la guía de colores |
+
+Así se escribe una letra en la tabla.
+
+| Seña | Qué letra es |
+| --- | --- |
+| `f`, `α` | Esa letra, con o sin índices |
+| `f*` | `f^*`, `f_*` y `f_!` |
+| `i_` | `i` solo cuando lleva un índice, como `i_1` |
+| `@C`, `!M`, `%m` | `\C`, `\mathcal M` y `\mathfrak m` |
+| `~M`, `^M`, `¯M` | `M` con una tilde, un gorro o una raya. Un `~` solo vale para todas las tildes |
+
+Lo demás se colorea sin decirlo: `\pre`, `\gav`, `\op`, `\el`, `BG`, `\to`, `\id`, `\yo`, `\est` y las categorías con nombre propio. Un subíndice que solo cuenta va del color de su letra, y uno que nombra otra cosa lleva el suyo.
+
+`npm run borrador -- --signos` enseña las letras que parecen estar en la columna equivocada. El corazón y la estrella son un tipo de letra propio, que se hace con `herramientas/letras.py`. Lo que se lee al tocar un signo está en `componentes/nombra.js`, y la guía que ve quien estudia, en `contenido/colores.html`.
+
+### Las líneas
+
+| Letra | Color | En un dibujo |
 | --- | --- | --- |
 | X | azul | la primera flecha |
-| Y | rosa | la segunda |
-| R | morado | la compuesta |
-| T | naranja | la tercera y las transformaciones |
+| Y | turquesa | la segunda |
+| R | azul marino | la compuesta |
+| T | morado | una transformación natural |
 | S | verde | la única que existe |
-| P | dorado | las identidades |
-| Z | cian | los funtores |
-| Q | rojo | lo que falta o falla |
-| N | gris | lo demás |
+| P | dorado | lo que se señala |
+| Z | rojo | un funtor |
+| Q | naranja | lo que falta o falla |
+| K | magenta | una categoría |
+| N | gris | los objetos y lo demás |
 
-Cada letra tiene tres tonos. `C.X` es el de la línea, `C.Xt` el del texto y `C.Xs` el del fondo.
+Cada letra tiene tres tonos. `C.X` es el de la línea, `C.Xt` el del texto y `C.Xs` el del fondo. Las partes y los capítulos tienen otros colores, que en la hoja de estilo empiezan con `--p` y no dicen nada de los signos.
 
 ## Hacer una figura
 
@@ -169,10 +213,10 @@ La portada está en `componentes/campo.js`: las cinco laderas, los títulos y lo
 
 | Comando | Qué revisa |
 | --- | --- |
-| `npm test` | Cada cuadro de cada figura, y que cada reto tenga solución y no empiece resuelto |
+| `npm test` | Cada cuadro de cada figura, que cada reto tenga solución y no empiece resuelto, y que cada signo salga con su color |
 | `python3 curso/herramientas/recorrer.py` | La página en un navegador: las dos rondas del juego, ejercicios, figuras, búsqueda, rutas, teclado, modo noche y anchos de pantalla |
 | `python3 curso/herramientas/letreros.py ejemplo` | Los letreros de una figura que quedan encima de otros o cruzados por una línea. Con `--telefono`, al ancho de un teléfono |
 | `python3 curso/herramientas/narrar.py ejemplo` | Graba la voz de una figura y dice si algo se entiende mal |
-| `python3 curso/herramientas/filmar.py` | Vuelve a filmar las animaciones del README y la imagen para compartir |
+| `python3 curso/herramientas/filmar.py` | Vuelve a hacer las animaciones y las imágenes del README, y la imagen para compartir |
 
-`recorrer.py`, `letreros.py`, `medir.py` y `filmar.py` necesitan Playwright con Chrome. `narrar.py` y `filmar.py` necesitan ffmpeg.
+`recorrer.py`, `letreros.py`, `medir.py` y `filmar.py` necesitan Playwright con Chrome. `narrar.py` y `filmar.py` necesitan ffmpeg, y `letras.py`, fonttools y shapely.

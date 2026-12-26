@@ -13,7 +13,7 @@ Las palabras de este tema vienen del campo: germen, tallo, gavilla y criba. Por 
 <table>
   <tr>
     <td width="50%"><a href="https://navanibautista.github.io/topos-desde-cero/2-espacios.html#tallos"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/germen-noche.gif"><img src="imagenes/germen-dia.gif" alt="Lección 2.5. Dos funciones que coinciden hasta cierto punto y luego se separan. Una lupa se acerca y decide si tienen el mismo germen."></picture></a></td>
-    <td width="50%"><a href="https://navanibautista.github.io/topos-desde-cero/4-yoneda.html#cubrientes"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/cubriente-noche.gif"><img src="imagenes/cubriente-dia.gif" alt="Lección 4.4. Cinco hojas sobre un círculo. Dos se cruzan, y un punto que da una vuelta abajo termina en otra hoja."></picture></a></td>
+    <td width="50%"><a href="https://navanibautista.github.io/topos-desde-cero/4-yoneda.html#lema-yoneda"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/meter-noche.gif"><img src="imagenes/meter-dia.gif" alt="Lección 4.2. Un segmento y luego un triángulo se meten en una figura. Hay una manera de meter la pieza por cada elemento, y eso es el lema de Yoneda."></picture></a></td>
   </tr>
   <tr>
     <td><a href="https://navanibautista.github.io/topos-desde-cero/12-verdad.html#clasificador"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/omegaGraf-noche.gif"><img src="imagenes/omegaGraf-dia.gif" alt="Lección 12.3. Una parte de una gráfica. Para cada flecha hay cinco respuestas a la pregunta de si está en la parte, y son las cinco flechas del clasificador."></picture></a></td>
@@ -45,6 +45,14 @@ Quien no quiera leerlo completo puede escoger una de las cinco rutas del [mapa](
 
 La página se adapta al teléfono, tiene modo noche, se maneja con el teclado y se puede imprimir. Lo que cada quien avanza se guarda en su navegador. No hay cuentas ni rastreo.
 
+## El color dice qué es cada signo
+
+<p align="center">
+  <a href="https://navanibautista.github.io/topos-desde-cero/#motivacion"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/signos-noche.png"><img src="imagenes/signos-dia.png" width="720" alt="Una categoría va en magenta, una flecha en azul, un objeto en gris, un funtor en rojo y una transformación natural en morado. El funtor de Yoneda es un corazón y un objeto cualquiera es una estrella amarilla."></picture></a>
+</p>
+
+Una fórmula larga se lee por partes: de qué categorías habla, qué funtores aparecen y qué objetos y qué flechas entran en ellos. El código es el mismo en las 97 lecciones, en las figuras y en los diagramas. Al tocar un signo, la página dice qué es. En la [lección 4.2](https://navanibautista.github.io/topos-desde-cero/4-yoneda.html#lema-yoneda) se lee así el lema de Yoneda, signo por signo.
+
 ## Qué es propio y qué no
 
 El curso sigue [*Sites et topos de Grothendieck: une introduction*](https://arxiv.org/abs/2508.21609), de Olivia Caramello y Laurent Lafforgue: el orden de los temas, la notación, las definiciones y los enunciados. Lo que viene del libro lleva su número, que abre esa página del PDF en arXiv. Están los 415 enunciados numerados, y un [índice](https://navanibautista.github.io/topos-desde-cero/enunciados.html) dice en qué lección quedó cada uno.
@@ -66,7 +74,7 @@ git clone https://github.com/NavaniBautista/topos-desde-cero
 cd topos-desde-cero
 npm run ver           # abre la página en http://127.0.0.1:8000/
 npm run construir     # vuelve a armarla después de cambiar algo
-npm test              # revisa las figuras y los retos
+npm test              # revisa las figuras, los retos y los signos
 ```
 
 | Carpeta | Contenido |
