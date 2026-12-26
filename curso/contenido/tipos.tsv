@@ -11,7 +11,8 @@ primos	-	-	-	-	-	-	u v f g
 4	@O	a b i	M N A B	F G	-	γ ⇒	-
 recupera	-	-	G M N X	U	-	φ	a
 fig-chicas	-	-	E	-	-	-	-
-cubrientes	-	p	E D K L H	-	-	-	a b
+categorias	-	-	P	-	-	-	-
+cubrientes	-	p	E D K L H S	-	-	-	a b
 I-7-13	-	-	G	-	-	-	-
 I-7-12	-	-	G H	-	-	-	-
 5	I J	a b p q w t π	S T P Q	F G H L R D ρ A	-	γ τ	-
@@ -20,12 +21,14 @@ elementos	-	-	-	-	-	-	t s
 II-5-4	-	α β	-	-	-	-	-
 limites	-	-	G	-	-	-	-
 fig-caras	-	-	G	-	-	-	-
-limites-geometricos	-	r i	X Y S U V W A B C P Q T R K G	@O	-	-	a b η α β ε
+limites-geometricos	-	r i	X Y S U V W A B C P Q T R K G E	@O	-	-	a b η α β ε
 kan	-	-	-	-	-	-	g h
 I-7-4	-	-	L	-	-	-	a
 e-2-1-2	-	f	-	-	-	-	-
 I-3-2	-	d	-	-	-	-	-
 pregavillas	-	s	E	-	-	-	-
+no-gavillas	-	-	-	P	-	-	-
+e-2-2-2	-	-	-	A M	-	-	-
 I-4-4	-	g	-	-	-	-	-
 e-3-2-5	-	f	-	-	-	-	-
 e-5-1-6	-	i	G	-	-	-	-
@@ -35,7 +38,7 @@ I-10-3	-	-	-	-	-	-	s
 I-10-4	-	-	-	-	-	-	s
 I-10-11	-	ρ	G H V A	ρ*	-	-	v h g
 I-10-10	-	ρ	A	ρ*	-	-	-
-I-10-9	-	ρ	-	ρ*	-	-	-
+I-10-9	-	ρ	M	ρ*	-	-	-
 I-10-7	-	g	-	-	-	-	-
 I-9-19	-	r	-	-	-	-	u v w
 // ---- Parte II
@@ -52,16 +55,16 @@ II-3-5	-	-	S	-	-	-	-
 sitio-geometrico	-	-	-	-	S	-	-
 etale	-	-	-	-	-	-	f p s q g
 planos	-	σ α β e u v	-	-	-	-	p q f g s
-diferenciales	-	D d φ	I Ω	-	-	-	p q f g u v e s
+diferenciales	-	D d φ	I Ω P S	-	-	-	p q f g u v e s
 II-3-10	-	-	-	-	-	-	i
 cambiar-diferenciales	-	D d	I Ω	-	-	-	-
-morfismos-esquemas	-	-	-	-	-	-	s q
+morfismos-esquemas	-	-	S	-	-	-	s q
 separados-propios	-	-	-	-	-	-	p
-espacio-proyectivo	-	-	P	-	-	-	p s g f N
-topologias-esquemas	-	φ s	-	-	-	-	D p f
+espacio-proyectivo	-	-	P S	-	-	-	p s g f N
+topologias-esquemas	-	φ s	S	-	-	-	D p f
 topologia-cociente	-	-	-	-	-	-	p q s T
 8	-	p q i k r	M N A B	Ω ψ	S R T	χ	x y z n m s t
-gavillas-sitio	-	a b c	-	-	-	-	-
+gavillas-sitio	-	a b c	C	-	-	-	-
 cribas-cerradas	-	-	u v w	-	-	-	-
 fig-parejas	-	-	a b c	-	-	-	-
 descenso	-	-	-	-	-	φ ψ	-
@@ -78,14 +81,14 @@ II-5-17	-	x	-	-	-	-	-
 II-5-18	-	-	-	-	-	-	u
 // ---- Parte III
 10	!O	p i x t w	E K B G M	j* Ω	R S	-	a b c y n s
-topos	-	-	E G	-	-	-	-
+topos	-	-	E G A	-	-	-	-
 comparacion	-	ρ k	G H K L B	-	-	τ	g e
 III-1-4	-	-	-	-	-	-	t
 acciones-continuas	-	g	S	-	-	-	-
 sitio-etale-campo	-	-	-	-	-	-	x
 limites-topos	!M	m e ρ σ	A	-	-	-	l o n
 III-1-5	!V	-	-	-	-	-	-
-III-2-4	-	-	-	G	-	-	-
+III-2-4	-	-	-	G P	-	-	-
 estructuras-yoneda	-	-	G	-	-	-	-
 11	-	s p q i π	S P Q R F G A B D M N I	@F @G	-	-	a b x y n m g t
 relaciones	-	-	H	P	-	-	-
@@ -94,11 +97,12 @@ sucesion-exponencial	-	f	-	-	-	-	-
 III-4-1	-	-	-	-	-	-	s
 abelianas	!M !A	w c d δ Δ f g	X Z	-	-	-	q p
 suma-de-flechas	-	p q k	-	-	-	-	-
+complejo-tetraedro	-	-	T	-	-	-	-
 12	-	i k π	M N	A B C D G Ω Q	S	χ φ	a b g x y z w s n m
 exponenciales	-	-	B	-	-	-	-
 III-5-4	-	-	G	-	-	-	-
 logica-interna	-	-	-	-	-	-	φ P
-tensorial	-	m	-	M N L T E	-	-	d c r l
+tensorial	-	-	-	M N L T E	-	-	d c r l m
 III-5-6	-	-	-	-	-	-	m
 tensor-ciclicos	-	-	-	-	-	-	m
 13	!A	p q i k r a b c	E T Q I M N K A B G	j* P L R Ω	S	φ	x y z w s n m
@@ -119,7 +123,7 @@ III-9-3	-	x	-	-	-	-	-
 estricta-criba	-	x	-	-	-	-	-
 colimites-geometricos	-	-	-	-	-	-	t k
 enriquecer	-	-	-	A R Q G	-	ψ	r t
-III-10-2	-	φ ψ g	-	-	-	-	ρ
+III-10-2	-	φ ψ g	-	-	-	-	ρ z
 toro-irracional	-	-	Q	-	-	-	α
 // ---- Parte IV
 15	-	f g h i p a b u v	S T X Y A B M N E	f* g* h* i* p* q* F G P R H ρ	-	α ⇒	s x y m n l I D
@@ -133,13 +137,15 @@ IV-1-7	-	φ	G H	-	-	-	-
 IV-3-3	-	s d	-	-	-	-	-
 IV-3-9	-	-	-	-	-	-	p q
 IV-3-1	-	-	-	-	-	-	p s
-planos-funtores	-	s t w v u	-	-	-	-	-
+planos-funtores	-	s t w v u	M	Q	-	-	-
 IV-4-4	-	s t	-	-	-	-	-
 morfismos-a-bg	-	-	P	-	-	-	g a b
+diaconescu	-	-	-	-	S	-	-
 17	!B	f d e w t u v a b c g h	D A B T	f* g* ρ η Φ π i F G H P Ω	S R	-	K J L y s n x ~
 IV-4-6	@O	-	u v	-	-	-	-
 IV-4-7	@O	-	u v	-	-	-	-
 cambio-de-base-sitios	-	-	-	-	-	-	t
+morfismos-sitios	-	-	-	-	-	-	t
 engordar	-	-	-	-	-	-	a
 continuos	-	f*	-	-	-	-	ε
 dualidad-sitios	-	-	c d	-	-	-	-
@@ -162,7 +168,7 @@ localizar-es-etale	-	-	G H	-	-	-	-
 19	-	f u v e p	M N A B G E P R S T D	F H f*	-	-	φ ψ χ x y z t s a b c m n k g h
 teorias	-	o d s g h	-	-	-	-	-
 formulas	-	s	-	-	-	-	-
-V-2-5	-	g h o d	-	-	-	-	-
+V-2-5	-	g h o d	-	-	-	-	e c
 planos-afines	-	-	-	-	-	-	p
 geometricas	I	-	-	-	-	-	-
 V-4-12	-	-	-	G	-	-	-
@@ -179,6 +185,7 @@ grupos-con-division	-	-	G	-	-	-	-
 ejemplos-clasificantes	-	s	-	-	-	-	f I
 V-7-9	-	-	-	A B	-	-	-
 clasifica-primos	-	-	-	-	-	-	g
+clasifican-espacios	-	-	-	-	-	-	θ
 morita	-	-	-	-	-	-	e g
 22	-	f i θ g h k r e a b c	M N A B K E R G	F f* i* P Q	S	-	φ ψ χ p q s x y z t w u n J D
 dualidad	-	-	-	-	-	-	g r

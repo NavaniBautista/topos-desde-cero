@@ -105,7 +105,7 @@ En particular, una flecha $P\to F$ entre dos gavillas es un epi si y solo si tod
 ## canonico | El funtor canónico y las topologías subcanónicas | El funtor canónico | II.5 | Los objetos del sitio, dentro del topos.
 Cada objeto $X$ de $\C$ da una pregavilla $\yo(X)$, y al gavillificar, una gavilla. Es la manera en que el sitio entra al topos.
 @def II.5.7 | Funtor canónico | Sea $(\C,J)$ un sitio. Su **funtor canónico** es la composición
-= \ell\colon\C\xrightarrow{\;y\;}\pre{\C}\xrightarrow{\;j^*\;}\gav{\C}{J},\qquad\ell(X)=j^*\yo(X)
+= \ell\colon\C\xrightarrow{\;\yo\;}\pre{\C}\xrightarrow{\;j^*\;}\gav{\C}{J},\qquad\ell(X)=j^*\yo(X)
 @/
 @obs p187 | Lo que conserva el funtor canónico |
 - (i) | $\ell$ conserva los límites finitos que existan en $\C$, porque $\yo$ y $j^*$ los conservan.

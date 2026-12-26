@@ -194,12 +194,12 @@ Una transformación natural entre dos funtores así queda determinada por sus co
 >/
 En particular, un modelo en los conjuntos es un funtor $\C_{\TT}^{\text{alg}}\to\Conj$ que conserva los productos finitos. Entre ellos están los representables.
 @cor -,modelos-libres | Los modelos libres | Sea $\TT$ una teoría algebraica, y $A_1\cdots A_n$ una lista de tipos.
-- (i) | El funtor $\Hom(A_1\cdots A_n,-)$ es un $\TT$-modelo en los conjuntos. Sus elementos de tipo $B$ son los términos de tipo $B$ en las variables $x_1,\ldots,x_n$, donde dos son el mismo si $\TT$ demuestra que son iguales. Se llama el **modelo libre** en $x_1,\ldots,x_n$.
+- (i) | El funtor $\Hom(A_1\cdots A_n,\est)$ es un $\TT$-modelo en los conjuntos. Sus elementos de tipo $B$ son los términos de tipo $B$ en las variables $x_1,\ldots,x_n$, donde dos son el mismo si $\TT$ demuestra que son iguales. Se llama el **modelo libre** en $x_1,\ldots,x_n$.
 - (ii) | Para todo modelo $N$ en los conjuntos, un homomorfismo del modelo libre en $N$ es lo mismo que una lista de elementos, uno de cada $NA_i$.
 - (iii) | $(\C_{\TT}^{\text{alg}})^{\op}$ es equivalente a la subcategoría plena de $\mods{\TT}{\Conj}$ que forman los modelos libres en una lista finita de variables.
 @/
 > Demostración
-Un representable conserva los límites, y por la [[V.6.16]] es un modelo. Por el lema de Yoneda, las transformaciones naturales de $\Hom(A_1\cdots A_n,-)$ en $F_N$ son los elementos de $F_N(A_1\cdots A_n)=NA_1\times\cdots\times NA_n$. (iii) es el encaje de Yoneda.
+Un representable conserva los límites, y por la [[V.6.16]] es un modelo. Por el lema de Yoneda, las transformaciones naturales de $\Hom(A_1\cdots A_n,\est)$ en $F_N$ son los elementos de $F_N(A_1\cdots A_n)=NA_1\times\cdots\times NA_n$. (iii) es el encaje de Yoneda.
 >/
 Los grupos libres, los anillos de polinomios y los módulos libres son los modelos libres de sus teorías. La categoría sintáctica los tiene a todos, con las flechas al revés.
 ?? ¿Cuántas flechas hay de $GG$ a $G$ si a los monoides conmutativos se les pide $x\cdot x=x$? | Cuatro: $1$, $x$, $y$ y $xy$. Solo importa si cada letra aparece o no. // Una flecha de $G^n$ a $G^m$ dice entonces, para cada una de las $m$ palabras, cuáles de las $n$ letras tiene. Es una relación entre dos conjuntos finitos, y componer es componer relaciones.
