@@ -8,7 +8,7 @@ abstract: >-
   con tesis de la UNAM. Va de los grupos y los espacios a los topos clasificantes.
 authors:
   - name: NeoCats
-version: 3.0.0
+version: 3.0.1
 date-released: "2026-12-25"
 url: https://navanibautista.github.io/topos-desde-cero/
 repository-code: https://github.com/NavaniBautista/topos-desde-cero

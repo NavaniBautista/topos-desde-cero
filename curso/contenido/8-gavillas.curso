@@ -234,13 +234,13 @@ Las dos condiciones de la [[II.4.11]] se revisan localmente, así que $\mathcal 
 @def p176,cuasicoherente | Módulo cuasicoherente | Un $\Oc$-módulo en un esquema $X$ es **cuasicoherente** si en cada abierto afín $\Spec A$ es $\widetilde M$, para algún $A$-módulo $M$. Por la demostración del teorema, basta que lo sea en los abiertos de una cubierta afín.
 @/
 @prop II.4.15 | El módulo de las diferenciales de un morfismo | Sea $X\to S$ un morfismo de esquemas.
-- (i) | Hay un $\Oc_X$-módulo cuasicoherente $\Omega_{X/S}$, único salvo un isomorfismo único, con $\Omega_{X/S}(\Spec B)=\Omega_{B/A}$ para cada abierto afín $\Spec B$ de $X$ que cae en un abierto afín $\Spec A$ de $S$.
-- (ii) | Si $X\to S$ es localmente de presentación finita, $\Omega_{X/S}$ es coherente.
+- (i) | Hay un $\Oc_X$-módulo cuasicoherente $\Z\Omega_{X/S}$, único salvo un isomorfismo único, con $\Z\Omega_{X/S}(\Spec B)=\Omega_{B/A}$ para cada abierto afín $\Spec B$ de $X$ que cae en un abierto afín $\Spec A$ de $S$.
+- (ii) | Si $X\to S$ es localmente de presentación finita, $\Z\Omega_{X/S}$ es coherente.
 @/
 > Demostración
 Los abiertos afines de $X$ que caen en uno de $S$ son una base, y eso da la unicidad. Para la existencia hacen falta dos cosas, y las dos están en la [[cambiar-diferenciales]]. Si $\Spec B$ cae en $D(f)\subseteq\Spec A$, $\Omega_{B/A}=\Omega_{B/A[1/f]}$, así que no importa cuál abierto de $S$ se escoja. Y $\Omega_{B[1/g]/A}=\Omega_{B/A}[\tfrac1g]$, así que los módulos se restringen bien. La parte (ii) es el [[II.3.10]] (ii), que da una presentación finita de $\Omega_{B/A}$.
 >/
-Por la propiedad universal, $\Der_{X/S}(\mathcal M)\cong\HOM_{\Oc_X}(\Omega_{X/S},\mathcal M)$. El módulo tangente es el dual del de las diferenciales.
+Por la propiedad universal, $\Der_{X/S}(\mathcal M)\cong\HOM_{\Oc_X}(\Z\Omega_{X/S},\mathcal M)$. El módulo tangente es el dual del de las diferenciales.
 @teo -,modulo-fpqc | Los módulos se pegan en las cubiertas fielmente planas | Sea $A$ un anillo conmutativo y $M$ un $A$-módulo. La regla $\Spec B\mapsto M\otimes_AB$ es una gavilla en los esquemas afines sobre $\Spec A$, con la topología fpqc.
 @/
 > Demostración

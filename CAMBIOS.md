@@ -1,5 +1,10 @@
 # Cambios
 
+## 3.0.1
+
+* Una segunda revisión de los colores, que compara cada letra con lo que el texto dice de ella. Cambió en unos cincuenta lugares. Casi siempre era un grupo, un anillo, un módulo o un objeto de un topos que iba en rojo y ahora va en gris.
+* La guía de colores explica cuándo una gavilla va en rojo y cuándo en gris.
+
 ## 3.0.0
 
 Cada signo lleva el color de lo que es: magenta las categorías, azul las flechas, gris los objetos, rojo los funtores y morado las transformaciones naturales. Las categorías con nombre propio van en negritas.

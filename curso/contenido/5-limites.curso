@@ -242,7 +242,7 @@ Cuatro personas de una fila dijeron su estatura, y la fila va de menor a mayor. 
 - Todas quedan en medio | Cualquier extensión que respete el orden pasa por la zona verde. | Cualquier otra extensión que no baje nunca queda entre las dos.
 + Arrastra los datos para que las dos extensiones coincidan entre el 3 y el 6, y ahí nada más. | Si $f(3)=f(6)$, entre ellos no hay nada que decidir.
 En la figura, los datos son un funtor entre órdenes. Con categorías cualesquiera, «el valor más grande de los que ya pasaron» se cambia por un colímite, y «el más chico de los que faltan», por un límite.
-Sea $\rho\colon\C\to\D$ un funtor entre categorías pequeñas. Una pregavilla $G$ en $\D$ se puede **leer** en $\C$, con $\rho^*G=G\circ\rho$. La pregunta es cómo llevar las pregavillas de $\C$ a $\D$.
+Sea $\rho\colon\C\to\D$ un funtor entre categorías pequeñas. Una pregavilla $\Z G$ en $\D$ se puede **leer** en $\C$, con $\rho^*\Z G=\Z G\circ\rho$. La pregunta es cómo llevar las pregavillas de $\C$ a $\D$.
 @def I.10.5 | Extensiones de Kan | Sea $\rho\colon\C\to\D$ un funtor entre categorías pequeñas y $\E$ una categoría localmente pequeña. Componer con $\rho$ da un funtor $\rho^*\colon[\D,\E]\to[\C,\E]$. Las **extensiones de Kan** a lo largo de $\rho$ son sus adjuntos: por la **izquierda** $\rho_!\dashv\rho^*$, y por la **derecha** $\rho^*\dashv\rho_*$. También se dice que un funtor $G\colon\D\to\E$ es la extensión por la izquierda de un solo $H\colon\C\to\E$ si $\Hom(G,G')\cong\Hom(H,G'\circ\rho)$ de manera natural en $G'$.
 @/
 @prop I.10.6 | La fórmula | Sea $H\colon\C\to\E$. Si para cada objeto $Y$ de $\D$ existen los colímites o los límites que se indican, entonces existen las extensiones de Kan de $H$, y son

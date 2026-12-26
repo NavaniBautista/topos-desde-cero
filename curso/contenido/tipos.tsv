@@ -13,18 +13,26 @@ e-4-2-6	-	-	-	@O	-	-	-
 recupera	-	-	G M N X	U	-	φ	a
 fig-chicas	-	-	E	-	-	-	-
 categorias	-	-	P	-	-	-	-
+e-4-1-11	-	σ	G H K S I	-	-	-	-
+epis-no-suprayectivos	-	-	-	-	-	-	a b
 cubrientes	-	p	E D K L H S	-	-	-	a b
 I-7-13	-	-	G	-	-	-	-
 I-7-12	-	-	G H	-	-	-	-
 5	I J	a b p q w t π	S T P Q	F G H L R D ρ A	-	γ τ	-
 adjuntos	-	-	E A	i*	-	-	a b
+adjuntos:texto	-	-	G	-	-	-	-
+e-5-1-2	-	-	G	-	-	-	-
+e-5-1-6	-	i	-	-	-	-	-
 elementos	-	-	-	-	-	-	t s
+elementos:texto	-	-	G	-	-	-	-
 II-5-4	-	α β	-	-	-	-	-
 limites	-	-	G	-	-	-	-
 fig-caras	-	-	G	-	-	-	-
 e-1-1-4	-	-	I	-	-	-	-
 limites-geometricos	-	r i	X Y S U V W A B C P Q T R K G E	@O	-	-	a b η α β ε
+I-9-24	-	-	-	P	-	-	-
 kan	-	-	-	-	-	-	g h
+kan:texto	-	-	G H	-	-	-	-
 I-7-4	-	-	L	-	-	-	a
 e-2-1-2	-	f	-	-	-	-	-
 I-3-2	-	d	-	-	-	-	-
@@ -34,13 +42,12 @@ no-gavillas	-	-	-	P	-	-	-
 e-2-2-2	-	-	-	A M	-	-	-
 I-4-4	-	g	-	-	-	-	-
 e-3-2-5	-	f	-	-	-	-	-
-e-5-1-6	-	i	G	-	-	-	-
 e-5-3-2	-	s	-	-	-	-	-
 e-5-3-5	-	-	A	-	-	-	-
 I-10-3	-	-	-	-	-	-	s
 I-10-4	-	-	-	-	-	-	s
-I-10-11	-	ρ	G H V A	ρ*	-	-	v h g
-I-10-10	-	ρ	A	ρ*	-	-	-
+I-10-11	-	ρ	G H V	ρ*	-	-	v h g
+I-10-10	-	ρ	G H	ρ*	-	-	-
 I-10-9	-	ρ	M	ρ*	-	-	-
 I-10-7	-	g	-	-	-	-	-
 I-9-19	-	r	-	-	-	-	u v w
@@ -54,6 +61,7 @@ catalogo-topologias	O	-	G M	-	-	-	-
 generar	-	-	a b c o x y	-	T	-	M
 7	-	p s l q i	T A B C K R M L	-	-	-	a b x y z t n m k j ε
 e-7-1-7	-	-	-	-	-	-	u
+pretopologia	-	-	-	-	-	-	K
 II-3-5	-	-	S	-	-	-	-
 sitio-geometrico	-	-	-	-	S	-	-
 etale	-	-	-	-	-	-	f p s q g
@@ -76,6 +84,7 @@ II-4-10	-	-	Ω	-	-	-	-
 II-4-9	-	-	-	-	S	-	-
 II-4-7	-	h	-	-	-	-	-
 coherentes	-	φ	L C Ω	@O !M !N	-	-	f g e D
+II-4-15	-	-	S	-	-	-	-
 9	-	p q	-	j* ℓ P G Ω	S R T	χ β γ	x y z s t a b w
 canonico	-	a b	-	ρ	-	-	c
 fig-vueltas	-	-	b c	-	-	-	-
@@ -83,9 +92,11 @@ subcanonicas	O	-	T C D A	-	-	-	t
 II-5-14	-	-	u v w	-	-	-	-
 II-5-13	-	-	u v w	-	-	-	-
 II-5-17	-	x	-	-	-	-	-
-II-5-18	-	-	-	-	-	-	u
+II-5-18	-	-	S R	-	-	-	u
 // ---- Parte III
 10	!O	p i x t w	E K B G M	j* Ω	R S	-	a b c y n s
+estructuras-yoneda	-	-	-	G	-	-	-
+limites-topos:texto	-	-	H	-	-	-	-
 topos	-	-	E G A	-	-	-	-
 comparacion	-	ρ k	G H K L B	-	-	τ	g e
 III-1-4	-	r	-	G	-	-	t
@@ -94,29 +105,42 @@ sitio-etale-campo	-	-	-	-	-	-	x
 limites-topos	!M	m e ρ σ	A	-	-	-	l o n
 III-1-5	!V	-	-	-	-	-	-
 III-2-4	-	-	-	G P	-	-	-
-estructuras-yoneda	-	-	G	-	-	-	-
 11	-	s p q i π	S P Q R F G A B D M N I	@F @G	-	-	a b x y n m g t
 relaciones	-	-	H	P	-	-	-
+III-3-4	-	-	P	-	-	-	-
 modulos	-	-	-	-	-	-	f g e π i
 sucesion-exponencial	-	f	-	-	-	-	-
 III-4-1	-	-	-	-	-	-	s
+III-4-2	I	-	-	-	-	-	-
+III-4-5	I	-	-	-	-	-	-
 complejo	-	-	-	-	-	-	i
 abelianas	!M !A	w c d δ Δ f g	X Z	-	-	-	q p
+e-11-4-7	I	-	-	-	-	-	-
 suma-de-flechas	-	p q k	-	-	-	-	-
 complejo-tetraedro	-	-	T	-	-	-	-
 12	-	i k π	M N	A B C D G Ω Q	S	χ φ	a b g x y z w s n m
+subobjeto	-	-	F A B	-	-	-	-
+topos-booleano	-	-	F A	-	-	-	-
+III-6-1	-	-	F	-	-	-	-
+III-6-2	-	-	F A B	-	-	-	-
+implicacion	-	-	F A B	-	-	-	-
+III-6-3	-	-	F G A	-	-	-	-
+imagen-inversa-logica	-	-	F G A B	-	-	-	-
+III-6-6	-	-	F A	-	-	-	-
+III-6-9	-	-	A G	-	-	-	-
 exponenciales	-	-	B	-	-	-	-
 III-5-4	-	-	G	-	-	-	-
 clasificador:texto	-	-	A B G	-	-	-	-
 logica-interna	-	-	-	-	-	-	φ P
-tensorial	-	-	-	M N L T E	-	-	d c r l m
-III-5-6	-	-	-	-	-	-	m
+cuantificadores-adjuntos	-	-	A B	-	-	-	-
+kripke-joyal	-	-	-	Y	-	-	-
+tensorial	-	-	M N L E A	T	-	-	d c r l m
+III-5-6	-	φ	-	-	-	-	m
 tensor-ciclicos	-	-	-	-	-	-	m
 13	!A	p q i k r a b c	E T Q I M N K A B G	j* P L R Ω	S	φ	x y z w s n m
 separantes	-	-	D	-	-	-	-
 III-7-2	-	-	-	G	-	-	-
 giraud	-	z x	W R	G	-	-	J
-giraud:texto	-	-	G	-	-	-	-
 III-8-4	-	-	-	-	-	-	x
 ajenas-en-giraud	-	i_	F	-	-	-	i
 III-8-8	-	-	F	-	-	-	-
@@ -133,8 +157,10 @@ III-9-3	-	x	-	-	-	-	-
 estricta-criba	-	x	-	-	-	-	-
 colimites-geometricos	-	-	-	-	-	-	t k
 enriquecer	-	-	-	A R Q G	-	ψ	r t
+e-14-3-3	-	-	S	-	-	-	-
+espacio-algebraico	-	-	S	-	-	-	-
 III-10-2	-	φ ψ g	-	-	-	-	ρ z
-toro-irracional	-	-	Q	-	-	-	α
+toro-irracional	-	-	-	-	-	-	α
 // ---- Parte IV
 15	-	f g h i p a b u v	S T X Y A B M N E	f* g* h* i* p* q* F G P R H ρ	-	α ⇒	s x y m n l I D
 puntos	-	-	G P	-	-	-	a g
@@ -151,6 +177,7 @@ planos-funtores	-	s t w v u	M	Q	-	-	-
 IV-4-4	-	s t	-	-	-	-	-
 morfismos-a-bg	-	-	P	-	-	-	g a b
 diaconescu	-	-	-	-	S	-	-
+diaconescu:texto	-	-	P	-	-	-	-
 17	!B	f d e w t u v a b c g h	D A B T	f* g* ρ η Φ π i F G H P Ω	S R	-	K J L y s n x ~
 IV-4-6	-	-	u v	-	-	-	-
 IV-4-7	-	-	u v	-	-	-	-
@@ -165,14 +192,26 @@ IV-6-3	-	d	-	-	-	-	-
 comparacion-general	-	d	-	-	-	-	t s
 // Un morfismo de topos es una flecha. Sus imágenes directa e inversa son funtores.
 18	-	f g h i p q a b d u v π k h*	E	f* g* i* p* q* π* F G P Q A B C D Ω Θ ρ	S R T	χ	K J n s t x
+subtopos:texto	-	-	P	-	-	-	-
+IV-7-4	-	-	F G K	-	-	-	-
 IV-8-5	-	x	-	x*	-	-	-
+puntos-de-una-localizacion	-	-	F G	-	-	-	-
 IV-8-1	-	g*	-	-	-	-	-
+IV-8-2	-	-	F	-	-	-	-
+IV-8-3	-	-	F G H	-	-	-	-
+morfismos-localizados	-	-	F G H	-	-	-	-
 IV-7-13	-	-	-	h*	-	-	-
 encajes	-	-	-	h*	-	-	-
 IV-8-6	-	-	-	q	-	-	-
+abiertos-cerrados:texto	-	-	P	-	-	-	-
+IV-8-7	-	-	F G	-	-	-	-
 IV-7-7	-	x	-	-	-	-	-
 IV-8-16	-	-	-	q	-	-	-
 IV-8-17	-	t r	-	-	-	-	-
+omega-en-theta	-	-	F	-	-	-	-
+IV-8-18	-	-	F	-	-	-	-
+automorfismos-de-un-morfismo	-	-	F	-	-	-	-
+objeto-subtopos:texto	-	-	G	-	-	-	-
 localizar-es-etale	-	-	G H	-	-	-	-
 // ---- Parte V. Los tipos y los símbolos de una signatura se ven como lo que serán en una categoría, objetos y flechas.
 19	-	f u v e p	M N A B G E P R S T D	F H f*	-	-	φ ψ χ x y z t s a b c m n k g h
@@ -193,6 +232,7 @@ cartesianas	-	-	-	A B G	-	-	-
 interpretar-cartesianas	-	-	A	-	-	-	-
 grupos-con-division	-	-	G	-	-	-	-
 21	-	f g h k u e θ	S K M N A R I P G	F f* g* h* k*	-	-	φ ψ χ p q r s x y z n m a J D O b
+definible-es-geometrico	-	-	-	-	S	-	-
 V-7-3	-	p	Γ	-	-	-	-
 ejemplos-clasificantes	-	s	-	-	-	-	f I
 V-7-9	-	-	-	A B	-	-	-

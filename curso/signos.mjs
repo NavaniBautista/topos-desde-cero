@@ -105,6 +105,8 @@ const NOMBRE=String.raw`(?:\\(?:mathcal|widetilde|widehat|overline)\s*(?:\{[^{}]
 const ANTES=new RegExp(String.raw`(?:^|[\s,;=({\[|]|\\\{|\\[a-zA-Z]+\s)((?:${NOMBRE})(?:\s*,\s*(?:${NOMBRE}))*)\s*$`);
 const VA=/^\\(?:to|Rightarrow|nat|hookrightarrow|rightarrowtail|twoheadrightarrow|rightrightarrows|longrightarrow|va|xrightarrow)(?![a-zA-Z])/;
 const CORTA=/^(?:[,;=.]|\\(?:qquad|quad|text|mapsto|mid|dashv|iff|cong)(?![a-zA-Z])|\\ )/;
+const letraCruda=x=>(x.match(/^\\[a-zA-Z]+/)||[''])[0];
+const PAREJA=new RegExp(String.raw`(?<![A-Za-z)}\]\\^_*]\s*)(${NOMBRE})\s*\\(?:to|hookrightarrow|twoheadrightarrow|rightarrowtail|rightrightarrows|cong|subseteq|times|sqcup|otimes|oplus)(?![a-zA-Z])\s*(?:_(?:\{[^{}]*\}|\\[a-zA-Z]+|[^{}\\]))?\s*(?=(${NOMBRE})(?!\s*\())`,'g');
 const letraDe=x=>{const m=x.match(/^(?:\\(?:widetilde|widehat|overline)\s*\{?\s*)?(\\mathcal\s*\{?[A-Z]\}?|\\[a-zA-Z]+|[A-Za-z])/);if(!m)return '';return DE[m[1]]||m[1].replace(/^\\mathcal\s*\{?([A-Z])\}?$/,'!$1')};
 const trasLetra=x=>x.replace(/^\(?(?:\\[a-zA-Z]+|[A-Za-z])/,''),conEstrella=x=>ESTRELLA.test(trasLetra(x));
 function clase(x){
@@ -143,6 +145,11 @@ export function contradicciones(t){
    const e=conEstrella(x),tp=esDe(k,trasLetra(x)),debe=A==='cat'||B==='cat'?(!e&&/^[a-zπ]$/.test(k)&&tp==='fle'?'fle':'fun'):A==='gav'&&B==='gav'?'tra':'fle';
    if(tp!==debe&&!(debe==='tra'&&tp==='fle')&&!(debe==='fle'&&tp==='tra'&&(/_/.test(x)||A==='gav'||B==='gav'||A==='valor'||B==='valor')))sal.push({mal:true,letra:k,es:tp||'nada',debe,donde:`${x}: ${a.trim()} → ${b.trim()}`});
   }
+ }
+ // Una flecha, un iso o un producto junta cosas del mismo tipo: dos objetos o dos funtores.
+ for(const m of t.matchAll(PAREJA)){
+  const [A,B]=[m[1],m[2]].map(x=>/^\\(?![CDEGKVAO](?![a-zA-Z]))/.test(x)&&!DE[letraCruda(x)]?'?':clase(x));
+  if(A!==B&&!/[?]/.test(A+B)&&['obj','gav','cat'].includes(A)&&['obj','gav','cat'].includes(B))sal.push({letra:letraDe(m[1])+' '+letraDe(m[2]),es:A,debe:B,donde:m[0].trim()});
  }
  // Un elemento de un conjunto o de un anillo no es una flecha.
  for(const m of t.matchAll(new RegExp(String.raw`(?:^|[\s,;=({\[|]|\\\{|\\[a-zA-Z]+\s)(${NOMBRE}(?:\s*,\s*${NOMBRE})*)\s*\\(?:not)?in(?![a-zA-Z])\s*(${NOMBRE})\s*(\(?)`,'g'))){
