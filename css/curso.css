@@ -1,29 +1,40 @@
-/* Topos desde cero. El color de una flecha dice su papel: X azul la primera, Y rosa la segunda, R morado la compuesta,
-   T naranja la tercera y las transformaciones, S verde la única, P dorado las identidades, Z cian los funtores, Q rojo lo que falla.
-   Cada letra tiene tres tonos: el de la línea, el del texto (con más contraste) y el del fondo. La misma paleta vive en componentes/dibujo.js. */
+/* Topos desde cero. El color dice qué clase de cosa es cada signo: K magenta las categorías, X azul las flechas, N gris los objetos, Z rojo los funtores,
+   T morado las transformaciones naturales, amarillo la estrella de un objeto cualquiera. Los nombres propios, como Conj, van en negritas.
+   En un dibujo con varias flechas la segunda es turquesa (Y) y la compuesta, azul marino (R). S verde es lo único que existe, P dorado lo que se señala y Q naranja lo que falla.
+   Cada letra tiene tres tonos: el de la línea, el del texto (con más contraste) y el del fondo. La misma paleta vive en componentes/dibujo.js. Las que empiezan con p son de las partes del curso. */
 @font-face{font-family:LM;src:url(fonts/lmroman12-regular.otf);font-weight:400;font-display:swap}
 @font-face{font-family:LM;src:url(fonts/lmroman12-bold.otf);font-weight:700;font-display:swap}
 @font-face{font-family:LM;src:url(fonts/lmroman12-italic.otf);font-style:italic;font-display:swap}
 @font-face{font-family:LMTitulo;src:url(fonts/lmroman17-regular.otf);font-display:swap}
+@font-face{font-family:SignosDia;src:url(fonts/SignosDia.woff2) format("woff2")}
+@font-face{font-family:SignosNoche;src:url(fonts/SignosNoche.woff2) format("woff2")}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{
  --papel:#fff;--lamina:#fcfbfe;--tinta:#1f1838;--texto:#241d3d;--grafito:#4a4460;--suave:#6a637f;--linea:#e3dfed;--raya:#c9c2da;--niebla:#f3f1f8;--pista:#dcd7e8;--cielo:#c8ebfa;--sol:#ffe58a;
- --X:#1267e8;--Y:#e4007c;--R:#7a2ff2;--T:#f26a00;--S:#0a9d4f;--P:#e8a400;--Z:#0699b5;--Q:#dc2626;--N:#6f6886;
- --Xt:#0b4fb8;--Yt:#b8005f;--Rt:#5f1fd0;--Tt:#a94600;--St:#05713a;--Pt:#855a00;--Zt:#046579;--Qt:#b01c1c;--Nt:#3f3a56;
- --Xs:#e0ebff;--Ys:#ffe0ef;--Rs:#ece2ff;--Ts:#ffe8d4;--Ss:#d9f5e4;--Ps:#fff1c7;--Zs:#d6f3f8;--Qs:#fde3e1;--Ns:#efedf5;
+ --X:#1257ea;--Y:#0a9fb7;--R:#26358f;--T:#7a2ff2;--S:#0a9d4f;--P:#e8a400;--Z:#e0161f;--Q:#f26a00;--N:#7a7a86;--K:#dd1291;
+ --Xt:#1050e0;--Yt:#04687c;--Rt:#1d2a78;--Tt:#6a24e6;--St:#05713a;--Pt:#855a00;--Zt:#ce0f1a;--Qt:#a94600;--Nt:#6a6a77;--Kt:#c40080;
+ --Xs:#e0ebff;--Ys:#d6f3f8;--Rs:#e1e5f6;--Ts:#ece2ff;--Ss:#d9f5e4;--Ps:#fff1c7;--Zs:#fde3e1;--Qs:#ffe8d4;--Ns:#eeeef2;--Ks:#ffe0f1;
+ --pS:#0a9d4f;--pP:#e8a400;--pY:#e4007c;--pR:#7a2ff2;--pX:#1267e8;--pN:#6f6886;
+ --pSt:#05713a;--pPt:#855a00;--pYt:#b8005f;--pRt:#5f1fd0;--pXt:#0b4fb8;--pNt:#3f3a56;
+ --pSs:#d9f5e4;--pPs:#fff1c7;--pYs:#ffe0ef;--pRs:#ece2ff;--pXs:#e0ebff;--pNs:#efedf5;
+ --estrella:#ffbf00;--filo:#a86a00;--signos:SignosDia;
  --acento:#046579;--acento-s:#e9f7fa;--alerta:#8f3c00;--alerta-c:#f26a00;--alerta-s:#fff3e8;
  --accion:#1f1838;--sobre-accion:#fff;--enlace:#0b4fb8;--foco:#1267e8;
- --cinta:linear-gradient(to right,var(--S) 0 20%,var(--P) 0 40%,var(--Y) 0 60%,var(--R) 0 80%,var(--X) 0);
- --cap:var(--N);--capt:var(--Nt);--caps:var(--Ns);
+ --cinta:linear-gradient(to right,var(--pS) 0 20%,var(--pP) 0 40%,var(--pY) 0 60%,var(--pR) 0 80%,var(--pX) 0);
+ --cap:var(--pN);--capt:var(--pNt);--caps:var(--pNs);
  --rm:LM,'Times New Roman',serif;--sf:Figtree,KaTeX_Main,Arial,sans-serif;--mt:'DejaVu Sans Mono',Consolas,monospace;
  --medida:46rem;--ancho:68rem;--sube:4.8rem;--curva:cubic-bezier(.23,1,.32,1);
  color-scheme:light;color:var(--texto);font:100%/1.55 var(--sf);background:var(--papel);-webkit-text-size-adjust:100%;scroll-padding-top:var(--sube);scrollbar-gutter:stable
 }
 :root[data-tema=noche]{
  --papel:#17132a;--lamina:#1c1733;--tinta:#f2effa;--texto:#e6e1f3;--grafito:#c0b9d6;--suave:#a29aba;--linea:#332c50;--raya:#51486f;--niebla:#211b39;--pista:#40385f;--cielo:#0f0b20;--sol:#efe8ff;
- --X:#6aa8ff;--Y:#ff6bb3;--R:#b794ff;--T:#ff9d4d;--S:#4fdb8b;--P:#ffc93d;--Z:#3fd0e8;--Q:#ff7b74;--N:#a59dc0;
- --Xt:#93c0ff;--Yt:#ff94c8;--Rt:#cbb2ff;--Tt:#ffb478;--St:#7ae6a8;--Pt:#ffd76b;--Zt:#74dff1;--Qt:#ff9f99;--Nt:#cbc4de;
- --Xs:#1a305a;--Ys:#4c1c3f;--Rs:#35235f;--Ts:#482a18;--Ss:#143c30;--Ps:#42361a;--Zs:#123d4c;--Qs:#48212b;--Ns:#2b2547;
+ --X:#6aa8ff;--Y:#3fd0e8;--R:#8f9dff;--T:#b794ff;--S:#4fdb8b;--P:#ffc93d;--Z:#ff554d;--Q:#ff9d4d;--N:#a3a3b3;--K:#ff6bc0;
+ --Xt:#7fb2ff;--Yt:#74dff1;--Rt:#aeb8ff;--Tt:#b997ff;--St:#7ae6a8;--Pt:#ffd76b;--Zt:#ff5c54;--Qt:#ffb478;--Nt:#a9a9bb;--Kt:#ff6ec3;
+ --Xs:#1a305a;--Ys:#123d4c;--Rs:#262f63;--Ts:#35235f;--Ss:#143c30;--Ps:#42361a;--Zs:#421d27;--Qs:#482a18;--Ns:#2b2b3a;--Ks:#4c1c3f;
+ --pS:#4fdb8b;--pP:#ffc93d;--pY:#ff6bb3;--pR:#b794ff;--pX:#6aa8ff;--pN:#a59dc0;
+ --pSt:#7ae6a8;--pPt:#ffd76b;--pYt:#ff94c8;--pRt:#cbb2ff;--pXt:#93c0ff;--pNt:#cbc4de;
+ --pSs:#143c30;--pPs:#42361a;--pYs:#4c1c3f;--pRs:#35235f;--pXs:#1a305a;--pNs:#2b2547;
+ --estrella:#ffd23d;--filo:transparent;--signos:SignosNoche;
  --acento:#74dff1;--acento-s:#132c3c;--alerta:#ffb478;--alerta-c:#ff9d4d;--alerta-s:#33201d;
  --accion:#f2effa;--sobre-accion:#17132a;--enlace:#93c0ff;--foco:#93c0ff;color-scheme:dark
 }
@@ -47,8 +58,17 @@ button:active{transform:scale(.97)}
 .salta{position:fixed;top:-100%;left:1rem;z-index:12;padding:.65rem 1rem;background:var(--papel)}
 .salta:focus{top:1rem}
 
-/* Letras de colores: en fórmulas, en el texto y en los controles */
-.tP{color:var(--Pt)}.tQ{color:var(--Qt)}.tX{color:var(--Xt)}.tS{color:var(--St)}.tY{color:var(--Yt)}.tR{color:var(--Rt)}.tZ{color:var(--Zt)}.tT{color:var(--Tt)}.tN{color:var(--suave)}
+/* Cada signo de una fórmula lleva el color de lo que es. Los reparte curso/signos.mjs con la tabla contenido/tipos.tsv. */
+.s-cat{color:var(--Kt)}.s-fle,.s-sig{color:var(--Xt)}.s-obj{color:var(--Nt)}.s-fun,.s-cri,.s-yon{color:var(--Zt)}.s-tra{color:var(--Tt)}.s-tin{color:var(--texto)}
+.s-yon .mord,.s-est .mord,svg .sg{font-family:var(--signos)}.s-yon .mord{font-size:.96em}
+.s-est{color:var(--estrella);-webkit-text-stroke:.055em var(--filo);paint-order:stroke fill}.s-est .mord{font-size:.92em}
+/* En un enlace, en un botón y en los títulos grandes la fórmula tiene el color de lo que la rodea. */
+:is(a,button,.del-libro,h2,.verso) :is(.s-cat,.s-fle,.s-sig,.s-obj,.s-fun,.s-cri,.s-yon,.s-tra,.s-tin){color:inherit}
+.visto{background:color-mix(in srgb,currentColor 14%,transparent);border-radius:.2em}
+.nota-signo{position:fixed;z-index:20;padding:.2rem .6rem;border-radius:7px;background:var(--tinta);color:var(--papel);font:560 .92rem/1.35 var(--sf);pointer-events:none;max-width:calc(100vw - 12px)}
+
+/* Letras de colores en el texto y en los controles */
+.tP{color:var(--Pt)}.tQ{color:var(--Qt)}.tX{color:var(--Xt)}.tS{color:var(--St)}.tY{color:var(--Yt)}.tR{color:var(--Rt)}.tZ{color:var(--Zt)}.tT{color:var(--Tt)}.tN{color:var(--Nt)}
 .muestra{display:inline-block;width:1.5em;height:.32em;border-radius:9px;background:var(--c);vertical-align:.22em;margin-right:.12em}
 
 /* Barra superior */
@@ -57,7 +77,8 @@ button:active{transform:scale(.97)}
 .alta button{display:flex;align-items:center;gap:.55rem;min-height:2.75rem}
 .alta button .icono{width:1.25rem;height:1.25rem}
 .alta .fin{display:flex;align-items:center;gap:.7rem}
-#temaBtn{justify-content:center;width:2.75rem}
+#temaBtn,#coloresBtn{justify-content:center;width:2.75rem}
+#coloresBtn .icono{color:var(--Zt)}:root[data-tema=noche] #coloresBtn .icono{fill:currentColor}
 #temaBtn .sol,:root[data-tema=noche] #temaBtn .luna{display:none}
 :root[data-tema=noche] #temaBtn .sol{display:block}
 .alta a,.pie a{text-decoration:none;color:inherit}
@@ -574,14 +595,23 @@ dialog::backdrop{background:#10131f73}
  .pensar,.prueba li,.tabla-datos tr{break-inside:avoid}
  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
-.lee i{font-family:KaTeX_Math,'Times New Roman',serif;font-size:1.1em}
-.leyenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.55rem 1.4rem;margin:1.2rem 0;font-size:1.06rem;line-height:1.4}
+.lee i{font-family:KaTeX_Math,'Times New Roman',serif;font-size:1.1em;padding-right:.08em}
+.leyenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.55rem 1.4rem;margin:1.2rem 0;font-size:1.06rem;line-height:1.4}
 .leyenda>span{display:grid;grid-template-columns:2.4rem minmax(0,1fr);align-items:center;gap:.7rem}
 .leyenda i{height:5px;border-radius:9px;background:var(--c)}
 .leyenda i.raya{background:repeating-linear-gradient(to right,var(--c) 0 .5rem,transparent .5rem .8rem)}
+.guia-colores>p{margin:0 0 .9rem}
+.signos{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.7rem 1.6rem;margin:1.1rem 0 1.3rem}
+.signos>div{display:grid;grid-template-columns:4.2rem minmax(0,1fr);align-items:center;gap:.8rem}
+.signos dt{font-size:1.45rem;line-height:1;text-align:center}.signos dt .katex{font-size:1.1em}
+.signos dd{margin:0;line-height:1.35}
+.ejemplo-signos{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem 2.4rem;margin:0 0 1.2rem;padding:1rem .9rem;border-radius:12px;background:var(--niebla);font-size:1.16em}
+#colores .guia-colores{padding:.2rem 1.5rem 1.4rem;overflow-y:auto;font-size:1.05rem}
 .guia+.guia{margin-top:0;border-top:0}
 .lee .cal,.mandos .cal{font-family:KaTeX_Script,cursive;font-style:normal;font-weight:400;padding-right:.12em}
 .lee .piz,.mandos .piz{font-family:KaTeX_AMS,serif;font-style:normal;font-weight:400}
+/* En las pantallas más angostas, y con la página al 400 %, las fórmulas son un poco más chicas y se parten donde haga falta. */
+@media(max-width:21.9rem){.katex{font-size:.98em}.junto{white-space:normal}.enunciado{padding-inline:.8rem}.prueba{padding-left:.7rem}}
 /* De una página a otra */
 @view-transition{navigation:auto}
 .alta{view-transition-name:alta}
