@@ -91,7 +91,7 @@ Un **límite** es una familia de datos que se ponen de acuerdo. Un **colímite**
 @/
 Las sucesiones finitas de flechas de un carcaj que se pueden recorrer una tras otra forman una categoría, la **categoría libre** en $I$, y un diagrama de forma $I$ es lo mismo que un funtor que sale de ella. Por eso aquí escribiremos siempre $D\colon I\to\C$ como un funtor desde una categoría pequeña. Los límites no cambian.
 @def I.9.2 | Límite y colímite | Sea $D\colon I\to\C$ un diagrama en una categoría localmente pequeña. Un **cono** sobre $D$ es un objeto $X$ con flechas $p_i\colon X\to D(i)$ tales que $D(u)\circ p_i=p_j$ para cada $u\colon i\to j$. El **límite** es un objeto que representa a los conos, es decir, un cono por el que todos los demás pasan de manera única.
-= \Hom(T,\Lim_{i\in I}D(i))\cong\{\text{conos sobre }D\text{ que salen de }T\}
+= \Hom(T,\Lim_{i\in I}D(i))\cong\{\text{conos sobre }D\allowbreak\text{ que salen de }T\}
 El **colímite** es lo mismo en $\C\op$. Las flechas salen de los $D(i)$.
 = \Hom(\Colim_{i\in I}D(i),T)\cong\{\text{conos bajo }D\text{ que llegan a }T\}
 @/

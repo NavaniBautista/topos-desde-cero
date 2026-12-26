@@ -1,7 +1,7 @@
 // Qué es cada letra en cada lugar del curso. curso/LEEME.md explica las señas.
 lugar	cat	fle	obj	fun	cri	tra	nada
 todo	@C @D @E @G @K @V @A @O	f g h u v	X Y Z U V W 𝔸 ℙ 𝔾	F H ℓ j* @O_ ~	-	α β η ε	-
-portada	-	-	-	-	-	α	-
+portada	-	-	A G	f* Ω	-	α	-
 // ---- Parte I
 1	-	f ρ p	G M X Y H A K L E B	-	-	-	g h u v α β F
 2	-	f p σ	X Y U V W S E	F G f*	-	α	g h u v H Z ε η

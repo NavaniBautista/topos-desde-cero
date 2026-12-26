@@ -229,7 +229,7 @@ const REMITE=/<a class="ver" data-k="(\+?)([^"]+)">([^<]*)<\/a>/g;
 const resuelveCitas=h=>h.replace(REMITE,(_,mayus,k,t)=>{const e=citables.get(k);if(!e){if(borrador)return `<mark>${k}</mark>`;throw Error('Nadie se llama '+k)}const d=`${nombrados[e.tipo]} ${e.n}`;return `<a class="ver${t?'':' unida'}" href="#${e.id}">${t||(mayus?d[0].toUpperCase()+d.slice(1):d)}</a>`});
 // La portada y la guía de colores usan las letras de siempre: 𝒞 una categoría, X un objeto, f una flecha y F un funtor.
 ponTipos(tiposDe.de('portada'));
-const intro=lee('contenido/intro.html').replace('<!--juego-->',marcoJuego()).replace('<!--colores-->','<div class="guia-colores">'+lee('contenido/colores.html')+'</div>').replace(/\$\$([^$]+)\$\$/g,(_,m)=>mates(m)).replace(/\[@([\d,]+)\]/g,(_,v)=>`<span class="citas">${cita(v.split(','))}</span>`);
+const intro=lee('contenido/intro.html').replace('<!--juego-->',()=>marcoJuego()).replace('<!--colores-->',()=>'<div class="guia-colores">'+lee('contenido/colores.html')+'</div>').replace(/\$\$([^$]+)\$\$/g,(_,m)=>mates(m)).replace(/\[@([\d,]+)\]/g,(_,v)=>`<span class="citas">${cita(v.split(','))}</span>`);
 // En el mapa del teléfono las palabras largas se cortan entre sílabas.
 const silabas=t=>t.split(/(\$[^$]*\$)/).map(x=>x[0]==='$'?x:x.replace(/\p{L}{9,}/gu,w=>w.replace(/([aeiouáéíóú][bcdfgjklmnñpqrstvxyz]*?)(?=(?:[bcfgp][lr]|[dt]r|ch|ll|rr|qu|[bcdfgjklmnñpqrstvxyz])[aeiouáéíóú]\p{L})/giu,(v,_,i)=>i+v.length<3?v:v+'\u00ad'))).join('');
 const mapa=`<section class="mapa" id="mapa"><h3>Mapa del curso</h3><p>Son ${cursadas.length} lecciones en ${numerados.length} capítulos, uno por parcela. Si no sabes por dónde entrar, elige una ruta.</p><div class="rutas">${RUTAS.filter(r=>!r.paradas||r.paradas.filter(n=>cursadas.some(l=>l.id===n)).length>1).map(r=>`<button type="button" data-ruta="${r.id}" aria-pressed="false">${r.nombre}</button>`).join('')}</div>
@@ -328,6 +328,7 @@ const comunes=new Set([...dialogos.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]));
 let peso=0,mayor=0;
 for(const p of paginas){
  const texto=resuelveCitas(arma(p)).replace(/href="#([^"]+)"/g,(m,id)=>{const f=donde.get(id);if(f===p.archivo||comunes.has(id)||p.cuerpo.includes(` id="${id}"`))return m;if(!f){if(borrador)return m;throw Error('Falta #'+id+' en '+p.archivo)}return `href="./${f}#${id}"`});
+ const cruda=texto.replace(/<(annotation|script)\b.*?<\/\1>/gs,'').match(/>[^<]*\$[^<]*</);if(cruda)throw Error('Una fórmula quedó sin componer en '+p.archivo+': '+cruda[0].slice(0,90));
  writeFileSync(`${sitio}/${p.archivo}`,texto);peso+=texto.length;mayor=Math.max(mayor,texto.length);
 }
 for(const f of readdirSync(sitio))if(f.endsWith('.html')&&!paginas.some(p=>p.archivo===f))rmSync(`${sitio}/${f}`);

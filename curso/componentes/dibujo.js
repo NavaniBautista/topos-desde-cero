@@ -9,9 +9,9 @@ const dia={papel:'#ffffff',lamina:'#fcfbfe',tinta:'#1f1838',grafito:'#4a4460',su
  Xt:'#1050e0',Yt:'#04687c',Rt:'#1d2a78',Tt:'#6a24e6',St:'#05713a',Pt:'#855a00',Zt:'#ce0f1a',Qt:'#a94600',Nt:'#6a6a77',Kt:'#c40080',
  Xs:'#e0ebff',Ys:'#d6f3f8',Rs:'#e1e5f6',Ts:'#ece2ff',Ss:'#d9f5e4',Ps:'#fff1c7',Zs:'#fde3e1',Qs:'#ffe8d4',Ns:'#eeeef2',Ks:'#ffe0f1',estrella:'#ffbf00',filo:'#a86a00'};
 const noche={papel:'#17132a',lamina:'#1c1733',tinta:'#f2effa',grafito:'#c0b9d6',suave:'#9f97ba',linea:'#40395f',niebla:'#262042',caja:'#241e3f',borde:'#ddd7ee',sobre:'#17132a',
- X:'#6aa8ff',Y:'#3fd0e8',R:'#8f9dff',T:'#b794ff',S:'#4fdb8b',P:'#ffc93d',Z:'#ff6a66',Q:'#ff9d4d',N:'#a3a3b3',K:'#ff6bc0',
- Xt:'#7fb2ff',Yt:'#74dff1',Rt:'#aeb8ff',Tt:'#b997ff',St:'#7ae6a8',Pt:'#ffd76b',Zt:'#ff6e68',Qt:'#ffb478',Nt:'#a9a9bb',Kt:'#ff6ec3',
- Xs:'#1a305a',Ys:'#123d4c',Rs:'#262f63',Ts:'#35235f',Ss:'#143c30',Ps:'#42361a',Zs:'#48212b',Qs:'#482a18',Ns:'#2b2b3a',Ks:'#4c1c3f',estrella:'#ffd23d',filo:'transparent'};
+ X:'#6aa8ff',Y:'#3fd0e8',R:'#8f9dff',T:'#b794ff',S:'#4fdb8b',P:'#ffc93d',Z:'#ff554d',Q:'#ff9d4d',N:'#a3a3b3',K:'#ff6bc0',
+ Xt:'#7fb2ff',Yt:'#74dff1',Rt:'#aeb8ff',Tt:'#b997ff',St:'#7ae6a8',Pt:'#ffd76b',Zt:'#ff5c54',Qt:'#ffb478',Nt:'#a9a9bb',Kt:'#ff6ec3',
+ Xs:'#1a305a',Ys:'#123d4c',Rs:'#262f63',Ts:'#35235f',Ss:'#143c30',Ps:'#42361a',Zs:'#421d27',Qs:'#482a18',Ns:'#2b2b3a',Ks:'#4c1c3f',estrella:'#ffd23d',filo:'transparent'};
 export const C={...dia};
 // La letra que va sobre un fondo dorado, de día y de noche.
 export const NEGRO='#201838';

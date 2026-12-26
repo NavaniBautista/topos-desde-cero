@@ -28,9 +28,9 @@
 }
 :root[data-tema=noche]{
  --papel:#17132a;--lamina:#1c1733;--tinta:#f2effa;--texto:#e6e1f3;--grafito:#c0b9d6;--suave:#a29aba;--linea:#332c50;--raya:#51486f;--niebla:#211b39;--pista:#40385f;--cielo:#0f0b20;--sol:#efe8ff;
- --X:#6aa8ff;--Y:#3fd0e8;--R:#8f9dff;--T:#b794ff;--S:#4fdb8b;--P:#ffc93d;--Z:#ff6a66;--Q:#ff9d4d;--N:#a3a3b3;--K:#ff6bc0;
- --Xt:#7fb2ff;--Yt:#74dff1;--Rt:#aeb8ff;--Tt:#b997ff;--St:#7ae6a8;--Pt:#ffd76b;--Zt:#ff6e68;--Qt:#ffb478;--Nt:#a9a9bb;--Kt:#ff6ec3;
- --Xs:#1a305a;--Ys:#123d4c;--Rs:#262f63;--Ts:#35235f;--Ss:#143c30;--Ps:#42361a;--Zs:#48212b;--Qs:#482a18;--Ns:#2b2b3a;--Ks:#4c1c3f;
+ --X:#6aa8ff;--Y:#3fd0e8;--R:#8f9dff;--T:#b794ff;--S:#4fdb8b;--P:#ffc93d;--Z:#ff554d;--Q:#ff9d4d;--N:#a3a3b3;--K:#ff6bc0;
+ --Xt:#7fb2ff;--Yt:#74dff1;--Rt:#aeb8ff;--Tt:#b997ff;--St:#7ae6a8;--Pt:#ffd76b;--Zt:#ff5c54;--Qt:#ffb478;--Nt:#a9a9bb;--Kt:#ff6ec3;
+ --Xs:#1a305a;--Ys:#123d4c;--Rs:#262f63;--Ts:#35235f;--Ss:#143c30;--Ps:#42361a;--Zs:#421d27;--Qs:#482a18;--Ns:#2b2b3a;--Ks:#4c1c3f;
  --pS:#4fdb8b;--pP:#ffc93d;--pY:#ff6bb3;--pR:#b794ff;--pX:#6aa8ff;--pN:#a59dc0;
  --pSt:#7ae6a8;--pPt:#ffd76b;--pYt:#ff94c8;--pRt:#cbb2ff;--pXt:#93c0ff;--pNt:#cbc4de;
  --pSs:#143c30;--pPs:#42361a;--pYs:#4c1c3f;--pRs:#35235f;--pXs:#1a305a;--pNs:#2b2547;
@@ -610,6 +610,8 @@ dialog::backdrop{background:#10131f73}
 .guia+.guia{margin-top:0;border-top:0}
 .lee .cal,.mandos .cal{font-family:KaTeX_Script,cursive;font-style:normal;font-weight:400;padding-right:.12em}
 .lee .piz,.mandos .piz{font-family:KaTeX_AMS,serif;font-style:normal;font-weight:400}
+/* En las pantallas más angostas, y con la página al 400 %, las fórmulas son un poco más chicas y se parten donde haga falta. */
+@media(max-width:21.9rem){.katex{font-size:.98em}.junto{white-space:normal}.enunciado{padding-inline:.8rem}.prueba{padding-left:.7rem}}
 /* De una página a otra */
 @view-transition{navigation:auto}
 .alta{view-transition-name:alta}
