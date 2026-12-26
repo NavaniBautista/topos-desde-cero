@@ -64,7 +64,7 @@ export const relacion=escena({
 const PF=[[70,96],[112,140],[66,190],[118,236],[196,94],[238,138],[192,186],[240,232]];
 export const sumaLinea=escena({
  tam:[660,340],
- controles:[elige('m','En',['conjuntos','espacios vectoriales'],'Z'),barra('k','Mover D',0,6,1,'S')],
+ controles:[elige('m','En',['conjuntos','espacios vectoriales'],'K'),barra('k','Mover D',0,6,1,'S')],
  inicio:{m:[1,0],k:3,t:0,d:0,e:0},libre:{t:1,d:1,e:1},ajuste:{m:[0,1],k:2,t:1,d:1,e:1},
  pasos:[{ms:1600,a:{t:1}},{ms:1900,a:{d:1,e:1}},{ms:1900,a:{m:()=>[0,1],k:()=>3}},{ms:1900,a:{k:0}}],
  dibuja({m,k,t,d,e}){

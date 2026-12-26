@@ -1,5 +1,5 @@
 // Reproductor de escenas: explicación por pasos, controles que siempre responden y un reto que se comprueba solo.
-import {xml,entre,suave,valorEn,indiceDe,cual,uno,rotula,llana} from './dibujo.js';
+import {xml,entre,suave,valorEn,indiceDe,cual,uno,rotula,llana,letras} from './dibujo.js';
 import {mezclar,igual} from './guion.js';
 import {narrador,RITMO} from './voz.js';
 
@@ -20,8 +20,8 @@ const mando=(nombre,p,S)=>{
 };
 
 // HTML inicial: muestra el paso más representativo y todo el relato se puede leer sin JavaScript.
-export function panelInicial(nombre,e,{iconos,pregunta,relato,reto}){
- const S=e.base,n=relato.length;
+export function panelInicial(nombre,e,{iconos,pregunta,relato,reto,tipos}){
+ letras(tipos);const S=e.base,n=relato.length;
  const arte=e.dibuja(S).map((p,i)=>{const [,,w,h]=ventana(e,i);return p.startsWith('<svg')?`<div class="panel"><div class="tinta" style="aspect-ratio:${w}/${h}">${p}</div></div>`:`<div class="panel texto"><div class="tinta libre">${p}</div></div>`}).join('');
  const marcas=relato.map(({titulo},i)=>`<button type="button" class="tramo" aria-label="Paso ${i+1} de ${n}. ${titulo.llano}" title="${titulo.llano}"><i></i></button>`).join('');
  const dicho=relato.map(({titulo,texto,voz,dura})=>`<li data-voz="${xml(voz)}"${dura?` data-dura="${dura}"`:''}><strong>${titulo.html}</strong><span>${texto}</span></li>`).join('');
@@ -80,7 +80,7 @@ export function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
   const ajusta=p=>{const s={...p};for(const {p:q} of barras)if(q.clave in s)s[q.clave]=valorEn(q,indiceDe(q,s[q.clave]));return s};
 
   function pinta(listo=false){
-   if(!listo){const a=e.dibuja(S);tintas.forEach((x,i)=>{x.innerHTML=a[i]});lee.innerHTML=e.lee(S)}
+   if(!listo){letras(el.dataset.letras);const a=e.dibuja(S);tintas.forEach((x,i)=>{x.innerHTML=a[i]});lee.innerHTML=e.lee(S)}
    for(const b of barras){
     const i=indiceDe(b.p,S[b.p.clave]),x=(S[b.p.clave]-b.p.min)/b.p.paso;
     if(b.visto!==x){

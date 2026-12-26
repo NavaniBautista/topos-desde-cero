@@ -18,7 +18,7 @@ para cada $\X p\colon U\to X$ y cada $f\colon U'\to U$. La criba que **genera** 
 @obs p117,p118 | Operaciones con cribas | Sea $X$ un objeto de $\C$.
 - (i) | La colección vacía es una criba en $X$. La de todas las flechas hacia $X$ también, y se llama la **criba máxima**. La genera $\id_X$.
 - (ii) | Toda unión y toda intersección de cribas en $X$ es una criba en $X$.
-- (iii) | Si $\Z F\colon\C\to\C'$ es una equivalencia débil y $X'\cong\Z F(X)$, las cribas en $X'$ corresponden una a una con las cribas en $X$. Una criba en $X'$ está decidida por sus flechas que salen de objetos $\Z F(U)$, y esas son las flechas $U\to X$.
+- (iii) | Si $F\colon\C\to\C'$ es una equivalencia débil y $X'\cong F(X)$, las cribas en $X'$ corresponden una a una con las cribas en $X$. Una criba en $X'$ está decidida por sus flechas que salen de objetos $F(U)$, y esas son las flechas $U\to X$.
 - (iv) | Por lo anterior, si $\C$ es esencialmente pequeña, las cribas en $X$ forman un conjunto.
 @/
 Hay otra manera de decir lo mismo, y será la que más se use.
@@ -61,7 +61,7 @@ Una criba en $X$ dice algo de cada objeto que llega a $X$. Si $\X h\colon U\to X
 - (i) | $\id_X^*S=S$ y $(h\circ k)^*S=k^*(h^*S)$.
 - (ii) | $h\in S$ si y solo si $h^*S$ es la criba máxima de $U$.
 - (iii) | Si $\C$ es localmente pequeña, $h^*S\subseteq \yo(U)$ es el producto fibrado de $S\subseteq \yo(X)$ con $\yo(h)\colon \yo(U)\to \yo(X)$.
-^ El cuadrado cartesiano que define a la imagen inversa de una criba | A:h^{*}S 0 0, B:S 1.4 0, D:y(U) 0 1, E:y(X) 1.4 1 | A>B ., A>D . . mono, B>E . . mono, D>E y(h) X o, esquina A 1 1
+^ El cuadrado cartesiano que define a la imagen inversa de una criba | A:h^{*}S 0 0, B:S 1.4 0, D:♡(U) 0 1, E:♡(X) 1.4 1 | A>B ., A>D . . mono, B>E . . mono, D>E ♡(h) X o, esquina A 1 1
 @/
 > Demostración
 + Las dos primeras.

@@ -194,7 +194,7 @@ Un modelo presentado por una fórmula es de presentación finita, por (ii) del [
 ¿Cuáles son los objetos compactos de $\Ind(\C)$? Los de $\C$, y unos pocos más. Para encontrarlos hay que ver qué pasa al aplicar dos veces una función.
 % idempotente | Aplicar una función dos veces | Pulsa un punto para cambiar a dónde va a dar. | ¿Cuándo da lo mismo aplicarla una vez que dos?
 - Una función | Cada punto va a dar a otro, o se queda. Los verdes se quedan. | Una función manda a cada punto de un conjunto a algún punto del mismo conjunto. Los verdes se quedan donde están.
-- Otra vez | Con dos aplicaciones, $a$ y $d$ se vuelven a mover. | Si la aplicas otra vez, algunos se vuelven a mover. Las flechas rojas llegan a puntos que todavía no están quietos.
+- Otra vez | Con dos aplicaciones, $a$ y $d$ se vuelven a mover. | Si la aplicas otra vez, algunos se vuelven a mover. Las flechas naranjas llegan a puntos que todavía no están quietos.
 - Idempotente | Cada flecha llega a uno que no se mueve. | En cambio, si cada flecha llega a un punto que se queda quieto, la segunda vez ya no cambia nada. Se dice que la función es idempotente.
 - El retracto | Los que no se mueven forman un retracto $R$. | Los que no se mueven forman un conjunto más chico, que se llama retracto. Aplicar la función es ir a dar a ese conjunto y quedarse.
 + Haz una función idempotente en la que exactamente 3 puntos no se muevan. | Deja quietos a tres, y manda a cada uno de los otros a alguno de ellos.

@@ -33,7 +33,7 @@ export const idioma=escena({
   c+=op(j,pil(466,112,'es un orden',!mal[0]&&!mal[1]&&!mal[3])+pil(586,110,'equivalencia',!mal[0]&&!mal[1]&&!mal[2]));
   return [lamina('',c,{w:700,h:336,desc:'Una relación entre cuatro elementos, dibujada con flechas y con una tabla, y los axiomas que cumple'})];
  },
- lee({R,j}){const m=AXIO.map(a=>a.f(R)),k=AXIO.filter((a,i)=>!m[i]).map(a=>a.n);return R.every(x=>x<.5)?'Nadie está relacionado con nadie. Esa también es una <b>estructura</b>.':j<.5?`Se cumple en ${plural(R.filter(x=>x>.5).length,'caso','casos')} de los 16 posibles.`:m[1]&&m[1][0]!==m[1][1]?`No es transitiva: falta R(${m[1].map(x=>x+1).join(', ')}), la flecha roja.`:k.length===4?'Cumple los cuatro axiomas. La relación es la <b>igualdad</b>.':!m[0]&&!m[1]&&!m[3]?'Es un <b>modelo</b> de la teoría de los órdenes.':!m[0]&&!m[1]&&!m[2]?'Es un <b>modelo</b> de la teoría de las relaciones de equivalencia.':k.length?`Es ${lista(k)}.`:'No cumple ninguno de los cuatro axiomas.'},
+ lee({R,j}){const m=AXIO.map(a=>a.f(R)),k=AXIO.filter((a,i)=>!m[i]).map(a=>a.n);return R.every(x=>x<.5)?'Nadie está relacionado con nadie. Esa también es una <b>estructura</b>.':j<.5?`Se cumple en ${plural(R.filter(x=>x>.5).length,'caso','casos')} de los 16 posibles.`:m[1]&&m[1][0]!==m[1][1]?`No es transitiva: falta R(${m[1].map(x=>x+1).join(', ')}), la flecha naranja.`:k.length===4?'Cumple los cuatro axiomas. La relación es la <b>igualdad</b>.':!m[0]&&!m[1]&&!m[3]?'Es un <b>modelo</b> de la teoría de los órdenes.':!m[0]&&!m[1]&&!m[2]?'Es un <b>modelo</b> de la teoría de las relaciones de equivalencia.':k.length?`Es ${lista(k)}.`:'No cumple ninguno de los cuatro axiomas.'},
  meta:({R})=>AXIO.every(a=>!a.f(R))
 });
 

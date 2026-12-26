@@ -9,15 +9,15 @@ Es **localmente pequeña** si cada $\Hom(X,Y)$ es un conjunto, y es **pequeña**
 @/
 @def I.5.2 | Subcategoría | Una **subcategoría** $\C'$ de $\C$ consiste en una parte de los objetos y una parte de las flechas entre ellos, que incluye a las identidades y es cerrada bajo la composición. Es **plena** si tiene todas las flechas de $\C$ que van de un objeto suyo a otro. Para dar una subcategoría plena basta decir cuáles son sus objetos.
 @/
-@def I.5.3 | Funtor y transformación natural | Un **funtor** $\Z F\colon\C\to\D$ manda objetos a objetos y flechas $X\to Y$ a flechas $\Z F(X)\to\Z F(Y)$, y cumple $\Z F(\id_X)=\id_{\Z F(X)}$ y $\Z F(g\circ f)=\Z F(g)\circ\Z F(f)$. Una **transformación natural** $\T\alpha\colon\Z F\Rightarrow\Z G$ es una flecha $\T{\alpha_X}\colon\Z F(X)\to\Z G(X)$ por cada objeto, tal que para cada $\X f\colon X\to Y$ conmuta el cuadrado
+@def I.5.3 | Funtor y transformación natural | Un **funtor** $F\colon\C\to\D$ manda objetos a objetos y flechas $X\to Y$ a flechas $F(X)\to F(Y)$, y cumple $F(\id_X)=\id_{F(X)}$ y $F(g\circ f)=F(g)\circ F(f)$. Una **transformación natural** $\alpha\colon F\Rightarrow G$ es una flecha $\alpha_X\colon F(X)\to G(X)$ por cada objeto, tal que para cada $\X f\colon X\to Y$ conmuta el cuadrado
 ^ Un cuadrado con F(X) y F(Y) arriba, G(X) y G(Y) abajo, y las componentes de alfa hacia abajo | FX:F(X) 0 0, FY:F(Y) 1.4 0, GX:G(X) 0 1, GY:G(Y) 1.4 1 | FX>FY F(f) X, GX>GY G(f) X o, FX>GX α_X T o, FY>GY α_Y T
 Los funtores de $\C$ a $\D$ con esas transformaciones forman la categoría $[\C,\D]$. Es localmente pequeña si $\C$ es pequeña y $\D$ es localmente pequeña.
 @/
-@def I.5.4 | Categoría opuesta | La categoría **opuesta** $\C\op$ tiene los mismos objetos que $\C$ y las flechas volteadas: $\Hom_{\C\op}(X,Y)=\Hom_{\C}(Y,X)$. Un **funtor contravariante** de $\C$ a $\D$ es un funtor $\C\op\to\D$. Manda cada flecha $f\colon X\to Y$ a una flecha $\Z F(Y)\to\Z F(X)$, y $\Z F(g\circ f)=\Z F(f)\circ\Z F(g)$.
+@def I.5.4 | Categoría opuesta | La categoría **opuesta** $\C\op$ tiene los mismos objetos que $\C$ y las flechas volteadas: $\Hom_{\C\op}(X,Y)=\Hom_{\C}(Y,X)$. Un **funtor contravariante** de $\C$ a $\D$ es un funtor $\C\op\to\D$. Manda cada flecha $f\colon X\to Y$ a una flecha $F(Y)\to F(X)$, y $F(g\circ f)=F(f)\circ F(g)$.
 @/
 @obs p38 | Componer funtores | Los funtores se componen, y esa composición es asociativa. Las categorías pequeñas con los funtores forman una categoría, $\Cat$. Componer con un funtor fijo también es un funtor.
-- (i) | Un funtor $\Z G\colon\D_1\to\D_2$ da $[\C,\D_1]\to[\C,\D_2]$, $\Z F\mapsto\Z G\circ\Z F$.
-- (ii) | Un funtor $\Z F\colon\C_1\to\C_2$ da $[\C_2,\D]\to[\C_1,\D]$, $\Z G\mapsto\Z G\circ\Z F$.
+- (i) | Un funtor $G\colon\D_1\to\D_2$ da $[\C,\D_1]\to[\C,\D_2]$, $F\mapsto G\circ F$.
+- (ii) | Un funtor $F\colon\C_1\to\C_2$ da $[\C_2,\D]\to[\C_1,\D]$, $G\mapsto G\circ F$.
 Un funtor $\C\to\D$ es lo mismo que un funtor $\C\op\to\D\op$.
 @/
 @ej p36 | Las categorías de este curso | En todas, componer es componer funciones, salvo que se diga otra cosa.
@@ -52,7 +52,7 @@ En una categoría no hay elementos, así que «inyectiva» y «suprayectiva» se
 - (ii) | La composición de dos monos es un mono, la de dos epis es un epi y la de dos isos es un iso, con $(g\circ f)^{-1}=f^{-1}\circ g^{-1}$.
 - (iii) | Todo iso es mono y epi. Una categoría en la que también vale al revés se llama **balanceada**.
 - (iv) | Los isos de $X$ en $X$ forman el grupo $\Aut(X)=\End(X)^\times$.
-- (v) | Todo funtor manda isos en isos. Es **conservativo** si, cuando $\Z F(f)$ es un iso, $f$ también lo es. En cambio, un funtor puede no conservar los monos o los epis.
+- (v) | Todo funtor manda isos en isos. Es **conservativo** si, cuando $F(f)$ es un iso, $f$ también lo es. En cambio, un funtor puede no conservar los monos o los epis.
 @/
 @def I.6.2 | Subobjetos y cocientes | Sea $X$ un objeto de una categoría. Dos monos $i_1\colon X_1\to X$ e $i_2\colon X_2\to X$ son **equivalentes** si hay un iso $u\colon X_1\to X_2$ con $i_1=i_2\circ u$. Un **subobjeto** de $X$ es una clase de monos equivalentes. Un **cociente** de $X$ es, igual, una clase de epis que salen de $X$. Los subobjetos están ordenados: $X_1\le X_2$ si $i_1$ se factoriza por $i_2$, y en ese caso se factoriza de una sola manera.
 @/
@@ -104,15 +104,15 @@ Para verlo usaremos una categoría con tres objetos, *punto*, *segmento* y *tri�
 - Meter el segmento | Escoger a qué lado va es decidirlo todo. Los extremos se acomodan solos. | Para meter el segmento basta con escoger un lado. Sus extremos caen donde tienen que caer, porque la transformación respeta las orillas.
 - Meter el triángulo | Hay 2 triángulos en $F$ y 2 maneras de meterlo. | Con el triángulo pasa igual. Escoges uno de los dos triángulos, y con eso ya quedaron decididos sus tres lados y sus tres esquinas.
 - Una manera por cada elemento | Las flechas $\yo(X)\to F$ son los elementos de $F(X)$. | En general, hay tantas maneras de meter la pieza como elementos de ese tipo tiene la figura. Eso es el lema de Yoneda.
-+ Mete el triángulo de modo que su lado morado caiga en el lado que comparten los dos triángulos. | Con escoger el triángulo quedó decidido todo lo demás.
++ Mete el triángulo de modo que su lado azul marino caiga en el lado que comparten los dos triángulos. | Con escoger el triángulo quedó decidido todo lo demás.
 @lema I.7.2 | Yoneda | Sea $\C$ una categoría localmente pequeña, $F$ una pregavilla en $\C$ y $X$ un objeto. Evaluar en la identidad da una biyección
-= \Hom_{\pre{\C}}(\yo(X),F)\cong F(X),\qquad \T\alpha\mapsto\T{\alpha_X}(\id_X)
+= \Hom_{\pre{\C}}(\yo(X),F)\cong F(X),\qquad \alpha\mapsto\alpha_X(\id_X)
 Es natural en $X$ y en $F$.
 @/
 > Demostración
 + La identidad decide todo.
 Sea $\alpha\colon \yo(X)\to F$ y sea $s=\alpha_X(\id_X)\in F(X)$. Toma cualquier flecha $a\colon U\to X$. La naturalidad de $\alpha$ con respecto a $a$ dice que da lo mismo restringir y luego aplicar $\alpha$ que al revés.
-^ Un cuadrado: y(X)(X) va a y(X)(U) componiendo con a, y los dos bajan por alfa a F(X) y F(U) | A:y(X)(X) 0 0, B:y(X)(U) 1.9 0, D:F(X) 0 1, E:F(U) 1.9 1 | A>B ⋅∘a X, D>E a^* X o, A>D α_X T o, B>E α_U T
+^ Un cuadrado: las flechas de X en X van a las de U en X componiendo con a, y los dos lados bajan por alfa a F(X) y a F(U) | A:♡(X)(X) 0 0, B:♡(X)(U) 1.9 0, D:F(X) 0 1, E:F(U) 1.9 1 | A>B ★∘a X, D>E a^* X o, A>D α_X T o, B>E α_U T
 Si se sigue a $\id_X$ por los dos caminos, se obtiene $\alpha_U(a)=\alpha_U(\id_X\circ a)=a^*(\alpha_X(\id_X))=a^*(s)$. Así que $\alpha$ está determinada por $s$.
 + Todo elemento sirve.
 Dado $s\in F(X)$, se define $\alpha_U(a)=a^*(s)$ para $a\colon U\to X$. Es natural: si $b\colon V\to U$, entonces $\alpha_V(a\circ b)=(a\circ b)^*(s)=b^*(a^*(s))=b^*(\alpha_U(a))$. Y $\alpha_X(\id_X)=\id_X^*(s)=s$.
@@ -121,7 +121,7 @@ De $s$ a $\alpha$ y de regreso da $s$, por el último renglón. De $\alpha$ a $s
 + Es natural.
 En $F$: si $\beta\colon F\to G$, entonces $(\beta\circ\alpha)_X(\id_X)=\beta_X(\alpha_X(\id_X))$. En $X$: si $f\colon Y\to X$, a $\alpha\circ \yo(f)$ le toca $\alpha_Y(f\circ\id_Y)=\alpha_Y(f)=f^*(s)$.
 >/
-@def I.7.1 | Funtores fieles y plenos | Un funtor $\Z F\colon\C\to\D$ es **fiel** si cada función $\Hom(X,Y)\to\Hom(\Z F(X),\Z F(Y))$ es inyectiva. Es **pleno** si todas son suprayectivas. Es **pleno y fiel** si todas son biyectivas. La inclusión de una subcategoría siempre es fiel, y es plena si la subcategoría lo es.
+@def I.7.1 | Funtores fieles y plenos | Un funtor $F\colon\C\to\D$ es **fiel** si cada función $\Hom(X,Y)\to\Hom(F(X),F(Y))$ es inyectiva. Es **pleno** si todas son suprayectivas. Es **pleno y fiel** si todas son biyectivas. La inclusión de una subcategoría siempre es fiel, y es plena si la subcategoría lo es.
 @/
 @cor +I.7.2 | La categoría cabe en sus pregavillas | El funtor $\yo\colon\C\to\pre{\C}$ es **pleno y fiel**: las flechas de $\yo(X)$ a $\yo(Y)$ son exactamente las flechas de $X$ a $Y$. En particular, si $\yo(X)\cong \yo(Y)$ entonces $X\cong Y$. Al aplicarlo a $\C\op$, también es pleno y fiel el funtor $\C\op\to[\C,\Conj]$ que manda $X$ a $\Hom(X,\est)$.
 @/
@@ -216,11 +216,11 @@ Esta demostración es la del lema de Yoneda con otra ropa. El funtor $U$ es repr
 
 ## cubrientes | Equivalencias de categorías | Cubrientes | I.7 | Cuando dos categorías son la misma.
 Pedirle a dos categorías que sean isomorfas es pedir demasiado. Basta con que una sea la otra **salvo objetos repetidos**.
-@def I.7.8 | Equivalencia de categorías | Un funtor $\Z F\colon\C\to\D$ es una **equivalencia** si existe $\Z G\colon\D\to\C$ con isomorfismos naturales $\Z G\circ\Z F\cong\id_{\C}$ y $\Z F\circ\Z G\cong\id_{\D}$. Se escribe $\C\simeq\D$. Es una **equivalencia débil** si es pleno y fiel y todo objeto de $\D$ es isomorfo a algún $\Z F(X)$.
+@def I.7.8 | Equivalencia de categorías | Un funtor $F\colon\C\to\D$ es una **equivalencia** si existe $G\colon\D\to\C$ con isomorfismos naturales $G\circ F\cong\id_{\C}$ y $F\circ G\cong\id_{\D}$. Se escribe $\C\simeq\D$. Es una **equivalencia débil** si es pleno y fiel y todo objeto de $\D$ es isomorfo a algún $F(X)$.
 @/
-@teo p66 | Cómo se reconoce una equivalencia | Toda equivalencia es una equivalencia débil. Si se admite el axioma de elección, toda equivalencia débil entre categorías pequeñas es una equivalencia. O sea que $\Z F\colon\C\to\D$ es una equivalencia si y solo si es
-- pleno y fiel | $\Hom(X,Y)\to\Hom(\Z FX,\Z FY)$ es una biyección para todos los $X,Y$, y
-- denso | todo objeto de $\D$ es isomorfo a algún $\Z F(X)$. También se dice *esencialmente suprayectivo*.
+@teo p66 | Cómo se reconoce una equivalencia | Toda equivalencia es una equivalencia débil. Si se admite el axioma de elección, toda equivalencia débil entre categorías pequeñas es una equivalencia. O sea que $F\colon\C\to\D$ es una equivalencia si y solo si es
+- pleno y fiel | $\Hom(X,Y)\to\Hom(FX,FY)$ es una biyección para todos los $X,Y$, y
+- denso | todo objeto de $\D$ es isomorfo a algún $F(X)$. También se dice *esencialmente suprayectivo*.
 @/
 > Demostración
 + Si es equivalencia, es denso y es fiel.

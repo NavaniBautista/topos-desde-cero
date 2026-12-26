@@ -86,7 +86,7 @@ export const pegado=escena({
   c+=op(todo?0:k,texto(PX(3.5),318,'mientras no coincidan no hay nada que pegar',C.grafito,16));
   return [lamina('',c,{w:640,h:372,desc:'Tres funciones sobre intervalos que se traslapan'})];
  },
- lee({p}){const b=[Math.abs(p[0]-2.5)<.01&&Math.abs(p[1]-1)<.01,Math.abs(p[2]-1.5)<.01&&Math.abs(p[3]-3)<.01];return b[0]&&b[1]?`Las tres coinciden en los traslapes. Hay <b>una sola</b> sección ${v('s')} que se restringe a cada una.`:b[0]||b[1]?'Ya coincide un traslape. Falta el otro.':`Arrastra los puntos rosas para que ${v('s')}<sub>2</sub> coincida con sus vecinas.`},
+ lee({p}){const b=[Math.abs(p[0]-2.5)<.01&&Math.abs(p[1]-1)<.01,Math.abs(p[2]-1.5)<.01&&Math.abs(p[3]-3)<.01];return b[0]&&b[1]?`Las tres coinciden en los traslapes. Hay <b>una sola</b> sección ${v('s')} que se restringe a cada una.`:b[0]||b[1]?'Ya coincide un traslape. Falta el otro.':`Arrastra los puntos turquesa para que ${v('s')}<sub>2</sub> coincida con sus vecinas.`},
  meta:({p})=>[2.5,1,1.5,3].every((z,i)=>Math.abs(p[i]-z)<.01)
 });
 

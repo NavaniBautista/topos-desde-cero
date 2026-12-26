@@ -1,11 +1,11 @@
 // Diagramas fijos para las definiciones y las demostraciones, con las mismas flechas y colores de las figuras.
 //   ^ qué muestra | a 0 0, b 1 0, v:a×b 0 1 | a>b f X, a>v k S - c24, a>a 1_a P lazo90
 // Un objeto es su nombre y su lugar, columna y renglón. Con «id:letrero» se puede repetir un letrero.
-// Una flecha es de>a, su letrero (un punto si no lleva) y, si hacen falta, su color y estas señas:
+// Una flecha es de>a, su letrero (un punto si no lleva) y, si hacen falta, su color y estas señas. Sin color, un funtor va en rojo, una transformación natural en morado y lo demás en azul.
 //   -  punteada    c24  curva hacia la izquierda de quien camina    o  letrero del otro lado
 //   mono, epi      lazo90  lazo hacia arriba    p.3  letrero al 30 % del camino    mapsto  con barra en la cola
 // «esquina v 1 1» pone la marca de un pullback junto a v, hacia la derecha y hacia abajo.
-import {C,conPaleta,anchoMat,mat,n2,xml,linea,sobre} from './componentes/dibujo.js';
+import {C,conPaleta,anchoMat,mat,n2,xml,linea,sobre,queEs,letras} from './componentes/dibujo.js';
 import {va,vuelve,via,viaLazo,esquina} from './componentes/flechas.js';
 
 const COL=116,REN=88,LETRA=22,ROTULO=19;
@@ -14,7 +14,8 @@ const mide=(s,t)=>anchoMat(s,t)+(s.match(/[αφωψ]/g)||[]).length*t*.12;
 // Los colores salen de la hoja de estilo, así el diagrama cambia solo con el modo noche.
 const TEMA=Object.fromEntries(Object.keys(C).map(k=>[k,`var(--${{caja:'papel',borde:'tinta',sobre:'papel'}[k]||k})`]));
 
-export function diagrama(desc,objetos,flechas=''){
+export function diagrama(desc,objetos,flechas,tipos){
+ letras(tipos);
  const falla=x=>{throw Error('Revisa el diagrama «'+desc+'»: '+x)};
  const obj={},partes=s=>s.split(/,\s+/).map(x=>x.trim()).filter(Boolean);
  for(const o of partes(objetos)){
@@ -31,11 +32,12 @@ export function diagrama(desc,objetos,flechas=''){
    const v=f.split(/\s+/);
    if(v[0]==='esquina'){const o=obj[v[1]]||falla(f),sx=+(v[2]||1),sy=+(v[3]||1);s+=esquina(o.p[0]+sx*(o.w+5),o.p[1]+sy*17,{s:15,sx,sy,T:'N',g:2});continue}
    const [de,a]=v[0].split('>'),A=obj[de],B=obj[a];if(!A||!B)falla(f);
-   const n=v[1]&&v[1]!=='.'?v[1].replaceAll('~',' '):'',q={T:'N',g:2.1,cabeza:9.5};let c=0,lazo=null,barra=false,lado=1,pos=.5;
+   const n=v[1]&&v[1]!=='.'?v[1].replaceAll('~',' '):'',q={T:'',g:2.1,cabeza:9.5};let c=0,lazo=null,barra=false,lado=1,pos=.5;
    for(const x of v.slice(2)){
     if(x==='.')continue;if(C[x]&&x.length===1)q.T=x;else if(x==='-')q.guion=true;else if(x==='o')lado=-1;else if(x==='mono'||x==='epi')q[x]=true;else if(x==='mapsto')barra=true;
     else if(/^c-?\d+$/.test(x))c=+x.slice(1);else if(/^lazo-?\d+$/.test(x))lazo=+x.slice(4);else if(/^p\.\d+$/.test(x))pos=+x.slice(1);else falla(f+' ('+x+')');
    }
+   if(!q.T){const e=n&&queEs(n);q.T=e==='Z'||e==='T'?e:'X'}
    if(q.T==='N')q.color=C.tinta;
    let P;
    if(lazo!==null){const r={r:15,R:17};s+=vuelve(A.p,lazo,{...r,...q});P=viaLazo(A.p,lazo,r)}

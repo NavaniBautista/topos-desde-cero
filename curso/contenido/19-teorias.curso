@@ -8,7 +8,7 @@ Para describir una estructura hacen falta dos cosas. Primero, decir de qué se v
 % idioma | Una relación y cuatro axiomas | Pulsa una casilla para decidir si $R(x,y)$ se cumple. | ¿Qué reglas cumple una relación?
 - Un lenguaje | Hay un tipo, con cuatro elementos, y un símbolo de relación $R$. | Este lenguaje tiene un solo símbolo, una relación entre dos cosas. Aquí hay cuatro cosas, y todavía nadie está relacionado con nadie.
 - Una estructura | Se decide quién está relacionado con quién. | Una estructura decide en qué casos se cumple. Aquí se cumple en tres.
-- Cuatro axiomas | Para que sea transitiva hace falta la flecha roja. | A una estructura se le pueden exigir reglas. Esta no es transitiva, porque le falta la flecha roja.
+- Cuatro axiomas | Para que sea transitiva hace falta la flecha naranja. | A una estructura se le pueden exigir reglas. Esta no es transitiva, porque le falta la flecha naranja.
 - Un modelo | Cumple los axiomas de los órdenes. Es «$x$ divide a $y$». | Esta sí cumple las reglas de un orden. Es la relación de dividir. El uno divide a todos, y el dos divide al cuatro.
 + Arma una relación que cumpla los cuatro axiomas a la vez. | Cada quien relacionado consigo mismo y con nadie más.
 @def V.1.1 | Signatura | Una **signatura**[@4] $\Sigma$, o **lenguaje de primer orden**, consiste en
@@ -130,7 +130,7 @@ Todos los axiomas de esta lista se escribieron sin $\neg$, sin $\Rightarrow$ y s
 
 ## interpretar | Interpretar términos y fórmulas | Interpretar | V.2 y V.3 | Una fórmula escoge una parte.
 En los conjuntos, una fórmula $\varphi(x)$ escoge a los elementos que la cumplen. Es decir, a una parte. Eso también tiene sentido en otras categorías.
-% escoge | Dos fórmulas sobre una gráfica | En azul, quienes cumplen la primera. En rosa, la segunda. En verde, el resultado. | ¿Qué escoge una fórmula compuesta?
+% escoge | Dos fórmulas sobre una gráfica | En azul, quienes cumplen la primera. En turquesa, la segunda. En verde, el resultado. | ¿Qué escoge una fórmula compuesta?
 - Una estructura | Seis vértices y sus flechas. | Esta estructura es una gráfica de seis vértices. Las fórmulas solo pueden hablar de sus flechas.
 - Una fórmula | «De $x$ sale alguna flecha». La cumplen cinco vértices. | La primera fórmula dice que del vértice sale alguna flecha. La cumplen los que tienen aro azul.
 - Las dos cosas | $\wedge$ es la intersección. | La segunda dice que llega alguna. Si se piden las dos cosas, quedan los que tienen los dos aros.
@@ -217,7 +217,7 @@ Lawvere se dio cuenta en los años sesenta de que los cuantificadores son los do
 @def V.3.11 | Categorías que permiten cuantificar | Sea $\C$ una categoría localmente pequeña con límites finitos. Una flecha $e\colon E_2\to E_1$ da un funtor $e^{-1}\colon\Sub(E_1)\to\Sub(E_2)$ entre los órdenes de los subobjetos.
 - (i) | $\C$ **permite la cuantificación existencial** si cada $e^{-1}$ tiene un adjunto izquierdo $\exists_e$, y **permite la universal** si tiene un adjunto derecho $\forall_e$. Se pide además que se conserven al jalar: en cada cuadrado cartesiano como el de abajo, // = g_1^{-1}\circ\exists_e=\exists_{e'}\circ g_2^{-1}\qquad\text{o bien}\qquad g_1^{-1}\circ\forall_e=\forall_{e'}\circ g_2^{-1}
 - (ii) | Un funtor $F\colon\C\to\C'$ entre dos categorías así **respeta la cuantificación** existencial, o la universal, si conserva los límites finitos y $F(\exists_eS)=\exists_{F(e)}F(S)$, o $F(\forall_eS)=\forall_{F(e)}F(S)$, para toda flecha $e\colon E_2\to E_1$ y todo $S\subseteq E_2$.
-^ Un cuadrado cartesiano | A:E_2' 0 0, B:E_2 1.4 0, C:E_1' 0 1, D:E_1 1.4 1 | A>B g_2 X, A>C e' . o, B>D e ., C>D g_1 X o, esquina A 1 1
+^ Un cuadrado cartesiano | A:E_2' 0 0, B:E_2 1.4 0, C:E_1' 0 1, D:E_1 1.4 1 | A>B g_2 X, A>C e' Y o, B>D e Y, C>D g_1 X o, esquina A 1 1
 @/
 A la condición del cuadrado se le llama la condición de **Beck y Chevalley**.
 @obs p493,p494,comentarios-cuantificadores | Tres comentarios |

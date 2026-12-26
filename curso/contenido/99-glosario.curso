@@ -15,7 +15,7 @@ Los símbolos del curso, en el orden en que aparecen. La última columna lleva a
 | $\pre{\C}$ | Las pregavillas en $\C$ | [[I.5.5]] |
 | $h^*s$ | La restricción de $s\in F(X)$ por una flecha $h\colon U\to X$ | [[I.5.5]] |
 | $\yo(X)$ | La pregavilla que representa $X$ | [[I.7.3]] |
-| $\Z L\dashv\Z R$ | $\Z L$ es adjunto izquierdo de $\Z R$ | [[I.8.1]] |
+| $L\dashv R$ | $L$ es adjunto izquierdo de $R$ | [[I.8.1]] |
 | $\Lim$, $\Colim$ | Los límites y los colímites | [[I.9.2]] |
 | $X\times_SY$, $X\sqcup_ZY$ | El producto fibrado y la suma amalgamada | [[I.9.5]] |
 | $\C/S$, $S\backslash\C$ | Las categorías rebanadas | [[I.10.1]] |

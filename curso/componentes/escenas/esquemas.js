@@ -37,13 +37,13 @@ const cinta=(ps,color,g,u)=>{const plano=v=>v.map(p=>[p[0],p[1]]);let s=op(mezcl
 const fi=t=>Math.abs(t)<1e-9?Math.PI:2*Math.atan(1/t);
 export const infinito=escena({
  tam:[660,430],
- controles:[barra('t','Número t',-2,2,.25,'P'),barra('u','Enrollar',0,1,.05,'Z',x=>Math.round(x*100)+' %')],
+ controles:[barra('t','Número t',-2,2,.25,'P'),barra('u','Enrollar',0,1,.05,'N',x=>Math.round(x*100)+' %')],
  inicio:{t:1.25,u:0,a:0,c:0},libre:{a:1,c:1},ajuste:{t:.5,u:1,a:1,c:1},
  pasos:[{ms:2300,a:{a:1,c:.8},ventana:{a:[0,.35],c:[.35,1]}},{ms:2000,a:{c:1}},{ms:3200,a:{u:1}},{ms:2600,a:{t:0}}],
  dibuja({t,u,a,c}){
   const PI=Math.PI,falta=2-2*c,cerca=Math.abs(t)<1e-6,ya=u>.995;
   // La superficie, en tiras, de atrás hacia adelante.
-  let s=op(a,veces(28,i=>{const f=mezcla(-PI,PI,i/28),h=mezcla(-PI,PI,(i+1)/28),p=lugar(-2,f,u),q=lugar(2,f,u),r=lugar(2,h,u),w=lugar(-2,h,u);return {z:(p[2]+w[2])/2,d:linea([p,q,r,w].map(k=>[k[0],k[1]]),'none',0,C.Zs)}}).sort((x,y)=>x.z-y.z).map(x=>op(mezcla(.85,.42+.3*x.z,u),x.d)).join(''));
+  let s=op(a,veces(28,i=>{const f=mezcla(-PI,PI,i/28),h=mezcla(-PI,PI,(i+1)/28),p=lugar(-2,f,u),q=lugar(2,f,u),r=lugar(2,h,u),w=lugar(-2,h,u);return {z:(p[2]+w[2])/2,d:linea([p,q,r,w].map(k=>[k[0],k[1]]),'none',0,C.Ns)}}).sort((x,y)=>x.z-y.z).map(x=>op(mezcla(.85,.42+.3*x.z,u),x.d)).join(''));
   const anillo=(z,color,g)=>cinta(veces(61,i=>lugar(z,mezcla(-PI,PI,i/60),u)),color,g,u);
   s+=op(a,[-2,-1,0,1,2].map(z=>anillo(z,C.linea,z%2?1.6:2)).join('')+cinta(veces(2,i=>lugar(i?2:-2,0,u)),C.suave,1.6,u));
   const orilla=f=>linea([lugar(-2,f,u),lugar(2,f,u)].map(k=>[k[0],k[1]]),C.P,3.4,'none',ya?'':'stroke-dasharray="9 7"');

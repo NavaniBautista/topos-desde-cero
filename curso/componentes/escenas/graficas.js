@@ -19,8 +19,8 @@ export const graficas=escena({
  zonas:({o,d})=>veces(3,i=>[['o',o,'origen'],['d',d,'destino']].map(([k,w,n],j)=>({x:246+j*66,y:98+i*62,w:56,h:52,nombre:`${n} de ${NF[i]}: vértice ${red(w[i])+1}`,parche:{[k]:w.map((x,m)=>m===i?(red(x)+1)%3:x)},ms:0}))).flat(),
  dibuja({o,d,t,p,g}){
   // El sitio: dos objetos y dos flechas.
-  let c=rect(14,30,178,130,C.Zs,'none',0,16)+mat(166,56,'𝒞',{t:23,color:C.Zt});
-  c+=va([48,96],[152,96],{T:'N',c:17,n:'o',u:t,ra:21,rb:21,g:3,t:21})+va([48,96],[152,96],{T:'N',c:-17,n:'d',u:t,ra:21,rb:21,g:3,lado:-1,t:21})+obj([48,96],'V',{o:t})+obj([152,96],'E',{o:t});
+  let c=rect(14,30,178,130,C.Ks,'none',0,16)+mat(166,56,'𝒞',{t:23,color:C.Kt});
+  c+=va([48,96],[152,96],{T:'X',c:17,n:'o',u:t,ra:21,rb:21,g:3,t:21})+va([48,96],[152,96],{T:'Y',c:-17,n:'d',u:t,ra:21,rb:21,g:3,lado:-1,t:21})+obj([48,96],'V',{o:t})+obj([152,96],'E',{o:t});
   // Los dos conjuntos.
   c+=op(p,mat(26,206,'F(V) =',{t:20,ancla:'start'})+veces(3,i=>punto(112+i*30,199,11.5,C.S,C.lamina,2)+fuerte(112+i*30,204,i+1,C.sobre,14)).join('')+mat(26,252,'F(E) =',{t:20,ancla:'start'})+veces(3,i=>rect(101+i*30,234,23,23,C[TF[i]],C.lamina,1.5,6)+mat(112.5+i*30,251,NF[i],{t:18,color:C.sobre})).join(''));
   // La tabla con las dos restricciones.
@@ -48,7 +48,7 @@ export const productoGraf=escena({
  inicio:{a:uno(0,5),b:uno(0,5),t:0,p:0},libre:{t:1,p:1},ajuste:{a:uno(2,5),b:uno(0,5),t:1,p:1},
  pasos:[{ms:1700,a:{t:1}},{ms:1900,a:{p:1}},{ms:1700,a:{a:uno(4,5),b:uno(1,5)}},{ms:1900,a:{a:uno(2,5),b:uno(2,5)}}],
  dibuja({a,b,t,p}){
-  const A=GR[cual(a)],B=GR[cual(b)],px=i=>390+(i-(A.v-1)/2)*(A.v>2?118:150),py=j=>232+(j-(B.v-1)/2)*(B.v>2?88:118),G=producto(A,B),k=pedazos(G),TT=['S','T','R','Z','P','Q','X','Y','N'];
+  const A=GR[cual(a)],B=GR[cual(b)],px=i=>390+(i-(A.v-1)/2)*(A.v>2?118:150),py=j=>232+(j-(B.v-1)/2)*(B.v>2?88:118),G=producto(A,B),k=pedazos(G),TT=['S','T','R','P','Q','X','Y','N','K'];
   let c='';
   const doble=(e,i,j)=>e.some(([p,q])=>p===j&&q===i);
   // Los factores: A arriba y B a la izquierda.
@@ -112,7 +112,7 @@ export const omegaGraf=escena({
   const n=veces(5,i=>EG.filter((_,k)=>caso(a,k)===i).length),nv=[veces(6,i=>i).filter(i=>a[i]<=.5).length];nv.push(6-nv[0]);
   const de=m=>m<6?(a[m]>.5?'S':'N'):f>.5?TC[caso(a,m-6)]:(a[m]>.5?'S':'N');
   let c=pintaG(de,{t,raya:m=>m<6?a[m]<=.5:f>.5?false:a[m]<=.5});
-  c+=op(w,rect(388,24,290,322,C.niebla,'none',0,20)+mat(416,58,'Ω',{t:29})+va([352,178],[384,178],{T:'Z',ra:0,rb:0,g:3.6})+mat(368,164,'χ',{t:22,color:C.Zt}));
+  c+=op(w,rect(388,24,290,322,C.niebla,'none',0,20)+mat(416,58,'Ω',{t:29})+va([352,178],[384,178],{T:'T',ra:0,rb:0,g:3.6})+mat(368,164,'χ',{t:22,color:C.Tt}));
   const e=(i,s,x,y)=>s+(f>.5?op(f,punto(x,y,12,n[i]?C[TC[i]]:C.caja,n[i]?C.lamina:C.suave,2)+fuerte(x,y+5.5,n[i],n[i]?C.sobre:C.suave,15)):'');
   const q=i=>({T:TC[i],g:3.8,u:f,o:n[i]?1:.34});
   c+=op(f,e(0,vuelve(NO,180,{r:22,R:21,...q(0)}),406,178)+e(1,va(NO,SI,{c:26,ra:23,rb:23,...q(1)}),537,146)+e(2,va(SI,NO,{c:26,ra:23,rb:23,...q(2)}),537,210)+e(3,vuelve(SI,-90,{r:23,R:21,...q(3)}),602,266)+e(4,vuelve(SI,90,{r:23,R:21,...q(4)}),602,90));
@@ -185,7 +185,7 @@ export const theta=escena({
  dibuja({a,t,w,f,j}){
   const ab=EG.every((_,k)=>{const [x,y,z]=aTheta(a,k);return !z||(x&&y)}),ce=EG.every((_,k)=>{const [x,y,z]=aTheta(a,k);return z||(!x&&!y)});
   let c=pintaG(m=>a[m]>.5?'S':'N',{t,raya:m=>!(a[m]>.5)});
-  c+=op(w,rect(398,14,298,340,C.niebla,'none',0,20)+mat(426,48,'Θ',{t:29})+va([362,184],[394,184],{T:'Z',ra:0,rb:0,g:3.6}));
+  c+=op(w,rect(398,14,298,340,C.niebla,'none',0,20)+mat(426,48,'Θ',{t:29})+va([362,184],[394,184],{T:'T',ra:0,rb:0,g:3.6}));
   const donde=([x,y,z])=>x===y?[(x?ST[0]+53:NT[0]-53),184+(z?-34:34)]:[548,x?184+(z?28:66):184-(z?28:66)];
   c+=op(w,OCHO.map(q=>{const [x,y,z]=q,n=cuantas(a,q),e={T:z?'S':'N',g:z?4:2.8,guion:!z,u:w,o:f>.5&&!n?.36:1},P=x?ST:NT,Q=y?ST:NT;return x===y?vuelve(P,x?(z?33:-33):(z?147:213),{r:20,R:18,...e}):va(P,Q,{c:z?22:60,ra:21,rb:22,...e})}).join('')
    +punto(...NT,20,C.caja,C.suave,2.4,'stroke-dasharray="6 5"')+texto(NT[0],NT[1]+6,'no',C.grafito,16,'middle','font-weight="650"')+punto(...ST,20,C.S,C.lamina,2.4)+texto(ST[0],ST[1]+6,'sí',C.sobre,16,'middle','font-weight="650"'));

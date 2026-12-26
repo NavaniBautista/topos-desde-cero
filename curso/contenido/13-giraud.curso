@@ -195,7 +195,7 @@ Un homomorfismo definido en los múltiplos de 3, ¿se puede extender a todos los
 @def III.7.8 | Objetos inyectivos | Sea $\C$ una categoría localmente pequeña.
 - (i) | Un objeto $I$ es **inyectivo** si para cada mono $Z\hookrightarrow X$ toda flecha $Z\to I$ se extiende a una $X\to I$.
 - (ii) | $\C$ tiene **suficientes inyectivos** si todo objeto tiene un mono hacia un objeto inyectivo.
-^ Una flecha de Z a I que se extiende a X | A:Z 0 0, I 1.4 0, B:X 0 1 | A>I f Y, A>B . . mono, B>I g S - o
+^ Una flecha de Z a I que se extiende a X | A:Z 0 0, I 1.4 0, B:X 0 1 | A>I f X, A>B . . mono, B>I g S - o
 Un objeto $P$ es **proyectivo** si es inyectivo en $\C\op$, es decir, si toda flecha $P\to Y$ se levanta por cualquier epi $X\twoheadrightarrow Y$. $\C$ tiene **suficientes proyectivos** si todo objeto es cociente de uno proyectivo.
 @/
 @obs p260,inyectivos-y-exactas | Con sucesiones exactas | Sea $\mathcal A$ una categoría abeliana. Un objeto $I$ es inyectivo si y solo si el funtor $\Hom(\est,I)\colon\mathcal A\op\to\Ab$ manda sucesiones exactas a sucesiones exactas. Un objeto $P$ es proyectivo si y solo si $\Hom(P,\est)$ las conserva.

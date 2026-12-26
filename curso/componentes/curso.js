@@ -4,6 +4,7 @@ import {montar} from './figuras.js';
 import {soplar} from './campo.js';
 import {jugar} from './juega.js';
 import {mapa} from './mapa.js';
+import {nombrar} from './nombra.js';
 
 const id=x=>document.getElementById(x),todos=(q,e=document)=>[...e.querySelectorAll(q)];
 const CLAVE='topos:';
@@ -114,7 +115,7 @@ function abreIndice(){
 }
 function navegacion(){
  id('menuBtn').addEventListener('click',abreIndice);document.querySelector('[data-menu]').addEventListener('click',abreIndice);
- id('buscarBtn').addEventListener('click',abreBuscar);
+ id('buscarBtn').addEventListener('click',abreBuscar);id('coloresBtn').addEventListener('click',()=>{figuras.pausarTodo();id('colores').showModal()});
  for(const d of todos('dialog')){
   d.querySelector('.cierra').addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
@@ -170,7 +171,7 @@ const repintaJuego=jugar();
 const figuras=montar(catalogo,almacen);
 pintaMapa=mapa(resuelta);
 soplar();
-tema();navegacion();ejercicios();avance();
+tema();navegacion();ejercicios();avance();nombrar();
 // Los enlaces de cuando todo el curso era una sola página siguen sirviendo.
 const llegada=location.hash,clave=decodeURIComponent(llegada.slice(1));
 if(clave&&!id(clave)){const a=temario.find(x=>x.hash===llegada)||lecciones.get(clave.replace(/^ej-/,''));if(a&&!deAqui(a))location.replace(a.href)}

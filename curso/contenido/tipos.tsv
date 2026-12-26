@@ -1,180 +1,189 @@
 // Qué es cada letra en cada lugar del curso. curso/LEEME.md explica las señas.
-lugar	cat	fle	obj	fun	tra	nada
-todo	@C @D @E @G @K @V @A	f g h u v	X Y Z U V W 𝔸 ℙ 𝔾	F H ℓ j* @O_ ~	α β η ε	-
+lugar	cat	fle	obj	fun	cri	tra	nada
+todo	@C @D @E @G @K @V @A	f g h u v	X Y Z U V W 𝔸 ℙ 𝔾	F H ℓ j* @O_ ~	-	α β η ε	-
+portada	-	-	-	-	-	α	-
 // ---- Parte I
-1	-	f ρ p	G M X Y H A K L E B	-	-	g h u v α β F
-2	@O	f p σ	X Y U V W S E	F G f*	α	g h u v H Z ε η
-3	-	φ u	A B C M N X Y U	@O	-	f g h v V Z F H α β ε
-esquemas	-	f g φ u	X Y Z U V W A B C	@O	-	-
-primos	-	-	-	-	-	u v f g
-4	@O	a b i	M N A B	F G	γ ⇒	-
-recupera	-	-	G M N X	U	φ	a
-cubrientes	-	p	E D K L H	-	-	a b
-I-7-13	-	-	G	-	-	-
-I-7-12	-	-	G H	-	-	-
-5	I J	a b p q w t π	S T P Q	F G H L R D ρ A	γ τ	-
-adjuntos	-	-	E A	i*	-	a b
-elementos	-	-	-	-	-	t s
-II-5-4	-	α β	-	-	-	-
-limites	-	-	G	-	-	-
-limites-geometricos	-	r i	X Y S U V W A B C P Q T R K G	@O	-	a b η α β ε
-kan	-	-	-	-	-	g h
-I-7-4	-	-	L	-	-	a
-e-2-1-2	-	f	-	-	-	-
-I-3-2	-	d	-	-	-	-
-pregavillas	-	s	E	-	-	-
-I-4-4	-	g	-	-	-	-
-e-3-2-5	-	f	-	-	-	-
-e-5-1-6	-	i	-	-	-	-
-e-5-3-2	-	s	-	-	-	-
-e-5-3-5	-	-	A	-	-	-
-I-10-3	-	-	-	-	-	s
-I-10-4	-	-	-	-	-	s
-I-10-11	-	ρ	G H V A	-	-	v h g
-I-10-10	-	-	A	-	-	-
-I-10-7	-	g	-	-	-	-
-I-9-19	-	r	-	-	-	u v w
+1	-	f ρ p	G M X Y H A K L E B	-	-	-	g h u v α β F
+2	@O	f p σ	X Y U V W S E	F G f*	-	α	g h u v H Z ε η
+3	-	φ u	A B C M N X Y U	@O	-	-	f g h v V Z F H α β ε
+esquemas	-	f g φ u	X Y Z U V W A B C	@O	-	-	-
+primos	-	-	-	-	-	-	u v f g
+4	@O	a b i	M N A B	F G	-	γ ⇒	-
+recupera	-	-	G M N X	U	-	φ	a
+fig-chicas	-	-	E	-	-	-	-
+cubrientes	-	p	E D K L H	-	-	-	a b
+I-7-13	-	-	G	-	-	-	-
+I-7-12	-	-	G H	-	-	-	-
+5	I J	a b p q w t π	S T P Q	F G H L R D ρ A	-	γ τ	-
+adjuntos	-	-	E A	i*	-	-	a b
+elementos	-	-	-	-	-	-	t s
+II-5-4	-	α β	-	-	-	-	-
+limites	-	-	G	-	-	-	-
+fig-caras	-	-	G	-	-	-	-
+limites-geometricos	-	r i	X Y S U V W A B C P Q T R K G	@O	-	-	a b η α β ε
+kan	-	-	-	-	-	-	g h
+I-7-4	-	-	L	-	-	-	a
+e-2-1-2	-	f	-	-	-	-	-
+I-3-2	-	d	-	-	-	-	-
+pregavillas	-	s	E	-	-	-	-
+I-4-4	-	g	-	-	-	-	-
+e-3-2-5	-	f	-	-	-	-	-
+e-5-1-6	-	i	G	-	-	-	-
+e-5-3-2	-	s	-	-	-	-	-
+e-5-3-5	-	-	A	-	-	-	-
+I-10-3	-	-	-	-	-	-	s
+I-10-4	-	-	-	-	-	-	s
+I-10-11	-	ρ	G H V A	ρ*	-	-	v h g
+I-10-10	-	ρ	A	ρ*	-	-	-
+I-10-9	-	ρ	-	ρ*	-	-	-
+I-10-7	-	g	-	-	-	-	-
+I-9-19	-	r	-	-	-	-	u v w
 // ---- Parte II
-6	-	p q k i	-	Ω S R	-	m n s a x y b c
-e-6-1-4	-	-	u v	-	-	ε
-sitio-localizado	-	-	S	-	-	-
-topologias	O	-	u v w	-	-	-
-e-6-4-1	O	-	u v y	-	-	-
-catalogo-topologias	O	-	G M	-	-	-
-generar	-	-	a b c o x y	T	-	-
-7	-	p s l q i	T A B C K R M L	-	-	a b x y z t n m k j ε
-e-7-1-7	-	-	-	-	-	u
-etale	-	-	-	-	-	f p s q g
-planos	-	σ α β e u v	-	-	-	p q f g s
-diferenciales	-	D d φ	I Ω	-	-	p q f g u v e s
-II-3-10	-	-	-	-	-	i
-cambiar-diferenciales	-	D d	I Ω	-	-	-
-morfismos-esquemas	-	-	-	-	-	s q
-separados-propios	-	-	-	-	-	p
-espacio-proyectivo	-	-	P	-	-	p s g f N
-topologias-esquemas	-	φ s	-	-	-	D p f
-topologia-cociente	-	-	-	-	-	p q s T
-8	-	p q i k r	M N A B	Ω ψ	χ	x y z n m s t
-gavillas-sitio	-	a b c	-	-	-	-
-cribas-cerradas	-	-	u v w	-	-	-
-descenso	-	-	-	-	φ ψ	-
-gavillas-modulos	-	D d	C	@O !M !N !Q !D	-	f g h
-II-4-10	-	-	Ω	-	-	-
-coherentes	-	φ	L C Ω	@O !M !N	-	f g e D
-9	-	p q	-	j* ℓ P G Ω T	χ β γ	x y z s t a b w
-canonico	-	a b	-	ρ	-	c
-subcanonicas	O	-	T C D A	-	-	t
-II-5-14	-	-	u v w	-	-	-
-II-5-13	-	-	u v w	-	-	-
-II-5-17	-	x	-	-	-	-
-II-5-18	-	-	-	-	-	u
+6	-	p q k i	-	Ω	S R	-	m n s a x y b c
+e-6-1-4	-	-	u v	-	-	-	ε
+sitio-localizado	-	-	S	-	-	-	-
+topologias	O	-	u v w	-	-	-	-
+e-6-4-1	O	-	u v y	-	-	-	-
+catalogo-topologias	O	-	G M	-	-	-	-
+generar	-	-	a b c o x y	-	T	-	-
+7	-	p s l q i	T A B C K R M L	-	-	-	a b x y z t n m k j ε
+e-7-1-7	-	-	-	-	-	-	u
+II-3-5	-	-	S	-	-	-	-
+sitio-geometrico	-	-	-	-	S	-	-
+etale	-	-	-	-	-	-	f p s q g
+planos	-	σ α β e u v	-	-	-	-	p q f g s
+diferenciales	-	D d φ	I Ω	-	-	-	p q f g u v e s
+II-3-10	-	-	-	-	-	-	i
+cambiar-diferenciales	-	D d	I Ω	-	-	-	-
+morfismos-esquemas	-	-	-	-	-	-	s q
+separados-propios	-	-	-	-	-	-	p
+espacio-proyectivo	-	-	P	-	-	-	p s g f N
+topologias-esquemas	-	φ s	-	-	-	-	D p f
+topologia-cociente	-	-	-	-	-	-	p q s T
+8	-	p q i k r	M N A B	Ω ψ	S R T	χ	x y z n m s t
+gavillas-sitio	-	a b c	-	-	-	-	-
+cribas-cerradas	-	-	u v w	-	-	-	-
+fig-parejas	-	-	a b c	-	-	-	-
+descenso	-	-	-	-	-	φ ψ	-
+gavillas-modulos	-	D d	C S	@O !M !N !Q !D	-	-	f g h
+II-4-10	-	-	Ω	-	-	-	-
+coherentes	-	φ	L C Ω	@O !M !N	-	-	f g e D
+9	-	p q	-	j* ℓ P G Ω	S R T	χ β γ	x y z s t a b w
+canonico	-	a b	-	ρ	-	-	c
+fig-vueltas	-	-	b c	-	-	-	-
+subcanonicas	O	-	T C D A	-	-	-	t
+II-5-14	-	-	u v w	-	-	-	-
+II-5-13	-	-	u v w	-	-	-	-
+II-5-17	-	x	-	-	-	-	-
+II-5-18	-	-	-	-	-	-	u
 // ---- Parte III
-10	!O	p i x t w	E K B G M	G R S j* Ω	-	a b c y n s
-topos	-	-	E G	-	-	-
-comparacion	-	ρ k	G H K L B	-	τ	g e
-III-1-4	-	-	-	-	-	t
-acciones-continuas	-	g	-	-	-	-
-sitio-etale-campo	-	-	-	-	-	x
-limites-topos	!M	m e ρ σ	A	-	-	l o n
-III-1-5	!V	-	-	-	-	-
-estructuras-yoneda	-	-	G	-	-	-
-11	-	s p q i π	S P Q R F G A B D M N I	@F @G	-	a b x y n m g t
-relaciones	-	-	H	P	-	-
-modulos	-	-	-	-	-	f g e π i
-sucesion-exponencial	-	f	-	-	-	-
-III-4-1	-	-	-	-	-	s
-abelianas	!M !A	w c d δ Δ f g	X Z	-	-	q p
-suma-de-flechas	-	p q k	-	-	-	-
-12	-	i k π	M N	A B C D G Ω S Q	χ φ	a b g x y z w s n m
-exponenciales	-	-	B	-	-	-
-III-5-4	-	-	G	-	-	-
-logica-interna	-	-	-	-	-	φ P
-tensorial	-	m	-	M N L T E	-	d c r l
-III-5-6	-	-	-	-	-	m
-tensor-ciclicos	-	-	-	-	-	m
-13	!A	p q i k r a b c	E T Q I M N K A B G	j* P S L R Ω	φ	x y z w s n m
-separantes	-	-	D	-	-	-
-III-7-2	-	-	-	G	-	-
-giraud	-	z x	W R	G	-	J
-III-8-4	-	-	-	-	-	x
-p268	-	-	G H	-	-	-
-inyectivos	-	-	P	-	-	α β
-III-7-10	-	-	-	-	-	s
-III-7-12	-	-	-	-	-	a
-cohomologia	-	d w	J	@F @G T	-	a g c q i
-dos-cohomologias	-	-	-	I	-	i
-promediar-anula	-	-	V	-	-	h v
-14	-	p a b t k z	T B A L G Q	P S	φ	x y n m g d
-III-9-2	-	x	-	-	-	-
-III-9-3	-	x	-	-	-	-
-estricta-criba	-	x	-	-	-	-
-colimites-geometricos	-	-	-	-	-	t k
-enriquecer	-	-	-	A R Q	ψ	r t
-III-10-2	-	φ ψ g	-	-	-	ρ
-toro-irracional	-	-	Q	-	-	α
+10	!O	p i x t w	E K B G M	j* Ω	R S	-	a b c y n s
+topos	-	-	E G	-	-	-	-
+comparacion	-	ρ k	G H K L B	-	-	τ	g e
+III-1-4	-	-	-	-	-	-	t
+acciones-continuas	-	g	S	-	-	-	-
+sitio-etale-campo	-	-	-	-	-	-	x
+limites-topos	!M	m e ρ σ	A	-	-	-	l o n
+III-1-5	!V	-	-	-	-	-	-
+III-2-4	-	-	-	G	-	-	-
+estructuras-yoneda	-	-	G	-	-	-	-
+11	-	s p q i π	S P Q R F G A B D M N I	@F @G	-	-	a b x y n m g t
+relaciones	-	-	H	P	-	-	-
+modulos	-	-	-	-	-	-	f g e π i
+sucesion-exponencial	-	f	-	-	-	-	-
+III-4-1	-	-	-	-	-	-	s
+abelianas	!M !A	w c d δ Δ f g	X Z	-	-	-	q p
+suma-de-flechas	-	p q k	-	-	-	-	-
+12	-	i k π	M N	A B C D G Ω Q	S	χ φ	a b g x y z w s n m
+exponenciales	-	-	B	-	-	-	-
+III-5-4	-	-	G	-	-	-	-
+logica-interna	-	-	-	-	-	-	φ P
+tensorial	-	m	-	M N L T E	-	-	d c r l
+III-5-6	-	-	-	-	-	-	m
+tensor-ciclicos	-	-	-	-	-	-	m
+13	!A	p q i k r a b c	E T Q I M N K A B G	j* P L R Ω	S	φ	x y z w s n m
+separantes	-	-	D	-	-	-	-
+III-7-2	-	-	-	G	-	-	-
+giraud	-	z x	W R	G	-	-	J
+III-8-4	-	-	-	-	-	-	x
+p268	-	-	G H	-	-	-	-
+inyectivos	-	-	P	-	-	-	α β
+III-7-10	-	-	-	-	-	-	s
+III-7-12	-	-	-	-	-	-	a
+cohomologia	-	d w	J	@F @G T	-	-	a g c q i
+dos-cohomologias	-	-	-	I	-	-	i
+promediar-anula	-	-	V	-	-	-	h v
+14	-	p a b t k z	T B A L G Q	P	S	φ	x y n m g d
+III-9-2	-	x	-	-	-	-	-
+III-9-3	-	x	-	-	-	-	-
+estricta-criba	-	x	-	-	-	-	-
+colimites-geometricos	-	-	-	-	-	-	t k
+enriquecer	-	-	-	A R Q G	-	ψ	r t
+III-10-2	-	φ ψ g	-	-	-	-	ρ
+toro-irracional	-	-	Q	-	-	-	α
 // ---- Parte IV
-15	-	f g h i p a b u v	S T X Y A B M N E	f* g* h* i* p* q* F G P R H ρ	α ⇒	s x y m n l I D
-puntos	-	-	G P	-	-	a g
-morfismos	-	φ	-	-	-	-
-sobrios	-	-	-	A	-	a b
-estructuras	!M	-	-	-	-	a
-puntos-de-bg	-	-	-	-	-	h
-IV-1-7	-	φ	G H	-	-	-
-16	-	f g i a b c d e p q	E D G R A	f* g* p* q* ρ ^ρ P F H	-	K J n s t u v w x
-IV-3-3	-	s d	-	-	-	-
-IV-3-9	-	-	-	-	-	p q
-IV-3-1	-	-	-	-	-	p s
-planos-funtores	-	s t w v u	-	-	-	-
-IV-4-4	-	s t	-	-	-	-
-morfismos-a-bg	-	-	P	-	-	g a b
-17	!B	f d e w t u v a b c g h	D A B T	f* g* ρ η Φ π i F G H P S R Ω	-	K J L y s n x ~
-IV-4-6	@O	-	u v	-	-	-
-IV-4-7	@O	-	u v	-	-	-
-cambio-de-base-sitios	-	-	-	-	-	t
-engordar	-	-	-	-	-	a
-continuos	-	f*	-	-	-	ε
-dualidad-sitios	-	-	c d	-	-	-
-IV-6-2	-	x d	-	-	-	-
-cono-y-adjuntos	-	x d	-	-	-	-
-IV-6-3	-	d	-	-	-	-
-comparacion-general	-	d	-	-	-	t s
+15	-	f g h i p a b u v	S T X Y A B M N E	f* g* h* i* p* q* F G P R H ρ	-	α ⇒	s x y m n l I D
+puntos	-	-	G P	-	-	-	a g
+morfismos	-	φ	-	-	-	-	-
+sobrios	-	-	-	A	-	-	a b
+estructuras	!M	-	-	-	-	-	a
+puntos-de-bg	-	-	-	-	-	-	h
+IV-1-7	-	φ	G H	-	-	-	-
+16	-	f g i a b c d e p q	E D G R A	f* g* p* q* ρ ^ρ P F H	-	-	K J n s t u v w x
+IV-3-3	-	s d	-	-	-	-	-
+IV-3-9	-	-	-	-	-	-	p q
+IV-3-1	-	-	-	-	-	-	p s
+planos-funtores	-	s t w v u	-	-	-	-	-
+IV-4-4	-	s t	-	-	-	-	-
+morfismos-a-bg	-	-	P	-	-	-	g a b
+17	!B	f d e w t u v a b c g h	D A B T	f* g* ρ η Φ π i F G H P Ω	S R	-	K J L y s n x ~
+IV-4-6	@O	-	u v	-	-	-	-
+IV-4-7	@O	-	u v	-	-	-	-
+cambio-de-base-sitios	-	-	-	-	-	-	t
+engordar	-	-	-	-	-	-	a
+continuos	-	f*	-	-	-	-	ε
+dualidad-sitios	-	-	c d	-	-	-	-
+IV-6-2	-	x d	-	-	-	-	-
+cono-y-adjuntos	-	x d	-	-	-	-	-
+IV-6-3	-	d	-	-	-	-	-
+comparacion-general	-	d	-	-	-	-	t s
 // Un morfismo de topos es una flecha. Sus imágenes directa e inversa son funtores.
-18	-	f g h i p q a b d u v π k h*	E	f* g* i* p* q* π* F G P Q S R T A B C D Ω Θ ρ	χ	K J n s t x
-IV-8-5	-	x	-	x*	-	-
-IV-8-1	-	g*	-	-	-	-
-IV-7-13	-	-	-	h*	-	-
-encajes	-	-	-	h*	-	-
-IV-8-6	-	-	-	q	-	-
-IV-7-7	-	x	-	-	-	-
-IV-8-16	-	-	-	q	-	-
-IV-8-17	-	t r	-	-	-	-
-localizar-es-etale	-	-	G H	-	-	-
+18	-	f g h i p q a b d u v π k h*	E	f* g* i* p* q* π* F G P Q A B C D Ω Θ ρ	S R T	χ	K J n s t x
+IV-8-5	-	x	-	x*	-	-	-
+IV-8-1	-	g*	-	-	-	-	-
+IV-7-13	-	-	-	h*	-	-	-
+encajes	-	-	-	h*	-	-	-
+IV-8-6	-	-	-	q	-	-	-
+IV-7-7	-	x	-	-	-	-	-
+IV-8-16	-	-	-	q	-	-	-
+IV-8-17	-	t r	-	-	-	-	-
+localizar-es-etale	-	-	G H	-	-	-	-
 // ---- Parte V. Los tipos y los símbolos de una signatura se ven como lo que serán en una categoría, objetos y flechas.
-19	-	f u v e p	M N A B G E P R S T D	F H f*	-	φ ψ χ x y z t s a b c m n k g h
-teorias	-	o d s g h	-	-	-	-
-formulas	-	s	-	-	-	-
-V-2-5	-	g h o d	-	-	-	-
-planos-afines	-	-	-	-	-	p
-geometricas	I	-	-	-	-	-
-V-4-12	-	-	-	G	-	-
-modelos-gavillas	-	-	-	-	-	C D
-V-4-13	-	-	-	M	-	-
-20	-	f u θ σ p	M N A B R S T K G	F H f*	-	φ ψ χ x y z t s a b c m n k g q
-sintactica-algebraica	-	g	-	-	-	-
-V-6-1	-	-	-	G	-	-
-sintactica	-	m	-	-	-	p
-cartesianas	-	-	-	A B G	-	-
-interpretar-cartesianas	-	-	A	-	-	-
-grupos-con-division	-	-	G	-	-	-
-21	-	f g h k u e θ	S K M N A R I P G	F f* g* h* k*	-	φ ψ χ p q r s x y z n m a J D O b
-ejemplos-clasificantes	-	s	-	-	-	f I
-V-7-9	-	-	-	A B	-	-
-clasifica-primos	-	-	-	-	-	g
-morita	-	-	-	-	-	e g
-22	-	f i θ g h k r e a b c	M N A B K E R G	F f* i* P Q S	-	φ ψ χ p q s x y z t w u n J D
-dualidad	-	-	-	-	-	g
-demostrar-topologias	-	-	-	R	-	K r a
-zariski-clasifica-locales	-	-	R	-	-	f
-tipo-pregavilla	I	-	-	-	-	-
-V-9-10	-	s	-	-	-	-
-irreducibles-en-el-topos	-	s	-	-	-	-
+19	-	f u v e p	M N A B G E P R S T D	F H f*	-	-	φ ψ χ x y z t s a b c m n k g h
+teorias	-	o d s g h	-	-	-	-	-
+formulas	-	s	-	-	-	-	-
+V-2-5	-	g h o d	-	-	-	-	-
+planos-afines	-	-	-	-	-	-	p
+geometricas	I	-	-	-	-	-	-
+V-4-12	-	-	-	G	-	-	-
+modelos-gavillas	-	-	-	-	-	-	C D
+V-4-13	-	-	-	M	-	-	-
+20	-	f u θ σ p	M N A B R S T K G	F H f*	-	-	φ ψ χ x y z t s a b c m n k g q
+sintactica-algebraica	-	g	-	-	-	-	-
+V-6-1	-	-	-	G	-	-	-
+sintactica	-	m	-	-	-	-	p
+cartesianas	-	-	-	A B G	-	-	-
+interpretar-cartesianas	-	-	A	-	-	-	-
+grupos-con-division	-	-	G	-	-	-	-
+21	-	f g h k u e θ	S K M N A R I P G	F f* g* h* k*	-	-	φ ψ χ p q r s x y z n m a J D O b
+ejemplos-clasificantes	-	s	-	-	-	-	f I
+V-7-9	-	-	-	A B	-	-	-
+clasifica-primos	-	-	-	-	-	-	g
+morita	-	-	-	-	-	-	e g
+22	-	f i θ g h k r e a b c	M N A B K E R G	F f* i* P Q	S	-	φ ψ χ p q s x y z t w u n J D
+dualidad	-	-	-	-	-	-	g r
+demostrar-topologias	-	-	-	-	R	-	K r a
+zariski-clasifica-locales	-	-	R	-	-	-	f
+tipo-pregavilla	I	-	-	-	-	-	-
+V-9-10	-	s	-	-	-	-	-
+irreducibles-en-el-topos	-	s	-	-	-	-	-

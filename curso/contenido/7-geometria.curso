@@ -278,7 +278,7 @@ El cambio de base es claro con (i). Para componer, si $U\to\Af^n_V$ y $V\to\Af^m
 
 ## morfismos-esquemas | Clases de morfismos de esquemas | Morfismos | II.3 | Finitos, afines, separados y propios.
 En los esquemas todo morfismo se puede jalar, por el [[I.9.23]]. Por eso hay muchas clases geométricas, y cada una dice algo sobre las fibras. La más delicada es la de los **separados**. En los espacios, separado quiere decir que dos puntos distintos tienen vecindades ajenas. En los esquemas los abiertos son demasiado grandes para pedir eso, y se mira la diagonal.
-% diagonal | La diagonal de dos rectas pegadas | Cada punto del cuadro es una pareja, $\X x$ en una recta y $\Y y$ en la otra. En morado, las parejas que quedan en un mismo punto. | ¿Le falta algo a la diagonal?
+% diagonal | La diagonal de dos rectas pegadas | Cada punto del cuadro es una pareja, $\X x$ en una recta y $\Y y$ en la otra. En azul marino, las parejas que quedan en un mismo punto. | ¿Le falta algo a la diagonal?
 - Dos rectas | El cuadro es el producto de las dos. | Hay dos rectas que se van a pegar. Cada punto de este cuadro es una pareja, un punto de la primera recta y uno de la segunda.
 - Pegar con $y=x$ | Se pega todo menos los ceros. A la diagonal le falta el punto $(0,0)$. | Si cada número se pega con el mismo número, las parejas que quedan en un solo punto forman una línea inclinada. Los ceros no se pegaron, y ahí queda un hoyo.
 - Llegar al hoyo | $(0,0)$ es un punto límite de la diagonal que no está en ella. La diagonal **no es cerrada**. | Ahora acerquemos la pareja al cero. Llega a un lugar que no es parte de la línea. La diagonal no es cerrada, y por eso este espacio no es separado.

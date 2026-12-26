@@ -22,12 +22,12 @@ const PORQUE=[
  'Aquí toda flecha es epi, hasta la inclusión de un abierto en otro más grande. Y esa no es un cociente.'];
 export const examen=escena({
  tam:[660,346],
- controles:[elige('k','Categoría',CATS.map(c=>c.n),'Y')],
+ controles:[elige('k','Categoría',CATS.map(c=>c.n),'K')],
  inicio:{k:uno(0,6),t:0,p:0},libre:{t:1,p:1},ajuste:{k:uno(4,6),t:1,p:1},
  pasos:[{ms:2200,a:{t:1,p:1},ventana:{t:[0,.3],p:[.3,1]}},{ms:2300,a:{p:u=>u,k:()=>uno(5,6)}},{ms:2300,a:{p:u=>u,k:()=>uno(4,6)}},{ms:2300,a:{p:u=>u,k:()=>uno(1,6)}}],
  dibuja({k,t,p}){
   const K=CATS[cual(k)],bien=K.ok.every(Boolean),pal=K.n.split(' '),cor=pal.length>2?[pal.slice(0,2).join(' '),pal.slice(2).join(' ')]:[K.n];
-  let c=op(t,rect(16,26,196,186,C.Ys,'none',0,20)+K.arte(114,94)+cor.map((s,i)=>texto(114,166+i*22-(cor.length-1)*6,s,C.tinta,17,'middle','font-weight="650"')).join(''));
+  let c=op(t,rect(16,26,196,186,C.Ks,'none',0,20)+K.arte(114,94)+cor.map((s,i)=>texto(114,166+i*22-(cor.length-1)*6,s,C.tinta,17,'middle','font-weight="650"')).join(''));
   c+=PROP.map((n,i)=>{const y=48+i*51,u=fase(p,i*.13,i*.13+.22);return op(t,linea([[236,y+25],[648,y+25]],i<5?C.linea:'none',1.3)+texto(278,y+6,n,C.tinta,16.5,'start'))+op(u,(K.ok[i]?si:no)(250,y,13))}).join('');
   c+=op(fase(p,.82,1),rect(16,236,196,66,bien?C.Ss:C.Qs,bien?C.S:C.Q,2.4,14)+fuerte(114,276,bien?'es un topos':'no es un topos',bien?C.St:C.Qt,19));
   return [lamina('',c,{w:660,h:346,desc:`Las seis condiciones de Giraud para la categoría ${K.n}`})];
@@ -39,14 +39,14 @@ export const examen=escena({
 // ---------- 13.3 Repartir en partes iguales ----------
 export const dividir=escena({
  tam:[660,340],
- controles:[elige('I','I',['ℤ','ℝ/ℤ'],'Z'),barra('n','n',1,6,1,'X'),barra('y','f(n)',0,12,1,'Y',x=>cifra(x))],
+ controles:[elige('I','I',['ℤ','ℝ/ℤ'],'N'),barra('n','n',1,6,1,'N'),barra('y','f(n)',0,12,1,'X',x=>cifra(x))],
  inicio:{I:[1,0],n:3,y:12,t:0,s:0},libre:{t:1,s:1},ajuste:{I:[1,0],n:5,y:7,t:1,s:1},
  pasos:[{ms:1800,a:{t:1}},{ms:1900,a:{s:1}},{ms:1900,a:{y:7}},{ms:2200,a:{I:()=>[0,1],s:u=>u}}],
  dibuja({I,n,y,t,s}){
   const Z=cual(I)===0,N=Math.round(n),x=y/N,ok=!Z||Math.abs(x-Math.round(x))<1e-6,T=ok?'S':'Q';let c='';
   // La pregunta: extender f de nℤ a todo ℤ.
   const a=[62,96],b=[62,232],i=[196,96];
-  c+=op(t,va(a,b,{T:'N',mono:true,g:3,ra:24,rb:22})+va(a,i,{T:'Y',n:'f',g:3.4,ra:32,rb:30,t:23})+va(b,i,{T:ok?'S':'Q',n:'g',guion:true,g:3.4,ra:26,rb:28,lado:-1,t:23,u:s})+mat(a[0],a[1]+8,`${N}ℤ`,{t:26})+mat(b[0],b[1]+8,'ℤ',{t:26})+mat(i[0],i[1]+8,Z?'ℤ':'ℝ/ℤ',{t:26,color:C.Zt}));
+  c+=op(t,va(a,b,{T:'N',mono:true,g:3,ra:24,rb:22})+va(a,i,{T:'X',n:'f',g:3.4,ra:32,rb:30,t:23})+va(b,i,{T:ok?'S':'Q',n:'g',guion:true,g:3.4,ra:26,rb:28,lado:-1,t:23,u:s})+mat(a[0],a[1]+8,`${N}ℤ`,{t:26})+mat(b[0],b[1]+8,'ℤ',{t:26})+mat(i[0],i[1]+8,Z?'ℤ':'ℝ/ℤ',{t:26}));
   c+=op(s,mat(128,300,`${N} · g(1) = f(${N})`,{t:22,color:C[T+'t']}));
   if(Z){
    const X=q=>284+q*29.5,Y=196;
@@ -107,7 +107,7 @@ export const orbitaPar=escena({
   const E=cual(a)===1,g=E?mod(360-x,360):mod(x+180,360),o=[100,180],R=74,P=(z,O=o,W=R)=>enGrados(...O,W,90-z),fijo=E&&(Math.abs(mod(x,180))<.01||Math.abs(mod(x,180)-180)<.01);let c='';
   c+=op(t,(E?linea([[o[0],o[1]-R-22],[o[0],o[1]+R+22]],C.P,2.4,'none','stroke-dasharray="7 6"'):punto(...o,5,C.P))+punto(...o,R,'none',C.linea,6)+linea([P(x),P(g)],C.suave,2,'none','stroke-dasharray="4 5"')+punto(...P(g),11,C.Y,C.lamina,2.4)+punto(...P(x),fijo?6.5:11,C.X,C.lamina,2.4)+mat(o[0],56,'X',{t:25}));
   const O=[272,180];
-  c+=op(q,va([190,180],[218,180],{T:'Z',ra:0,rb:0,g:3.4})+mat(O[0],56,'G\\X',{t:25,color:C.St})+(E?linea([[O[0],O[1]-R],[O[0],O[1]+R]],C.linea,6)+punto(O[0],O[1]-R,7,C.P,C.lamina,2)+punto(O[0],O[1]+R,7,C.P,C.lamina,2)+punto(O[0],O[1]-R*Math.cos(x*Math.PI/180),11,C.S,C.lamina,2.4):punto(...O,R*.56,'none',C.linea,6)+punto(...P(2*x,O,R*.56),11,C.S,C.lamina,2.4)));
+  c+=op(q,va([190,180],[218,180],{T:'X',ra:0,rb:0,g:3.4})+mat(O[0],56,'G\\X',{t:25,color:C.St})+(E?linea([[O[0],O[1]-R],[O[0],O[1]+R]],C.linea,6)+punto(O[0],O[1]-R,7,C.P,C.lamina,2)+punto(O[0],O[1]+R,7,C.P,C.lamina,2)+punto(O[0],O[1]-R*Math.cos(x*Math.PI/180),11,C.S,C.lamina,2.4):punto(...O,R*.56,'none',C.linea,6)+punto(...P(2*x,O,R*.56),11,C.S,C.lamina,2.4)));
   // El cuadrado X × X con las parejas de la misma órbita.
   const l=424,u=72,s=226,X=z=>l+z/360*s,Y=z=>u+s-z/360*s;
   c+=op(r,rect(l,u,s,s,C.caja,C.suave,1.8,4)+mat(l+s/2,56,'X × X',{t:24})+linea([[X(0),Y(0)],[X(360),Y(360)]],C.X,4.2)+(E?linea([[X(0),Y(360)],[X(360),Y(0)]],C.Y,4.2):linea([[X(0),Y(180)],[X(180),Y(360)]],C.Y,4.2)+linea([[X(180),Y(0)],[X(360),Y(180)]],C.Y,4.2)));

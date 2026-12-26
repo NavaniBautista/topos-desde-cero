@@ -52,7 +52,7 @@ export const collares=escena({
  controles:[],sueltos:['s'],
  inicio:{s:1,j:0,b:0,g:0,f:0},libre:{j:1,b:1,g:0,f:1},ajuste:{s:3,j:1,b:1,g:0,f:1},
  pasos:[{ms:900,a:{j:0}},{ms:3000,a:{g:4}},{ms:1900,a:{j:1,b:1},ventana:{j:[0,.7],b:[.5,1]}},{ms:1700,a:{s:()=>5,g:()=>0,f:1},ventana:{f:[.3,1]}}],
- zonas:({j})=>j<.99?[]:veces(16,c=>({x:LUGAR.get(c)[0],y:LUGAR.get(c)[1],r:31,nombre:`Collar ${c+1}, con ${plural([0,1,2,3].filter(i=>bit(c,i)).length,'cuenta rosa','cuentas rosas')}`,parche:{s:c},ms:0})),
+ zonas:({j})=>j<.99?[]:veces(16,c=>({x:LUGAR.get(c)[0],y:LUGAR.get(c)[1],r:31,nombre:`Collar ${c+1}, con ${plural([0,1,2,3].filter(i=>bit(c,i)).length,'cuenta turquesa','cuentas turquesa')}`,parche:{s:c},ms:0})),
  dibuja({s,j,b,g,f}){
   const S=Math.round(s),mia=orbita(S),fija=queda(S),en=c=>{const p=SUELTO[c],q=LUGAR.get(c);return [mezcla(p[0],q[0],j),mezcla(p[1],q[1],j)]};
   let c='';

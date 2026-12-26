@@ -31,7 +31,7 @@ Entre las pregavillas, $F$ es el colímite de los $\yo(X)$, por el [[I.10.4]]. E
 - (B) | En $\gav{\C}{J}$, $\ell(X)$ es el colímite de los $\ell(U)$, donde $U\to X$ recorre $S$.
 - (C) | La familia $\ell(U_i)\to\ell(X)$ es epi en conjunto: para toda gavilla $F$, la función $\Hom(\ell(X),F)\to\prod_i\Hom(\ell(U_i),F)$ es inyectiva.
 - (D) | $\ell(X)$ es el colímite del diagrama que forman los $\ell(U_i)$ y, por cada cuadrado conmutativo como el de abajo, un $\ell(U')$ con sus dos flechas a $\ell(U_i)$ y a $\ell(U_j)$.
-^ Un cuadrado por cada objeto que cae al mismo tiempo en dos piezas | A:U' 0 0, B:U_i 1.4 0, C:U_j 0 1, X 1.4 1 | A>B k X, A>C k' Y o, B>X u_i N, C>X u_j N o
+^ Un cuadrado por cada objeto que cae al mismo tiempo en dos piezas | A:U' 0 0, B:U_i 1.4 0, C:U_j 0 1, X 1.4 1 | A>B k X, A>C k' Y o, B>X u_i R, C>X u_j R o
 @/
 > Demostración
 + Los colímites de (B) y de (D) son $j^*S$.
@@ -168,7 +168,7 @@ Una parte $A$ de un conjunto $X$ es lo mismo que una función de $X$ a $\{\text{
 - (i) | El funtor $\E\op\to\Conj$ que manda $F$ a $\Sub(F)$ y cada flecha a su imagen inversa es representable. Hay un objeto $\Omega$ con biyecciones naturales $\Sub(F)\cong\Hom(F,\Omega)$.
 - (ii) | Si $\E=\gav{\C}{J}$, $\Omega$ es la gavilla $\Omega_J$ de las cribas cerradas.
 Dicho con diagramas, hay una flecha $\S{\top}\colon1\to\Omega$, que se lee **verdadero**, tal que cada subobjeto $A\hookrightarrow F$ tiene una única $\chi_A\colon F\to\Omega$ para la que el cuadrado es cartesiano. En el sitio, $\S{\top}$ es la criba máxima. $\Omega$ es el **clasificador de subobjetos**[@3], y $\chi_A$, la **función característica** de $A$.
-^ El subobjeto A es la imagen inversa de verdadero | A:A 0 0, B:1 1.4 0, D:F 0 1, E:Ω 1.4 1 | A>B ., A>D . . mono, B>E ⊤ S, D>E χ_A Z o, esquina A 1 1
+^ El subobjeto A es la imagen inversa de verdadero | A:A 0 0, B:1 1.4 0, D:F 0 1, E:Ω 1.4 1 | A>B ., A>D . . mono, B>E ⊤ S, D>E χ_A T o, esquina A 1 1
 @/
 > Demostración
 + La función característica.

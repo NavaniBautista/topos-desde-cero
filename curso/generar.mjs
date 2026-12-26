@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {empaca} from './empacar.mjs';
 import {mates,fmt,esc,voz,ecuacion,alPasar} from './marcado.mjs';
-import {ponTipos,leeTipos,contradicciones} from './signos.mjs';
+import {ponTipos,leeTipos,paraFigura,contradicciones} from './signos.mjs';
 import {diagrama} from './diagrama.mjs';
 import {panelInicial} from './componentes/figuras.js';
 import {catalogo} from './componentes/catalogo.js';
@@ -19,6 +19,7 @@ export const DIRECCION='https://navanibautista.github.io/topos-desde-cero/';
 const REPO='https://github.com/NavaniBautista/topos-desde-cero';
 
 const trazos={
+ corazon:'<path d="M12 20.3C7.2 16.6 3.6 13.4 3.6 9.3c0-2.7 2-4.7 4.5-4.7 1.7 0 3.1.9 3.9 2.4.8-1.5 2.2-2.4 3.9-2.4 2.5 0 4.5 2 4.5 4.7 0 4.1-3.6 7.3-8.4 11z"/>',
  menu:'<path d="M3 6h18M3 12h18M3 18h13"/>',buscar:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
  ampliar:'<path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>',cerrar:'<path d="M5 5l14 14M5 19 19 5"/>',
  play:'<path d="M7 5v14l12-7z" fill="currentColor"/>',pausa:'<path d="M8 5v14m8-14v14" stroke-width="4"/>',otra:'<path d="M3 4v6h6M3.8 9a9 9 0 1 1 .6 7"/>',
@@ -72,13 +73,15 @@ function cabeza(f){
 }
 
 // ---------- Contenido ----------
-const capitulos=[],lecciones=[],partesDe=[],ids=new Set(['inicio','contenido','motivacion','mapa','indice','buscar','visor','juego',...fuentes.map(f=>'fuente-'+f.id)]);
+const capitulos=[],lecciones=[],partesDe=[],ids=new Set(['inicio','contenido','motivacion','mapa','indice','buscar','visor','juego','colores',...fuentes.map(f=>'fuente-'+f.id)]);
 const unico=id=>{if(ids.has(id))throw Error('Id repetido '+id);ids.add(id);return id};
 const fichasFiguras=[];
 // Qué es cada letra depende de la lección, y a veces del enunciado. La demostración que sigue usa lo mismo que su enunciado.
 const tiposDe=leeTipos(tsv('contenido/tipos.tsv'));
 const choques=[];let lugar='';
-const aqui=(...mas)=>{ponTipos(tiposDe.de(cap?.numero&&String(cap.numero),lec?.id,...mas));lugar=[cap?.numero||'',lec?.id||'',...mas].join('/')};
+let signos;
+const en=(...v)=>{const m=signos=tiposDe.de(...v);ponTipos(m);lugar=v.map(x=>x||'').join('/');return m};
+const aqui=(...mas)=>en(cap&&String(cap.numero||cap.id),lec?.id,...mas);
 alPasar(t=>{for(const c of contradicciones(t))choques.push({lugar,...c})});
 let html='',cap=null,lec=null,parte=null,partes=0,pasos=0,figuras=0,ejercicios=0;
 const rotulo=t=>esc(voz(t));
@@ -87,6 +90,7 @@ const permalink=(id,t)=>`<a class="enlace-seccion" href="#${id}" aria-label="Enl
 function figura(filas,donde){
  const [id,nombre,pie,pregunta]=campos(filas[0].slice(2));
  const e=catalogo[id];if(!e)throw Error('Falta la escena '+id);
+ const tipos=paraFigura(aqui('fig-'+id));
  const relato=[];let reto=null;
  for(const f of filas.slice(1)){
   // Un paso lleva título, texto y lo que dice la voz, escrito con palabras: ni cifras ni símbolos.
@@ -100,7 +104,8 @@ function figura(filas,donde){
  pasos+=relato.length;figuras++;lec.figura??=id;
  fichasFiguras.push({id,nombre,lec,num:donde+(lec.nfig?'bcd'[lec.nfig-1]:''),relato:filas.slice(1).map(f=>campos(f.slice(2)).slice(0,2).map(voz).join(' ')).join(' ')});
  const num=donde+(lec.nfig?'bcd'[lec.nfig-1]:'');lec.nfig=(lec.nfig||0)+1;
- return `<figure class="escena" data-lab="${id}" data-numero="${num}" id="${unico('fig-'+id)}" aria-label="${rotulo(nombre)}"><figcaption><strong><span>Figura ${num}</span> ${fmt(nombre)}</strong>${fmt(pie)}</figcaption><div class="herramientas">${medios}<button class="ampliar" type="button" aria-label="Ampliar la figura ${num}" aria-haspopup="dialog" title="Ampliar la figura">${icono('ampliar','')}<span>Ampliar</span></button></div>${panelInicial(id,e,{iconos,pregunta:fmt(pregunta),relato,reto})}</figure>`;
+ const listo=`<figure class="escena" data-lab="${id}" data-numero="${num}" data-letras="${tipos}" id="${unico('fig-'+id)}" aria-label="${rotulo(nombre)}"><figcaption><strong><span>Figura ${num}</span> ${fmt(nombre)}</strong>${fmt(pie)}</figcaption><div class="herramientas">${medios}<button class="ampliar" type="button" aria-label="Ampliar la figura ${num}" aria-haspopup="dialog" title="Ampliar la figura">${icono('ampliar','')}<span>Ampliar</span></button></div>${panelInicial(id,e,{iconos,pregunta:fmt(pregunta),relato,reto,tipos})}</figure>`;
+ aqui();return listo;
 }
 function ejercicio(s,num){
  const [q,a,b,c,r,por,pista,x]=campos(s);
@@ -115,7 +120,13 @@ const cierraCuerpo=()=>{if(lec?.cuerpo){html+='</div>';lec.cuerpo=false}};
 const cierraLec=()=>{cierraCuerpo();if(lec){html=html.replace(`<!--pal-${lec.id}-->`,palabras(lec.id));html+=`<!--fin-${lec.id}--></section>`;lec=null}};
 const cierraCap=()=>{cierraLec();if(cap){cap.html=html+'</section>';html='';cap=null}};
 const usa=/^(?:-|\+) /;
-const tabla=filas=>{const g=filas.map(x=>x.trim().slice(1,-1).split(/\s\|\s?/).map(y=>y.trim()));return `<div class="tabla-datos${g[0][0]==='Página'?' por-pagina':''}"><table><thead><tr>${g[0].map(x=>`<th>${F(x)}</th>`).join('')}</tr></thead><tbody>${g.slice(1).map(r=>`<tr>${r.map(x=>`<td>${F(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
+// En las tablas del final, cada renglón usa las letras del último lugar que cita.
+const letrasDe=r=>{
+ if(cap?.numero)return;
+ const v=[...r.matchAll(/\[\[([^\]]+)\]\]|\]\(#([\w-]+)\)/g)].map(m=>m[1]?citables.get(m[1]):lecciones.find(l=>l.id===m[2])).filter(Boolean).at(-1),l=v?.lec||v;
+ if(l)en(String(capitulos.find(c=>c.id===l.cap).numero),l.id,v.lec?v.id:'');else aqui();
+};
+const tabla=filas=>{const g=filas.map(x=>x.trim().slice(1,-1).split(/\s\|\s?/).map(y=>y.trim()));return `<div class="tabla-datos${g[0][0]==='Página'?' por-pagina':''}"><table><thead><tr>${g[0].map(x=>`<th>${F(x)}</th>`).join('')}</tr></thead><tbody>${g.slice(1).map(r=>{letrasDe(r.join(' '));return `<tr>${r.map(x=>`<td>${F(x)}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>`};
 for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).sort((a,b)=>parseInt(a)-parseInt(b))){
  const filas=lee('contenido/'+archivo).split('\n').map(s=>s.replace(/\s+$/,''));
  for(let i=0;i<filas.length;i++){
@@ -130,7 +141,7 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
    cap={id:unico(id),numero:n,titulo,corto,T,resumen,parte,lecciones:[],archivo:(n?archivo.replace('.curso',''):archivo.replace(/^\d+-|\.curso$/g,''))+'.html'};parte=null;capitulos.push(cap);
    const k=n?CAPITULOS[n-1]:null;if(k&&(k.titulo!==titulo||k.T!==T))throw Error(`El capítulo ${n} no corresponde al campo de la portada: ${k.titulo}, ${k.T}`);
    if(k&&!hayEmblema(n-1))throw Error('Falta el emblema del capítulo '+n);
-   html+=`<section class="capitulo" id="${id}" ${color(T)}><header${n?'':' class="sin"'}>${n?`<div class="parcelita" data-emblema="${n}">${dibujaEmblema(n-1)}${dibujaGavilla()}</div>`:''}<div><h2 aria-level="1">${n?`<span class="numero">${n}</span> `:''}${fmt(titulo)}${permalink(id,titulo)}</h2>${k?`<p class="verso">${k.refran}</p>`:''}<p>${F(resumen)}</p></div></header><!--sumario-->`;
+   html+=`<section class="capitulo" id="${id}" data-parte="${partes}" ${color(T)}><header${n?'':' class="sin"'}>${n?`<div class="parcelita" data-emblema="${n}">${dibujaEmblema(n-1)}${dibujaGavilla()}</div>`:''}<div><h2 aria-level="1">${n?`<span class="numero">${n}</span> `:''}${fmt(titulo)}${permalink(id,titulo)}</h2>${k?`<p class="verso">${k.refran}</p>`:''}<p>${F(resumen)}</p></div></header><!--sumario-->`;
   }else if(f.startsWith('## ')){
    cierraLec();const [id,titulo,corto,deSeccion,lema]=campos(s);
    lec={id:unico(id),titulo,corto:corto||titulo,cap:cap.id,numero:cap.numero?cap.numero+'.'+(cap.lecciones.length+1):''};cap.lecciones.push(lec);lecciones.push(lec);aqui();
@@ -141,7 +152,7 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
   else if(f.startsWith('% ')){cierraCuerpo();html+=figura(hasta(usa),num)+'<div class="cuerpo">';lec.cuerpo=true}
   else if(f.startsWith('? ')){if(!lec.nej)html+=`<!--pal-${lec.id}-->`;cierraCuerpo();html+=ejercicio(s,num)}
   else if(f.startsWith('= '))html+=ecuacion(s);
-  else if(f.startsWith('^ '))html+=diagrama(...campos(s));
+  else if(f.startsWith('^ '))html+=diagrama(...campos(s),paraFigura(signos));
   else if(f.startsWith('!! ')||f.startsWith('! ')){const [a,b]=campos(s);html+=`<p class="caja${f[1]==='!'?' ojo':''}"><b>${fmt(a)}</b> ${F(b)}</p>`}
   else if(f.startsWith(': ')){const [a,b]=campos(s);html+=`<aside class="al-margen"><b>${fmt(a)}</b> ${F(b)}</aside>`}
   // Para pensar: una pregunta abierta con su respuesta doblada.
@@ -157,14 +168,14 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
    const cierra=()=>{if(renglones){html+=`<dl class="ficha${renglones.every(([d])=>/^\([^\s()]{1,6}\)$/.test(d))?' corta':''}">${renglones.map(([d,t])=>`<div><dt>${fmt(d)}</dt><dd>${t.split(' // ').map(x=>x.startsWith('= ')?ecuacion(x.slice(2)):`<p>${F(x)}</p>`).join('')}</dd></div>`).join('')}</dl>`;renglones=null}};
    while(filas[++i]!=='@/'){const g=filas[i];if(g===undefined)throw Error('Falta @/ en '+a);if(!g.trim())continue;
     if(g.startsWith('- ')){const [d,t]=campos(g.slice(2));if(!t)throw Error('Renglón sin texto en '+f+': '+g);(renglones??=[]).push([d,t]);continue}
-    cierra();html+=g.startsWith('|')?tabla((()=>{const r=[g];while((filas[i+1]||'').startsWith('|'))r.push(filas[++i]);return r})()):g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(...campos(g.slice(2))):g.startsWith('* ')?`<ul class="puntos"><li>${F(g.slice(2))}</li></ul>`:P(g)}
+    cierra();html+=g.startsWith('|')?tabla((()=>{const r=[g];while((filas[i+1]||'').startsWith('|'))r.push(filas[++i]);return r})()):g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(...campos(g.slice(2)),paraFigura(signos)):g.startsWith('* ')?`<ul class="puntos"><li>${F(g.slice(2))}</li></ul>`:P(g)}
    cierra();html=html.replaceAll('</li></ul><ul class="puntos"><li>','</li><li>');html+='</div>';
   }else if(f.startsWith('> ')){
    html+=`<details class="prueba-larga"><summary>${icono('abajo','baja-icono')}<span>${fmt(s)}</span></summary><div class="prueba">`;let abierto=false,pasosDe=0;
    while(filas[++i]!=='>/'){const g=filas[i];if(g===undefined)throw Error('Falta >/ en '+s);if(!g.trim())continue;
     if(g.startsWith('+ ')){html+=(abierto?'</li>':'<ol>')+`<li><b>${F(g.slice(2))}</b> `;abierto=true;pasosDe++}
     else if(g.startsWith('|')){const r=[g];while((filas[i+1]||'').startsWith('|'))r.push(filas[++i]);html+=tabla(r)}
-    else html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(...campos(g.slice(2))):P(g)}
+    else html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(...campos(g.slice(2)),paraFigura(signos)):P(g)}
    html+=(abierto?'</li></ol>':'')+'</div></details>';
   }
   else if(f.startsWith('& '))html+=`<p class="referencia">${F(s)}</p>`;
@@ -212,7 +223,9 @@ const indiceEnunciados=()=>[...secciones].map(([sec,x])=>{
 // ---------- Páginas ----------
 const REMITE=/<a class="ver" data-k="(\+?)([^"]+)">([^<]*)<\/a>/g;
 const resuelveCitas=h=>h.replace(REMITE,(_,mayus,k,t)=>{const e=citables.get(k);if(!e){if(borrador)return `<mark>${k}</mark>`;throw Error('Nadie se llama '+k)}const d=`${nombrados[e.tipo]} ${e.n}`;return `<a class="ver${t?'':' unida'}" href="#${e.id}">${t||(mayus?d[0].toUpperCase()+d.slice(1):d)}</a>`});
-const intro=lee('contenido/intro.html').replace('<!--juego-->',marcoJuego()).replace(/\$\$([^$]+)\$\$/g,(_,m)=>mates(m)).replace(/\[@([\d,]+)\]/g,(_,v)=>`<span class="citas">${cita(v.split(','))}</span>`);
+// La portada y la guía de colores usan las letras de siempre: 𝒞 una categoría, X un objeto, f una flecha y F un funtor.
+ponTipos(tiposDe.de('portada'));
+const intro=lee('contenido/intro.html').replace('<!--juego-->',marcoJuego()).replace('<!--colores-->','<div class="guia-colores">'+lee('contenido/colores.html')+'</div>').replace(/\$\$([^$]+)\$\$/g,(_,m)=>mates(m)).replace(/\[@([\d,]+)\]/g,(_,v)=>`<span class="citas">${cita(v.split(','))}</span>`);
 // En el mapa del teléfono las palabras largas se cortan entre sílabas.
 const silabas=t=>t.split(/(\$[^$]*\$)/).map(x=>x[0]==='$'?x:x.replace(/\p{L}{9,}/gu,w=>w.replace(/([aeiouáéíóú][bcdfgjklmnñpqrstvxyz]*?)(?=(?:[bcfgp][lr]|[dt]r|ch|ll|rr|qu|[bcdfgjklmnñpqrstvxyz])[aeiouáéíóú]\p{L})/giu,(v,_,i)=>i+v.length<3?v:v+'\u00ad'))).join('');
 const mapa=`<section class="mapa" id="mapa"><h3>Mapa del curso</h3><p>Son ${cursadas.length} lecciones en ${numerados.length} capítulos, uno por parcela. Si no sabes por dónde entrar, elige una ruta.</p><div class="rutas">${RUTAS.filter(r=>!r.paradas||r.paradas.filter(n=>cursadas.some(l=>l.id===n)).length>1).map(r=>`<button type="button" data-ruta="${r.id}" aria-pressed="false">${r.nombre}</button>`).join('')}</div>
@@ -241,6 +254,7 @@ const dialogos=`<dialog id="indice" aria-labelledby="t-indice"><div class="dialo
 <div class="campo">${icono('buscar','')}<input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Un tema, una palabra o un número del libro" aria-label="Tema, palabra o número"></div>
 <div class="filtros" role="group" aria-label="Tipo de resultado">${[['todo','Todo'],['lecciones','Lecciones'],['enunciados','Enunciados'],['figuras','Figuras'],['palabras','Palabras']].map(([t,n])=>`<button type="button" aria-pressed="${t==='todo'}" data-filtro="${t}">${n}</button>`).join('')}</div>
 <div id="cuantos" role="status"></div><div id="hallazgos"></div></dialog>
+<dialog id="colores" aria-labelledby="t-colores"><div class="dialogo-alto"><h2 id="t-colores">Qué significa cada color</h2>${cerrar}</div><div class="guia-colores">${lee('contenido/colores.html').replace(/\$\$([^$]+)\$\$/g,(_,m)=>mates(m))}</div></dialog>
 <dialog id="visor" aria-labelledby="t-visor"><div class="dialogo-alto visor-alto"><div><div class="visor-numero"></div><h2 id="t-visor">Figura</h2></div>${medios}<button class="redondo reinicia" type="button" aria-label="Restablecer la figura" title="Restablecer la figura">${icono('otra','')}</button>${cerrar}</div><div class="visor-hueco"></div></dialog>`;
 
 // ---------- Datos de la búsqueda ----------
@@ -295,7 +309,7 @@ const arma=p=>`${cabezaDe(p)}
 <button type="button" id="menuBtn" aria-haspopup="dialog" aria-controls="indice">${icono('menu')} Índice</button>
 ${arriba(p.cap)}
 <a href="#inicio" class="nombre-corto">Topos</a>
-<div class="fin"><button id="buscarBtn" type="button" aria-label="Buscar en el curso" aria-haspopup="dialog" aria-controls="buscar">${icono('buscar','')}<span>Buscar</span><kbd>/</kbd></button><button id="temaBtn" type="button" aria-label="Modo noche" aria-pressed="false" title="Modo noche">${icono('luna')}${icono('sol')}</button></div>
+<div class="fin"><button id="buscarBtn" type="button" aria-label="Buscar en el curso" aria-haspopup="dialog" aria-controls="buscar">${icono('buscar','')}<span>Buscar</span><kbd>/</kbd></button><button id="coloresBtn" type="button" aria-label="Qué significa cada color" aria-haspopup="dialog" aria-controls="colores" title="Qué significa cada color">${icono('corazon')}</button><button id="temaBtn" type="button" aria-label="Modo noche" aria-pressed="false" title="Modo noche">${icono('luna')}${icono('sol')}</button></div>
 </nav><div class="avance"></div></header>
 <main>
 ${p.cuerpo}</main>

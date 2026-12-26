@@ -3,8 +3,8 @@
 
 ## gavillas-sitio | Gavillas en un sitio | Gavilla en un sitio | II.4 | La misma condición, ahora con cribas.
 Sea $X$ cubierto por $b$ y $c$, que se enciman en $a$. Una pregavilla ahí son cuatro conjuntos. Las secciones de $b$ y de $c$ que coinciden en $a$ forman **parejas compatibles**, y la pregunta es cuántas secciones de $X$ le tocan a cada una.
-% parejas | A cada pareja, una sección | Los círculos azules son $F(b)$ y los rosas, $F(c)$. La bolita dice a dónde se restringen en $F(a)$. Pulsa una casilla para cambiar cuántas secciones de $F(X)$ hay sobre ella. | ¿Cuántas secciones de $X$ debe haber por cada pareja compatible?
-- Dos listas | Cada elemento de $F(b)$ y de $F(c)$ se restringe a dorado o a morado. | Tenemos tres secciones sobre un pedazo y tres sobre el otro. La bolita de color dice cómo se ve cada una en el lugar donde se enciman.
+% parejas | A cada pareja, una sección | Los círculos azules son $F(b)$ y los turquesa, $F(c)$. La bolita dice a dónde se restringen en $F(a)$. Pulsa una casilla para cambiar cuántas secciones de $F(X)$ hay sobre ella. | ¿Cuántas secciones de $X$ debe haber por cada pareja compatible?
+- Dos listas | Cada elemento de $F(b)$ y de $F(c)$ se restringe a dorado o a azul marino. | Tenemos tres secciones sobre un pedazo y tres sobre el otro. La bolita de color dice cómo se ve cada una en el lugar donde se enciman.
 - Las compatibles | De las 9 parejas, 4 coinciden en $F(a)$. | De las nueve parejas solo nos sirven las que tienen el mismo color. Son cuatro.
 - Falta una | Una pareja compatible no viene de ninguna sección de $X$. | Aquí hay una pareja compatible que nadie logra pegar. Falla la existencia.
 - Sobra una | Otra pareja viene de dos secciones distintas. | Y aquí hay dos secciones distintas que se ven igual en los dos pedazos. Falla la unicidad.
@@ -124,8 +124,8 @@ Hasta aquí se pegaron secciones. También se pueden pegar **gavillas**: una sob
 - Voltear una | Cambian los dos signos de sus orillas. La banda es la misma. | Si una cambia de opinión, cambian los signos de sus dos orillas. La banda sigue siendo la misma, solo cambió cómo la describimos.
 - La de Möbius | Con media torsión queda un desacuerdo que no se puede quitar, solo mover. | Si la banda tiene media torsión siempre queda un desacuerdo. Voltear tiras lo cambia de lugar, pero no lo quita. Es la banda de Mébius.
 + En la banda de Möbius, deja un solo desacuerdo. | Uno es lo mínimo. El producto de los signos es siempre $-$.
-@def -,dato-pegado | Dato de pegado | Sea $X=\bigcup_iU_i$ un espacio con una cubierta. Un **dato de pegado** es una gavilla $F_i$ en cada $U_i$ y un isomorfismo $\T{\varphi_{ij}}\colon F_i\to F_j$ de sus restricciones a $U_i\cap U_j$, tales que en cada traslape triple
-= \T{\varphi_{jk}}\circ\T{\varphi_{ij}}=\T{\varphi_{ik}}
+@def -,dato-pegado | Dato de pegado | Sea $X=\bigcup_iU_i$ un espacio con una cubierta. Un **dato de pegado** es una gavilla $F_i$ en cada $U_i$ y un isomorfismo $\varphi_{ij}\colon F_i\to F_j$ de sus restricciones a $U_i\cap U_j$, tales que en cada traslape triple
+= \varphi_{jk}\circ\varphi_{ij}=\varphi_{ik}
 Esa es la **condición de cociclo**.
 @/
 @teo -,pegar-gavillas | Las gavillas se pegan | Todo dato de pegado viene de una gavilla $F$ en $X$, con isomorfismos $F|_{U_i}\cong F_i$ compatibles con los $\varphi_{ij}$. $F$ es única salvo un isomorfismo único.

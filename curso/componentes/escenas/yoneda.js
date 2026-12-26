@@ -27,12 +27,12 @@ const FORMAS=[
 ];
 export const chicas=escena({
  tam:[660,300],
- controles:[elige('k','Categoría',['1','2','3','4'],'Z')],
+ controles:[elige('k','Categoría',['1','2','3','4'],'K')],
  inicio:{k:uno(0,4),d:0,e:0},libre:{d:1,e:1},ajuste:{k:uno(1,4),d:1,e:1},
  pasos:[{ms:1700,a:{d:1,e:1},ventana:{d:[0,.5],e:[.5,1]}},...[1,2,3].map(i=>({ms:2100,a:{k:()=>uno(i,4),d:u=>fase(u,.1,.55),e:u=>fase(u,.55,1)}}))],
  dibuja({k,d,e}){
   const f=FORMAS[cual(k)];
-  let c=rect(12,18,122,252,C.Zs,'none',0,16)+mat(73,44,'𝒞',{t:26,color:C.Zt})+f.cat();
+  let c=rect(12,18,122,252,C.Ks,'none',0,16)+mat(73,44,'𝒞',{t:26,color:C.Kt})+f.cat();
   c+=op(d,va([146,146],[210,146],{T:'Z',ra:4,rb:4,g:3.6,u:d,n:'F',t:23})+f.datos());
   c+=op(e,linea([[484,24],[484,266]],C.linea,1.6)+f.dibujo());
   return [lamina('',c,{w:660,h:300,desc:'Una categoría chica, una pregavilla en ella y el mismo dato dibujado de otra manera'})];
@@ -54,7 +54,7 @@ export const meter=escena({
  pasos:[{ms:1700,a:{t:1}},{ms:1700,a:{u:1}},{ms:2200,a:{k:()=>uno(2,3),q:()=>1,u:u=>fase(u,.3,1)}},{ms:2000,a:{q:()=>0,u:u=>fase(u,.1,1)}}],
  zonas:({k})=>{const K=cual(k);return veces(7,i=>{const L=[VER,LAD,TRI][K];if(i>=L.length)return {x:-90,y:-90,r:1,nombre:'nada',ms:0};const p=K===0?VER[i]:K===1?LAD[i].reduce((s,a)=>[s[0]+VER[a][0]/2,s[1]+VER[a][1]/2],[0,0]):TRI[i].reduce((s,a)=>[s[0]+VER[a][0]/3,s[1]+VER[a][1]/3],[0,0]);return {x:p[0],y:p[1],r:K===2?30:19,nombre:`Mandar ${['el punto al vértice','el segmento al lado','el triángulo al triángulo'][K]} ${i+1}`,parche:{q:i},ms:0}})},
  dibuja({k,q,t,u}){
-  const K=cual(k),Q=Math.min(Math.round(q),[6,7,2][K]-1);let c=rect(14,60,150,220,C.Zs,'none',0,16)+mat(89,90,'y(X)',{t:23,color:C.Zt});
+  const K=cual(k),Q=Math.min(Math.round(q),[6,7,2][K]-1);let c=rect(14,60,150,220,C.Zs,'none',0,16)+mat(89,90,'♡(X)',{t:23});
   // La gráfica completa, en gris.
   c+=op(t,TRI.map(z=>linea(z.map(i=>VER[i]),'none',0,C.Ns)).join('')+LAD.map(([a,b])=>va(VER[a],VER[b],{T:'N',color:C.raya||C.linea,ra:9,rb:11,g:2.6,cabeza:11})).join('')+VER.map(p=>punto(...p,6.5,C.suave,C.lamina,1.8)).join('')+mat(632,60,'F',{t:28}));
   // La figura suelta y su lugar.

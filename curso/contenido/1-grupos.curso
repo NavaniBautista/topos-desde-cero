@@ -68,7 +68,7 @@ Con esto, algunas cosas conocidas cambian de cara.
 ## orbitas | Órbitas y estabilizadores | Órbitas | I.2
 Un collar de cuatro cuentas se puede girar. Si solo hay dos colores, existen 16 maneras de colorearlo, pero varias son el mismo collar visto desde otro lado. ¿Cuántos collares hay en realidad?
 % collares | Dieciséis collares | El grupo son los cuatro giros. Dos collares de la misma franja son el mismo, girado. | ¿Por qué unas franjas son largas y otras cortas?
-- Todos los collares | Cada cuenta puede ser blanca o rosa. Son $2^4=16$. | Aquí están los dieciséis collares de cuatro cuentas, cada una blanca o rosa.
+- Todos los collares | Cada cuenta puede ser blanca o turquesa. Son $2^4=16$. | Aquí están los dieciséis collares de cuatro cuentas, cada una blanca o turquesa.
 - Girar uno | Al darle la vuelta completa pasa por cuatro collares y regresa. | Tomemos uno y démosle una vuelta completa. En el camino pasa por cuatro collares, y al final regresa a donde empezó.
 - Juntar los que se alcanzan | Los 16 se reparten en 6 franjas que no se enciman. Cada una es una **órbita**. | Si juntamos los que se alcanzan girando, los dieciséis se reparten en seis franjas. Cada franja es una órbita, y ningún collar está en dos.
 - Los que se resisten | Este no cambia con media vuelta. Solo tiene dos posiciones. | Este collar no cambia cuando le das media vuelta, y por eso su franja es más corta. Mientras más giros lo dejan igual, menos lugares recorre.

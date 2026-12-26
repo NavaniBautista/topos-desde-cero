@@ -25,7 +25,7 @@ Para usar la condición hay que saber qué familias cubren en la topología can�
 @def III.9.2 | Familias epi estrictas | Sea $\C$ una categoría pequeña y $(p_i\colon U_i\to X)$ una familia de flechas.
 - (i) | Es **epi estricta** si hay unos cuadrados conmutativos como el de abajo tales que, para todo objeto $Z$, componer con las $p_i$ identifica a $\Hom(X,Z)$ con las familias $(f_i)$, con $f_i\colon U_i\to Z$, que cumplen $f_i\circ q=f_j\circ q'$ en todos ellos.
 - (ii) | Es **epi estricta universal** si, para cada $x\colon X'\to X$, es epi estricta la familia de todas las flechas $U'\to X'$ cuya composición con $x$ pasa por alguna $p_i$.
-^ Uno de los cuadrados: un objeto W con flechas a dos de los U, que dan lo mismo en X | W 0 0, B:U_i 1.5 0, C:U_j 0 1, X 1.5 1 | W>B q X, W>C q' Y o, B>X p_i N, C>X p_j N o
+^ Uno de los cuadrados: un objeto W con flechas a dos de los U, que dan lo mismo en X | W 0 0, B:U_i 1.5 0, C:U_j 0 1, X 1.5 1 | W>B q X, W>C q' Y o, B>X p_i R, C>X p_j R o
 @/
 @obs p281,estricta-criba | Lo mismo, dicho con cribas | Sea $S$ la criba que genera la familia $(U_i\to X)$.
 - (i) | La familia es epi estricta si y solo si $X$ es el colímite en $\C$ de los objetos $U$, donde $U\to X$ recorre $S$.
@@ -94,7 +94,7 @@ Sea $t\colon T\to P$. Los abiertos $T_i=T\times_PU_i$ cubren a $T$, y cada uno t
 
 ## colimites-geometricos | Colímites geométricos y cocientes entre grupos | Cocientes geométricos | III.9 | Cocientes que sí se portan bien.
 Con los límites no hay sorpresas. Con los colímites sí. Un objeto de $\C$ puede ser el cociente dentro de $\C$ y no serlo entre las gavillas. Cuando las dos cosas coinciden, el cociente es **geométrico**, y se puede saber qué flechas llegan a él.
-% orbitaPar | Parejas de la misma órbita | A la derecha, cada pareja $(x,y)$ con $y$ en la órbita de $x$. En azul la pareja $(x,x)$ y en rosa $(x,g\cdot x)$. | ¿Qué estropea un punto que el grupo no mueve?
+% orbitaPar | Parejas de la misma órbita | A la derecha, cada pareja $(x,y)$ con $y$ en la órbita de $x$. En azul la pareja $(x,x)$ y en turquesa $(x,g\cdot x)$. | ¿Qué estropea un punto que el grupo no mueve?
 - Media vuelta | Un grupo de dos elementos. $g$ manda cada punto al opuesto. | Un círculo, y la media vuelta. Cada punto tiene un compañero, el que está enfrente.
 - El cociente | Al juntar los opuestos queda otro círculo. | Si juntamos cada punto con el de enfrente, queda otra vez un círculo, que se recorre dos veces.
 - Las parejas | Forman dos curvas separadas, una por cada elemento del grupo. | Miremos todas las parejas de puntos de la misma órbita. Forman dos curvas que nunca se tocan. Una es la del que no mueve nada, y la otra es la de la media vuelta.
@@ -188,31 +188,31 @@ Los $U_i$, pegados en los $U_{ij}$, forman un espacio anillado $X$ que está cub
 @/
 ### Fabricar una geometría nueva
 También se puede ir en el otro sentido, empezar con las piezas y obtener la geometría.
-@teo III.10.2 | Las piezas dan una geometría | Sea $\C$ una categoría pequeña y $\Z G$ un funtor fiel de $\C$ a los espacios anillados. Una flecha $f$ de $\C$ se llama **abierta** si $\Z G(f)$ es una inmersión abierta. Supón que
-- (a) | toda inmersión abierta $\Z G(U)\to\Z G(V)$ es $\Z G(f)$ para alguna $f\colon U\to V$;
-- (b) | todo abierto de $\Z G(U)$ es la unión de las imágenes de unas flechas abiertas $U_i\to U$;
-- (c) | si $V'\to V$ es abierta, una flecha $U\to V$ se factoriza por ella si y solo si la imagen de $\Z G(U)$ cae en la de $\Z G(V')$;
-- (d) | si unas flechas abiertas $U_i\to U$ cubren a $\Z G(U)$, dar una flecha $U\to V$ es dar flechas $U_i\to V$ que coinciden en cada objeto $W$ con flechas abiertas a $U_i$ y a $U_j$, iguales al seguir hasta $U$.
+@teo III.10.2 | Las piezas dan una geometría | Sea $\C$ una categoría pequeña y $G$ un funtor fiel de $\C$ a los espacios anillados. Una flecha $f$ de $\C$ se llama **abierta** si $G(f)$ es una inmersión abierta. Supón que
+- (a) | toda inmersión abierta $G(U)\to G(V)$ es $G(f)$ para alguna $f\colon U\to V$;
+- (b) | todo abierto de $G(U)$ es la unión de las imágenes de unas flechas abiertas $U_i\to U$;
+- (c) | si $V'\to V$ es abierta, una flecha $U\to V$ se factoriza por ella si y solo si la imagen de $G(U)$ cae en la de $G(V')$;
+- (d) | si unas flechas abiertas $U_i\to U$ cubren a $G(U)$, dar una flecha $U\to V$ es dar flechas $U_i\to V$ que coinciden en cada objeto $W$ con flechas abiertas a $U_i$ y a $U_j$, iguales al seguir hasta $U$.
 Entonces
 - (i) | las familias de flechas abiertas que cubren son las cubiertas de una topología $J$ en $\C$;
 - (ii) | $J$ es subcanónica;
-- (iii) | sea $\G$ la subcategoría plena de $\gav{\C}{J}$ que forman las gavillas que son unión de subobjetos abiertos $\ell(U_i)$. El funtor $\Z G$ se extiende a una equivalencia entre $\G$ y una subcategoría geométrica $\G'$ de los espacios anillados, en la que todo objeto se puede cubrir con abiertos isomorfos a algún $\Z G(U)$.
+- (iii) | sea $\G$ la subcategoría plena de $\gav{\C}{J}$ que forman las gavillas que son unión de subobjetos abiertos $\ell(U_i)$. El funtor $G$ se extiende a una equivalencia entre $\G$ y una subcategoría geométrica $\G'$ de los espacios anillados, en la que todo objeto se puede cubrir con abiertos isomorfos a algún $G(U)$.
 @/
 > Demostración
 + La topología.
-La máxima está. La transitividad es que una composición de inmersiones abiertas lo es. Para la estabilidad, sea $(V_i\to V)$ una cubierta y $U\to V$ una flecha. La imagen inversa de cada $\Z G(V_i)$ es un abierto de $\Z G(U)$, que por (b) se cubre con flechas abiertas $U'\to U$. Por (c), cada $U'\to U\to V$ se factoriza por $V_i$.
+La máxima está. La transitividad es que una composición de inmersiones abiertas lo es. Para la estabilidad, sea $(V_i\to V)$ una cubierta y $U\to V$ una flecha. La imagen inversa de cada $G(V_i)$ es un abierto de $G(U)$, que por (b) se cubre con flechas abiertas $U'\to U$. Por (c), cada $U'\to U\to V$ se factoriza por $V_i$.
 + Es subcanónica.
 Sea $(z_v)$ una familia compatible de flechas a $V$ en una criba que contiene la cubierta $(U_i\to U)$. Por (d), las que están en los $U_i$ vienen de una única $f\colon U\to V$. Si $v\colon W\to U$ está en la criba, $W$ tiene una cubierta por flechas abiertas $W'\to W$ para las que $W'\to U$ se factoriza por algún $U_i$. Ahí $f\circ v$ coincide con $z_v$, y por (d) son iguales.
 + La subcategoría $\G'$.
-Sus objetos son los espacios anillados que se pueden cubrir con abiertos isomorfos a algún $\Z G(U)$. Un morfismo $\varphi\colon X\to Y$ está en $\G'$ si $X$ se puede cubrir con inmersiones abiertas $a_i\colon\Z G(U_i)\to X$ para las que hay inmersiones abiertas $b_i\colon\Z G(V_i)\to Y$ y flechas $f_i\colon U_i\to V_i$ de $\C$ con $\varphi\circ a_i=b_i\circ\Z G(f_i)$.
+Sus objetos son los espacios anillados que se pueden cubrir con abiertos isomorfos a algún $G(U)$. Un morfismo $\varphi\colon X\to Y$ está en $\G'$ si $X$ se puede cubrir con inmersiones abiertas $a_i\colon G(U_i)\to X$ para las que hay inmersiones abiertas $b_i\colon G(V_i)\to Y$ y flechas $f_i\colon U_i\to V_i$ de $\C$ con $\varphi\circ a_i=b_i\circ G(f_i)$.
 + Los morfismos de $\G'$ se componen.
-Sean $\varphi\colon X\to Y$ y $\psi\colon Y\to Z$ en $\G'$. Cerca de un punto de $X$, $\varphi$ viene de una $f\colon U\to V$ con $b\colon\Z G(V)\to Y$, y cerca de su imagen $\psi$ viene de una $g\colon V'\to W$ con $b'\colon\Z G(V')\to Y$. Por (b) hay una flecha abierta $V_1\to V$ cuya imagen tiene al punto que interesa y cae, por medio de $b$, en la de $b'$. Entonces $\Z G(V_1)\to\Z G(V')$ es una inmersión abierta, y por (a) viene de una $V_1\to V'$. Se achica $U$ para que $f$ caiga en $V_1$, y $\psi\circ\varphi$ viene de $U\to V_1\to V'\to W$.
+Sean $\varphi\colon X\to Y$ y $\psi\colon Y\to Z$ en $\G'$. Cerca de un punto de $X$, $\varphi$ viene de una $f\colon U\to V$ con $b\colon G(V)\to Y$, y cerca de su imagen $\psi$ viene de una $g\colon V'\to W$ con $b'\colon G(V')\to Y$. Por (b) hay una flecha abierta $V_1\to V$ cuya imagen tiene al punto que interesa y cae, por medio de $b$, en la de $b'$. Entonces $G(V_1)\to G(V')$ es una inmersión abierta, y por (a) viene de una $V_1\to V'$. Se achica $U$ para que $f$ caiga en $V_1$, y $\psi\circ\varphi$ viene de $U\to V_1\to V'\to W$.
 + $\G'$ es geométrica y $\C$ cabe en ella.
-Las cuatro condiciones de la [[I.5.8]] son locales, y salen de (b) y (c). El funtor $\C\to\G'$ es pleno: si $\varphi\colon\Z G(U)\to\Z G(V)$ está en $\G'$, por (a) los $a_i$ y los $b_i$ vienen de $\C$, y por (d) las composiciones $U_i\to V_i\to V$ se pegan en una $f\colon U\to V$ con $\Z G(f)=\varphi$.
+Las cuatro condiciones de la [[I.5.8]] son locales, y salen de (b) y (c). El funtor $\C\to\G'$ es pleno: si $\varphi\colon G(U)\to G(V)$ está en $\G'$, por (a) los $a_i$ y los $b_i$ vienen de $\C$, y por (d) las composiciones $U_i\to V_i\to V$ se pegan en una $f\colon U\to V$ con $G(f)=\varphi$.
 + El final.
 Por la proposición, aplicada a $\C\subseteq\G'$, el funtor $X\mapsto\Hom(\est,X)$ es una equivalencia entre $\G'$ y $\G$.
 >/
-!! La primera condición hace falta | El libro pide nada más que $f$ sea un iso cuando $\Z G(f)$ lo es. Eso no alcanza. Sea $\C$ la categoría de los abiertos de $\RR$ con una métrica $\rho(x)\,dx^2$, con las funciones diferenciables que la conservan, y $\Z G$ el funtor que olvida la métrica. Cumple (b), (c) y (d), y si $\Z G(f)$ es un iso, $f$ también. Pero dos intervalos de longitudes distintas dan gavillas distintas y el mismo espacio anillado, así que no puede haber una equivalencia con una subcategoría geométrica: ahí dos objetos con el mismo espacio anillado son isomorfos.
+!! La primera condición hace falta | El libro pide nada más que $f$ sea un iso cuando $G(f)$ lo es. Eso no alcanza. Sea $\C$ la categoría de los abiertos de $\RR$ con una métrica $\rho(x)\,dx^2$, con las funciones diferenciables que la conservan, y $G$ el funtor que olvida la métrica. Cumple (b), (c) y (d), y si $G(f)$ es un iso, $f$ también. Pero dos intervalos de longitudes distintas dan gavillas distintas y el mismo espacio anillado, así que no puede haber una equivalencia con una subcategoría geométrica: ahí dos objetos con el mismo espacio anillado son isomorfos.
 ### Agregar cocientes
 Los abiertos no son la única manera de cubrir. Se escoge una clase geométrica $\mathcal M$ y una noción geométrica de cubierta (R), como en la [[II.3.1]], y se agregan las gavillas que así se dejan cubrir.
 @def III.10.3 | La categoría enriquecida | Sea $\C$ una categoría pequeña, $\mathcal M$ una clase geométrica de flechas y (R) una noción geométrica de cubierta, con $J_{\mathrm R}$ subcanónica. Las gavillas son para $J_{\mathrm R}$.

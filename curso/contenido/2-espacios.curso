@@ -79,7 +79,7 @@ Quien conoce la temperatura en todo el país la conoce en cada estado. Basta con
 - Un conjunto | $F(U)$ por cada abierto $U$. Sus elementos son las **secciones** de $F$ sobre $U$.
 - Una función | $F(U)\to F(V)$ por cada $V\subseteq U$. Es la **restricción**, y se escribe $s\mapsto s|_V$.
 - Dos reglas | $s|_U=s$, y si $W\subseteq V\subseteq U$, entonces $(s|_V)|_W=s|_W$.
-Un **morfismo** $\T\alpha\colon F\to G$ es una función $\T{\alpha_U}\colon F(U)\to G(U)$ por cada abierto, que respeta las restricciones, $\T{\alpha_V}(s|_V)=\T{\alpha_U}(s)|_V$.
+Un **morfismo** $\alpha\colon F\to G$ es una función $\alpha_U\colon F(U)\to G(U)$ por cada abierto, que respeta las restricciones, $\alpha_V(s|_V)=\alpha_U(s)|_V$.
 @/
 @def p27 | Pregavillas con estructura | Una **pregavilla de grupos**, o de anillos, es una pregavilla $F$ en la que cada $F(U)$ es un grupo, o un anillo, y las restricciones son homomorfismos. Los morfismos entre ellas son los de pregavillas formados por homomorfismos. Si $A$ es una pregavilla de anillos, una **pregavilla de $A$-módulos** es una pregavilla $M$ de grupos abelianos en la que cada $M(U)$ es un módulo sobre $A(U)$ y para todos los $a\in A(U)$, $m\in M(U)$ y $V\subseteq U$
 = (am)|_V=a|_V\,m|_V
@@ -102,7 +102,7 @@ Lo que falta es el camino de regreso. Si cada quien tiene su dato sobre un pedaz
 - Los traslapes | En la franja donde se enciman dos intervalos, las dos secciones dicen cosas distintas. | En cada franja hay dos secciones que opinan del mismo lugar, y no se ponen de acuerdo. Así no se pueden pegar.
 - Que coincidan | Se corrige $\Y{s_2}$ hasta que coincida con sus dos vecinas. | Corregimos la de en medio hasta que diga lo mismo que sus dos vecinas en cada franja.
 - Una y solo una | Ahora existe una sección $\S s$ en todo el espacio que se restringe a las tres. Y no hay otra. | Y ahora sí. Existe una sección sobre todo el espacio que se restringe a las tres. Además es la única, porque cada punto está en alguno de los intervalos.
-+ Arrastra los puntos rosas hasta que se puedan pegar las tres. | Bastó con que coincidieran de dos en dos.
++ Arrastra los puntos turquesa hasta que se puedan pegar las tres. | Bastó con que coincidieran de dos en dos.
 @def I.4.2 | Cubierta | Sea $U$ un abierto de $X$. Una **cubierta** de $U$ es una familia $(U_i)_{i\in I}$ de abiertos contenidos en $U$ cuya unión es $U$. Dos secciones $s,t\in F(U)$ de una pregavilla **coinciden localmente** si hay una cubierta de $U$ con $s|_{U_i}=t|_{U_i}$ para todo $i$.
 @/
 @def I.4.3 | Gavilla | Sea $F$ una pregavilla en $X$. Una **familia compatible**[@2] en una cubierta $(U_i)$ de $U$ es una sección $s_i\in F(U_i)$ por cada $i$, tal que para todos los $i,j$
@@ -183,19 +183,19 @@ Acerca la lupa a un punto. Lo que queda de una sección cuando la lupa se hace t
 @def - | Germen y tallo | Sea $F$ una pregavilla en $X$ y $x\in X$. Dos secciones $s\in F(U)$ y $t\in F(V)$, con $x\in U\cap V$, tienen el mismo **germen** en $x$ si existe un abierto $W\subseteq U\cap V$ con $x\in W$ donde $s|_W=t|_W$. El germen de $s$ se escribe $s_x$. El **tallo**[@6,9] de $F$ en $x$ es el conjunto de todos los gérmenes,
 = F_x=\Colim_{U\ni x}F(U)
 @/
-Un morfismo $\T\alpha\colon F\to G$ manda gérmenes a gérmenes, y da una función $\T{\alpha_x}\colon F_x\to G_x$ en cada tallo.
+Un morfismo $\alpha\colon F\to G$ manda gérmenes a gérmenes, y da una función $\alpha_x\colon F_x\to G_x$ en cada tallo.
 @teo - | Los tallos deciden | Sean $F$ y $G$ gavillas en $X$.
 - (i) | Si $s,t\in F(U)$ y $s_x=t_x$ para todo $x\in U$, entonces $s=t$.
-- (ii) | Un morfismo $\T\alpha\colon F\to G$ es un isomorfismo si y solo si cada $\T{\alpha_x}$ es una biyección.
+- (ii) | Un morfismo $\alpha\colon F\to G$ es un isomorfismo si y solo si cada $\alpha_x$ es una biyección.
 @/
 > Demostración
 + Los gérmenes deciden.
 Para cada $x\in U$ hay un abierto $W_x\ni x$ con $s|_{W_x}=t|_{W_x}$. Los $W_x$ cubren a $U$. Como $F$ es separada, $s=t$.
-+ Si $\T\alpha$ es isomorfismo, cada $\T{\alpha_x}$ es biyección.
-Su inversa es la que induce $\T\alpha^{-1}$ en los tallos.
-+ Si cada $\T{\alpha_x}$ es inyectiva, cada $\T{\alpha_U}$ lo es.
++ Si $\alpha$ es isomorfismo, cada $\alpha_x$ es biyección.
+Su inversa es la que induce $\alpha^{-1}$ en los tallos.
++ Si cada $\alpha_x$ es inyectiva, cada $\alpha_U$ lo es.
 Si $\alpha_U(s)=\alpha_U(t)$, entonces $\alpha_x(s_x)=\alpha_x(t_x)$ para todo $x\in U$. Por inyectividad $s_x=t_x$, y por la primera parte $s=t$.
-+ Si además cada $\T{\alpha_x}$ es suprayectiva, cada $\T{\alpha_U}$ lo es.
++ Si además cada $\alpha_x$ es suprayectiva, cada $\alpha_U$ lo es.
 Sea $r\in G(U)$. Para cada $x\in U$ hay un germen en $F_x$ que va a $r_x$. Es decir, hay un abierto $W_x\ni x$ dentro de $U$ y una sección $s^x\in F(W_x)$ con $\alpha(s^x)=r|_{W_x}$, achicando $W_x$ si hace falta.
 En $W_x\cap W_y$, las secciones $s^x$ y $s^y$ tienen la misma imagen, $r$. Como $\alpha$ es inyectiva en cada abierto, coinciden. Entonces se pegan en una $s\in F(U)$, y $\alpha_U(s)$ coincide con $r$ en cada $W_x$. Por lo tanto $\alpha_U(s)=r$.
 + Una biyección en cada abierto que respeta restricciones es un isomorfismo.

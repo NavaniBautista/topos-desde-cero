@@ -104,7 +104,7 @@ export const kan=escena({
   c+=op(t,SK.map((s,i)=>linea([[KX(s),KY(0)],[KX(s),KY(f[i])]],C.P,2,'none','stroke-dasharray="4 6"')+punto(KX(s),KY(f[i]),10,C.P,C.lamina,2.6)).join(''));
   const a=izq(x),b=der(x);
   c+=op(Math.min(l,r)*(1-e),linea([[KX(x),KY(a)],[KX(x),KY(b)]],C.tinta,2.6)+punto(KX(x),KY(a),6.5,C.X,C.lamina,2)+punto(KX(x),KY(b),6.5,C.Y,C.lamina,2));
-  c+=op(l,mat(KX(9)+12,KY(izq(8.5))+7,'[X:ρ_!f]',{t:22,ancla:'start'}))+op(r,mat(KX(9)+12,KY(der(8.9))+7,'[Y:ρ_*f]',{t:22,ancla:'start'}));
+  c+=op(l,mat(KX(9)+12,KY(izq(8.5))+7,'ρ_!f',{t:22,ancla:'start',color:C.Xt}))+op(r,mat(KX(9)+12,KY(der(8.9))+7,'ρ_*f',{t:22,ancla:'start',color:C.Yt}));
   return [lamina('',c,{w:660,h:376,desc:'Cuatro datos y las dos escaleras que los extienden'})];
  },
  lee({f,x}){const a=Math.max(0,...SK.map((s,i)=>s<=x+1e-9?f[i]:0)),b=Math.min(10,...SK.map((s,i)=>s>=x-1e-9?f[i]:10));return a===b?`En ${cifra(x)} las dos dicen <b>${a}</b>. Ahí no hay nada que escoger.`:`En ${cifra(x)}, los datos de antes obligan a valer al menos <b>${a}</b>, y los de después, a lo más <b>${b}</b>.`},

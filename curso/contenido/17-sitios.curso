@@ -10,7 +10,7 @@ Una función continua $f\colon X\to Y$ da un funtor entre los abiertos, que va a
 - Más abajo | Cambia el número de pedazos, y lo demás sigue igual. | Si lo movemos cambia el número de pedazos, pero esas dos cosas se siguen cumpliendo.
 + Mueve $V$ hasta que su imagen inversa tenga exactamente 2 pedazos. | Cerca del valor más alto o del más bajo.
 @def IV.4.1 | Morfismo de sitios | Sean $(\C,J)$ y $(\D,K)$ dos sitios. Un funtor $\rho\colon\C\to\D$ es un **morfismo de sitios** $(\C,J)\to(\D,K)$ si hay un morfismo de topos $f\colon\gav{\D}{K}\to\gav{\C}{J}$ con $f^*\circ\ell\cong\ell\circ\rho$.
-^ La imagen inversa de f extiende al funtor ρ | A:𝒞 0 0, B:𝒟 1.7 0, P:𝒞̂_J 0 1, Q:𝒟̂_K 1.7 1 | A>B ρ Z, A>P ℓ . o, B>Q ℓ, P>Q f^* X o
+^ La imagen inversa de f extiende al funtor ρ | A:𝒞 0 0, B:𝒟 1.7 0, P:𝒞̂_J 0 1, Q:𝒟̂_K 1.7 1 | A>B ρ Z, A>P ℓ . o, B>Q ℓ, P>Q f^* Z o
 @/
 @obs p347,p348,morfismos-de-sitios | Cuatro comentarios |
 - (i) | $f$ es único salvo un único isomorfismo, porque a $f^*$ la decide lo que hace con los $\ell(X)$. Va en sentido contrario a $\rho$, igual que con las funciones continuas.
@@ -186,7 +186,7 @@ Hay funtores que no conservan intersecciones y aun así dan un morfismo de topos
 + Pon a $W$ en la otra hoja y haz que las sombras se encimen. | $U\cap W=\emptyset$ y $f(U)\cap f(W)\neq\emptyset$.
 La sombra manda cubiertas en cubiertas, pero no es plana, y tampoco es continua. Lo que importa ahora es que las cubiertas se puedan levantar.
 @def IV.5.1 | Comorfismo de sitios | Sean $(\C,J)$ y $(\D,K)$ dos sitios. Un funtor $\rho\colon\C\to\D$ es un **comorfismo de sitios** $(\C,J)\to(\D,K)$ si hay un morfismo de topos $f\colon\gav{\C}{J}\to\gav{\D}{K}$ con $f^*\circ j^*\cong j^*\circ\rho^*$, donde $\rho^*$ es componer con $\rho$.
-^ La imagen inversa de f es lo que queda de componer con ρ | A:𝒟̂ 0 0, B:𝒞̂ 1.7 0, P:𝒟̂_K 0 1, Q:𝒞̂_J 1.7 1 | A>B ρ^* Z, A>P j^* . o, B>Q j^*, P>Q f^* X o
+^ La imagen inversa de f es lo que queda de componer con ρ | A:𝒟̂ 0 0, B:𝒞̂ 1.7 0, P:𝒟̂_K 0 1, Q:𝒞̂_J 1.7 1 | A>B ρ^* Z, A>P j^* . o, B>Q j^*, P>Q f^* Z o
 @/
 @obs p366,p367,comorfismos-de-sitios | Tres comentarios |
 - (i) | $f$ es único salvo un único isomorfismo, y ahora va en el mismo sentido que $\rho$. $f^*G$ es la gavilla asociada a $G\circ\rho$, porque $f^*\cong f^*j^*j_*\cong j^*\rho^*j_*$.
@@ -348,7 +348,7 @@ A $\ell(g)\colon\ell(\pi(X'))\to\ell(\pi(X))$ le toca, por la equivalencia, una 
 - (ii) | $\pi_\D\colon(\D\backslash\C,\widetilde K)\to(\D,K)$ es un morfismo y un comorfismo de sitios, y los dos morfismos de topos que da son equivalencias inversas entre $\gav{\D}{K}$ y $\gav{(\D\backslash\C)}{\widetilde K}$.
 - (iii) | $i_\C\colon(\C,J)\to(\D\backslash\C,\widetilde K)$ es un morfismo de sitios, y su adjunto izquierdo $\pi_\C\colon(\D\backslash\C,\widetilde K)\to(\C,J)$ es un comorfismo de sitios. Los dos dan el mismo morfismo de topos.
 - (iv) | $f$ es la composición de la equivalencia $\gav{\D}{K}\simeq\gav{(\D\backslash\C)}{\widetilde K}$ con el morfismo de topos del comorfismo $\pi_\C$.
-^ El funtor ρ pasa por su cono izquierdo | A:𝒞 0 0, B:𝒟\𝒞 2 0, Q:𝒟 3.9 0 | A>B i_𝒞 S c14, B>A π_𝒞 Z c14, B>Q π_𝒟 X
+^ El funtor ρ pasa por su cono izquierdo | A:𝒞 0 0, B:𝒟\𝒞 2 0, Q:𝒟 3.9 0 | A>B i_𝒞 Z c14, B>A π_𝒞 Z c14, B>Q π_𝒟 Z
 @/
 > Demostración
 + El cono cumple las hipótesis del lema de comparación.

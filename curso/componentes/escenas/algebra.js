@@ -27,7 +27,7 @@ export const huecos=escena({
   c+=CAR.map((q,i)=>{const on=a[i]>.5,x=14+i*78;return op(t,rect(x,318,70,42,on?C[TCAR[i]+'s']:C.caja,on?C[TCAR[i]]:C.linea,on?2.6:1.7,11)+fuerte(x+35,345,q.map(k=>k+1).join(''),on?C[TCAR[i]+'t']:C.grafito,17))}).join('');
   // Las cuatro, seis y n dimensiones. Lo que una d manda se tacha con lo que recibe la siguiente, y lo verde sobra.
   let b=['ℝ^4','ℝ^6','ℝ^'+n].map((s,i)=>mat(COL[i],36,s,{t:27})+texto(COL[i],58,['vértices','aristas','caras'][i],C.grafito,14.5)).join('');
-  b+=[0,1].map(i=>va([COL[i],29],[COL[i+1],29],{T:'N',ra:25,rb:25,g:2.2,cabeza:9})+mat((COL[i]+COL[i+1])/2,20,'d',{t:19,color:C.Nt})).join('');
+  b+=[0,1].map(i=>va([COL[i],29],[COL[i+1],29],{T:'X',ra:25,rb:25,g:2.2,cabeza:9})+mat((COL[i]+COL[i+1])/2,20,'d',{t:19,color:C.Xt})).join('');
   const caja=(i,k,o,verde)=>op(o,rect(COL[i]-32,ren(k),64,24,C.Ns,C.N,1.5,7))+op(o*verde,rect(COL[i]-32,ren(k),64,24,C.Ss,C.S,2.6,7));
   const manda=(i,k,o)=>op(o,va([COL[i]+32,ren(k)+12],[COL[i+1]-32,ren(k)+12],{T:'N',ra:3,rb:4,g:1.9,cabeza:8}));
   b+=veces(4,k=>caja(0,k,1,k===3?1:0)).join('')+veces(6,k=>caja(1,k,1,k<3?0:1-w[k-3])).join('')+veces(4,k=>caja(2,k+3,w[k],k===3?1:0)).join('')+veces(3,k=>manda(0,k,1)+manda(1,k+3,w[k])).join('');

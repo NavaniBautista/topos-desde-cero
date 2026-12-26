@@ -18,7 +18,7 @@ export const vaiven=escena({
  dibuja({m,f,t,p}){
   const J=cual(m)===0,F=f.map(red),xf=x=>{const a=Math.floor(x+1e-6),b=Math.min(2,a+1);return mezcla(PY(a),PY(b),x-a)};let c='';
   c+=op(t,linea([[24,168],[440,168]],C.linea,2)+linea([[24,262],[440,262]],C.linea,2)+mat(464,176,'X',{t:25})+mat(464,270,'Y',{t:25}));
-  c+=veces(4,i=>va([PX(i),168],[xf(f[i]),262],{T:'N',ra:13,rb:14,g:3,u:fase(t,.2+i*.1,.6+i*.1)})).join('')+op(t,veces(4,i=>punto(PX(i),168,10,C.N,C.lamina,2.2)).join('')+veces(3,j=>punto(PY(j),262,10,C.N,C.lamina,2.2)).join(''));
+  c+=veces(4,i=>va([PX(i),168],[xf(f[i]),262],{T:'X',ra:13,rb:14,g:3,u:fase(t,.2+i*.1,.6+i*.1)})).join('')+op(t,veces(4,i=>punto(PX(i),168,10,C.N,C.lamina,2.2)).join('')+veces(3,j=>punto(PY(j),262,10,C.N,C.lamina,2.2)).join(''));
   // Fibras de arriba hacia arriba y de abajo hacia abajo.
   const torre=(x,y,n,T,s,o)=>op(o,veces(n,k=>punto(x+(n>4?((k%4)-1.5)*19:0),y+s*(24+(n>4?Math.floor(k/4):k)*20),8.2,C[T],C.lamina,1.8)).join(''));
   if(J){
@@ -49,10 +49,10 @@ export const esPunto=escena({
   const bo=(q,T,on=ve||pe)=>(on?punto(...q,14,C[T+'s'],C[T],1.8):'')+punto(...q,8,on?C[T]:C.suave,C.lamina,2),fl=(a,b,T,o={})=>va(a,b,{T:ar||pe?T:'N',color:ar||pe?'':C.suave,ra:12,rb:13,g:ar?4.4:3,...o});
   const A=(x,y,T='X')=>fl([x,y-32],[x,y+32],T)+bo([x,y-32],T)+bo([x,y+32],T);
   let c=op(t,rect(14,22,420,140,C.niebla,'none',0,16)+texto(30,46,'Multiplicar',C.grafito,15.5,'start','font-weight="650"'));
-  c+=op(t,A(66,102)+mat(104,110,'×',{t:24})+A(142,102,'Y')+va([176,102],[214,102],{T:'Z',ra:0,rb:0,g:3.2}));
+  c+=op(t,A(66,102)+mat(104,110,'×',{t:24})+A(142,102,'Y')+va([176,102],[214,102],{T:'N',color:C.tinta,ra:0,rb:0,g:3.2}));
   const q=[[270,70],[366,70],[270,134],[366,134]];
   c+=op(t,fl(q[0],q[3],TP[0])+bo(q[0],TP[0])+bo(q[3],TP[0])+bo(q[1],pe?TP[1]:TP[0])+bo(q[2],pe?TP[2]:TP[0]));
-  c+=op(p,rect(14,182,420,150,C.niebla,'none',0,16)+texto(30,206,'Pegar',C.grafito,15.5,'start','font-weight="650"')+A(66,266)+trazo('M82 236Q112 266 82 296',C.P,2.6,'none','stroke-dasharray="5 5"')+texto(148,240,'se pegan',C.Pt,15,'middle')+va([186,266],[224,266],{T:'Z',ra:0,rb:0,g:3.2})+vuelve([318,290],90,{r:27,R:14,T:ar||la||pe?'S':'N',color:ar||la||pe?'':C.suave,g:ar||la?4.4:3})+(la?'':'')+bo([318,290],'S'));
+  c+=op(p,rect(14,182,420,150,C.niebla,'none',0,16)+texto(30,206,'Pegar',C.grafito,15.5,'start','font-weight="650"')+A(66,266)+trazo('M82 236Q112 266 82 296',C.P,2.6,'none','stroke-dasharray="5 5"')+texto(148,240,'se pegan',C.Pt,15,'middle')+va([186,266],[224,266],{T:'N',color:C.tinta,ra:0,rb:0,g:3.2})+vuelve([318,290],90,{r:27,R:14,T:ar||la||pe?'S':'N',color:ar||la||pe?'':C.suave,g:ar||la?4.4:3})+(la?'':'')+bo([318,290],'S'));
   // Las dos cuentas.
   const cuenta=(y,a,b,ok,o,s1,s2)=>op(o,rect(446,y,222,ok?140:140,ok?C.Ss:C.Qs,'none',0,16)+fuerte(502,y+68,a,ok?C.St:C.Qt,36)+fuerte(557,y+64,ok?'=':'≠',C.grafito,26)+fuerte(612,y+68,b,C.tinta,36)+texto(502,y+94,s1,C.grafito,14)+texto(612,y+94,s2,C.grafito,14)+(ok?si:no)(557,y+118,10));
   c+=cuenta(22,F.p,F.a*F.a,F.p===F.a*F.a,t,'en A × A',`${F.a} × ${F.a}`)+cuenta(187,F.l,F.c,F.l===F.c,p,'en el lazo','al pegar');
@@ -123,7 +123,7 @@ export const filtro=escena({
   c+=op(j,juicio(48,290,a?1:0,'no es vacío')+juicio(190,290,b?1:0,'si está una, están las que la contienen')+juicio(48,326,d?1:0,'cada dos tienen adentro una en común'));
   return [lamina('',c,{w:640,h:352,desc:'Un muro de piezas con algunas escogidas y las tres condiciones de un filtro'})];
  },
- lee({F}){const s=enF(F),b=sube(F),d=comun(F);return !s.length?'No hay ninguna pieza escogida.':b&&d?`Es un <b>filtro</b> de ${plural(s.length,'pieza','piezas')}. Cada una está dentro de la anterior, y se van acercando a un lugar.`:!b?'Falta una pieza que contiene a otra que sí está. Las marcadas en rojo tendrían que entrar.':'Hay dos piezas escogidas que no tienen adentro ninguna en común. No se acercan al mismo lugar.'},
+ lee({F}){const s=enF(F),b=sube(F),d=comun(F);return !s.length?'No hay ninguna pieza escogida.':b&&d?`Es un <b>filtro</b> de ${plural(s.length,'pieza','piezas')}. Cada una está dentro de la anterior, y se van acercando a un lugar.`:!b?'Falta una pieza que contiene a otra que sí está. Las marcadas en naranja tendrían que entrar.':'Hay dos piezas escogidas que no tienen adentro ninguna en común. No se acercan al mismo lugar.'},
  meta:({F})=>sube(F)&&comun(F)&&enF(F).length===4
 });
 
@@ -138,7 +138,7 @@ export const asigna=escena({
  zonas:({s})=>veces(24,n=>({x:AX(n%6),y:AY(Math.floor(n/6)),w:56,h:46,nombre:`El punto ${n%6+1} ${s[n]>.5?'está':'no está'} sobre la pieza ${Math.floor(n/6)+1}`,puesta:s[n]>.5,parche:{s:s.map((x,m)=>m===n?(x>.5?0:1):x)},ms:0})),
  dibuja({s,t,j}){
   const n=veces(6,c=>cuentaC(s,c)),pl=n.every(x=>x<2),cu=n.every(x=>x>0);let c='';
-  c+=op(t,rect(20,AY(0),52,202,C.Zs,C.Z,2.2,8)+mat(46,AY(0)+108,'X',{t:24})+veces(2,i=>rect(76,AY(2*i),52,98,C.Zs,C.Z,2.2,8)).join('')+veces(4,r=>rect(132,AY(r),52,46,C.Zs,C.Z,2.2,8)).join(''));
+  c+=op(t,rect(20,AY(0),52,202,C.Ns,C.N,2.2,8)+mat(46,AY(0)+108,'X',{t:24})+veces(2,i=>rect(76,AY(2*i),52,98,C.Ns,C.N,2.2,8)).join('')+veces(4,r=>rect(132,AY(r),52,46,C.Ns,C.N,2.2,8)).join(''));
   c+=op(t,veces(6,k=>mat(AX(k)+28,30,`y_${k+1}`,{t:20,color:j>.5&&n[k]!==1?C.Qt:C.tinta})).join('')+veces(4,r=>linea([[186,AY(r)+23],[226,AY(r)+23]],C.linea,2,'none','stroke-dasharray="4 5"')).join(''));
   c+=veces(24,m=>{const k=m%6,on=s[m]>.5,T=j>.5&&n[k]>1?'Q':'S';return op(fase(t,.2+k*.05,.6+k*.05),rect(AX(k),AY(Math.floor(m/6)),56,46,on?C[T+'s']:C.caja,on?C[T]:C.linea,on?2.6:1.5,9)+(on?punto(AX(k)+28,AY(Math.floor(m/6))+23,9,C[T],C.lamina,2):''))}).join('');
   c+=op(j,juicio(40,284,pl?1:0,'plano: nadie está en dos piezas ajenas')+juicio(40,320,cu?1:0,'cubre: todos están en alguna')+(pl&&cu?fuerte(520,306,'es una función Y → X',C.St,16.5):''));

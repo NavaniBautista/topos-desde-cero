@@ -1,7 +1,7 @@
 // Cada signo de una fórmula lleva el color de lo que es, como en un pizarrón con gises de colores.
 //   cat categoría   fle flecha   obj objeto   fun funtor   tra transformación natural   yon el funtor de Yoneda   est un objeto cualquiera
 // Qué es cada letra se dice en contenido/tipos.tsv, para todo el curso, por capítulo, por lección o por enunciado.
-export const CLASES={cat:'s-cat',fle:'s-fle',obj:'s-obj',fun:'s-fun',tra:'s-tra',sig:'s-sig',yon:'s-yon',est:'s-est'};
+export const CLASES={cat:'s-cat',fle:'s-fle',obj:'s-obj',fun:'s-fun',cri:'s-cri',tra:'s-tra',sig:'s-sig',yon:'s-yon',est:'s-est'};
 const GRIEGAS={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'varphi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega',ℓ:'ell'};
 const DE={...Object.fromEntries(Object.entries(GRIEGAS).map(([g,n])=>['\\'+n,g])),...Object.fromEntries([...'ABCDEFGHKLMUVW'].map((c,i)=>['\\'+c,'@'+c])),'\\Oc':'@O','\\Af':'𝔸','\\PP':'ℙ','\\GG':'𝔾'};
 let tipos=new Map();
@@ -91,6 +91,10 @@ export function leeTipos(filas){
  return {de:(...lugares)=>{const m=new Map(porLugar.get('todo'));for(const l of lugares)if(l&&porLugar.has(l)){usados.add(l);for(const [k,x] of porLugar.get(l))m.set(k,x)}return m},sobran:()=>[...porLugar.keys()].filter(l=>!usados.has(l))};
 }
 
+// La misma lista para los letreros de una figura, agrupada por color: «K@C @D|ZF G f*|NX Y|Xf g».
+const ROL={K:['cat'],X:['fle'],N:['obj'],Z:['fun','cri'],T:['tra']};
+export const paraFigura=m=>Object.entries(ROL).map(([c,t])=>[c,[...m].filter(([k,x])=>t.includes(x)&&/^@?[^!%^~⇒¯@][*_]?$/u.test(k)).map(q=>q[0])]).filter(g=>g[1].length).map(([c,v])=>c+v.join(' ')).join('|');
+
 // ---------- Lo que una fórmula declara ----------
 // En f: X → Y la letra f tiene que ser una flecha, y en F: 𝒞 → 𝒟 un funtor. Si tipos.tsv dice otra cosa, la página no se construye.
 const NOMBRE=String.raw`(?:\\(?:mathcal|widetilde|widehat|overline)\s*(?:\{[^{}]*\}|\\[a-zA-Z]+|[A-Za-z])|\\[a-zA-Z]+|[A-Za-z])(?:'|\s*[_^](?:\{(?:[^{}]|\{[^{}]*\})*\}|\\[a-zA-Z]+|[^{}\\]))*`;
@@ -108,7 +112,7 @@ function clase(x){
  if(x[0]==='(')return tp==='cat'?'cat':'?';
  const resto=x.replace(new RegExp('^'+NOMBRE),'').trim();
  if(tp==='cat')return resto[0]==='('&&k!=='@O'?'hom':'cat';
- if(tp==='fun')return resto[0]==='('?'valor':'gav';
+ if(tp==='fun'||tp==='cri')return resto[0]==='('?'valor':'gav';
  return tp==='obj'?'obj':'?';
 }
 // Los nombres de una lista como f,g. De u_1, …, u_n solo se toma el último.
@@ -137,7 +141,7 @@ export function contradicciones(t){
  }
  // Un elemento de un conjunto o de un anillo no es una flecha.
  for(const m of t.matchAll(new RegExp(String.raw`(?:^|[\s,;=({\[|]|\\\{|\\[a-zA-Z]+\s)(${NOMBRE}(?:\s*,\s*${NOMBRE})*)\s*\\(?:not)?in(?![a-zA-Z])\s*(${NOMBRE})\s*(\(?)`,'g'))){
-  const tb=tipos.get(letraDe(m[2]));if(!(tb==='obj'||(tb==='fun'&&m[3]))||/^[SR]/.test(m[2])||/\^\{?[A-Z]/.test(m[2]))continue;
+  const tb=tipos.get(letraDe(m[2]));if(!(tb==='obj'||(tb==='fun'&&m[3]))||/\^\{?[A-Z]/.test(m[2]))continue;
   for(const x of nombres(m[1])){const k=letraDe(x),tp=tipos.get(k);if(tp==='fle'||tp==='obj'||tp==='tra'||tp==='fun')sal.push({letra:k,es:tp,debe:'nada',donde:`${x} ∈ ${m[2]}${m[3]}`})}
  }
  for(const m of t.matchAll(/(?:\[\\tfrac1\{?|\[1\/|(?<![A-Za-z\\_])([DV])\()([a-z])(?![a-z(])/g))if(tipos.get(m[2])==='fle'&&(!m[1]||!['fun','obj'].includes(tipos.get(m[1]))))sal.push({letra:m[2],es:'fle',debe:'nada',donde:m[0]});

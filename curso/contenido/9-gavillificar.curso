@@ -110,7 +110,7 @@ Cada objeto $X$ de $\C$ da una pregavilla $\yo(X)$, y al gavillificar, una gavil
 @obs p187 | Lo que conserva el funtor canónico |
 - (i) | $\ell$ conserva los límites finitos que existan en $\C$, porque $\yo$ y $j^*$ los conservan.
 - (ii) | En general no conserva los colímites, porque $\yo$ no los conserva.
-- (iii) | Un funtor $\Z\rho\colon\C\to\D$ hacia una categoría localmente pequeña da un funtor $\D\to\gav{\C}{J}$, que manda $Y$ a la gavilla asociada a $X\mapsto\Hom(\Z\rho(X),Y)$. También conserva los límites finitos.
+- (iii) | Un funtor $\rho\colon\C\to\D$ hacia una categoría localmente pequeña da un funtor $\D\to\gav{\C}{J}$, que manda $Y$ a la gavilla asociada a $X\mapsto\Hom(\rho(X),Y)$. También conserva los límites finitos.
 @/
 Puede confundir flechas, y eso depende de la topología.
 % identifica | Dos flechas que se pueden confundir | $a$ y $b$ son distintas, pero coinciden después de $f$. Escoge qué familias cubren a $U$. | ¿Cuándo se vuelven iguales dos flechas al entrar al topos?

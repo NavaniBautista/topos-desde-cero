@@ -113,7 +113,7 @@ export const indivisibles=escena({
  zonas:({w})=>QN.map((n,i)=>({x:QP[n][0],y:QP[n][1],r:26,nombre:`El objeto ${n}, ${w[i]>.5?'indivisible':'divisible'}`,puesta:w[i]>.5,parche:{w:w.map((x,j)=>j===i?(x>.5?0:1):x)},ms:0})),
  dibuja({w,t,r}){
   const O=QN.filter((n,i)=>w[i]>.5);
-  let c=[['a','b'],['a','c'],['b','X'],['c','X']].map(([p,q])=>va(QP[p],QP[q],{T:'N',ra:25,rb:26,g:2.8,u:t})).join('');
+  let c=[['a','b'],['a','c'],['b','X'],['c','X']].map(([p,q])=>va(QP[p],QP[q],{T:'X',ra:25,rb:26,g:2.8,u:t})).join('');
   c+=QN.map((n,i)=>{const p=QP[n],on=w[i]>.5;return punto(...p,23,on?C.S:C.caja,on?C.lamina:C.S,on?2:2.4,on?'':'stroke-dasharray="6 5"')+mat(p[0],p[1]+8,n,{t:25,color:on?C.sobre:C.St})}).join('');
   // A la derecha, la criba más chica que cubre a cada objeto.
   c+=op(r,texto(470,46,'la criba más chica que cubre a cada uno',C.grafito,15.5)+['X','b','c','a'].map((n,i)=>{const y=84+i*56,g=BAJO[n].filter(m=>O.includes(m)),max=O.includes(n);

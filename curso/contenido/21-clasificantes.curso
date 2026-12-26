@@ -6,7 +6,7 @@ Un número real es un modelo de una teoría. Tiene una afirmación «$p<x$» y o
 % cortadura | Un número que cambia con el lugar | Mueve $p$ y $q$. Las barras son los abiertos donde vale cada afirmación. | ¿Qué es un número real, visto desde un espacio?
 - Una función continua | En cada punto de $X$ hay un número. | Esta curva le asocia un número a cada punto. Pensemos que es un solo número, y que su valor depende de dónde lo mires.
 - ¿Es mayor que $p$? | La respuesta es un abierto de $X$. | Si preguntas si ese número pasa de cierto valor, la respuesta no es sí o no. Es el pedazo azul, los lugares donde es cierto.
-- ¿Es menor que $q$? | Si $p<q$, los dos abiertos cubren a $X$. | La otra pregunta es si queda abajo de un valor más alto. Es el pedazo rosa. Entre los dos cubren todo, porque ningún número puede fallar las dos.
+- ¿Es menor que $q$? | Si $p<q$, los dos abiertos cubren a $X$. | La otra pregunta es si queda abajo de un valor más alto. Es el pedazo turquesa. Entre los dos cubren todo, porque ningún número puede fallar las dos.
 - Con los valores al revés | Si $q\le p$, los abiertos no se tocan. | Si los valores se voltean, los dos pedazos ya no se tocan. Ningún número puede cumplir las dos cosas.
 + Haz que $p=q$ y que a los dos abiertos juntos les falten exactamente 2 puntos. | A una altura por la que la curva pase dos veces.
 Los axiomas de esa teoría dicen lo que se ve en la figura:

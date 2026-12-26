@@ -9,7 +9,7 @@ import {TODAS,muro,genera,enCriba,cubre,pulsa,lugarDe,parte} from './cribas.js';
 // F(b) y F(c) tienen tres elementos cada uno, y F(a) dos. rb y rc dicen a dónde se restringe cada quien.
 const RB=[0,0,1],RC=[0,1,1],TA=['P','R'],PAR=junta(3,i=>junta(3,j=>RB[i]===RC[j]?`${i}${j} `:'')).trim().split(' ').map(s=>[+s[0],+s[1]]);
 const GX=i=>318+i*78,GY=j=>128+j*78;
-const rombo=(o,{X=1}={})=>op(o,va([92,300],[52,204],{T:'N',ra:21,rb:21,g:2.4})+va([92,300],[132,204],{T:'N',ra:21,rb:21,g:2.4})+va([52,204],[92,108],{T:'N',ra:21,rb:21,g:2.4})+va([132,204],[92,108],{T:'N',ra:21,rb:21,g:2.4})+obj([92,300],'a',{r:18})+obj([52,204],'b',{r:18,T:'X'})+obj([132,204],'c',{r:18,T:'Y'})+obj([92,108],'X',{r:18,T:'S'}));
+const rombo=(o,{X=1}={})=>op(o,[[[92,300],[52,204]],[[92,300],[132,204]],[[52,204],[92,108]],[[132,204],[92,108]]].map(([p,q])=>va(p,q,{ra:21,rb:21,g:2.4})).join('')+obj([92,300],'a',{r:18})+obj([52,204],'b',{r:18,T:'X'})+obj([132,204],'c',{r:18,T:'Y'})+obj([92,108],'X',{r:18,T:'S'}));
 export const parejas=escena({
  tam:[660,372],controles:[],sueltos:['n'],
  inicio:{n:[1,1,1,1],t:0,p:0,s:0},libre:{t:1,p:1,s:1},ajuste:{n:[1,0,2,1],t:1,p:1,s:1},
@@ -142,14 +142,14 @@ export const identifica=escena({
  pasos:[{ms:1700,a:{t:1}},{ms:1600,a:{r:1}},{ms:1900,a:{j:uno(1,4)}},{ms:1900,a:{j:uno(3,4)}}],
  dibuja({j,t,r}){
   const J=cual(j),ig=entre(j[1]),V=[54,92],W=[54,232],U=[178,162],X=[322,162],cf=J===1||J===3,cg=J===2||J===3,q={ra:23,rb:24,g:3.4,t:23};
-  let c=rect(14,34,344,262,C.Zs,'none',0,18)+mat(334,64,'𝒞',{t:26,color:C.Zt});
-  c+=va(V,U,{...q,T:'X',n:'f',u:t,brillo:cf?1:0})+va(W,U,{...q,T:'Y',n:'g',u:t,lado:-1,brillo:cg?1:0})+va(U,X,{...q,T:'R',n:'a',c:22,u:t})+va(U,X,{...q,T:'T',n:'b',c:-22,u:t,lado:-1});
+  let c=rect(14,34,344,262,C.Ks,'none',0,18)+mat(334,64,'𝒞',{t:26,color:C.Kt});
+  c+=va(V,U,{...q,T:'R',n:'f',u:t,brillo:cf?1:0})+va(W,U,{...q,T:'R',n:'g',u:t,lado:-1,brillo:cg?1:0})+va(U,X,{...q,T:'X',n:'a',c:22,u:t})+va(U,X,{...q,T:'Y',n:'b',c:-22,u:t,lado:-1});
   c+=op(t,obj(V,'V')+obj(W,'W')+obj(U,'U',{T:cf||cg?'P':''})+obj(X,'X'));
   c+=op(t,mat(186,284,'a∘f = b∘f ,  a∘g ≠ b∘g',{t:20}));
   // A la derecha, las mismas flechas en el topos.
   const U2=[438,162],X2=[610,162];
-  c+=op(r,rect(388,34,268,262,C.Ys,'none',0,18)+mat(522,64,'𝒞̂_J',{t:26,color:C.Yt})+va([362,162],[386,162],{T:'Z',ra:0,rb:0,g:3.6})
-   +va(U2,X2,{...q,ra:32,rb:32,T:ig>.5?'S':'R',c:22*(1-ig),n:ig>.5?'ℓ(a) = ℓ(b)':'ℓ(a)',t:ig>.5?19:23,sep:ig>.5?22:14})+(ig<.97?op(1-ig,va(U2,X2,{...q,ra:32,rb:32,T:'T',c:-22*(1-ig),n:'ℓ(b)',lado:-1})):'')
+  c+=op(r,rect(388,34,268,262,C.Ks,'none',0,18)+mat(522,64,'𝒞̂_J',{t:26,color:C.Kt})+va([362,162],[386,162],{T:'Z',ra:0,rb:0,g:3.6})
+   +va(U2,X2,{...q,ra:32,rb:32,T:ig>.5?'S':'X',c:22*(1-ig),n:ig>.5?'ℓ(a) = ℓ(b)':'ℓ(a)',t:ig>.5?19:23,sep:ig>.5?22:14})+(ig<.97?op(1-ig,va(U2,X2,{...q,ra:32,rb:32,T:'Y',c:-22*(1-ig),n:'ℓ(b)',lado:-1})):'')
    +obj(U2,'ℓ(U)',{r:19,t:20})+obj(X2,'ℓ(X)',{r:19,t:20})+texto(522,284,J===1?'se volvieron la misma':'siguen siendo dos',J===1?C.St:C.grafito,16,'middle','font-weight="650"'));
   return [lamina('',c,{w:660,h:340,desc:'Dos flechas paralelas en una categoría y sus imágenes en el topos'})];
  },
