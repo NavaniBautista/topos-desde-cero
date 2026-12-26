@@ -6,7 +6,6 @@ const GRIEGAS={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'ze
 const DE={...Object.fromEntries(Object.entries(GRIEGAS).map(([g,n])=>['\\'+n,g])),...Object.fromEntries([...'ABCDEFGHKLMUVW'].map((c,i)=>['\\'+c,'@'+c])),'\\Oc':'@O','\\Af':'𝔸','\\PP':'ℙ','\\GG':'𝔾'};
 let tipos=new Map();
 export const ponTipos=m=>{tipos=m};
-export const tipoDe=k=>tipos.get(k);
 
 const grupo=(t,i)=>{let n=0,j=i;do{if(t[j]==='\\')j++;else if(t[j]==='{')n++;else if(t[j]==='}')n--;j++}while(n&&j<t.length);return j};
 // El argumento que empieza en i: un grupo, una orden o un signo.
@@ -18,11 +17,16 @@ const viste=(c,s)=>c?`\\htmlClass{${CLASES[c]}}{${s}}`:s;
 const FLECHAS=/^\\(?:to|hookrightarrow|hookleftarrow|rightarrowtail|twoheadrightarrow|rightrightarrows|longrightarrow|longleftarrow|leftarrow|rightleftarrows|leftrightarrows|dashrightarrow)(?![a-zA-Z])/;
 const TOMA={frac:2,tfrac:2,dfrac:2,binom:2,sqrt:1,overset:2,underset:2,stackrel:2,ent:1,mods:2,solo:1,ax:1,ay:1,ar:1,at:1,ap:1,az:1,as:1,aq:1,an:1,phantom:1,boxed:1,underbrace:1,overbrace:1};
 const RAPIDO=/[A-Za-z\\]/;
+// f^*, f_*, f_! y también j_K^*.
+const ESTRELLA=/^\s*'*\s*(?:_\s*(?:\{[^{}*!]*\}|\\[a-zA-Z]+|[A-Za-z0-9])\s*)?[_^]\s*(?:\*|!|\{\s*(?:\*|!)\s*\})/;
+
+// Qué es la letra k, según lo que lleva pegado: primero la seña con asterisco o con subíndice, y si no la hay, la letra sola.
+const esDe=(k,sigue)=>(ESTRELLA.test(sigue)&&tipos.get(k+'*'))||(/^\s*_/.test(sigue)&&tipos.get(k+'_'))||tipos.get(k);
 
 export function colorea(t){
  let s='',i=0,antes='';
  // Los exponentes y subíndices que siguen a una letra. Devuelve lo que va dentro de su color.
- const adornos=(tipo,estrella)=>{
+ const adornos=tipo=>{
   let d='';
   for(;;){
    let j=i;while(t[j]===' ')j++;
@@ -33,7 +37,6 @@ export function colorea(t){
   }
   return d;
  };
- const estrellado=()=>{const m=t.slice(i).match(/^\s*'*\s*[_^]\s*(?:(\*|!)|\{\s*(\*|!)\s*\})/);return !!m};
  while(i<t.length){
   const r=t.slice(i),c=t[i];
   if(!RAPIDO.test(r)&&!/[_^]/.test(r)){s+=r;break}
@@ -55,6 +58,7 @@ export function colorea(t){
    if(m==='\\id'){i=sig;const q=t.slice(i).match(/^\s*_\s*\{?\s*(\\[A-Z][a-z]*)/),f=q&&(tipos.get(DE[q[1]])==='cat'||/^\\(?:pre|gav|Conj)/.test(q[1]))?'fun':'fle';s+=viste(f,'\\id'+adornos(f));antes='id';continue}
    if(FLECHAS.test(m)){i=sig;s+=viste('sig',m)+'\\allowbreak ';antes='→';continue}
    if(m==='\\va'||m==='\\xrightarrow'||m==='\\xleftarrow'){let j=sig,o='';while(t[j]===' ')j++;if(t[j]==='['){const k=t.indexOf(']',j);o='['+colorea(t.slice(j+1,k))+']';j=k+1}const k=argumento(t,j);i=k;s+=viste('sig',`${m}${o}{\\htmlClass{s-tin}{${colorea(sinLlaves(t.slice(j,k)))}}}`)+'\\allowbreak ';antes='→';continue}
+   if(m==='\\op'){i=sig;s+='^{\\htmlClass{s-cat}{\\mathrm{op}}}';antes='}';continue}
    if(m==='\\nat'){i=sig;s+=viste('tra',m)+'\\allowbreak ';antes='→';continue}
    if(m==='\\Rightarrow'&&tipos.get('⇒')){i=sig;s+=viste(tipos.get('⇒'),m)+'\\allowbreak ';antes='→';continue}
    // Un acento cubre a su letra: \widetilde M, \widehat\rho, \overline{x}.
@@ -62,7 +66,7 @@ export function colorea(t){
     const tp=tipos.get(ac+k)??tipos.get(ac)??(k.length<3?tipos.get(k):undefined);i=j;s+=tp&&tp!=='nada'?viste(tp,`${m}{${x}}`+adornos(tp)):`${m}{${colorea(x)}}`;antes='A';continue}
    if(m==='\\mathcal'||m==='\\mathfrak'){const j=argumento(t,sig),x=sinLlaves(t.slice(sig,j)).trim(),tp=tipos.get((m==='\\mathcal'?'!':'%')+x);i=j;s+=tp&&tp!=='nada'?viste(tp,`${m}{${x}}`+adornos(tp)):`${m}{${x}}`;antes='A';continue}
    const k=DE[m];
-   if(k){i=sig;const e=estrellado(),tp=(e&&tipos.get(k+'*'))||(/^\s*_/.test(t.slice(sig))&&tipos.get(k+'_'))||tipos.get(k),op=/^\s*\\op(?![a-zA-Z])/;
+   if(k){i=sig;const tp=esDe(k,t.slice(sig)),op=/^\s*\\op(?![a-zA-Z])/;
     if(tp&&tp!=='nada'){let d=m+adornos(tp);const o=t.slice(i).match(op);if(o&&tp==='cat'){d+='\\op ';i+=o[0].length}s+=viste(tp,d)}else s+=m+' ';
     antes='A';continue}
    s+=m;if(/[a-zA-Z]$/.test(m)&&/[a-zA-Z]/.test(t[sig]||''))s+=' ';i=sig;antes=m;continue;
@@ -73,7 +77,7 @@ export function colorea(t){
    // BG, BM, BS_n y Bℤ son categorías con nombre propio. S^1 es el círculo, aunque S sea una criba.
    const deGrupo=r.match(/^B(?:[GMH](?![a-z(])|S_n(?![a-z])|\\ZZ(?![a-zA-Z]))/);if(deGrupo){i+=deGrupo[0].length;s+=viste('cat',deGrupo[0]+adornos('cat'));antes='A';continue}
    const esfera=r.match(/^S\^(?:[0-9n]|\{n[^{}]*\})/);if(esfera&&tipos.get('S')!=='nada'){i+=esfera[0].length;s+=viste('obj',esfera[0]);antes='A';continue}
-   i++;const e=estrellado(),tp=(e&&tipos.get(c+'*'))||tipos.get(c);
+   i++;const tp=esDe(c,t.slice(i));
    s+=tp&&tp!=='nada'?viste(tp,c+adornos(tp)):c;antes='A';continue;
   }
   s+=c;i++;if(c!==' ')antes=c;
@@ -83,7 +87,7 @@ export function colorea(t){
 
 // ---------- Qué es cada letra ----------
 // tipos.tsv: lugar, y luego una columna por tipo con sus letras. Una letra con asterisco, como f*, habla de f^* y f_*.
-// Con un guion bajo, como @O_, solo cuenta cuando lleva subíndice. @C es \mathscr C, !M es \mathcal M, %m es \mathfrak m, y ~M, ^M y ¯M son M con una tilde, un gorro o una raya. El puro ~ vale para todas las tildes. Lo que dice una lección pesa más que lo de su capítulo, y eso más que lo de todo el curso.
+// Con un guion bajo, como @O_ o i_, solo cuenta cuando lleva subíndice. @C es \mathscr C, !M es \mathcal M, %m es \mathfrak m, y ~M, ^M y ¯M son M con una tilde, un gorro o una raya. El puro ~ vale para todas las tildes. Lo que dice una lección pesa más que lo de su capítulo, y eso más que lo de todo el curso.
 export function leeTipos(filas){
  const [cab,...resto]=filas,cols=cab.slice(1),porLugar=new Map();
  for(const [lugar,...v] of resto){const m=new Map();v.forEach((x,i)=>{for(const l of (x||'').split(/\s+/).filter(q=>q&&q!=='-'))m.set(l,cols[i])});if(porLugar.has(lugar))throw Error('tipos.tsv repite '+lugar);porLugar.set(lugar,m)}
@@ -102,13 +106,14 @@ const ANTES=new RegExp(String.raw`(?:^|[\s,;=({\[|]|\\\{|\\[a-zA-Z]+\s)((?:${NOM
 const VA=/^\\(?:to|Rightarrow|nat|hookrightarrow|rightarrowtail|twoheadrightarrow|rightrightarrows|longrightarrow|va|xrightarrow)(?![a-zA-Z])/;
 const CORTA=/^(?:[,;=.]|\\(?:qquad|quad|text|mapsto|mid|dashv|iff|cong)(?![a-zA-Z])|\\ )/;
 const letraDe=x=>{const m=x.match(/^(?:\\(?:widetilde|widehat|overline)\s*\{?\s*)?(\\mathcal\s*\{?[A-Z]\}?|\\[a-zA-Z]+|[A-Za-z])/);if(!m)return '';return DE[m[1]]||m[1].replace(/^\\mathcal\s*\{?([A-Z])\}?$/,'!$1')};
+const trasLetra=x=>x.replace(/^\(?(?:\\[a-zA-Z]+|[A-Za-z])/,''),conEstrella=x=>ESTRELLA.test(trasLetra(x));
 function clase(x){
  x=x.trim();while(/^\{[^{}]*\}$/.test(x))x=x.slice(1,-1).trim();
  if(/^(?:\[(?![0-9])|\\(?:Conj|Mon|Grp|Ab|Ani|Top|Esq|Afin|Mod|Cat|Ord|Topos|Geom|Flat|pre|gav|el|mods|mathbf|Sub)(?![a-zA-Z])|\(?\\Delta)/.test(x)||/^B(?:[GMH]|S_n|\\ZZ)$/.test(x))return 'cat';
  if(/^\\id(?![a-zA-Z])/.test(x))return 'gav';
  const z=x.match(/^\\Z\s*(?:\{([^{}]|\{[^{}]*\})*\}|\\?[a-zA-Z]+)(.*)$/);if(z)return z[2].trim()[0]==='('?'valor':'gav';
  if(/^\\(?:yo|ell)(?![a-zA-Z])/.test(x))return /^\\(?:yo|ell)\s*\(/.test(x)?'gav':'fun';
- const k=letraDe(x.replace(/^\(/,'')),tp=(/^\(?[A-Za-z\\]+'*\s*[_^]\s*\{?\s*(?:\*|!)/.test(x)&&tipos.get(k+'*'))||tipos.get(k);
+ const k=letraDe(x.replace(/^\(/,'')),tp=esDe(k,trasLetra(x));
  if(x[0]==='(')return tp==='cat'?'cat':'?';
  const resto=x.replace(new RegExp('^'+NOMBRE),'').trim();
  if(tp==='cat')return resto[0]==='('&&k!=='@O'?'hom':'cat';
@@ -135,14 +140,14 @@ export function contradicciones(t){
   for(const x of nombres(izq[1])){
    if(/^\\[XYRTSPZQN](?![a-zA-Z])|^\\(?:yo|Lim|Colim|Hom|HOM|Spec|Sub|id|pt|Nat|Ob|Ind|Res)(?![a-zA-Z])|\^\{?-1|\^\{\\(?:bullet|circ)/.test(x))continue;
    const k=letraDe(x);if(k[0]==='\\')continue;
-   const e=/^[A-Za-z\\]+'*\s*[_^]\s*\{?\s*(?:\*|!)/.test(x),tp=(e&&tipos.get(k+'*'))||tipos.get(k),debe=A==='cat'||B==='cat'?(!e&&/^[a-zπ]$/.test(k)&&tp==='fle'?'fle':'fun'):A==='gav'&&B==='gav'?'tra':'fle';
+   const e=conEstrella(x),tp=esDe(k,trasLetra(x)),debe=A==='cat'||B==='cat'?(!e&&/^[a-zπ]$/.test(k)&&tp==='fle'?'fle':'fun'):A==='gav'&&B==='gav'?'tra':'fle';
    if(tp!==debe&&!(debe==='tra'&&tp==='fle')&&!(debe==='fle'&&tp==='tra'&&(/_/.test(x)||A==='gav'||B==='gav'||A==='valor'||B==='valor')))sal.push({mal:true,letra:k,es:tp||'nada',debe,donde:`${x}: ${a.trim()} → ${b.trim()}`});
   }
  }
  // Un elemento de un conjunto o de un anillo no es una flecha.
  for(const m of t.matchAll(new RegExp(String.raw`(?:^|[\s,;=({\[|]|\\\{|\\[a-zA-Z]+\s)(${NOMBRE}(?:\s*,\s*${NOMBRE})*)\s*\\(?:not)?in(?![a-zA-Z])\s*(${NOMBRE})\s*(\(?)`,'g'))){
   const tb=tipos.get(letraDe(m[2]));if(!(tb==='obj'||(tb==='fun'&&m[3]))||/\^\{?[A-Z]/.test(m[2]))continue;
-  for(const x of nombres(m[1])){const k=letraDe(x),tp=tipos.get(k);if(tp==='fle'||tp==='obj'||tp==='tra'||tp==='fun')sal.push({letra:k,es:tp,debe:'nada',donde:`${x} ∈ ${m[2]}${m[3]}`})}
+  for(const x of nombres(m[1])){const k=letraDe(x),tp=esDe(k,trasLetra(x));if(tp==='fle'||tp==='obj'||tp==='tra'||tp==='fun')sal.push({letra:k,es:tp,debe:'nada',donde:`${x} ∈ ${m[2]}${m[3]}`})}
  }
  for(const m of t.matchAll(/(?:\[\\tfrac1\{?|\[1\/|(?<![A-Za-z\\_])([DV])\()([a-z])(?![a-z(])/g))if(tipos.get(m[2])==='fle'&&(!m[1]||!['fun','obj'].includes(tipos.get(m[1]))))sal.push({letra:m[2],es:'fle',debe:'nada',donde:m[0]});
  return sal;

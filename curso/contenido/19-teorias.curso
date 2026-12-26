@@ -30,10 +30,10 @@ Los tipos se pueden repetir. Un símbolo es **unario**, **binario** o **ternario
 @/
 @def V.1.3 | Los lenguajes de las gráficas, las categorías y los funtores |
 - (i) | El de las **gráficas dirigidas** tiene dos tipos, $V$ y $E$, y dos símbolos unarios $o,d\colon E\to V$, el origen y el destino.
-- (ii) | El de las **categorías** tiene tres tipos: $\mathrm{Ob}$ para los objetos, $\mathrm{Fl}$ para las flechas y $\mathrm{Comp}$ para las parejas de flechas que se pueden componer. Sus símbolos son $o,d\colon\mathrm{Fl}\to\mathrm{Ob}$, $\id\colon\mathrm{Ob}\to\mathrm{Fl}$, las dos componentes $p_1,p_2\colon\mathrm{Comp}\to\mathrm{Fl}$ y la composición $\circ\colon\mathrm{Comp}\to\mathrm{Fl}$.
+- (ii) | El de las **categorías** tiene tres tipos: $\N{\mathrm{Ob}}$ para los objetos, $\N{\mathrm{Fl}}$ para las flechas y $\N{\mathrm{Comp}}$ para las parejas de flechas que se pueden componer. Sus símbolos son $o,d\colon\N{\mathrm{Fl}}\to\N{\mathrm{Ob}}$, $\id\colon\N{\mathrm{Ob}}\to\N{\mathrm{Fl}}$, las dos componentes $p_1,p_2\colon\N{\mathrm{Comp}}\to\N{\mathrm{Fl}}$ y la composición $\circ\colon\N{\mathrm{Comp}}\to\N{\mathrm{Fl}}$.
 - (iii) | El de los **funtores** tiene dos copias del anterior y un símbolo $F$ de cada tipo de la primera copia al mismo tipo de la segunda.
 @/
-Con la gráfica y la categoría juntas, y dos símbolos $V\to\mathrm{Ob}$ y $E\to\mathrm{Fl}$, se habla de los diagramas. Si la gráfica está fija, basta con una constante por cada vértice y una por cada flecha.
+Con la gráfica y la categoría juntas, y dos símbolos $V\to\N{\mathrm{Ob}}$ y $E\to\N{\mathrm{Fl}}$, se habla de los diagramas. Si la gráfica está fija, basta con una constante por cada vértice y una por cada flecha.
 @def V.1.4 | Los lenguajes con una sola relación | El de las **relaciones de equivalencia**, el de los **órdenes** y el de los **conjuntos** son el mismo lenguaje. Tiene un tipo $E$ y una relación binaria $R\rightarrowtail EE$, que se escribe $\sim$, $\le$ o $\in$.
 @/
 @def V.1.5 | El lenguaje de los números naturales | Tiene un tipo $N$, una constante $0$ y un símbolo unario $s\colon N\to N$, el **sucesor**.
@@ -58,7 +58,7 @@ Para una constante, la primera condición dice que $u$ manda la de $M$ en la de 
 > Demostración
 Las condiciones de un homomorfismo dicen que unos cuadrados conmutan. Dos cuadrados que conmutan, uno junto al otro, forman uno que conmuta. Y un funtor que conserva los productos y los monos manda cada uno de esos cuadrados en uno igual.
 >/
-?? ¿Para qué quiere el lenguaje de las categorías un tipo de parejas? | Porque un símbolo $f\colon A_1\cdots A_n\to B$ tiene un valor siempre, y dos flechas cualesquiera no se pueden componer. Con el tipo $\mathrm{Comp}$, la composición es una función de verdad. // También se podría usar una relación de tres lugares, «$h$ es la composición de $f$ y $g$», y pedir en los axiomas que $h$ exista y sea única cuando el destino de una es el origen de la otra.
+?? ¿Para qué quiere el lenguaje de las categorías un tipo de parejas? | Porque un símbolo $f\colon A_1\cdots A_n\to B$ tiene un valor siempre, y dos flechas cualesquiera no se pueden componer. Con el tipo $\N{\mathrm{Comp}}$, la composición es una función de verdad. // También se podría usar una relación de tres lugares, «$h$ es la composición de $f$ y $g$», y pedir en los axiomas que $h$ exista y sea única cuando el destino de una es el origen de la otra.
 ? ¿Cuántas estructuras hay en un conjunto con dos elementos para el lenguaje de los órdenes? | 3 | 4 | 16 | 2 | Una estructura es una parte de $E\times E$, que tiene cuatro parejas, y $2^4=16$. Solo tres de ellas son órdenes, pero eso ya depende de los axiomas. | ¿Cuántas parejas hay, y cuántas maneras de escoger algunas?
 
 ## formulas | Fórmulas, secuentes y teorías | Teorías | V.2 | Qué debe ser cierto.
@@ -93,10 +93,10 @@ El contexto puede tener variables de más. La fórmula $x=x$ se puede leer en el
 = \top\ent{x}x=0\vee\exists y\,(x\cdot y=1)\qquad\qquad0=1\vdash\bot
 @/
 El segundo axioma no está en el libro. Sin él, el anillo de un solo elemento contaría como campo.
-@def V.2.5 | Las teorías de las categorías y de los funtores | El lenguaje es el de la [[V.1.3]]. Las variables $c,c',e,e'$ son de tipo $\mathrm{Comp}$.
+@def V.2.5 | Las teorías de las categorías y de los funtores | El lenguaje es el de la [[V.1.3]]. Las variables $c,c',e,e'$ son de tipo $\N{\mathrm{Comp}}$.
 - (i) | **Categorías**. Los axiomas de los orígenes y los destinos son
 = \top\vdash o(\id_X)=X\qquad\top\vdash d(\id_X)=X\qquad\top\vdash o(\circ(c))=o(p_1(c))\qquad\top\vdash d(\circ(c))=d(p_2(c))
-Los que dicen que $\mathrm{Comp}$ son las parejas que se pueden componer son
+Los que dicen que $\N{\mathrm{Comp}}$ son las parejas que se pueden componer son
 = p_1(c)=p_1(c')\wedge p_2(c)=p_2(c')\vdash c=c'\qquad\exists c\,(p_1(c)=f\wedge p_2(c)=g)\dashv\vdash d(f)=o(g)
 Los de la identidad son $p_1(c)=\id_X\vdash\circ(c)=p_2(c)$ y $p_2(c)=\id_X\vdash\circ(c)=p_1(c)$. Y la asociatividad dice que $\circ(e)=\circ(e')$ si, para unas flechas $f,g,h$, $c$ es la pareja $(f,g)$, $c'$ es $(g,h)$, $e$ es $(\circ(c),h)$ y $e'$ es $(f,\circ(c'))$.
 - (ii) | **Funtores**. Son los axiomas de las categorías para las dos copias, y además los que dicen que $F$ conmuta con los seis símbolos: $\top\vdash F(o(f))=o(F(f))$, y lo mismo con $d$, $\id$, $p_1$, $p_2$ y $\circ$.
@@ -345,7 +345,7 @@ La aritmética de Peano y la teoría de los conjuntos tienen una infinidad de ax
 = s_1=t_1\wedge\cdots\wedge s_k=t_k\ \dashv\vdash_{\vec x}\ \exists y\,\bigl(u_1(y)=x_1\wedge\cdots\wedge u_n(y)=x_n\bigr)
 = u_1(y)=u_1(y')\wedge\cdots\wedge u_n(y)=u_n(y')\ \ent{y,y'}\ y=y'
 @/
-La pareja dice que $B$ es, dentro de $A_1\cdots A_n$, el lugar donde se cumplen unas ecuaciones. Hay un «existe», pero lo que existe es único. La teoría de las categorías es cartesiana, con $B=\mathrm{Comp}$.
+La pareja dice que $B$ es, dentro de $A_1\cdots A_n$, el lugar donde se cumplen unas ecuaciones. Hay un «existe», pero lo que existe es único. La teoría de las categorías es cartesiana, con $B=\N{\mathrm{Comp}}$.
 ### Las categorías que les tocan
 @def V.4.7 | Tipos de categorías y de funtores | Una categoría localmente pequeña es de uno de estos tipos si tiene lo que dice su renglón. Un funtor entre dos categorías de un tipo es **de ese tipo** si lo conserva.
 | La categoría | Lo que tiene | Las teorías que se interpretan |

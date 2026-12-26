@@ -153,7 +153,7 @@ const TOP=[
 const INV=[{l:'sus puntos',a:'funtores planos que respetan cubiertas',b:'modelos en los conjuntos',k:'p'},{l:'sus partes',a:'topologías más finas',b:'agregar axiomas',k:'s'},{l:'si siempre p ∨ ¬p',a:'cada criba cerrada tiene complemento',b:'cada fórmula tiene negación',k:'q'}];
 export const puente=escena({
  tam:[700,348],
- controles:[elige('k','El topos',TOP.map(x=>x.n),'X'),elige('m','Se pregunta por',INV.map(x=>x.l),'P')],
+ controles:[elige('k','El topos',TOP.map(x=>x.n),'K'),elige('m','Se pregunta por',INV.map(x=>x.l),'P')],
  inicio:{k:uno(2,4),m:uno(0,3),a:0,t:0,b:0,j:0},libre:{a:1,t:1,b:1,j:1},ajuste:{k:uno(0,4),m:uno(0,3),a:1,t:1,b:1,j:1},
  pasos:[{ms:1500,a:{a:1}},{ms:1700,a:{t:1}},{ms:1500,a:{b:1}},{ms:2000,a:{j:1}}],
  dibuja({k,m,a,t,b,j}){
@@ -161,7 +161,7 @@ export const puente=escena({
   c+=op(a,rect(0,206,176,142,C.Ps,'none',0,0)+linea([[0,206],[176,206]],C.P,3)+texto(88,232,'un sitio',C.Pt,15,'middle','font-weight="650"')+texto(88,186,K.a,C.tinta,17,'middle','font-weight="600"'));
   c+=op(b,rect(524,206,176,142,C.Rs,'none',0,0)+linea([[524,206],[700,206]],C.R,3)+texto(612,232,'una teoría',C.Rt,15,'middle','font-weight="650"')+texto(612,186,K.b,C.tinta,K.b.length>18?15:17,'middle','font-weight="600"'));
   const arco=veces(41,i=>{const u=i/40;return [176+348*u,206-104*4*u*(1-u)]}).slice(0,Math.max(2,Math.round(41*t)));
-  c+=t>.02?linea(arco,C.X,9)+op(fase(t,.6,1),veces(7,i=>{const u=(i+1)/8,y=206-104*4*u*(1-u);return linea([[176+348*u,y+5],[176+348*u,206]],C.X,2.4)}).join('')+linea([[176,206],[524,206]],C.X,3.4)+texto(350,34,'el topos de',C.grafito,15)+fuerte(350,64,K.n,C.Xt,23)):'';
+  c+=t>.02?linea(arco,C.K,9)+op(fase(t,.6,1),veces(7,i=>{const u=(i+1)/8,y=206-104*4*u*(1-u);return linea([[176+348*u,y+5],[176+348*u,206]],C.K,2.4)}).join('')+linea([[176,206],[524,206]],C.K,3.4)+texto(350,34,'el topos de',C.grafito,15)+fuerte(350,64,K.n,C.Kt,23)):'';
   const parte=(x,s)=>{const q=s.split(' '),L=[''];q.forEach(w=>{const z=L.at(-1);if((z+' '+w).trim().length>20)L.push(w);else L[L.length-1]=(z+' '+w).trim()});return L.map((z,i)=>texto(x,262+i*21,z,C.tinta,15)).join('')};
   c+=op(fase(j,0,.4),parte(88,I.a))+op(fase(j,.5,.9),parte(612,I.b));
   const u=fase(j,.2,.9),x=mezcla(176,524,.5+.0*u),val=K[I.k];

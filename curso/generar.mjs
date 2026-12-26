@@ -81,7 +81,8 @@ const tiposDe=leeTipos(tsv('contenido/tipos.tsv'));
 const choques=[];let lugar='';
 let signos;
 const en=(...v)=>{const m=signos=tiposDe.de(...v);ponTipos(m);lugar=v.map(x=>x||'').join('/');return m};
-const aqui=(...mas)=>en(cap&&String(cap.numero||cap.id),lec?.id,...mas);
+// Fuera de los enunciados, las letras del texto de una lección pueden tener su propio renglón, con «:texto».
+const aqui=x=>en(cap&&String(cap.numero||cap.id),lec?.id,x||lec&&lec.id+':texto');
 alPasar(t=>{for(const c of contradicciones(t))choques.push({lugar,...c})});
 let html='',cap=null,lec=null,parte=null,partes=0,pasos=0,figuras=0,ejercicios=0;
 const rotulo=t=>esc(voz(t));
@@ -187,7 +188,10 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
  }
 }
 cierraCap();alPasar(null);
+// --signos enseña todas las dudas. Las que contradicen una declaración como f: X → Y detienen la construcción.
 if(process.argv.includes('--signos'))for(const c of choques)console.log(['SIGNO',c.lugar,c.letra,c.es,'→',c.debe,c.donde].join('\t'));
+const contrarias=choques.filter(c=>c.mal);
+if(contrarias.length&&!borrador)throw Error('contenido/tipos.tsv dice otra cosa que estas fórmulas:\n'+contrarias.map(c=>`  ${c.lugar}: ${c.donde}. Ahí ${c.letra} está como «${c.es}» y tendría que ser «${c.debe}»`).join('\n'));
 for(const c of capitulos)c.html=c.html.replaceAll('</li></ul><ul class="puntos"><li>','</li><li>');
 const cursadas=lecciones.filter(l=>l.numero),numerados=capitulos.filter(c=>c.numero),deCap=id=>capitulos.find(c=>c.id===id);
 if(numerados.length!==CAPITULOS.length)throw Error('Faltan capítulos');
@@ -317,6 +321,8 @@ ${p.cuerpo}</main>
 ${dialogos}
 <noscript><p>Para mover las figuras y jugar, activa JavaScript. El texto y las soluciones se pueden leer sin él.</p></noscript>
 </body></html>`;
+const sobrantes=tiposDe.sobran();
+if(sobrantes.length&&!borrador)throw Error('contenido/tipos.tsv tiene renglones de lugares que no existen: '+sobrantes.join(', '));
 // Un enlace a otra página lleva su archivo. Los de la misma página se quedan como están.
 const comunes=new Set([...dialogos.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]));
 let peso=0,mayor=0;

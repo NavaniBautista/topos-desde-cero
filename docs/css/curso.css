@@ -595,7 +595,7 @@ dialog::backdrop{background:#10131f73}
  .pensar,.prueba li,.tabla-datos tr{break-inside:avoid}
  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
-.lee i{font-family:KaTeX_Math,'Times New Roman',serif;font-size:1.1em}
+.lee i{font-family:KaTeX_Math,'Times New Roman',serif;font-size:1.1em;padding-right:.08em}
 .leyenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.55rem 1.4rem;margin:1.2rem 0;font-size:1.06rem;line-height:1.4}
 .leyenda>span{display:grid;grid-template-columns:2.4rem minmax(0,1fr);align-items:center;gap:.7rem}
 .leyenda i{height:5px;border-radius:9px;background:var(--c)}

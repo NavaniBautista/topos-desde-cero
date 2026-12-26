@@ -96,7 +96,9 @@ Los topos sí serán balanceados (lección [11.1](#relaciones)).
 Toma un objeto $X$ y anota todas las flechas que le llegan. Esa lista completa es una pregavilla.
 @def I.7.3 | Pregavilla representable | Sea $\C$ una categoría localmente pequeña. A cada objeto $X$ le toca la pregavilla
 = \yo(X)=\Hom(\est,X)\colon\C\op\to\Conj
-En $U$ vale el conjunto de las flechas de $U$ a $X$, y una flecha $\X f\colon V\to U$ actúa componiendo al principio, $a\mapsto a\circ\X f$. Una pregavilla $F$ es **representable**[@2,10] si es isomorfa a una de estas. Se dice que $X$ **representa** a $F$. Un funtor $\C\to\Conj$ es representable si es isomorfo a $\Hom(X,\est)$ para algún $X$, es decir, si lo es como pregavilla en $\C\op$.
+En $U$ vale el conjunto de las flechas de $U$ a $X$, y una flecha $g\colon V\to U$ actúa componiendo al principio, $a\mapsto a\circ g$. A cada flecha $f\colon X\to Y$ le toca la transformación natural que compone al final,
+= \yo(f)=f\circ\est\colon\yo(X)\to\yo(Y)
+Así se obtiene un funtor $\yo\colon\C\to\pre{\C}$, el **funtor de Yoneda**. Una pregavilla $F$ es **representable**[@2,10] si es isomorfa a una de estas. Se dice que $X$ **representa** a $F$. Un funtor $\C\to\Conj$ es representable si es isomorfo a $\Hom(X,\est)$ para algún $X$, es decir, si lo es como pregavilla en $\C\op$.
 @/
 Para verlo usaremos una categoría con tres objetos, *punto*, *segmento* y *triángulo*, y las maneras de poner uno como orilla de otro. Una pregavilla ahí es una **figura armada con piezas**: un conjunto de puntos, uno de segmentos y uno de triángulos, y quién es orilla de quién. Las representables son las piezas sueltas.
 % meter | Meter una pieza en una figura | A la izquierda, una pieza suelta. Pulsa en la figura $F$ el lugar a donde va. | ¿De cuántas maneras se puede meter una pieza en una figura?
@@ -121,6 +123,16 @@ De $s$ a $\alpha$ y de regreso da $s$, por el último renglón. De $\alpha$ a $s
 + Es natural.
 En $F$: si $\beta\colon F\to G$, entonces $(\beta\circ\alpha)_X(\id_X)=\beta_X(\alpha_X(\id_X))$. En $X$: si $f\colon Y\to X$, a $\alpha\circ \yo(f)$ le toca $\alpha_Y(f\circ\id_Y)=\alpha_Y(f)=f^*(s)$.
 >/
+### El enunciado, signo por signo
+| Signo | Qué es | Qué hace en el lema |
+| $\C$ | una categoría | ahí viven $X$ y sus flechas |
+| $X$ | un objeto de $\C$ | es la pieza que se mete |
+| $\est$ | un objeto cualquiera de $\C$ | es el hueco de $\Hom(\est,X)$, que se llena con cada $U$ |
+| $\yo$ | un funtor, $\C\to\pre{\C}$ | convierte a $X$ en una pregavilla |
+| $F$ | un funtor, $\C\op\to\Conj$ | es la figura donde se mete la pieza |
+| $\alpha$ | una transformación natural, $\yo(X)\to F$ | es una manera de meterla |
+| $\id_X$ | una flecha, $X\to X$ | el lugar a donde va decide a $\alpha$ |
+### La categoría dentro de sus pregavillas
 @def I.7.1 | Funtores fieles y plenos | Un funtor $F\colon\C\to\D$ es **fiel** si cada función $\Hom(X,Y)\to\Hom(F(X),F(Y))$ es inyectiva. Es **pleno** si todas son suprayectivas. Es **pleno y fiel** si todas son biyectivas. La inclusión de una subcategoría siempre es fiel, y es plena si la subcategoría lo es.
 @/
 @cor +I.7.2 | La categoría cabe en sus pregavillas | El funtor $\yo\colon\C\to\pre{\C}$ es **pleno y fiel**: las flechas de $\yo(X)$ a $\yo(Y)$ son exactamente las flechas de $X$ a $Y$. En particular, si $\yo(X)\cong \yo(Y)$ entonces $X\cong Y$. Al aplicarlo a $\C\op$, también es pleno y fiel el funtor $\C\op\to[\C,\Conj]$ que manda $X$ a $\Hom(X,\est)$.

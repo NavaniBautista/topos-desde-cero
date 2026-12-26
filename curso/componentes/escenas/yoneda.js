@@ -9,9 +9,9 @@ import {mod,plural} from './comun.js';
 const PUN=(p,T='X',r=8)=>punto(p[0],p[1],r,C[T],C.lamina,2);
 const FORMAS=[
  {n:'función',dice:'Una pregavilla es <b>una función</b> entre dos conjuntos.',
-  cat:()=>va([70,186],[70,96],{T:'N',ra:22,rb:22,g:3,n:'',t:20})+obj([70,186],'V',{r:19})+obj([70,86],'U',{r:19}),
-  datos(){const a=[[252,70],[300,70],[348,70],[396,70]],b=[[268,208],[324,208],[380,208]],f=[0,0,1,1];return bolsa(222,42,204,56,{T:'X',r:26})+bolsa(238,180,172,56,{T:'Y',r:26})+a.map((p,i)=>hilo(p,b[f[i]],{T:'N',color:C.suave,ra:12,rb:13})).join('')+a.map(p=>PUN(p)).join('')+b.map(p=>PUN(p,'Y')).join('')+mat(456,78,'F(U)',{t:21,color:C.Xt})+mat(444,216,'F(V)',{t:21,color:C.Yt})},
-  dibujo(){return [[540,96],[540,146],[540,196]].map((p,i)=>PUN(p,'Y')+[2,2,0][i]&&veces([2,2,0][i],k=>va([600,p[1]-14+k*28],p,{T:'N',color:C.suave,ra:9,rb:11,g:2.2,cabeza:9})+PUN([600,p[1]-14+k*28],'X',6.5)).join('')+PUN(p,'Y')).join('')}},
+  cat:()=>va([70,186],[70,96],{T:'X',ra:22,rb:22,g:3,n:'',t:20})+obj([70,186],'V',{r:19})+obj([70,86],'U',{r:19}),
+  datos(){const a=[[252,70],[300,70],[348,70],[396,70]],b=[[268,208],[324,208],[380,208]],f=[0,0,1,1];return bolsa(222,42,204,56,{T:'P',r:26})+bolsa(238,180,172,56,{T:'N',r:26})+a.map((p,i)=>hilo(p,b[f[i]],{T:'X',ra:12,rb:13})).join('')+a.map(p=>PUN(p,'P')).join('')+b.map(p=>PUN(p,'N')).join('')+mat(456,78,'F(U)',{t:21})+mat(444,216,'F(V)',{t:21})},
+  dibujo(){return [[540,96],[540,146],[540,196]].map((p,i)=>veces([2,2,0][i],k=>va([600,p[1]-14+k*28],p,{T:'X',ra:9,rb:11,g:2.2,cabeza:9})+PUN([600,p[1]-14+k*28],'P',6.5)).join('')+PUN(p,'N')).join('')}},
  {n:'sistema',dice:'Una pregavilla es <b>un conjunto con una función en sí mismo</b>. Es una acción de ℕ.',
   cat:()=>vuelve([70,150],90,{T:'X',r:22,R:20,g:3,n:'f',t:21})+obj([70,150],'•',{r:19}),
   datos(){const p=[[262,76],[338,60],[412,92],[298,150],[392,170],[262,210]],f=[3,2,4,4,2,5];return bolsa(222,34,228,216,{T:'X',r:40})+p.map((q,i)=>f[i]===i?vuelve(q,180,{r:12,R:11,T:'X',g:2.2,cabeza:9}):hilo(q,p[f[i]],{T:'X',c:i===2||i===4?10:0})).join('')+p.map(q=>PUN(q)).join('')},

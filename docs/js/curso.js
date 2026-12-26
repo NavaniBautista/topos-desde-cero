@@ -865,9 +865,9 @@ const {mod,plural}=m_escenas_comun_js;
 const PUN=(p,T='X',r=8)=>punto(p[0],p[1],r,C[T],C.lamina,2);
 const FORMAS=[
  {n:'función',dice:'Una pregavilla es <b>una función</b> entre dos conjuntos.',
-  cat:()=>va([70,186],[70,96],{T:'N',ra:22,rb:22,g:3,n:'',t:20})+obj([70,186],'V',{r:19})+obj([70,86],'U',{r:19}),
-  datos(){const a=[[252,70],[300,70],[348,70],[396,70]],b=[[268,208],[324,208],[380,208]],f=[0,0,1,1];return bolsa(222,42,204,56,{T:'X',r:26})+bolsa(238,180,172,56,{T:'Y',r:26})+a.map((p,i)=>hilo(p,b[f[i]],{T:'N',color:C.suave,ra:12,rb:13})).join('')+a.map(p=>PUN(p)).join('')+b.map(p=>PUN(p,'Y')).join('')+mat(456,78,'F(U)',{t:21,color:C.Xt})+mat(444,216,'F(V)',{t:21,color:C.Yt})},
-  dibujo(){return [[540,96],[540,146],[540,196]].map((p,i)=>PUN(p,'Y')+[2,2,0][i]&&veces([2,2,0][i],k=>va([600,p[1]-14+k*28],p,{T:'N',color:C.suave,ra:9,rb:11,g:2.2,cabeza:9})+PUN([600,p[1]-14+k*28],'X',6.5)).join('')+PUN(p,'Y')).join('')}},
+  cat:()=>va([70,186],[70,96],{T:'X',ra:22,rb:22,g:3,n:'',t:20})+obj([70,186],'V',{r:19})+obj([70,86],'U',{r:19}),
+  datos(){const a=[[252,70],[300,70],[348,70],[396,70]],b=[[268,208],[324,208],[380,208]],f=[0,0,1,1];return bolsa(222,42,204,56,{T:'P',r:26})+bolsa(238,180,172,56,{T:'N',r:26})+a.map((p,i)=>hilo(p,b[f[i]],{T:'X',ra:12,rb:13})).join('')+a.map(p=>PUN(p,'P')).join('')+b.map(p=>PUN(p,'N')).join('')+mat(456,78,'F(U)',{t:21})+mat(444,216,'F(V)',{t:21})},
+  dibujo(){return [[540,96],[540,146],[540,196]].map((p,i)=>veces([2,2,0][i],k=>va([600,p[1]-14+k*28],p,{T:'X',ra:9,rb:11,g:2.2,cabeza:9})+PUN([600,p[1]-14+k*28],'P',6.5)).join('')+PUN(p,'N')).join('')}},
  {n:'sistema',dice:'Una pregavilla es <b>un conjunto con una función en sí mismo</b>. Es una acción de ℕ.',
   cat:()=>vuelve([70,150],90,{T:'X',r:22,R:20,g:3,n:'f',t:21})+obj([70,150],'•',{r:19}),
   datos(){const p=[[262,76],[338,60],[412,92],[298,150],[392,170],[262,210]],f=[3,2,4,4,2,5];return bolsa(222,34,228,216,{T:'X',r:40})+p.map((q,i)=>f[i]===i?vuelve(q,180,{r:12,R:11,T:'X',g:2.2,cabeza:9}):hilo(q,p[f[i]],{T:'X',c:i===2||i===4?10:0})).join('')+p.map(q=>PUN(q)).join('')},
@@ -3278,7 +3278,7 @@ const TOP=[
 const INV=[{l:'sus puntos',a:'funtores planos que respetan cubiertas',b:'modelos en los conjuntos',k:'p'},{l:'sus partes',a:'topologías más finas',b:'agregar axiomas',k:'s'},{l:'si siempre p ∨ ¬p',a:'cada criba cerrada tiene complemento',b:'cada fórmula tiene negación',k:'q'}];
 const puente=escena({
  tam:[700,348],
- controles:[elige('k','El topos',TOP.map(x=>x.n),'X'),elige('m','Se pregunta por',INV.map(x=>x.l),'P')],
+ controles:[elige('k','El topos',TOP.map(x=>x.n),'K'),elige('m','Se pregunta por',INV.map(x=>x.l),'P')],
  inicio:{k:uno(2,4),m:uno(0,3),a:0,t:0,b:0,j:0},libre:{a:1,t:1,b:1,j:1},ajuste:{k:uno(0,4),m:uno(0,3),a:1,t:1,b:1,j:1},
  pasos:[{ms:1500,a:{a:1}},{ms:1700,a:{t:1}},{ms:1500,a:{b:1}},{ms:2000,a:{j:1}}],
  dibuja({k,m,a,t,b,j}){
@@ -3286,7 +3286,7 @@ const puente=escena({
   c+=op(a,rect(0,206,176,142,C.Ps,'none',0,0)+linea([[0,206],[176,206]],C.P,3)+texto(88,232,'un sitio',C.Pt,15,'middle','font-weight="650"')+texto(88,186,K.a,C.tinta,17,'middle','font-weight="600"'));
   c+=op(b,rect(524,206,176,142,C.Rs,'none',0,0)+linea([[524,206],[700,206]],C.R,3)+texto(612,232,'una teoría',C.Rt,15,'middle','font-weight="650"')+texto(612,186,K.b,C.tinta,K.b.length>18?15:17,'middle','font-weight="600"'));
   const arco=veces(41,i=>{const u=i/40;return [176+348*u,206-104*4*u*(1-u)]}).slice(0,Math.max(2,Math.round(41*t)));
-  c+=t>.02?linea(arco,C.X,9)+op(fase(t,.6,1),veces(7,i=>{const u=(i+1)/8,y=206-104*4*u*(1-u);return linea([[176+348*u,y+5],[176+348*u,206]],C.X,2.4)}).join('')+linea([[176,206],[524,206]],C.X,3.4)+texto(350,34,'el topos de',C.grafito,15)+fuerte(350,64,K.n,C.Xt,23)):'';
+  c+=t>.02?linea(arco,C.K,9)+op(fase(t,.6,1),veces(7,i=>{const u=(i+1)/8,y=206-104*4*u*(1-u);return linea([[176+348*u,y+5],[176+348*u,206]],C.K,2.4)}).join('')+linea([[176,206],[524,206]],C.K,3.4)+texto(350,34,'el topos de',C.grafito,15)+fuerte(350,64,K.n,C.Kt,23)):'';
   const parte=(x,s)=>{const q=s.split(' '),L=[''];q.forEach(w=>{const z=L.at(-1);if((z+' '+w).trim().length>20)L.push(w);else L[L.length-1]=(z+' '+w).trim()});return L.map((z,i)=>texto(x,262+i*21,z,C.tinta,15)).join('')};
   c+=op(fase(j,0,.4),parte(88,I.a))+op(fase(j,.5,.9),parte(612,I.b));
   const u=fase(j,.2,.9),x=mezcla(176,524,.5+.0*u),val=K[I.k];

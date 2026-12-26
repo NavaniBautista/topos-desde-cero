@@ -1,14 +1,15 @@
 // Qué es cada letra en cada lugar del curso. curso/LEEME.md explica las señas.
 lugar	cat	fle	obj	fun	cri	tra	nada
-todo	@C @D @E @G @K @V @A	f g h u v	X Y Z U V W 𝔸 ℙ 𝔾	F H ℓ j* @O_ ~	-	α β η ε	-
+todo	@C @D @E @G @K @V @A @O	f g h u v	X Y Z U V W 𝔸 ℙ 𝔾	F H ℓ j* @O_ ~	-	α β η ε	-
 portada	-	-	-	-	-	α	-
 // ---- Parte I
 1	-	f ρ p	G M X Y H A K L E B	-	-	-	g h u v α β F
-2	@O	f p σ	X Y U V W S E	F G f*	-	α	g h u v H Z ε η
+2	-	f p σ	X Y U V W S E	F G f*	-	α	g h u v H Z ε η
 3	-	φ u	A B C M N X Y U	@O	-	-	f g h v V Z F H α β ε
-esquemas	-	f g φ u	X Y Z U V W A B C	@O	-	-	-
+esquemas	-	f g φ u	X Y Z U V W A B C	@O f* g*	-	-	-
 primos	-	-	-	-	-	-	u v f g
-4	@O	a b i	M N A B	F G	-	γ ⇒	-
+4	-	a b i	M N A B	F G	-	γ ⇒	-
+e-4-2-6	-	-	-	@O	-	-	-
 recupera	-	-	G M N X	U	-	φ	a
 fig-chicas	-	-	E	-	-	-	-
 categorias	-	-	P	-	-	-	-
@@ -21,12 +22,14 @@ elementos	-	-	-	-	-	-	t s
 II-5-4	-	α β	-	-	-	-	-
 limites	-	-	G	-	-	-	-
 fig-caras	-	-	G	-	-	-	-
+e-1-1-4	-	-	I	-	-	-	-
 limites-geometricos	-	r i	X Y S U V W A B C P Q T R K G E	@O	-	-	a b η α β ε
 kan	-	-	-	-	-	-	g h
 I-7-4	-	-	L	-	-	-	a
 e-2-1-2	-	f	-	-	-	-	-
 I-3-2	-	d	-	-	-	-	-
-pregavillas	-	s	E	-	-	-	-
+pregavillas	-	-	E	-	-	-	-
+pregavillas:texto	-	s	-	-	-	-	-
 no-gavillas	-	-	-	P	-	-	-
 e-2-2-2	-	-	-	A M	-	-	-
 I-4-4	-	g	-	-	-	-	-
@@ -42,26 +45,26 @@ I-10-9	-	ρ	M	ρ*	-	-	-
 I-10-7	-	g	-	-	-	-	-
 I-9-19	-	r	-	-	-	-	u v w
 // ---- Parte II
-6	-	p q k i	-	Ω	S R	-	m n s a x y b c
+6	-	p q k i	M	Ω	S R	-	m n s a x y b c
 e-6-1-4	-	-	u v	-	-	-	ε
 sitio-localizado	-	-	S	-	-	-	-
 topologias	O	-	u v w	-	-	-	-
 e-6-4-1	O	-	u v y	-	-	-	-
 catalogo-topologias	O	-	G M	-	-	-	-
-generar	-	-	a b c o x y	-	T	-	-
+generar	-	-	a b c o x y	-	T	-	M
 7	-	p s l q i	T A B C K R M L	-	-	-	a b x y z t n m k j ε
 e-7-1-7	-	-	-	-	-	-	u
 II-3-5	-	-	S	-	-	-	-
 sitio-geometrico	-	-	-	-	S	-	-
 etale	-	-	-	-	-	-	f p s q g
-planos	-	σ α β e u v	-	-	-	-	p q f g s
-diferenciales	-	D d φ	I Ω P S	-	-	-	p q f g u v e s
+planos	-	σ α β e u v	N	-	-	-	p q f g s
+diferenciales	-	D d φ	I Ω P S N	-	-	-	p q f g u v e s
 II-3-10	-	-	-	-	-	-	i
 cambiar-diferenciales	-	D d	I Ω	-	-	-	-
 morfismos-esquemas	-	-	S	-	-	-	s q
 separados-propios	-	-	-	-	-	-	p
 espacio-proyectivo	-	-	P S	-	-	-	p s g f N
-topologias-esquemas	-	φ s	S	-	-	-	D p f
+topologias-esquemas	-	φ s	S	@O	-	-	D p f
 topologia-cociente	-	-	-	-	-	-	p q s T
 8	-	p q i k r	M N A B	Ω ψ	S R T	χ	x y z n m s t
 gavillas-sitio	-	a b c	C	-	-	-	-
@@ -70,6 +73,8 @@ fig-parejas	-	-	a b c	-	-	-	-
 descenso	-	-	-	-	-	φ ψ	-
 gavillas-modulos	-	D d	C S	@O !M !N !Q !D	-	-	f g h
 II-4-10	-	-	Ω	-	-	-	-
+II-4-9	-	-	-	-	S	-	-
+II-4-7	-	h	-	-	-	-	-
 coherentes	-	φ	L C Ω	@O !M !N	-	-	f g e D
 9	-	p q	-	j* ℓ P G Ω	S R T	χ β γ	x y z s t a b w
 canonico	-	a b	-	ρ	-	-	c
@@ -83,7 +88,7 @@ II-5-18	-	-	-	-	-	-	u
 10	!O	p i x t w	E K B G M	j* Ω	R S	-	a b c y n s
 topos	-	-	E G A	-	-	-	-
 comparacion	-	ρ k	G H K L B	-	-	τ	g e
-III-1-4	-	-	-	-	-	-	t
+III-1-4	-	r	-	G	-	-	t
 acciones-continuas	-	g	S	-	-	-	-
 sitio-etale-campo	-	-	-	-	-	-	x
 limites-topos	!M	m e ρ σ	A	-	-	-	l o n
@@ -95,12 +100,14 @@ relaciones	-	-	H	P	-	-	-
 modulos	-	-	-	-	-	-	f g e π i
 sucesion-exponencial	-	f	-	-	-	-	-
 III-4-1	-	-	-	-	-	-	s
+complejo	-	-	-	-	-	-	i
 abelianas	!M !A	w c d δ Δ f g	X Z	-	-	-	q p
 suma-de-flechas	-	p q k	-	-	-	-	-
 complejo-tetraedro	-	-	T	-	-	-	-
 12	-	i k π	M N	A B C D G Ω Q	S	χ φ	a b g x y z w s n m
 exponenciales	-	-	B	-	-	-	-
 III-5-4	-	-	G	-	-	-	-
+clasificador:texto	-	-	A B G	-	-	-	-
 logica-interna	-	-	-	-	-	-	φ P
 tensorial	-	-	-	M N L T E	-	-	d c r l m
 III-5-6	-	-	-	-	-	-	m
@@ -109,15 +116,18 @@ tensor-ciclicos	-	-	-	-	-	-	m
 separantes	-	-	D	-	-	-	-
 III-7-2	-	-	-	G	-	-	-
 giraud	-	z x	W R	G	-	-	J
+giraud:texto	-	-	G	-	-	-	-
 III-8-4	-	-	-	-	-	-	x
-p268	-	-	G H	-	-	-	-
+ajenas-en-giraud	-	i_	F	-	-	-	i
+III-8-8	-	-	F	-	-	-	-
+III-8-1	-	-	-	-	-	-	x
 inyectivos	-	-	P	-	-	-	α β
 III-7-10	-	-	-	-	-	-	s
 III-7-12	-	-	-	-	-	-	a
 cohomologia	-	d w	J	@F @G T	-	-	a g c q i
 dos-cohomologias	-	-	-	I	-	-	i
 promediar-anula	-	-	V	-	-	-	h v
-14	-	p a b t k z	T B A L G Q	P	S	φ	x y n m g d
+14	-	p a b t k z q	T B A L G Q	P	S	φ	x y n m g d
 III-9-2	-	x	-	-	-	-	-
 III-9-3	-	x	-	-	-	-	-
 estricta-criba	-	x	-	-	-	-	-
@@ -142,8 +152,8 @@ IV-4-4	-	s t	-	-	-	-	-
 morfismos-a-bg	-	-	P	-	-	-	g a b
 diaconescu	-	-	-	-	S	-	-
 17	!B	f d e w t u v a b c g h	D A B T	f* g* ρ η Φ π i F G H P Ω	S R	-	K J L y s n x ~
-IV-4-6	@O	-	u v	-	-	-	-
-IV-4-7	@O	-	u v	-	-	-	-
+IV-4-6	-	-	u v	-	-	-	-
+IV-4-7	-	-	u v	-	-	-	-
 cambio-de-base-sitios	-	-	-	-	-	-	t
 morfismos-sitios	-	-	-	-	-	-	t
 engordar	-	-	-	-	-	-	a
@@ -167,6 +177,7 @@ localizar-es-etale	-	-	G H	-	-	-	-
 // ---- Parte V. Los tipos y los símbolos de una signatura se ven como lo que serán en una categoría, objetos y flechas.
 19	-	f u v e p	M N A B G E P R S T D	F H f*	-	-	φ ψ χ x y z t s a b c m n k g h
 teorias	-	o d s g h	-	-	-	-	-
+e-19-1-3	-	a g	-	-	-	-	-
 formulas	-	s	-	-	-	-	-
 V-2-5	-	g h o d	-	-	-	-	e c
 planos-afines	-	-	-	-	-	-	p
@@ -182,6 +193,7 @@ cartesianas	-	-	-	A B G	-	-	-
 interpretar-cartesianas	-	-	A	-	-	-	-
 grupos-con-division	-	-	G	-	-	-	-
 21	-	f g h k u e θ	S K M N A R I P G	F f* g* h* k*	-	-	φ ψ χ p q r s x y z n m a J D O b
+V-7-3	-	p	Γ	-	-	-	-
 ejemplos-clasificantes	-	s	-	-	-	-	f I
 V-7-9	-	-	-	A B	-	-	-
 clasifica-primos	-	-	-	-	-	-	g
